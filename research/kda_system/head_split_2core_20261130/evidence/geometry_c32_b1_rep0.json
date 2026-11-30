@@ -1,0 +1,576 @@
+{
+  "complete": true,
+  "utc": "2026-11-30T06:16:48.490723+00:00",
+  "source_sha256": "1fdc4709bc1d26700d5292b5bdc857989e70c89fecd627072e5e15e10c194613",
+  "binary_sha256": "cd61237401404a5d7cea83792927d94590d4de1dc9baa4ced1f5f7f570033700",
+  "split_binary_sha256": "470e92c71d79525fb7edd2092537b597e017c5525daa51222efa29162c4e5d0d",
+  "tuned_binary_sha256": "14d7e1a89d47e55bdca8d22dbc6a5795341420ffe6c9e1c0dc0f6e9300fd9d2d",
+  "trace_sha256": "4f7173a9c05aaf3a9b628816da8ecc20502eeff62f47b80fb9d7d9f76c6fe01d",
+  "affinity": {
+    "requested_order": [
+      8,
+      48,
+      88,
+      9,
+      49,
+      89,
+      10,
+      50,
+      90,
+      11,
+      51,
+      91,
+      12,
+      52,
+      92,
+      13,
+      53,
+      93,
+      14,
+      54,
+      94,
+      15,
+      55,
+      95,
+      16,
+      56,
+      96,
+      17,
+      57,
+      97,
+      18,
+      58
+    ],
+    "worker_cpus": [
+      8,
+      48,
+      88,
+      9,
+      49,
+      89,
+      10,
+      50,
+      90,
+      11,
+      51,
+      91,
+      12,
+      52,
+      92,
+      13,
+      53,
+      93,
+      14,
+      54,
+      94,
+      15,
+      55,
+      95,
+      16,
+      56,
+      96,
+      17,
+      57,
+      97,
+      18,
+      58
+    ],
+    "worker_affinity_counts": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "domain_counts": [
+      11,
+      11,
+      10
+    ],
+    "physical_domain_basis": "User supplied 0-39/40-79/80-119; one logical OS NUMA node",
+    "omp_proc_bind": "true",
+    "omp_places": "{8},{48},{88},{9},{49},{89},{10},{50},{90},{11},{51},{91},{12},{52},{92},{13},{53},{93},{14},{54},{94},{15},{55},{95},{16},{56},{96},{17},{57},{97},{18},{58}",
+    "omp_wait_policy": "PASSIVE"
+  },
+  "workload": {
+    "T": 4096,
+    "H": 32,
+    "D": 128,
+    "batch": 1,
+    "cores": 32,
+    "chunk": 32,
+    "initial": "zero",
+    "note": "Geometry boundary: B1/P32 or B2/P64. Tuned direct split duplicates Q/K preparation per value owner. Output activation pool is active."
+  },
+  "validation": {
+    "zero:baseline_A": {
+      "output": {
+        "nrms": 0.0,
+        "max_abs": 0.0,
+        "finite": true
+      },
+      "state": {
+        "nrms": 0.0,
+        "max_abs": 0.0,
+        "finite": true
+      }
+    },
+    "zero:baseline_B": {
+      "output": {
+        "nrms": 0.0,
+        "max_abs": 0.0,
+        "finite": true
+      },
+      "state": {
+        "nrms": 0.0,
+        "max_abs": 0.0,
+        "finite": true
+      }
+    },
+    "zero:tuned_128": {
+      "output": {
+        "nrms": 0.0,
+        "max_abs": 0.0,
+        "finite": true
+      },
+      "state": {
+        "nrms": 0.0,
+        "max_abs": 0.0,
+        "finite": true
+      }
+    },
+    "zero:tuned_64": {
+      "output": {
+        "nrms": 0.0,
+        "max_abs": 0.0,
+        "finite": true
+      },
+      "state": {
+        "nrms": 0.0,
+        "max_abs": 0.0,
+        "finite": true
+      }
+    },
+    "continued:baseline_A": {
+      "output": {
+        "nrms": 0.0,
+        "max_abs": 0.0,
+        "finite": true
+      },
+      "state": {
+        "nrms": 0.0,
+        "max_abs": 0.0,
+        "finite": true
+      }
+    },
+    "continued:baseline_B": {
+      "output": {
+        "nrms": 0.0,
+        "max_abs": 0.0,
+        "finite": true
+      },
+      "state": {
+        "nrms": 0.0,
+        "max_abs": 0.0,
+        "finite": true
+      }
+    },
+    "continued:tuned_128": {
+      "output": {
+        "nrms": 0.0,
+        "max_abs": 0.0,
+        "finite": true
+      },
+      "state": {
+        "nrms": 0.0,
+        "max_abs": 0.0,
+        "finite": true
+      }
+    },
+    "continued:tuned_64": {
+      "output": {
+        "nrms": 0.0,
+        "max_abs": 0.0,
+        "finite": true
+      },
+      "state": {
+        "nrms": 0.0,
+        "max_abs": 0.0,
+        "finite": true
+      }
+    }
+  },
+  "orders": [
+    [
+      "tuned_64",
+      "tuned_128",
+      "baseline_B",
+      "baseline_A"
+    ],
+    [
+      "tuned_64",
+      "baseline_A",
+      "tuned_128",
+      "baseline_B"
+    ],
+    [
+      "baseline_A",
+      "tuned_128",
+      "baseline_B",
+      "tuned_64"
+    ],
+    [
+      "baseline_B",
+      "tuned_64",
+      "tuned_128",
+      "baseline_A"
+    ],
+    [
+      "tuned_64",
+      "baseline_B",
+      "baseline_A",
+      "tuned_128"
+    ],
+    [
+      "baseline_A",
+      "tuned_64",
+      "baseline_B",
+      "tuned_128"
+    ],
+    [
+      "tuned_64",
+      "baseline_B",
+      "tuned_128",
+      "baseline_A"
+    ],
+    [
+      "baseline_A",
+      "tuned_128",
+      "tuned_64",
+      "baseline_B"
+    ],
+    [
+      "baseline_A",
+      "tuned_64",
+      "tuned_128",
+      "baseline_B"
+    ],
+    [
+      "tuned_64",
+      "tuned_128",
+      "baseline_B",
+      "baseline_A"
+    ],
+    [
+      "tuned_64",
+      "tuned_128",
+      "baseline_B",
+      "baseline_A"
+    ],
+    [
+      "tuned_64",
+      "baseline_B",
+      "baseline_A",
+      "tuned_128"
+    ]
+  ],
+  "measurements": {
+    "baseline_A": [
+      {
+        "wall_ms": 4.940539,
+        "cpu_ms": 140.20758,
+        "minor_faults": 0
+      },
+      {
+        "wall_ms": 4.838066,
+        "cpu_ms": 138.904739,
+        "minor_faults": 0
+      },
+      {
+        "wall_ms": 4.800554,
+        "cpu_ms": 141.623652,
+        "minor_faults": 0
+      },
+      {
+        "wall_ms": 4.568134,
+        "cpu_ms": 132.845697,
+        "minor_faults": 0
+      },
+      {
+        "wall_ms": 4.865777,
+        "cpu_ms": 137.406911,
+        "minor_faults": 0
+      },
+      {
+        "wall_ms": 4.636299,
+        "cpu_ms": 132.536321,
+        "minor_faults": 0
+      },
+      {
+        "wall_ms": 4.815911,
+        "cpu_ms": 133.58733,
+        "minor_faults": 0
+      },
+      {
+        "wall_ms": 4.907027,
+        "cpu_ms": 139.447919,
+        "minor_faults": 0
+      },
+      {
+        "wall_ms": 4.766847,
+        "cpu_ms": 134.043237,
+        "minor_faults": 0
+      },
+      {
+        "wall_ms": 5.076906,
+        "cpu_ms": 142.195027,
+        "minor_faults": 0
+      },
+      {
+        "wall_ms": 4.729105,
+        "cpu_ms": 138.299095,
+        "minor_faults": 0
+      },
+      {
+        "wall_ms": 5.059502,
+        "cpu_ms": 139.956472,
+        "minor_faults": 0
+      }
+    ],
+    "baseline_B": [
+      {
+        "wall_ms": 4.765645,
+        "cpu_ms": 134.551199,
+        "minor_faults": 0
+      },
+      {
+        "wall_ms": 4.654683,
+        "cpu_ms": 132.034693,
+        "minor_faults": 0
+      },
+      {
+        "wall_ms": 5.284645,
+        "cpu_ms": 139.521489,
+        "minor_faults": 0
+      },
+      {
+        "wall_ms": 4.925153,
+        "cpu_ms": 140.654908,
+        "minor_faults": 0
+      },
+      {
+        "wall_ms": 5.147411,
+        "cpu_ms": 141.715736,
+        "minor_faults": 0
+      },
+      {
+        "wall_ms": 4.717445,
+        "cpu_ms": 137.092457,
+        "minor_faults": 0
+      },
+      {
+        "wall_ms": 4.855088,
+        "cpu_ms": 141.927599,
+        "minor_faults": 0
+      },
+      {
+        "wall_ms": 4.756302,
+        "cpu_ms": 141.244639,
+        "minor_faults": 0
+      },
+      {
+        "wall_ms": 4.869442,
+        "cpu_ms": 132.728299,
+        "minor_faults": 0
+      },
+      {
+        "wall_ms": 4.653268,
+        "cpu_ms": 132.924046,
+        "minor_faults": 0
+      },
+      {
+        "wall_ms": 4.649366,
+        "cpu_ms": 134.385359,
+        "minor_faults": 0
+      },
+      {
+        "wall_ms": 4.789209,
+        "cpu_ms": 138.140764,
+        "minor_faults": 0
+      }
+    ],
+    "tuned_128": [
+      {
+        "wall_ms": 4.816972,
+        "cpu_ms": 139.970138,
+        "minor_faults": 0
+      },
+      {
+        "wall_ms": 4.781601,
+        "cpu_ms": 137.375161,
+        "minor_faults": 0
+      },
+      {
+        "wall_ms": 4.644355,
+        "cpu_ms": 135.244502,
+        "minor_faults": 0
+      },
+      {
+        "wall_ms": 4.809649,
+        "cpu_ms": 138.07692,
+        "minor_faults": 0
+      },
+      {
+        "wall_ms": 4.714469,
+        "cpu_ms": 137.391116,
+        "minor_faults": 0
+      },
+      {
+        "wall_ms": 4.746695,
+        "cpu_ms": 138.063014,
+        "minor_faults": 0
+      },
+      {
+        "wall_ms": 4.710291,
+        "cpu_ms": 135.668177,
+        "minor_faults": 0
+      },
+      {
+        "wall_ms": 4.705022,
+        "cpu_ms": 135.409195,
+        "minor_faults": 0
+      },
+      {
+        "wall_ms": 4.726701,
+        "cpu_ms": 138.066621,
+        "minor_faults": 0
+      },
+      {
+        "wall_ms": 4.647488,
+        "cpu_ms": 137.455802,
+        "minor_faults": 0
+      },
+      {
+        "wall_ms": 4.755922,
+        "cpu_ms": 137.213063,
+        "minor_faults": 0
+      },
+      {
+        "wall_ms": 4.65395,
+        "cpu_ms": 135.267245,
+        "minor_faults": 0
+      }
+    ],
+    "tuned_64": [
+      {
+        "wall_ms": 6.582994,
+        "cpu_ms": 196.152576,
+        "minor_faults": 0
+      },
+      {
+        "wall_ms": 6.526667,
+        "cpu_ms": 192.897524,
+        "minor_faults": 0
+      },
+      {
+        "wall_ms": 6.562038,
+        "cpu_ms": 193.76138,
+        "minor_faults": 0
+      },
+      {
+        "wall_ms": 6.383883,
+        "cpu_ms": 191.228924,
+        "minor_faults": 0
+      },
+      {
+        "wall_ms": 6.675992,
+        "cpu_ms": 195.356476,
+        "minor_faults": 0
+      },
+      {
+        "wall_ms": 6.549811,
+        "cpu_ms": 194.052914,
+        "minor_faults": 0
+      },
+      {
+        "wall_ms": 6.474301,
+        "cpu_ms": 187.005908,
+        "minor_faults": 0
+      },
+      {
+        "wall_ms": 6.46633,
+        "cpu_ms": 187.925706,
+        "minor_faults": 0
+      },
+      {
+        "wall_ms": 6.627383,
+        "cpu_ms": 195.843502,
+        "minor_faults": 0
+      },
+      {
+        "wall_ms": 6.779031,
+        "cpu_ms": 198.347881,
+        "minor_faults": 0
+      },
+      {
+        "wall_ms": 6.534448,
+        "cpu_ms": 191.645422,
+        "minor_faults": 0
+      },
+      {
+        "wall_ms": 6.466218,
+        "cpu_ms": 191.777686,
+        "minor_faults": 0
+      }
+    ]
+  },
+  "medians": {
+    "baseline_A": {
+      "wall_ms": 4.826988500000001,
+      "cpu_ms": 138.60191700000001,
+      "minor_faults": 0.0
+    },
+    "baseline_B": {
+      "wall_ms": 4.777426999999999,
+      "cpu_ms": 137.61661049999998,
+      "minor_faults": 0.0
+    },
+    "tuned_128": {
+      "wall_ms": 4.720585,
+      "cpu_ms": 137.3831385,
+      "minor_faults": 0.0
+    },
+    "tuned_64": {
+      "wall_ms": 6.5421295,
+      "cpu_ms": 193.329452,
+      "minor_faults": 0.0
+    }
+  }
+}

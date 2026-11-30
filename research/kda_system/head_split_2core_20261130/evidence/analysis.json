@@ -1,0 +1,965 @@
+{
+  "complete": true,
+  "analysis_sha256": "ce85f45ee1ad9c4f6653f1bd6277ed9f81eaa5e2081808f246174df86756d904",
+  "cohorts": {
+    "window_c64_b1": {
+      "files": [
+        "window_split_rep0.json",
+        "window_split_rep1.json",
+        "window_split_rep2.json"
+      ],
+      "per_rep": [
+        {
+          "baseline_wall_ms": 5.15212175,
+          "baseline_cpu_ms": 145.5786465,
+          "baseline_busy_cores": 28.148721763752814,
+          "aa_max_pct": 16.80569396725378,
+          "aa_median_pct": 5.314712771639832,
+          "arms": {
+            "window_8_128": {
+              "wall_ms": 11.949609,
+              "cpu_ms": 255.648145,
+              "busy_cores": 21.479722864749753,
+              "speedup": 0.4318657530956156,
+              "cpu_cost_ratio": 1.7823663335256037,
+              "max_minor_faults": 0
+            },
+            "window_8_64": {
+              "wall_ms": 9.90115,
+              "cpu_ms": 271.58743549999997,
+              "busy_cores": 27.36519415159459,
+              "speedup": 0.525091277989002,
+              "cpu_cost_ratio": 1.8777622416601258,
+              "max_minor_faults": 0
+            },
+            "window_32_128": {
+              "wall_ms": 7.847714,
+              "cpu_ms": 231.3269585,
+              "busy_cores": 29.50647440215985,
+              "speedup": 0.6600763655343328,
+              "cpu_cost_ratio": 1.6103008758323116,
+              "max_minor_faults": 0
+            },
+            "window_32_64": {
+              "wall_ms": 6.0319065,
+              "cpu_ms": 249.33453350000002,
+              "busy_cores": 42.05683003911325,
+              "speedup": 0.8533608203283972,
+              "cpu_cost_ratio": 1.743960875505844,
+              "max_minor_faults": 0
+            },
+            "window_128_128": {
+              "wall_ms": 20.9013695,
+              "cpu_ms": 724.8608065,
+              "busy_cores": 34.73668586704373,
+              "speedup": 0.2500173035767274,
+              "cpu_cost_ratio": 4.97224757027451,
+              "max_minor_faults": 24578
+            },
+            "window_128_64": {
+              "wall_ms": 18.325519,
+              "cpu_ms": 724.5622595,
+              "busy_cores": 40.07482002169789,
+              "speedup": 0.28674295914543213,
+              "cpu_cost_ratio": 4.943123062867686,
+              "max_minor_faults": 24578
+            }
+          },
+          "validation_max_nrms": 0.0
+        },
+        {
+          "baseline_wall_ms": 5.372712,
+          "baseline_cpu_ms": 149.544884,
+          "baseline_busy_cores": 27.926667837322576,
+          "aa_max_pct": 68.58974281460576,
+          "aa_median_pct": 8.434402186847581,
+          "arms": {
+            "window_8_128": {
+              "wall_ms": 11.4091855,
+              "cpu_ms": 252.779658,
+              "busy_cores": 22.00182835793081,
+              "speedup": 0.48929817825463573,
+              "cpu_cost_ratio": 1.7151529238834575,
+              "max_minor_faults": 0
+            },
+            "window_8_64": {
+              "wall_ms": 10.938937,
+              "cpu_ms": 290.6426995,
+              "busy_cores": 26.724641120259765,
+              "speedup": 0.5068320772377299,
+              "cpu_cost_ratio": 1.925174597843332,
+              "max_minor_faults": 0
+            },
+            "window_32_128": {
+              "wall_ms": 8.348642,
+              "cpu_ms": 241.832939,
+              "busy_cores": 29.017783106832724,
+              "speedup": 0.6365590187298581,
+              "cpu_cost_ratio": 1.5945590326147026,
+              "max_minor_faults": 0
+            },
+            "window_32_64": {
+              "wall_ms": 6.4367815,
+              "cpu_ms": 268.268144,
+              "busy_cores": 41.22360024175162,
+              "speedup": 0.8322937660744103,
+              "cpu_cost_ratio": 1.7873061955153196,
+              "max_minor_faults": 0
+            },
+            "window_128_128": {
+              "wall_ms": 20.234968000000002,
+              "cpu_ms": 692.3501055,
+              "busy_cores": 34.480784030287154,
+              "speedup": 0.26827051771186694,
+              "cpu_cost_ratio": 4.683403220631593,
+              "max_minor_faults": 24578
+            },
+            "window_128_64": {
+              "wall_ms": 18.9417045,
+              "cpu_ms": 778.7709064999999,
+              "busy_cores": 40.551610977240195,
+              "speedup": 0.2864360788426382,
+              "cpu_cost_ratio": 5.11235894900434,
+              "max_minor_faults": 24578
+            }
+          },
+          "validation_max_nrms": 0.0
+        },
+        {
+          "baseline_wall_ms": 5.125973,
+          "baseline_cpu_ms": 144.68970225,
+          "baseline_busy_cores": 28.130916419494792,
+          "aa_max_pct": 25.668161457053458,
+          "aa_median_pct": 5.764058401107539,
+          "arms": {
+            "window_8_128": {
+              "wall_ms": 12.958188499999999,
+              "cpu_ms": 266.333478,
+              "busy_cores": 20.691816381622854,
+              "speedup": 0.39566090968598866,
+              "cpu_cost_ratio": 1.8120150941048765,
+              "max_minor_faults": 0
+            },
+            "window_8_64": {
+              "wall_ms": 10.037861,
+              "cpu_ms": 277.527534,
+              "busy_cores": 27.199563480752868,
+              "speedup": 0.49800406647076767,
+              "cpu_cost_ratio": 1.9563621707758299,
+              "max_minor_faults": 0
+            },
+            "window_32_128": {
+              "wall_ms": 8.275843,
+              "cpu_ms": 236.562487,
+              "busy_cores": 28.904487321220827,
+              "speedup": 0.6352888698865823,
+              "cpu_cost_ratio": 1.6071844556813448,
+              "max_minor_faults": 0
+            },
+            "window_32_64": {
+              "wall_ms": 6.6569775,
+              "cpu_ms": 267.74496,
+              "busy_cores": 40.60016009297745,
+              "speedup": 0.7914063738258835,
+              "cpu_cost_ratio": 1.7336209139530423,
+              "max_minor_faults": 0
+            },
+            "window_128_128": {
+              "wall_ms": 18.992544000000002,
+              "cpu_ms": 620.8100145,
+              "busy_cores": 33.34926213123667,
+              "speedup": 0.2745512694710618,
+              "cpu_cost_ratio": 4.359897793311944,
+              "max_minor_faults": 24578
+            },
+            "window_128_64": {
+              "wall_ms": 18.061416,
+              "cpu_ms": 709.851257,
+              "busy_cores": 39.316267652221185,
+              "speedup": 0.2794398733911059,
+              "cpu_cost_ratio": 4.999238228641413,
+              "max_minor_faults": 24578
+            }
+          },
+          "validation_max_nrms": 0.0
+        }
+      ],
+      "baseline_wall_ms_range": [
+        5.125973,
+        5.372712
+      ],
+      "baseline_busy_cores_range": [
+        27.926667837322576,
+        28.148721763752814
+      ],
+      "aa_max_pct": 68.58974281460576,
+      "validation_max_nrms": 0.0,
+      "arms": {
+        "window_8_128": {
+          "speedup_geomean": 0.4372688127084276,
+          "speedup_range": [
+            0.39566090968598866,
+            0.48929817825463573
+          ],
+          "wall_ms_range": [
+            11.4091855,
+            12.958188499999999
+          ],
+          "cpu_cost_ratio_range": [
+            1.7151529238834575,
+            1.8120150941048765
+          ],
+          "busy_cores_range": [
+            20.691816381622854,
+            22.00182835793081
+          ],
+          "max_minor_faults": 0
+        },
+        "window_8_64": {
+          "speedup_geomean": 0.5098517672460513,
+          "speedup_range": [
+            0.49800406647076767,
+            0.525091277989002
+          ],
+          "wall_ms_range": [
+            9.90115,
+            10.938937
+          ],
+          "cpu_cost_ratio_range": [
+            1.8777622416601258,
+            1.9563621707758299
+          ],
+          "busy_cores_range": [
+            26.724641120259765,
+            27.36519415159459
+          ],
+          "max_minor_faults": 0
+        },
+        "window_32_128": {
+          "speedup_geomean": 0.6438747115936457,
+          "speedup_range": [
+            0.6352888698865823,
+            0.6600763655343328
+          ],
+          "wall_ms_range": [
+            7.847714,
+            8.348642
+          ],
+          "cpu_cost_ratio_range": [
+            1.5945590326147026,
+            1.6103008758323116
+          ],
+          "busy_cores_range": [
+            28.904487321220827,
+            29.50647440215985
+          ],
+          "max_minor_faults": 0
+        },
+        "window_32_64": {
+          "speedup_geomean": 0.8252831187489369,
+          "speedup_range": [
+            0.7914063738258835,
+            0.8533608203283972
+          ],
+          "wall_ms_range": [
+            6.0319065,
+            6.6569775
+          ],
+          "cpu_cost_ratio_range": [
+            1.7336209139530423,
+            1.7873061955153196
+          ],
+          "busy_cores_range": [
+            40.60016009297745,
+            42.05683003911325
+          ],
+          "max_minor_faults": 0
+        },
+        "window_128_128": {
+          "speedup_geomean": 0.2640718797123928,
+          "speedup_range": [
+            0.2500173035767274,
+            0.2745512694710618
+          ],
+          "wall_ms_range": [
+            18.992544000000002,
+            20.9013695
+          ],
+          "cpu_cost_ratio_range": [
+            4.359897793311944,
+            4.97224757027451
+          ],
+          "busy_cores_range": [
+            33.34926213123667,
+            34.73668586704373
+          ],
+          "max_minor_faults": 24578
+        },
+        "window_128_64": {
+          "speedup_geomean": 0.2841861790192658,
+          "speedup_range": [
+            0.2794398733911059,
+            0.28674295914543213
+          ],
+          "wall_ms_range": [
+            18.061416,
+            18.9417045
+          ],
+          "cpu_cost_ratio_range": [
+            4.943123062867686,
+            5.11235894900434
+          ],
+          "busy_cores_range": [
+            39.316267652221185,
+            40.551610977240195
+          ],
+          "max_minor_faults": 24578
+        }
+      }
+    },
+    "direct_c64_b1": {
+      "files": [
+        "direct_split_rep0.json",
+        "direct_split_rep1.json",
+        "direct_split_rep2.json"
+      ],
+      "per_rep": [
+        {
+          "baseline_wall_ms": 4.9691089999999996,
+          "baseline_cpu_ms": 140.11634275,
+          "baseline_busy_cores": 28.281894477443295,
+          "aa_max_pct": 22.229524524406273,
+          "aa_median_pct": 3.0010901907561496,
+          "arms": {
+            "split_128": {
+              "wall_ms": 6.266038,
+              "cpu_ms": 181.7543125,
+              "busy_cores": 29.326021314252653,
+              "speedup": 0.7815128945183458,
+              "cpu_cost_ratio": 1.3156990149590717,
+              "max_minor_faults": 0
+            },
+            "split_64": {
+              "wall_ms": 4.9275745,
+              "cpu_ms": 276.659076,
+              "busy_cores": 55.76907356443248,
+              "speedup": 1.0059764656951227,
+              "cpu_cost_ratio": 1.9558922676594417,
+              "max_minor_faults": 0
+            },
+            "window_32_64": {
+              "wall_ms": 5.365322,
+              "cpu_ms": 225.2115505,
+              "busy_cores": 42.133219390111094,
+              "speedup": 0.9182511397058009,
+              "cpu_cost_ratio": 1.6077033670741132,
+              "max_minor_faults": 0
+            }
+          },
+          "validation_max_nrms": 0.0
+        },
+        {
+          "baseline_wall_ms": 5.19947325,
+          "baseline_cpu_ms": 142.98498650000002,
+          "baseline_busy_cores": 27.86732690713506,
+          "aa_max_pct": 51.02699936392398,
+          "aa_median_pct": 3.2572185890707943,
+          "arms": {
+            "split_128": {
+              "wall_ms": 6.494007,
+              "cpu_ms": 186.6186035,
+              "busy_cores": 28.45783586263179,
+              "speedup": 0.7711211320553408,
+              "cpu_cost_ratio": 1.3171981199154954,
+              "max_minor_faults": 0
+            },
+            "split_64": {
+              "wall_ms": 5.1803645,
+              "cpu_ms": 282.84901,
+              "busy_cores": 55.06926230336593,
+              "speedup": 0.9864816004561912,
+              "cpu_cost_ratio": 2.005604395853249,
+              "max_minor_faults": 0
+            },
+            "window_32_64": {
+              "wall_ms": 5.8792865,
+              "cpu_ms": 245.08472899999998,
+              "busy_cores": 41.359831642848235,
+              "speedup": 0.8864720178020479,
+              "cpu_cost_ratio": 1.729156543030706,
+              "max_minor_faults": 0
+            }
+          },
+          "validation_max_nrms": 0.0
+        },
+        {
+          "baseline_wall_ms": 4.96650925,
+          "baseline_cpu_ms": 139.32602450000002,
+          "baseline_busy_cores": 27.92591207465948,
+          "aa_max_pct": 23.16205651931706,
+          "aa_median_pct": 5.2886444913754715,
+          "arms": {
+            "split_128": {
+              "wall_ms": 6.180292,
+              "cpu_ms": 180.727779,
+              "busy_cores": 29.343464881427174,
+              "speedup": 0.796687646968369,
+              "cpu_cost_ratio": 1.296490770973385,
+              "max_minor_faults": 0
+            },
+            "split_64": {
+              "wall_ms": 4.901337,
+              "cpu_ms": 276.4007615,
+              "busy_cores": 56.00619198637085,
+              "speedup": 1.0167759607084452,
+              "cpu_cost_ratio": 1.9683244965846,
+              "max_minor_faults": 0
+            },
+            "window_32_64": {
+              "wall_ms": 5.375329499999999,
+              "cpu_ms": 228.0873595,
+              "busy_cores": 42.26863361872134,
+              "speedup": 0.9338926789021098,
+              "cpu_cost_ratio": 1.64275298367551,
+              "max_minor_faults": 0
+            }
+          },
+          "validation_max_nrms": 0.0
+        }
+      ],
+      "baseline_wall_ms_range": [
+        4.96650925,
+        5.19947325
+      ],
+      "baseline_busy_cores_range": [
+        27.86732690713506,
+        28.281894477443295
+      ],
+      "aa_max_pct": 51.02699936392398,
+      "validation_max_nrms": 0.0,
+      "arms": {
+        "split_128": {
+          "speedup_geomean": 0.7830369908416595,
+          "speedup_range": [
+            0.7711211320553408,
+            0.796687646968369
+          ],
+          "wall_ms_range": [
+            6.180292,
+            6.494007
+          ],
+          "cpu_cost_ratio_range": [
+            1.296490770973385,
+            1.3171981199154954
+          ],
+          "busy_cores_range": [
+            28.45783586263179,
+            29.343464881427174
+          ],
+          "max_minor_faults": 0
+        },
+        "split_64": {
+          "speedup_geomean": 1.0029994463449692,
+          "speedup_range": [
+            0.9864816004561912,
+            1.0167759607084452
+          ],
+          "wall_ms_range": [
+            4.901337,
+            5.1803645
+          ],
+          "cpu_cost_ratio_range": [
+            1.9558922676594417,
+            2.005604395853249
+          ],
+          "busy_cores_range": [
+            55.06926230336593,
+            56.00619198637085
+          ],
+          "max_minor_faults": 0
+        },
+        "window_32_64": {
+          "speedup_geomean": 0.9126574978667886,
+          "speedup_range": [
+            0.8864720178020479,
+            0.9338926789021098
+          ],
+          "wall_ms_range": [
+            5.365322,
+            5.8792865
+          ],
+          "cpu_cost_ratio_range": [
+            1.6077033670741132,
+            1.729156543030706
+          ],
+          "busy_cores_range": [
+            41.359831642848235,
+            42.26863361872134
+          ],
+          "max_minor_faults": 0
+        }
+      }
+    },
+    "tuned_c64_b1": {
+      "files": [
+        "tuned_split_rep0.json",
+        "tuned_split_rep1.json",
+        "tuned_split_rep2.json"
+      ],
+      "per_rep": [
+        {
+          "baseline_wall_ms": 4.9132880000000005,
+          "baseline_cpu_ms": 138.458235,
+          "baseline_busy_cores": 28.41376483160141,
+          "aa_max_pct": 4.916313999754956,
+          "aa_median_pct": 2.735877373189473,
+          "arms": {
+            "split_64": {
+              "wall_ms": 4.8736025000000005,
+              "cpu_ms": 270.861722,
+              "busy_cores": 54.76279072876493,
+              "speedup": 1.0004019559043844,
+              "cpu_cost_ratio": 1.928342929273652,
+              "max_minor_faults": 0
+            },
+            "tuned_128": {
+              "wall_ms": 4.828276499999999,
+              "cpu_ms": 139.015397,
+              "busy_cores": 28.81705873041641,
+              "speedup": 1.0047845223029195,
+              "cpu_cost_ratio": 1.0026644923465158,
+              "max_minor_faults": 0
+            },
+            "tuned_64": {
+              "wall_ms": 3.8549445,
+              "cpu_ms": 207.380024,
+              "busy_cores": 54.56743108015537,
+              "speedup": 1.265484741296321,
+              "cpu_cost_ratio": 1.508777615825638,
+              "max_minor_faults": 0
+            }
+          },
+          "validation_max_nrms": 0.0
+        },
+        {
+          "baseline_wall_ms": 4.80528775,
+          "baseline_cpu_ms": 137.53424174999998,
+          "baseline_busy_cores": 28.589173160927647,
+          "aa_max_pct": 8.74986125240878,
+          "aa_median_pct": 2.074794306442626,
+          "arms": {
+            "split_64": {
+              "wall_ms": 4.865498499999999,
+              "cpu_ms": 267.87660400000004,
+              "busy_cores": 55.04765854906437,
+              "speedup": 0.9823326980484879,
+              "cpu_cost_ratio": 1.9539617370777962,
+              "max_minor_faults": 0
+            },
+            "tuned_128": {
+              "wall_ms": 4.7798555,
+              "cpu_ms": 137.6527825,
+              "busy_cores": 28.95937328326785,
+              "speedup": 1.003158210443849,
+              "cpu_cost_ratio": 1.0011537674570623,
+              "max_minor_faults": 0
+            },
+            "tuned_64": {
+              "wall_ms": 3.8213475,
+              "cpu_ms": 213.09628800000002,
+              "busy_cores": 52.884634063265764,
+              "speedup": 1.258432350709647,
+              "cpu_cost_ratio": 1.5357092690612033,
+              "max_minor_faults": 0
+            }
+          },
+          "validation_max_nrms": 0.0
+        },
+        {
+          "baseline_wall_ms": 4.88757575,
+          "baseline_cpu_ms": 139.1263945,
+          "baseline_busy_cores": 28.430995230499175,
+          "aa_max_pct": 26.91930132062656,
+          "aa_median_pct": 4.616183145156202,
+          "arms": {
+            "split_64": {
+              "wall_ms": 4.740887000000001,
+              "cpu_ms": 267.4475195,
+              "busy_cores": 55.52247259086211,
+              "speedup": 1.0367286212750142,
+              "cpu_cost_ratio": 1.9205920747239493,
+              "max_minor_faults": 0
+            },
+            "tuned_128": {
+              "wall_ms": 4.817663,
+              "cpu_ms": 138.8849145,
+              "busy_cores": 28.970886846718827,
+              "speedup": 1.017322557180809,
+              "cpu_cost_ratio": 1.0080799793275217,
+              "max_minor_faults": 0
+            },
+            "tuned_64": {
+              "wall_ms": 3.834557,
+              "cpu_ms": 212.744797,
+              "busy_cores": 55.44316570842951,
+              "speedup": 1.2651301146322593,
+              "cpu_cost_ratio": 1.5286801645922605,
+              "max_minor_faults": 0
+            }
+          },
+          "validation_max_nrms": 0.0
+        }
+      ],
+      "baseline_wall_ms_range": [
+        4.80528775,
+        4.9132880000000005
+      ],
+      "baseline_busy_cores_range": [
+        28.41376483160141,
+        28.589173160927647
+      ],
+      "aa_max_pct": 26.91930132062656,
+      "validation_max_nrms": 0.0,
+      "arms": {
+        "split_64": {
+          "speedup_geomean": 1.0062349711956238,
+          "speedup_range": [
+            0.9823326980484879,
+            1.0367286212750142
+          ],
+          "wall_ms_range": [
+            4.740887000000001,
+            4.8736025000000005
+          ],
+          "cpu_cost_ratio_range": [
+            1.9205920747239493,
+            1.9539617370777962
+          ],
+          "busy_cores_range": [
+            54.76279072876493,
+            55.52247259086211
+          ],
+          "max_minor_faults": 0
+        },
+        "tuned_128": {
+          "speedup_geomean": 1.0084019595858347,
+          "speedup_range": [
+            1.003158210443849,
+            1.017322557180809
+          ],
+          "wall_ms_range": [
+            4.7798555,
+            4.828276499999999
+          ],
+          "cpu_cost_ratio_range": [
+            1.0011537674570623,
+            1.0080799793275217
+          ],
+          "busy_cores_range": [
+            28.81705873041641,
+            28.970886846718827
+          ],
+          "max_minor_faults": 0
+        },
+        "tuned_64": {
+          "speedup_geomean": 1.2630115640490605,
+          "speedup_range": [
+            1.258432350709647,
+            1.265484741296321
+          ],
+          "wall_ms_range": [
+            3.8213475,
+            3.8549445
+          ],
+          "cpu_cost_ratio_range": [
+            1.508777615825638,
+            1.5357092690612033
+          ],
+          "busy_cores_range": [
+            52.884634063265764,
+            55.44316570842951
+          ],
+          "max_minor_faults": 0
+        }
+      }
+    },
+    "geometry_c32_b1": {
+      "files": [
+        "geometry_c32_b1_rep0.json",
+        "geometry_c32_b1_rep1.json",
+        "geometry_c32_b1_rep2.json"
+      ],
+      "per_rep": [
+        {
+          "baseline_wall_ms": 4.833582,
+          "baseline_cpu_ms": 137.46946300000002,
+          "baseline_busy_cores": 28.39818849513862,
+          "aa_max_pct": 9.600028715348111,
+          "aa_median_pct": 3.733704038376101,
+          "arms": {
+            "tuned_128": {
+              "wall_ms": 4.720585,
+              "cpu_ms": 137.3831385,
+              "busy_cores": 29.061371337030828,
+              "speedup": 1.0229640302013585,
+              "cpu_cost_ratio": 1.002816513627312,
+              "max_minor_faults": 0
+            },
+            "tuned_64": {
+              "wall_ms": 6.5421295,
+              "cpu_ms": 193.329452,
+              "busy_cores": 29.539138184963317,
+              "speedup": 0.7403760046435954,
+              "cpu_cost_ratio": 1.4027049759951318,
+              "max_minor_faults": 0
+            }
+          },
+          "validation_max_nrms": 0.0
+        },
+        {
+          "baseline_wall_ms": 4.7556135,
+          "baseline_cpu_ms": 135.89680024999998,
+          "baseline_busy_cores": 28.596811123620185,
+          "aa_max_pct": 15.380413034252197,
+          "aa_median_pct": 3.670562177346734,
+          "arms": {
+            "tuned_128": {
+              "wall_ms": 4.776120000000001,
+              "cpu_ms": 138.41066899999998,
+              "busy_cores": 28.899193819062056,
+              "speedup": 0.9987539718975733,
+              "cpu_cost_ratio": 1.0160301457213363,
+              "max_minor_faults": 0
+            },
+            "tuned_64": {
+              "wall_ms": 6.508318,
+              "cpu_ms": 191.29156799999998,
+              "busy_cores": 29.115891356491808,
+              "speedup": 0.7330077934894013,
+              "cpu_cost_ratio": 1.411170817553532,
+              "max_minor_faults": 0
+            }
+          },
+          "validation_max_nrms": 0.0
+        },
+        {
+          "baseline_wall_ms": 4.73211975,
+          "baseline_cpu_ms": 136.82885375,
+          "baseline_busy_cores": 28.873823274751782,
+          "aa_max_pct": 8.464319499352092,
+          "aa_median_pct": 2.122163551692295,
+          "arms": {
+            "tuned_128": {
+              "wall_ms": 4.7489989999999995,
+              "cpu_ms": 136.864477,
+              "busy_cores": 28.843113060457252,
+              "speedup": 0.9925973154743564,
+              "cpu_cost_ratio": 1.0104699224619127,
+              "max_minor_faults": 0
+            },
+            "tuned_64": {
+              "wall_ms": 6.478433,
+              "cpu_ms": 192.37010750000002,
+              "busy_cores": 29.499955574772848,
+              "speedup": 0.7246212841842633,
+              "cpu_cost_ratio": 1.4115924355372917,
+              "max_minor_faults": 0
+            }
+          },
+          "validation_max_nrms": 0.0
+        }
+      ],
+      "baseline_wall_ms_range": [
+        4.73211975,
+        4.833582
+      ],
+      "baseline_busy_cores_range": [
+        28.39818849513862,
+        28.873823274751782
+      ],
+      "aa_max_pct": 15.380413034252197,
+      "validation_max_nrms": 0.0,
+      "arms": {
+        "tuned_128": {
+          "speedup_geomean": 1.0046867150692884,
+          "speedup_range": [
+            0.9925973154743564,
+            1.0229640302013585
+          ],
+          "wall_ms_range": [
+            4.720585,
+            4.776120000000001
+          ],
+          "cpu_cost_ratio_range": [
+            1.002816513627312,
+            1.0160301457213363
+          ],
+          "busy_cores_range": [
+            28.843113060457252,
+            29.061371337030828
+          ],
+          "max_minor_faults": 0
+        },
+        "tuned_64": {
+          "speedup_geomean": 0.7326400758742871,
+          "speedup_range": [
+            0.7246212841842633,
+            0.7403760046435954
+          ],
+          "wall_ms_range": [
+            6.478433,
+            6.5421295
+          ],
+          "cpu_cost_ratio_range": [
+            1.4027049759951318,
+            1.4115924355372917
+          ],
+          "busy_cores_range": [
+            29.115891356491808,
+            29.539138184963317
+          ],
+          "max_minor_faults": 0
+        }
+      }
+    },
+    "geometry_c64_b2": {
+      "files": [
+        "geometry_c64_b2_rep0.json",
+        "geometry_c64_b2_rep1.json",
+        "geometry_c64_b2_rep2.json"
+      ],
+      "per_rep": [
+        {
+          "baseline_wall_ms": 5.3264735000000005,
+          "baseline_cpu_ms": 286.89225999999996,
+          "baseline_busy_cores": 54.03142703174984,
+          "aa_max_pct": 23.000859250442108,
+          "aa_median_pct": 4.666770436945487,
+          "arms": {
+            "tuned_128": {
+              "wall_ms": 5.374933,
+              "cpu_ms": 286.51847150000003,
+              "busy_cores": 55.99519836306364,
+              "speedup": 1.0212058474946675,
+              "cpu_cost_ratio": 1.0054897241481355,
+              "max_minor_faults": 0
+            },
+            "tuned_64": {
+              "wall_ms": 7.377720500000001,
+              "cpu_ms": 402.592154,
+              "busy_cores": 56.269455759082504,
+              "speedup": 0.7413514341056484,
+              "cpu_cost_ratio": 1.4031493111152837,
+              "max_minor_faults": 0
+            }
+          },
+          "validation_max_nrms": 0.0
+        },
+        {
+          "baseline_wall_ms": 5.28463025,
+          "baseline_cpu_ms": 285.10590625,
+          "baseline_busy_cores": 54.124535737513156,
+          "aa_max_pct": 12.38410898889535,
+          "aa_median_pct": 4.404661648167848,
+          "arms": {
+            "tuned_128": {
+              "wall_ms": 5.173073499999999,
+              "cpu_ms": 287.0318665,
+              "busy_cores": 55.475247580033965,
+              "speedup": 0.9906508229298272,
+              "cpu_cost_ratio": 1.0100397596263517,
+              "max_minor_faults": 0
+            },
+            "tuned_64": {
+              "wall_ms": 6.8964935,
+              "cpu_ms": 399.2735215,
+              "busy_cores": 57.465665658040095,
+              "speedup": 0.7613277565364795,
+              "cpu_cost_ratio": 1.398427697966666,
+              "max_minor_faults": 0
+            }
+          },
+          "validation_max_nrms": 0.0
+        },
+        {
+          "baseline_wall_ms": 5.3231615,
+          "baseline_cpu_ms": 287.5302335,
+          "baseline_busy_cores": 54.43423561296541,
+          "aa_max_pct": 18.89794574412986,
+          "aa_median_pct": 4.255225838599146,
+          "arms": {
+            "tuned_128": {
+              "wall_ms": 5.304893,
+              "cpu_ms": 286.91193,
+              "busy_cores": 55.47717649503845,
+              "speedup": 1.0096268287068233,
+              "cpu_cost_ratio": 1.0215616296135006,
+              "max_minor_faults": 0
+            },
+            "tuned_64": {
+              "wall_ms": 6.9078425,
+              "cpu_ms": 396.1258235,
+              "busy_cores": 57.421090417081444,
+              "speedup": 0.7590886816154633,
+              "cpu_cost_ratio": 1.3878611607221831,
+              "max_minor_faults": 0
+            }
+          },
+          "validation_max_nrms": 0.0
+        }
+      ],
+      "baseline_wall_ms_range": [
+        5.28463025,
+        5.3264735000000005
+      ],
+      "baseline_busy_cores_range": [
+        54.03142703174984,
+        54.43423561296541
+      ],
+      "aa_max_pct": 23.000859250442108,
+      "validation_max_nrms": 0.0,
+      "arms": {
+        "tuned_128": {
+          "speedup_geomean": 1.0070822156307098,
+          "speedup_range": [
+            0.9906508229298272,
+            1.0212058474946675
+          ],
+          "wall_ms_range": [
+            5.173073499999999,
+            5.374933
+          ],
+          "cpu_cost_ratio_range": [
+            1.0054897241481355,
+            1.0215616296135006
+          ],
+          "busy_cores_range": [
+            55.475247580033965,
+            55.99519836306364
+          ],
+          "max_minor_faults": 0
+        },
+        "tuned_64": {
+          "speedup_geomean": 0.753869379954441,
+          "speedup_range": [
+            0.7413514341056484,
+            0.7613277565364795
+          ],
+          "wall_ms_range": [
+            6.8964935,
+            7.377720500000001
+          ],
+          "cpu_cost_ratio_range": [
+            1.3878611607221831,
+            1.4031493111152837
+          ],
+          "busy_cores_range": [
+            56.269455759082504,
+            57.465665658040095
+          ],
+          "max_minor_faults": 0
+        }
+      }
+    }
+  }
+}

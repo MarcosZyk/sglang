@@ -1,0 +1,672 @@
+{
+  "complete": true,
+  "utc": "2026-11-30T06:16:52.959597+00:00",
+  "source_sha256": "1fdc4709bc1d26700d5292b5bdc857989e70c89fecd627072e5e15e10c194613",
+  "binary_sha256": "cd61237401404a5d7cea83792927d94590d4de1dc9baa4ced1f5f7f570033700",
+  "split_binary_sha256": "470e92c71d79525fb7edd2092537b597e017c5525daa51222efa29162c4e5d0d",
+  "tuned_binary_sha256": "14d7e1a89d47e55bdca8d22dbc6a5795341420ffe6c9e1c0dc0f6e9300fd9d2d",
+  "trace_sha256": "4f7173a9c05aaf3a9b628816da8ecc20502eeff62f47b80fb9d7d9f76c6fe01d",
+  "affinity": {
+    "requested_order": [
+      8,
+      48,
+      88,
+      9,
+      49,
+      89,
+      10,
+      50,
+      90,
+      11,
+      51,
+      91,
+      12,
+      52,
+      92,
+      13,
+      53,
+      93,
+      14,
+      54,
+      94,
+      15,
+      55,
+      95,
+      16,
+      56,
+      96,
+      17,
+      57,
+      97,
+      18,
+      58,
+      98,
+      19,
+      59,
+      99,
+      20,
+      60,
+      100,
+      21,
+      61,
+      101,
+      22,
+      62,
+      102,
+      23,
+      63,
+      103,
+      24,
+      64,
+      104,
+      25,
+      65,
+      105,
+      26,
+      66,
+      106,
+      27,
+      67,
+      107,
+      28,
+      68,
+      108,
+      29
+    ],
+    "worker_cpus": [
+      8,
+      48,
+      88,
+      9,
+      49,
+      89,
+      10,
+      50,
+      90,
+      11,
+      51,
+      91,
+      12,
+      52,
+      92,
+      13,
+      53,
+      93,
+      14,
+      54,
+      94,
+      15,
+      55,
+      95,
+      16,
+      56,
+      96,
+      17,
+      57,
+      97,
+      18,
+      58,
+      98,
+      19,
+      59,
+      99,
+      20,
+      60,
+      100,
+      21,
+      61,
+      101,
+      22,
+      62,
+      102,
+      23,
+      63,
+      103,
+      24,
+      64,
+      104,
+      25,
+      65,
+      105,
+      26,
+      66,
+      106,
+      27,
+      67,
+      107,
+      28,
+      68,
+      108,
+      29
+    ],
+    "worker_affinity_counts": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "domain_counts": [
+      22,
+      21,
+      21
+    ],
+    "physical_domain_basis": "User supplied 0-39/40-79/80-119; one logical OS NUMA node",
+    "omp_proc_bind": "true",
+    "omp_places": "{8},{48},{88},{9},{49},{89},{10},{50},{90},{11},{51},{91},{12},{52},{92},{13},{53},{93},{14},{54},{94},{15},{55},{95},{16},{56},{96},{17},{57},{97},{18},{58},{98},{19},{59},{99},{20},{60},{100},{21},{61},{101},{22},{62},{102},{23},{63},{103},{24},{64},{104},{25},{65},{105},{26},{66},{106},{27},{67},{107},{28},{68},{108},{29}",
+    "omp_wait_policy": "PASSIVE"
+  },
+  "workload": {
+    "T": 8192,
+    "H": 32,
+    "D": 128,
+    "batch": 2,
+    "cores": 64,
+    "chunk": 32,
+    "initial": "zero",
+    "note": "Geometry boundary: B1/P32 or B2/P64. Tuned direct split duplicates Q/K preparation per value owner. Output activation pool is active."
+  },
+  "validation": {
+    "zero:baseline_A": {
+      "output": {
+        "nrms": 0.0,
+        "max_abs": 0.0,
+        "finite": true
+      },
+      "state": {
+        "nrms": 0.0,
+        "max_abs": 0.0,
+        "finite": true
+      }
+    },
+    "zero:baseline_B": {
+      "output": {
+        "nrms": 0.0,
+        "max_abs": 0.0,
+        "finite": true
+      },
+      "state": {
+        "nrms": 0.0,
+        "max_abs": 0.0,
+        "finite": true
+      }
+    },
+    "zero:tuned_128": {
+      "output": {
+        "nrms": 0.0,
+        "max_abs": 0.0,
+        "finite": true
+      },
+      "state": {
+        "nrms": 0.0,
+        "max_abs": 0.0,
+        "finite": true
+      }
+    },
+    "zero:tuned_64": {
+      "output": {
+        "nrms": 0.0,
+        "max_abs": 0.0,
+        "finite": true
+      },
+      "state": {
+        "nrms": 0.0,
+        "max_abs": 0.0,
+        "finite": true
+      }
+    },
+    "continued:baseline_A": {
+      "output": {
+        "nrms": 0.0,
+        "max_abs": 0.0,
+        "finite": true
+      },
+      "state": {
+        "nrms": 0.0,
+        "max_abs": 0.0,
+        "finite": true
+      }
+    },
+    "continued:baseline_B": {
+      "output": {
+        "nrms": 0.0,
+        "max_abs": 0.0,
+        "finite": true
+      },
+      "state": {
+        "nrms": 0.0,
+        "max_abs": 0.0,
+        "finite": true
+      }
+    },
+    "continued:tuned_128": {
+      "output": {
+        "nrms": 0.0,
+        "max_abs": 0.0,
+        "finite": true
+      },
+      "state": {
+        "nrms": 0.0,
+        "max_abs": 0.0,
+        "finite": true
+      }
+    },
+    "continued:tuned_64": {
+      "output": {
+        "nrms": 0.0,
+        "max_abs": 0.0,
+        "finite": true
+      },
+      "state": {
+        "nrms": 0.0,
+        "max_abs": 0.0,
+        "finite": true
+      }
+    }
+  },
+  "orders": [
+    [
+      "tuned_64",
+      "tuned_128",
+      "baseline_B",
+      "baseline_A"
+    ],
+    [
+      "tuned_64",
+      "baseline_A",
+      "tuned_128",
+      "baseline_B"
+    ],
+    [
+      "baseline_A",
+      "tuned_128",
+      "baseline_B",
+      "tuned_64"
+    ],
+    [
+      "baseline_B",
+      "tuned_64",
+      "tuned_128",
+      "baseline_A"
+    ],
+    [
+      "tuned_64",
+      "baseline_B",
+      "baseline_A",
+      "tuned_128"
+    ],
+    [
+      "baseline_A",
+      "tuned_64",
+      "baseline_B",
+      "tuned_128"
+    ],
+    [
+      "tuned_64",
+      "baseline_B",
+      "tuned_128",
+      "baseline_A"
+    ],
+    [
+      "baseline_A",
+      "tuned_128",
+      "tuned_64",
+      "baseline_B"
+    ],
+    [
+      "baseline_A",
+      "tuned_64",
+      "tuned_128",
+      "baseline_B"
+    ],
+    [
+      "tuned_64",
+      "tuned_128",
+      "baseline_B",
+      "baseline_A"
+    ],
+    [
+      "tuned_64",
+      "tuned_128",
+      "baseline_B",
+      "baseline_A"
+    ],
+    [
+      "tuned_64",
+      "baseline_B",
+      "baseline_A",
+      "tuned_128"
+    ]
+  ],
+  "measurements": {
+    "baseline_A": [
+      {
+        "wall_ms": 5.11994,
+        "cpu_ms": 284.555446,
+        "minor_faults": 0
+      },
+      {
+        "wall_ms": 5.430656,
+        "cpu_ms": 292.919912,
+        "minor_faults": 0
+      },
+      {
+        "wall_ms": 4.937275,
+        "cpu_ms": 282.475819,
+        "minor_faults": 0
+      },
+      {
+        "wall_ms": 5.332055,
+        "cpu_ms": 287.341634,
+        "minor_faults": 0
+      },
+      {
+        "wall_ms": 5.700033,
+        "cpu_ms": 284.007912,
+        "minor_faults": 0
+      },
+      {
+        "wall_ms": 5.690944,
+        "cpu_ms": 275.342419,
+        "minor_faults": 0
+      },
+      {
+        "wall_ms": 5.207183,
+        "cpu_ms": 280.630907,
+        "minor_faults": 0
+      },
+      {
+        "wall_ms": 5.021582,
+        "cpu_ms": 278.793754,
+        "minor_faults": 0
+      },
+      {
+        "wall_ms": 5.687942,
+        "cpu_ms": 286.421443,
+        "minor_faults": 0
+      },
+      {
+        "wall_ms": 4.961289,
+        "cpu_ms": 279.059784,
+        "minor_faults": 0
+      },
+      {
+        "wall_ms": 5.270881,
+        "cpu_ms": 284.076339,
+        "minor_faults": 0
+      },
+      {
+        "wall_ms": 5.227154,
+        "cpu_ms": 285.938218,
+        "minor_faults": 0
+      }
+    ],
+    "baseline_B": [
+      {
+        "wall_ms": 5.132803,
+        "cpu_ms": 284.214091,
+        "minor_faults": 0
+      },
+      {
+        "wall_ms": 5.102791,
+        "cpu_ms": 274.704582,
+        "minor_faults": 0
+      },
+      {
+        "wall_ms": 4.936441,
+        "cpu_ms": 271.625568,
+        "minor_faults": 0
+      },
+      {
+        "wall_ms": 5.51546,
+        "cpu_ms": 297.770228,
+        "minor_faults": 0
+      },
+      {
+        "wall_ms": 6.159564,
+        "cpu_ms": 305.775707,
+        "minor_faults": 0
+      },
+      {
+        "wall_ms": 5.987038,
+        "cpu_ms": 303.457084,
+        "minor_faults": 0
+      },
+      {
+        "wall_ms": 5.433976,
+        "cpu_ms": 299.298421,
+        "minor_faults": 0
+      },
+      {
+        "wall_ms": 6.326681,
+        "cpu_ms": 305.768541,
+        "minor_faults": 0
+      },
+      {
+        "wall_ms": 4.976793,
+        "cpu_ms": 278.728618,
+        "minor_faults": 0
+      },
+      {
+        "wall_ms": 5.056724,
+        "cpu_ms": 274.835538,
+        "minor_faults": 0
+      },
+      {
+        "wall_ms": 5.228002,
+        "cpu_ms": 284.156171,
+        "minor_faults": 0
+      },
+      {
+        "wall_ms": 5.772044,
+        "cpu_ms": 312.754828,
+        "minor_faults": 0
+      }
+    ],
+    "tuned_128": [
+      {
+        "wall_ms": 5.455331,
+        "cpu_ms": 305.229608,
+        "minor_faults": 0
+      },
+      {
+        "wall_ms": 5.13021,
+        "cpu_ms": 288.197332,
+        "minor_faults": 0
+      },
+      {
+        "wall_ms": 4.87602,
+        "cpu_ms": 277.876139,
+        "minor_faults": 0
+      },
+      {
+        "wall_ms": 5.318808,
+        "cpu_ms": 303.090616,
+        "minor_faults": 0
+      },
+      {
+        "wall_ms": 5.630021,
+        "cpu_ms": 284.396523,
+        "minor_faults": 0
+      },
+      {
+        "wall_ms": 5.466917,
+        "cpu_ms": 289.264999,
+        "minor_faults": 0
+      },
+      {
+        "wall_ms": 5.948327,
+        "cpu_ms": 284.839611,
+        "minor_faults": 0
+      },
+      {
+        "wall_ms": 5.018887,
+        "cpu_ms": 281.337704,
+        "minor_faults": 0
+      },
+      {
+        "wall_ms": 5.686586,
+        "cpu_ms": 303.756594,
+        "minor_faults": 0
+      },
+      {
+        "wall_ms": 4.897922,
+        "cpu_ms": 279.163255,
+        "minor_faults": 0
+      },
+      {
+        "wall_ms": 5.431058,
+        "cpu_ms": 302.91689,
+        "minor_faults": 0
+      },
+      {
+        "wall_ms": 4.98588,
+        "cpu_ms": 279.407185,
+        "minor_faults": 0
+      }
+    ],
+    "tuned_64": [
+      {
+        "wall_ms": 7.583431,
+        "cpu_ms": 428.906407,
+        "minor_faults": 0
+      },
+      {
+        "wall_ms": 6.854678,
+        "cpu_ms": 397.984818,
+        "minor_faults": 0
+      },
+      {
+        "wall_ms": 6.833184,
+        "cpu_ms": 402.241073,
+        "minor_faults": 0
+      },
+      {
+        "wall_ms": 7.184819,
+        "cpu_ms": 402.210143,
+        "minor_faults": 0
+      },
+      {
+        "wall_ms": 7.786097,
+        "cpu_ms": 406.86324,
+        "minor_faults": 0
+      },
+      {
+        "wall_ms": 7.657406,
+        "cpu_ms": 403.726894,
+        "minor_faults": 0
+      },
+      {
+        "wall_ms": 7.808296,
+        "cpu_ms": 391.46658,
+        "minor_faults": 0
+      },
+      {
+        "wall_ms": 7.11663,
+        "cpu_ms": 392.254606,
+        "minor_faults": 0
+      },
+      {
+        "wall_ms": 18.061123,
+        "cpu_ms": 771.959933,
+        "minor_faults": 0
+      },
+      {
+        "wall_ms": 6.882285,
+        "cpu_ms": 402.943235,
+        "minor_faults": 0
+      },
+      {
+        "wall_ms": 6.791933,
+        "cpu_ms": 398.903932,
+        "minor_faults": 0
+      },
+      {
+        "wall_ms": 7.570622,
+        "cpu_ms": 434.55929,
+        "minor_faults": 0
+      }
+    ]
+  },
+  "medians": {
+    "baseline_A": {
+      "wall_ms": 5.2490175,
+      "cpu_ms": 284.0421255,
+      "minor_faults": 0.0
+    },
+    "baseline_B": {
+      "wall_ms": 5.330989000000001,
+      "cpu_ms": 290.99215949999996,
+      "minor_faults": 0.0
+    },
+    "tuned_128": {
+      "wall_ms": 5.374933,
+      "cpu_ms": 286.51847150000003,
+      "minor_faults": 0.0
+    },
+    "tuned_64": {
+      "wall_ms": 7.377720500000001,
+      "cpu_ms": 402.592154,
+      "minor_faults": 0.0
+    }
+  }
+}
