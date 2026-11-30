@@ -1,6 +1,6 @@
 # AMX CPU KDA research snapshot
 
-The current opt-in A3B serving comparison is [V2](gpu_graph_ab_v2_20261201/README.md): GPU-flow baseline V7 and AMX core with AVX-512 Q/K reduction, both called through one C++ KDA operator per layer. Its [integration report](gpu_graph_ab_v2_20261201/INTEGRATION_8K_CN.md) records validation and 8K serving results. The V6 path below is the historical 2026-11-30 snapshot. This remains a research overlay for the installed SGLang CPU package, not a change to the upstream wheel.
+The current opt-in A3B serving comparison is [V2](gpu_graph_ab_v2_20261201/README.md): GPU-flow baseline V7 and AMX core with AVX-512 Q/K reduction, both called through one C++ KDA operator per layer. Its [integration report](gpu_graph_ab_v2_20261201/INTEGRATION_8K_CN.md) records validation and 8K serving results. The [4K motivation study](motivation_20261201/MOTIVATION_4K_CN.md) analyzes why the 64-worker GPU-flow port is slower than the 32-head-owner AMX core. The V6 path below is the historical 2026-11-30 snapshot. This remains a research overlay for the installed SGLang CPU package, not a change to the upstream wheel.
 
 This directory records the CPU KDA implementation exercised in the A3B serving work through 2026-11-30. It is an **opt-in research overlay** for the installed SGLang CPU 0.5.22 package. The fork's `main` branch at `3178f3959fbf657bc0343529898d0b1f534890ad` is older than that installed package; copying this directory into a checkout alone does not integrate these operators into that checkout's wheel.
 
