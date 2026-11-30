@@ -1,0 +1,40 @@
+{
+  "complete": true,
+  "reps": [
+    {
+      "rep": 0,
+      "same_domain_teams": 31,
+      "partner_domain_teams": 32,
+      "same_ms": 3.20955775,
+      "partner_ms": 3.1120347500000003,
+      "partner_over_same": 0.9672595548076957,
+      "same_AA_max": 23.584429411681395,
+      "partner_AA_max": 12.631445335772822
+    },
+    {
+      "rep": 1,
+      "same_domain_teams": 31,
+      "partner_domain_teams": 32,
+      "same_ms": 3.137394,
+      "partner_ms": 3.05966675,
+      "partner_over_same": 0.976661952909171,
+      "same_AA_max": 52.44078109791205,
+      "partner_AA_max": 49.977551680286716
+    },
+    {
+      "rep": 2,
+      "same_domain_teams": 31,
+      "partner_domain_teams": 32,
+      "same_ms": 3.1215095,
+      "partner_ms": 3.0447615,
+      "partner_over_same": 0.9757610803963304,
+      "same_AA_max": 28.26962369902587,
+      "partner_AA_max": 10.949268107045981
+    }
+  ],
+  "partner_over_same_geomean": 0.9732182923921001,
+  "partner_over_same_range": [
+    0.9672595548076957,
+    0.976661952909171
+  ]
+}

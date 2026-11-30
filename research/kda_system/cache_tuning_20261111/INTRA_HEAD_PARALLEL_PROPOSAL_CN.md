@@ -2,6 +2,8 @@
 
 本文档面向 `cache_tuning_20261111` 路线（当前 frozen 配置：`kda_cache.cpp` canonical mode 8，`C=32`，`TUNING=447`），给出将 **方案 B（Head 内 $P_v$-Core Cooperative Team）** 与 **方案 C（Macro-Window Shared-Prep + Value-Row Split）** 统一为**一套实现 + 参数化调优**的工程设计，供 coding worker 实现与验证。
 
+> 实现与首轮验证见 [实验报告](../cooperative_head_20261130/REPORT_CN.md)。本方案关于同 L3 配对“必须”且跨域会严重退化的判断未获实测支持；以下内容保留为原始设计假设。
+
 ---
 
 ## 1. 背景与目标
