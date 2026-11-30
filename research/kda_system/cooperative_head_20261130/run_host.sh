@@ -42,6 +42,12 @@ case "${1:-validate}" in
         --length 4096 --rep "$rep" --output-mode 1
     done
     ;;
+  stress)
+    for rep in 0 1 2; do
+      sudo -n docker exec -e LD_PRELOAD= -u 1458538:495 -w /workspace amx-a3b-bench \
+        python research/kda_system/cooperative_head_20261130/stress_correctness.py --rep "$rep"
+    done
+    ;;
   profile_w8)
     sudo -n docker exec -e LD_PRELOAD= -u 1458538:495 -w /workspace amx-a3b-bench \
       python research/kda_system/cooperative_head_20261130/profile_w8.py
@@ -59,7 +65,7 @@ case "${1:-validate}" in
     done
     ;;
   *)
-    echo "usage: $0 {validate|bench [length...]|bench_output1|pairing|partner|profile_w8}" >&2
+    echo "usage: $0 {validate|stress|bench [length...]|bench_output1|pairing|partner|profile_w8}" >&2
     exit 2
     ;;
 esac
