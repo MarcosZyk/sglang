@@ -32,6 +32,6 @@ FP32 求和顺序改变，因此不要求与原版逐位一致。输出和 state
 
 三个进程的窗口配对比值方向一致，几何平均约 1.127×，相当于 core latency 约降 11%。但是原版与候选版的 A/A **最大偏差均未通过既定的 5% 门槛**；不能把 1.127× 当成已冻结的正式收益。带插桩的 Q/K + gate 阶段 2.871→1.510 ms，以及带插桩 core envelope 11.051→9.775 ms，从归因上支持改进来自该阶段。计时包含频率和主机共享负载的波动，不能进一步声称峰值利用率。
 
-**状态：**仅保留为隔离候选实现；正式替换 AMX arm 前，需要在 A/A 合格条件下复测，并做真实 serving 的 layer/e2e 数值及 latency 检查。
+**状态更新：**这份报告记录隔离验证时的候选状态。该向量归约现已接入 [V2 统一 operator](../gpu_graph_ab_v2_20261201/README.md) 的 AMX arm，并完成真实 A3B 8K serving 与 32-token 连续生成检查。V2 的 kernel/layer A/A 波动仍超过 5% 门槛，其收益只作方向性观察；完整结果见 [集成报告](../gpu_graph_ab_v2_20261201/INTEGRATION_8K_CN.md)。
 
 复现：[构建脚本](build_vecnorm.py)、[采样脚本](bench_vecnorm_2x4k.py)、[汇总脚本](analyze_vecnorm.py)、[三次原始采样](evidence/vecnorm_2x4k_20261201_v1)。

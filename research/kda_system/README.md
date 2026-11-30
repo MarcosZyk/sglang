@@ -1,10 +1,12 @@
 # AMX CPU KDA research snapshot
 
+The current opt-in A3B serving comparison is [V2](gpu_graph_ab_v2_20261201/README.md): GPU-flow baseline V7 and AMX core with AVX-512 Q/K reduction, both called through one C++ KDA operator per layer. Its [integration report](gpu_graph_ab_v2_20261201/INTEGRATION_8K_CN.md) records validation and 8K serving results. The V6 path below is the historical 2026-11-30 snapshot. This remains a research overlay for the installed SGLang CPU package, not a change to the upstream wheel.
+
 This directory records the CPU KDA implementation exercised in the A3B serving work through 2026-11-30. It is an **opt-in research overlay** for the installed SGLang CPU 0.5.22 package. The fork's `main` branch at `3178f3959fbf657bc0343529898d0b1f534890ad` is older than that installed package; copying this directory into a checkout alone does not integrate these operators into that checkout's wheel.
 
 [CHANGELOG.md](CHANGELOG.md) records which source is active, why each change was made, and where validation lives. [SOURCE_SHA256.txt](SOURCE_SHA256.txt) records the original snapshot bytes; V6 has its own build receipt and serving status hashes. [METRIC_CONTRACT.md](METRIC_CONTRACT.md) fixes the seven reporting boundaries.
 
-## Active A3B serving path
+## Historical V6 A3B serving path
 
 ```text
 SGLang CPU 0.5.22 model forward
@@ -21,7 +23,7 @@ SGLang CPU 0.5.22 model forward
 
 `gpu_graph_cpu_baseline_v6_20261130/serving_plugin` installs the V6 KDA and existing MoE adapters, then activates the bounded startup-reserved CPU tensor pool only during A3B model forward. Its component stack was exercised by the 8K selected-layer profile; the plain serving plugin passed an import smoke check. The pool and MoE workspace are baseline engineering repairs; they are not KDA core redesign gains.
 
-| Component | Active source | Role |
+| Component | V6 snapshot source | Role |
 | --- | --- | --- |
 | GPU-flow recurrent core | [gpu_graph_cpu_baseline_v6_20261130/kda_gpu_port_v6.cpp](gpu_graph_cpu_baseline_v6_20261130/kda_gpu_port_v6.cpp) | C64 GPU-flow port with repaired prefix and GPU branch matching |
 | One-call KDA operator | [gpu_graph_cpu_baseline_v6_20261130/kda_gpu_graph_baseline_v6.cpp](gpu_graph_cpu_baseline_v6_20261130/kda_gpu_graph_baseline_v6.cpp) | Convolution, gate/beta/prefix, core, output norm |
@@ -33,7 +35,7 @@ SGLang CPU 0.5.22 model forward
 
 The GPU-flow baseline is a port of SGLang v0.5.23 FLA/Triton source at `297e54fd105e974cdf401e5b4d20253a22c16f90`, not an upstream native CPU implementation or an instruction-level GPU emulator. Its port contract and source mapping are in [gpu_naive_port_v5_20261111](gpu_naive_port_v5_20261111/BASELINE_CONTRACT.md). The V6 operator scope, remaining CPU adaptations and 8K measurements are in [gpu_graph_cpu_baseline_v6_20261130/BASELINE_8K_BREAKDOWN_CN.md](gpu_graph_cpu_baseline_v6_20261130/BASELINE_8K_BREAKDOWN_CN.md).
 
-## Build and activate
+## Historical V6 build and activate
 
 Run builds and experiments **inside Docker** with this checkout mounted at `/workspace`. These scripts use the installed SGLang CPU 0.5.22 and PyTorch 2.14.0+cpu from the validated image `sha256:803a155b27835721da96406a79bd12be027adb72eefacf7e2262a21239504503`. The MoE builder reads the installed `sglang/kernels/aot/csrc/cpu/moe.cpp`; it checks its expected source text before replacing allocations.
 
