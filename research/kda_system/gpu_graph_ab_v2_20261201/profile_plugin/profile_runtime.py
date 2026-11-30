@@ -83,6 +83,10 @@ def install():
     plan = json.loads(
         (ROOT / "research/kda_system/allocator_reuse_20261129/plan.json").read_text()
     )
+    max_profile_tokens = int(os.environ.get(
+        "AMX_LAYER_PROFILE_MAX_TOKENS", plan["max_prefill_tokens"]
+    ))
+    assert max_profile_tokens >= plan["max_prefill_tokens"]
     from sglang.srt.models import kimi_linear as model
 
     original_init = model.KimiLinearForCausalLM.__init__
@@ -106,7 +110,7 @@ def install():
             return original_pooled_forward(
                 self, input_ids, positions, forward_batch, *args, **kwargs
             )
-        assert int(input_ids.numel()) <= plan["max_prefill_tokens"]
+        assert int(input_ids.numel()) <= max_profile_tokens
         before = pool.stats()
         pool.activate()
         try:

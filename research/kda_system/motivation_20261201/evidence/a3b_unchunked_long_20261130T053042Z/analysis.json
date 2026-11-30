@@ -1,0 +1,208 @@
+{
+  "source": "research/kda_system/motivation_20261201/evidence/a3b_unchunked_long_20261130T053042Z",
+  "command": [
+    "/opt/.venv/bin/python",
+    "-m",
+    "sglang.launch_server",
+    "--model-path",
+    "/workspace/models/Kimi-Linear-48B-A3B-Instruct",
+    "--served-model-name",
+    "kimi-linear-48b-a3b",
+    "--device",
+    "cpu",
+    "--attention-backend",
+    "intel_amx",
+    "--dtype",
+    "bfloat16",
+    "--tp",
+    "1",
+    "--random-seed",
+    "20261108",
+    "--disable-overlap-schedule",
+    "--cuda-graph-backend-decode",
+    "disabled",
+    "--cuda-graph-backend-prefill",
+    "disabled",
+    "--disable-radix-cache",
+    "--mamba-radix-cache-strategy",
+    "no_buffer",
+    "--context-length",
+    "262144",
+    "--chunked-prefill-size",
+    "-1",
+    "--max-prefill-tokens",
+    "65536",
+    "--max-total-tokens",
+    "266240",
+    "--max-running-requests",
+    "8",
+    "--mem-fraction-static",
+    "0.85",
+    "--watchdog-timeout",
+    "1800",
+    "--trust-remote-code",
+    "--host",
+    "0.0.0.0",
+    "--port",
+    "30000"
+  ],
+  "chunked_prefill_size": -1,
+  "max_prefill_tokens": 65536,
+  "outputs_equal_by_length": {
+    "65536": true
+  },
+  "lengths": {
+    "65536": {
+      "single_extend_verified": true,
+      "pool_miss_deltas": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "metrics": {
+        "prefill-kernel": {
+          "baseline_median_ms": 197.57779693603516,
+          "amx_median_ms": 79.30025672912598,
+          "paired_speedup_median": 2.5471372958815004,
+          "paired_speedup_min": 2.463200340733622,
+          "paired_speedup_max": 2.620818720276201,
+          "baseline_aa_max_pct": 11.41666273427553,
+          "per_rep": [
+            {
+              "rep": 0,
+              "baseline_before_ms": 198.69021606445312,
+              "amx_ms": 78.50123596191406,
+              "baseline_after_ms": 212.7848014831543,
+              "paired_speedup": 2.620818720276201,
+              "baseline_aa_pct": 7.093749102436453
+            },
+            {
+              "rep": 1,
+              "baseline_before_ms": 191.87189292907715,
+              "amx_ms": 79.62844276428223,
+              "baseline_after_ms": 213.77725982666016,
+              "paired_speedup": 2.5471372958815004,
+              "baseline_aa_pct": 11.41666273427553
+            },
+            {
+              "rep": 2,
+              "baseline_before_ms": 194.19946098327637,
+              "amx_ms": 79.30025672912598,
+              "baseline_after_ms": 196.4653778076172,
+              "paired_speedup": 2.463200340733622,
+              "baseline_aa_pct": 1.1667987196606777
+            }
+          ]
+        },
+        "prefill-KDA-layer": {
+          "baseline_median_ms": 628.9417655,
+          "amx_median_ms": 498.224978,
+          "paired_speedup_median": 1.275364748331893,
+          "paired_speedup_min": 1.2509652472234176,
+          "paired_speedup_max": 1.300296112412092,
+          "baseline_aa_max_pct": 8.397664097148327,
+          "per_rep": [
+            {
+              "rep": 0,
+              "baseline_before_ms": 631.682586,
+              "amx_ms": 500.79667,
+              "baseline_after_ms": 645.714252,
+              "paired_speedup": 1.275364748331893,
+              "baseline_aa_pct": 2.221315944270774
+            },
+            {
+              "rep": 1,
+              "baseline_before_ms": 621.734418,
+              "amx_ms": 498.224978,
+              "baseline_after_ms": 673.945586,
+              "paired_speedup": 1.300296112412092,
+              "baseline_aa_pct": 8.397664097148327
+            },
+            {
+              "rep": 2,
+              "baseline_before_ms": 626.200945,
+              "amx_ms": 497.866752,
+              "baseline_after_ms": 619.427064,
+              "paired_speedup": 1.2509652472234176,
+              "baseline_aa_pct": 1.093572010925259
+            }
+          ]
+        },
+        "e2e-prefill": {
+          "baseline_median_ms": 34230.0359015,
+          "amx_median_ms": 31738.521257,
+          "paired_speedup_median": 1.081431374889928,
+          "paired_speedup_min": 1.07396938451472,
+          "paired_speedup_max": 1.0819611754730467,
+          "baseline_aa_max_pct": 1.1748001363140137,
+          "per_rep": [
+            {
+              "rep": 0,
+              "baseline_before_ms": 34401.647069,
+              "amx_ms": 31738.521257,
+              "baseline_after_ms": 34278.048465,
+              "paired_speedup": 1.0819611754730467,
+              "baseline_aa_pct": 0.36057654835921493
+            },
+            {
+              "rep": 1,
+              "baseline_before_ms": 34103.401729,
+              "amx_ms": 31720.667562,
+              "baseline_after_ms": 34504.048539,
+              "paired_speedup": 1.081431374889928,
+              "baseline_aa_pct": 1.1748001363140137
+            },
+            {
+              "rep": 2,
+              "baseline_before_ms": 34078.76381,
+              "amx_ms": 31779.670879,
+              "baseline_after_ms": 34182.023338,
+              "paired_speedup": 1.07396938451472,
+              "baseline_aa_pct": 0.30300256363671174
+            }
+          ]
+        },
+        "e2e-total": {
+          "baseline_median_ms": 34230.1305725,
+          "amx_median_ms": 31738.61348,
+          "paired_speedup_median": 1.0814311928940619,
+          "paired_speedup_min": 1.073969040431274,
+          "paired_speedup_max": 1.0819608654341255,
+          "baseline_aa_max_pct": 1.1747958151892668,
+          "per_rep": [
+            {
+              "rep": 0,
+              "baseline_before_ms": 34401.735179,
+              "amx_ms": 31738.61348,
+              "baseline_after_ms": 34278.140238,
+              "paired_speedup": 1.0819608654341255,
+              "baseline_aa_pct": 0.36056489687554816
+            },
+            {
+              "rep": 1,
+              "baseline_before_ms": 34103.493545,
+              "amx_ms": 31720.75762,
+              "baseline_after_ms": 34504.13996,
+              "paired_speedup": 1.0814311928940619,
+              "baseline_aa_pct": 1.1747958151892668
+            },
+            {
+              "rep": 2,
+              "baseline_before_ms": 34078.860093,
+              "amx_ms": 31779.771311,
+              "baseline_after_ms": 34182.120907,
+              "paired_speedup": 1.073969040431274,
+              "baseline_aa_pct": 0.30300548116397596
+            }
+          ]
+        }
+      }
+    }
+  }
+}

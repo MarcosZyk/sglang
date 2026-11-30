@@ -1,5 +1,7 @@
 # A3B 4K：为什么 GPU-flow baseline 用到 64 核，仍慢于 32 个 head owner
 
+关闭 SGLang chunked prefill 后的 8K–64K 单次 forward 对照见[长输入复测](UNCHUNKED_LONG_CN.md)。
+
 ## 核心结论
 
 **核数增加了，但一次 KDA recurrent-core 调用消耗的 CPU 服务时间增加得更多。**在相同的 64 核绑定下，V7 GPU-flow baseline 的 64 个 worker 都参与计算，平均同时忙约 51–53 核；AMX C32 的 CPU 时间约 98.5% 集中在 32 个 head worker，平均同时忙约 28 核。交错采样中，serving 所用的 baseline C64 比 AMX C32 消耗约 **4.60–4.76 倍进程 CPU 时间**；其并行度只高约 1.8–1.9 倍，因而墙钟仍较长。用服务时间除以平均忙核数作量纲核对，约为 baseline 0.68 s / 52 ≈ 13 ms，AMX 0.14 s / 28 ≈ 5 ms。这是对实测量的分解，不是独立的性能模型拟合。
