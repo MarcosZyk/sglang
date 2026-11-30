@@ -14,6 +14,7 @@ This log separates the **active A3B serving baseline** from the experimental rec
 | 2026-11-30 | GPU-flow CPU baseline V7 | Confirm V6 square sums already use AVX-512; vectorize only the scalar FP32 scale and BF16 output conversion. Preserve GPU-flow graph and bitwise outputs/state. | Yes, V2 baseline arm | `gpu_graph_cpu_baseline_v7_20261201/V7_BASELINE_CHECK_CN.md`; 6 bitwise core cases |
 | 2026-11-30 | AMX core normalization | Replace the serial Q/K FP32 sum chain with 16-lane AVX-512 accumulation; keep the C32 state graph unchanged. | Yes, V2 AMX arm | `avx_norm_v1_20261201/VECNORM_CHECK_CN.md`; isolated numerical and A/A checks |
 | 2026-11-30 | A3B serving V2 | Route the one-call KDA operator to V7 baseline or vector-normalized AMX core. | Yes, current opt-in A/B serving path | `gpu_graph_ab_v2_20261201/INTEGRATION_8K_CN.md`; 7 operator cases, 6 paired 8K requests, 32-token smoke |
+| 2026-11-30 | A3B 4K core occupancy | Measure process CPU time and each pinned worker's scheduler runtime under the V2 baseline and AMX binaries. | Diagnostic only | `core_occupancy_20261201/CORE_OCCUPANCY_4K_CN.md`; 3 processes, 12 A/A windows each |
 
 ## Last completed correctness checks
 

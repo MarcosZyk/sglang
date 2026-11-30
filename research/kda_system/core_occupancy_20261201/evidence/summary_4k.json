@@ -1,0 +1,120 @@
+{
+  "scope": "A3B layer-0 recurrent core, one 4096-token call, 64 bound logical CPUs",
+  "definition": "effective_busy_cores = process CPU time / wall time",
+  "rows": [
+    {
+      "rep": 0,
+      "arm": "baseline",
+      "samples": 24,
+      "median_wall_ms": 12.969657,
+      "median_process_cpu_ms": 679.423237,
+      "median_effective_busy_cores": 51.966393019562815,
+      "effective_busy_cores_range": [
+        36.80092736879157,
+        53.486043916874976
+      ],
+      "median_active_pinned_workers_0p1ms": 64.0,
+      "minimum_active_pinned_workers_0p1ms": 64,
+      "median_top32_thread_cpu_fraction": 0.5205268327869166,
+      "median_pinned_runqueue_wait_sum_ms": 0.028453,
+      "max_pinned_runqueue_wait_sum_ms": 5.359732,
+      "median_thread_timeslices": 16.0,
+      "aa_wall_max_percent": 42.974680486193165
+    },
+    {
+      "rep": 0,
+      "arm": "redesign",
+      "samples": 24,
+      "median_wall_ms": 5.216651499999999,
+      "median_process_cpu_ms": 146.37230749999998,
+      "median_effective_busy_cores": 28.163070731378685,
+      "effective_busy_cores_range": [
+        22.23256185831192,
+        29.468401234059094
+      ],
+      "median_active_pinned_workers_0p1ms": 33.0,
+      "minimum_active_pinned_workers_0p1ms": 32,
+      "median_top32_thread_cpu_fraction": 0.9850401663312482,
+      "median_pinned_runqueue_wait_sum_ms": 0.0273405,
+      "max_pinned_runqueue_wait_sum_ms": 1.618082,
+      "median_thread_timeslices": 3.0,
+      "aa_wall_max_percent": 24.36811331268848
+    },
+    {
+      "rep": 1,
+      "arm": "baseline",
+      "samples": 24,
+      "median_wall_ms": 13.5289045,
+      "median_process_cpu_ms": 683.8524005,
+      "median_effective_busy_cores": 51.2899052296914,
+      "effective_busy_cores_range": [
+        38.52066114601218,
+        53.23259326657082
+      ],
+      "median_active_pinned_workers_0p1ms": 64.0,
+      "minimum_active_pinned_workers_0p1ms": 64,
+      "median_top32_thread_cpu_fraction": 0.5200681515477799,
+      "median_pinned_runqueue_wait_sum_ms": 0.039223,
+      "max_pinned_runqueue_wait_sum_ms": 7.523022999999999,
+      "median_thread_timeslices": 16.0,
+      "aa_wall_max_percent": 38.298290961314905
+    },
+    {
+      "rep": 1,
+      "arm": "redesign",
+      "samples": 24,
+      "median_wall_ms": 5.202954,
+      "median_process_cpu_ms": 147.3819415,
+      "median_effective_busy_cores": 28.510712743747284,
+      "effective_busy_cores_range": [
+        22.855982687486357,
+        29.734855914381928
+      ],
+      "median_active_pinned_workers_0p1ms": 32.5,
+      "minimum_active_pinned_workers_0p1ms": 32,
+      "median_top32_thread_cpu_fraction": 0.9847861831297973,
+      "median_pinned_runqueue_wait_sum_ms": 0.0266185,
+      "max_pinned_runqueue_wait_sum_ms": 0.934805,
+      "median_thread_timeslices": 3.0,
+      "aa_wall_max_percent": 31.747311199959526
+    },
+    {
+      "rep": 2,
+      "arm": "baseline",
+      "samples": 24,
+      "median_wall_ms": 16.851129999999998,
+      "median_process_cpu_ms": 697.8390635,
+      "median_effective_busy_cores": 41.511799155245726,
+      "effective_busy_cores_range": [
+        39.517516450061976,
+        42.83937134375209
+      ],
+      "median_active_pinned_workers_0p1ms": 64.0,
+      "minimum_active_pinned_workers_0p1ms": 64,
+      "median_top32_thread_cpu_fraction": 0.5229205161012773,
+      "median_pinned_runqueue_wait_sum_ms": 0.0640365,
+      "max_pinned_runqueue_wait_sum_ms": 1.516768,
+      "median_thread_timeslices": 16.0,
+      "aa_wall_max_percent": 4.1692723232111835
+    },
+    {
+      "rep": 2,
+      "arm": "redesign",
+      "samples": 24,
+      "median_wall_ms": 5.288537,
+      "median_process_cpu_ms": 148.874021,
+      "median_effective_busy_cores": 28.40498293782441,
+      "effective_busy_cores_range": [
+        22.08033888718892,
+        29.94235295250004
+      ],
+      "median_active_pinned_workers_0p1ms": 32.5,
+      "minimum_active_pinned_workers_0p1ms": 32,
+      "median_top32_thread_cpu_fraction": 0.9855225036602453,
+      "median_pinned_runqueue_wait_sum_ms": 0.0,
+      "max_pinned_runqueue_wait_sum_ms": 9.034207,
+      "median_thread_timeslices": 4.0,
+      "aa_wall_max_percent": 23.35656847648173
+    }
+  ]
+}

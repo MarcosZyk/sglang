@@ -1,6 +1,6 @@
 # A3B GPU-flow baseline V7 vs AVX-normalized AMX graph
 
-Read the [integration and 8K serving report](INTEGRATION_8K_CN.md) for measured results and A/A limits.
+Read the [integration and 8K serving report](INTEGRATION_8K_CN.md) for measured results and A/A limits. The [4K CPU occupancy check](../core_occupancy_20261201/CORE_OCCUPANCY_4K_CN.md) measures actual worker CPU time for the two recurrent cores.
 
 This directory is the versioned serving integration after the Q/K normalization review. The public C++ operator still runs the same four KDA stages after input projection: short convolution, gate/beta, recurrent core, and gated RMSNorm. Python calls it once per KDA layer.
 
