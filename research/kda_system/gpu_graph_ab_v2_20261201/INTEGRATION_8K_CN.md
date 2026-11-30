@@ -12,7 +12,7 @@
 
 V7 对 V6 的两次连续 4K A3B trace 和 5 组随机 finite 输入，输出与最终 state 均逐位一致。V2 完整 operator 的 7 用例覆盖 regular/safe gate、ragged、4096-token A3B、decode B1/A3B：baseline arm 对旧 V6 完整图输出及 state 逐位一致；AMX arm 对 V6 输出 NRMS 最大 0.004994，state NRMS 最大 0.000366。激活池在正式计时窗口无 miss，选定 layer 1 每次 model forward 恰好调用一次统一 operator；MoE 仍走 AMX CPU 路径。
 
-真实 A3B 8192-token 请求由两次连续 4096-token EXTEND 构成。6 组 baseline→AMX→baseline，逐 arm 同形状预热，每个正式请求都返回 token ID 288。另一次 8192-token 输入、32-token 输出的功能检查中，baseline→AMX→baseline 三次请求的 **32 个 output token 完全相同**，文本续写一致；请求耗时分别为 5050.1、4907.2、5063.7 ms。32-token 检查只有一组，不能据此报 decode 收益。
+真实 A3B 8192-token 请求因 serving 配置 `chunked_prefill_size=4096` 由同一请求的两次连续 4096-token EXTEND 构成；第二次的 prefix 长度为 4096，并继承卷积和 KDA state。另做 A3B 形状（H=32、D=128）的算子级 8K 整段 vs 2×4K 对照：V7 baseline 和 AMX arm 的输出、卷积 state、KDA state 均逐位一致，见[脚本](check_chunk_equivalence.py)与[记录](evidence/chunk_equivalence_8k.json)。该对照使用固定随机输入，未单独比较整个模型的 8K 单次 forward 与 chunked serving logits。6 组 baseline→AMX→baseline，逐 arm 同形状预热，每个正式请求都返回 token ID 288。另一次 8192-token 输入、32-token 输出的功能检查中，baseline→AMX→baseline 三次请求的 **32 个 output token 完全相同**，文本续写一致；请求耗时分别为 5050.1、4907.2、5063.7 ms。32-token 检查只有一组，不能据此报 decode 收益。
 
 ## 七指标：真实 serving，1-token 输出
 

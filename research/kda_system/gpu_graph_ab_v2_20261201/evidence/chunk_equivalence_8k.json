@@ -1,0 +1,49 @@
+{
+  "shape": {
+    "tokens": 8192,
+    "split": 4096,
+    "heads": 32,
+    "dimension": 128
+  },
+  "seed": 20261130,
+  "rows": [
+    {
+      "variant": "gpu_flow_v7",
+      "output": {
+        "bitwise": true,
+        "max_abs": 0.0,
+        "nrms": 0.0
+      },
+      "convolution_state": {
+        "bitwise": true,
+        "max_abs": 0.0,
+        "nrms": 0.0
+      },
+      "kda_state": {
+        "bitwise": true,
+        "max_abs": 0.0,
+        "nrms": 0.0
+      },
+      "finite": true
+    },
+    {
+      "variant": "amx_vecnorm",
+      "output": {
+        "bitwise": true,
+        "max_abs": 0.0,
+        "nrms": 0.0
+      },
+      "convolution_state": {
+        "bitwise": true,
+        "max_abs": 0.0,
+        "nrms": 0.0
+      },
+      "kda_state": {
+        "bitwise": true,
+        "max_abs": 0.0,
+        "nrms": 0.0
+      },
+      "finite": true
+    }
+  ]
+}

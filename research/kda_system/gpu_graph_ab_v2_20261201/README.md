@@ -14,6 +14,7 @@ python3 /workspace/research/kda_system/gpu_graph_cpu_baseline_v7_20261201/build_
 python3 /workspace/research/kda_system/avx_norm_v1_20261201/build_vecnorm.py
 python3 /workspace/research/kda_system/gpu_graph_ab_v2_20261201/build_ab_v2.py
 python3 /workspace/research/kda_system/gpu_graph_ab_v2_20261201/validate_ab_v2.py
+python3 /workspace/research/kda_system/gpu_graph_ab_v2_20261201/check_chunk_equivalence.py
 ```
 
 The [8K serving runner](paired_8k_steady_v2.py) uses A/B/A windows, a shared pipeline lock, the established MoE workspace and activation pool, and checks that the selected layer calls the C++ operator once per model forward. [The 32-token smoke runner](smoke_8k_32tok_v2.py) checks continuous generation. Both write full evidence under `/workspace/reports/kda_system/gpu_graph_ab_v2_20261201`; copy reports to this directory's `evidence/` and run `analyze_pair.py <copied report directory>`. The standby `amx-explore` container should be paused only during measurement and resumed afterward.
