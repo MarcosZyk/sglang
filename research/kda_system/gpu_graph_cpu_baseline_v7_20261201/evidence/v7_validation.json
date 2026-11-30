@@ -1,0 +1,143 @@
+{
+  "complete": true,
+  "rows": [
+    {
+      "name": "trained_A3B_2x4K",
+      "lengths": [
+        4096
+      ],
+      "H": 32,
+      "safe": false,
+      "twice": true,
+      "checks": {
+        "output_0": {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        "output_1": {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        "state": {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      }
+    },
+    {
+      "name": "small_tail",
+      "lengths": [
+        17
+      ],
+      "H": 2,
+      "safe": false,
+      "twice": false,
+      "checks": {
+        "output_0": {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        "state": {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      }
+    },
+    {
+      "name": "ragged_safe",
+      "lengths": [
+        65,
+        33
+      ],
+      "H": 2,
+      "safe": true,
+      "twice": false,
+      "checks": {
+        "output_0": {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        "state": {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      }
+    },
+    {
+      "name": "large_A3B",
+      "lengths": [
+        513
+      ],
+      "H": 32,
+      "safe": false,
+      "twice": false,
+      "checks": {
+        "output_0": {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        "state": {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      }
+    },
+    {
+      "name": "large_safe",
+      "lengths": [
+        513
+      ],
+      "H": 32,
+      "safe": true,
+      "twice": false,
+      "checks": {
+        "output_0": {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        "state": {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      }
+    },
+    {
+      "name": "multi_sequence",
+      "lengths": [
+        65,
+        1,
+        127
+      ],
+      "H": 4,
+      "safe": false,
+      "twice": false,
+      "checks": {
+        "output_0": {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        "state": {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      }
+    }
+  ],
+  "source_sha256": "577d71eb7c93b8d3d4337690edacb2a8fd4aaf0f26cac2076cba2501d90be69b",
+  "trace_sha256": "4f7173a9c05aaf3a9b628816da8ecc20502eeff62f47b80fb9d7d9f76c6fe01d",
+  "old_binary_sha256": "45531b55eaa8f4d1523f356f8bb7f7a96f4311f44f7ac9d41cc6329d93591b8d",
+  "new_binary_sha256": "851c25a0a6ba82b95fa92516598214ae727acb56ad8979cb24a32e9d6f3bba26"
+}
