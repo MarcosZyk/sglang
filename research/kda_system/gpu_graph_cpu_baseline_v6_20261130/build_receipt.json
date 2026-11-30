@@ -1,0 +1,23 @@
+{
+  "complete": true,
+  "flags": [
+    "-O3",
+    "-march=native",
+    "-DCPU_CAPABILITY_AVX512",
+    "-fopenmp"
+  ],
+  "modules": {
+    "kda_gpu_port_v6_20261130": {
+      "source": "research/kda_system/gpu_graph_cpu_baseline_v6_20261130/kda_gpu_port_v6.cpp",
+      "source_sha256": "93d6ce760529711f40a4b5dbb30f774a74604b13f85ce5dac3346142b1005646",
+      "binary": ".cache/torch_extensions/kda_gpu_port_v6_20261130/kda_gpu_port_v6_20261130.so",
+      "binary_sha256": "45531b55eaa8f4d1523f356f8bb7f7a96f4311f44f7ac9d41cc6329d93591b8d"
+    },
+    "kda_gpu_graph_baseline_v6_20261130": {
+      "source": "research/kda_system/gpu_graph_cpu_baseline_v6_20261130/kda_gpu_graph_baseline_v6.cpp",
+      "source_sha256": "b5d930d788356f73178b057a610f49ef105272776dcf92fed1d5f7d63daf2ffd",
+      "binary": ".cache/torch_extensions/kda_gpu_graph_baseline_v6_20261130/kda_gpu_graph_baseline_v6_20261130.so",
+      "binary_sha256": "5ba7171b96819c381166b1f6e537e0093313cc692de6bab8e257a041ab97581a"
+    }
+  }
+}

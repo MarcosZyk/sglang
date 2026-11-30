@@ -1,0 +1,205 @@
+{
+  "complete": true,
+  "rows": [
+    {
+      "name": "standard_small_tail",
+      "lengths": [
+        17
+      ],
+      "heads": 2,
+      "safe_gate": false,
+      "output": {
+        "finite": true,
+        "max_abs": 1.406093346645234e-05,
+        "normalized_rms": 0.004191995883660524
+      },
+      "state": {
+        "finite": true,
+        "max_abs": 0.0001970692521059518,
+        "normalized_rms": 0.0011451690682810257
+      },
+      "vs_v5_output": {
+        "finite": true,
+        "max_abs": 0.0,
+        "normalized_rms": 0.0
+      },
+      "vs_v5_state": {
+        "finite": true,
+        "max_abs": 4.656612873077393e-10,
+        "normalized_rms": 1.9150448316567104e-10
+      },
+      "phase_ms": [
+        1.4942139387130737e-05,
+        8.031725883483887e-06,
+        2.421438694000244e-08,
+        1.862645149230957e-07,
+        0.0010601170361042023,
+        2.7939677238464355e-08,
+        0.0008822288364171982,
+        0.0003345310688018799
+      ],
+      "returned_state_alias": true
+    },
+    {
+      "name": "safe_small_ragged",
+      "lengths": [
+        65,
+        33
+      ],
+      "heads": 2,
+      "safe_gate": true,
+      "output": {
+        "finite": true,
+        "max_abs": 1.884274221573357e-05,
+        "normalized_rms": 0.0038064428886587565
+      },
+      "state": {
+        "finite": true,
+        "max_abs": 0.0003272424990837172,
+        "normalized_rms": 0.0015334056506460829
+      },
+      "vs_v5_output": {
+        "finite": true,
+        "max_abs": 8.940696716308594e-08,
+        "normalized_rms": 1.267104060291317e-06
+      },
+      "vs_v5_state": {
+        "finite": true,
+        "max_abs": 2.2351741790771484e-06,
+        "normalized_rms": 2.8415437781117177e-06
+      },
+      "phase_ms": [
+        6.4801424741744995e-06,
+        7.627531886100769e-06,
+        4.470348358154297e-08,
+        3.5390257835388184e-08,
+        0.0008597075939178467,
+        3.91155481338501e-08,
+        0.0007232706993818283,
+        0.0005566198378801346
+      ],
+      "returned_state_alias": true
+    },
+    {
+      "name": "standard_large_A3B",
+      "lengths": [
+        513
+      ],
+      "heads": 32,
+      "safe_gate": false,
+      "output": {
+        "finite": true,
+        "max_abs": 6.651731432798583e-05,
+        "normalized_rms": 0.004113231123973604
+      },
+      "state": {
+        "finite": true,
+        "max_abs": 0.00043967761121346816,
+        "normalized_rms": 0.0010886911784431165
+      },
+      "vs_v5_output": {
+        "finite": true,
+        "max_abs": 7.62939453125e-06,
+        "normalized_rms": 7.44646918329796e-05
+      },
+      "vs_v5_state": {
+        "finite": true,
+        "max_abs": 2.5238841772079468e-06,
+        "normalized_rms": 1.1918389992255071e-06
+      },
+      "phase_ms": [
+        8.374452590942383e-05,
+        8.09691846370697e-05,
+        2.421438694000244e-08,
+        0.0011246409267187119,
+        0.00269269198179245,
+        0.00126568041741848,
+        0.0010995026677846909,
+        0.0018206574022769928
+      ],
+      "returned_state_alias": true
+    },
+    {
+      "name": "safe_large_A3B",
+      "lengths": [
+        513
+      ],
+      "heads": 32,
+      "safe_gate": true,
+      "output": {
+        "finite": true,
+        "max_abs": 4.9647598272101016e-05,
+        "normalized_rms": 0.004028377790533357
+      },
+      "state": {
+        "finite": true,
+        "max_abs": 0.0003264219701756624,
+        "normalized_rms": 0.0009451599937477169
+      },
+      "vs_v5_output": {
+        "finite": true,
+        "max_abs": 7.62939453125e-06,
+        "normalized_rms": 6.202779039475355e-05
+      },
+      "vs_v5_state": {
+        "finite": true,
+        "max_abs": 1.1922791600227356e-05,
+        "normalized_rms": 4.494646313972339e-06
+      },
+      "phase_ms": [
+        8.151493966579437e-05,
+        8.05482268333435e-05,
+        2.421438694000244e-08,
+        0.0009767673909664154,
+        0.0012450870126485825,
+        0.0008555557578802109,
+        0.0012706425040960312,
+        0.0014769118279218674
+      ],
+      "returned_state_alias": true
+    },
+    {
+      "name": "standard_multiseq_tail",
+      "lengths": [
+        65,
+        1,
+        127
+      ],
+      "heads": 4,
+      "safe_gate": false,
+      "output": {
+        "finite": true,
+        "max_abs": 3.298444468673254e-05,
+        "normalized_rms": 0.0041043607329305735
+      },
+      "state": {
+        "finite": true,
+        "max_abs": 0.00031929142612176914,
+        "normalized_rms": 0.0015104358401321811
+      },
+      "vs_v5_output": {
+        "finite": true,
+        "max_abs": 3.814697265625e-06,
+        "normalized_rms": 5.661570614595867e-05
+      },
+      "vs_v5_state": {
+        "finite": true,
+        "max_abs": 6.249174475669861e-07,
+        "normalized_rms": 7.527090177959159e-07
+      },
+      "phase_ms": [
+        8.098781108856201e-06,
+        7.923692464828491e-06,
+        2.7939677238464355e-08,
+        1.4528632164001465e-07,
+        0.0003474205732345581,
+        2.7939677238464355e-08,
+        0.00017118453979492188,
+        0.0001317150890827179
+      ],
+      "returned_state_alias": true
+    }
+  ],
+  "source_sha256": "4baf43f8a20a5d1923a767a5b6ff7a0e94f972ff7b277eec0592c644f2fcaac1",
+  "binary_sha256": "45531b55eaa8f4d1523f356f8bb7f7a96f4311f44f7ac9d41cc6329d93591b8d"
+}
