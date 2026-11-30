@@ -30,6 +30,12 @@ V7 对 V6 的两次连续 4K A3B trace 和 5 组随机 finite 输入，输出与
 
 **收益可信度：**既定 A/A 最大偏差门槛为 5%。本轮 e2e-prefill 和 e2e-total 通过；prefill-kernel 与 prefill-KDA-layer 未通过，只能视为方向性结果。这个门槛也阻止把 V2 与 V1 的 kernel 数字直接相除归因为归一化修复。
 
+### A/A 尖峰核查（2026-11-30）
+
+逐次 trace 表明最大偏差由少数单次尖峰造成，而非整个请求持续变慢。第 1 组末次 baseline 的选定层 MoE 两次 4K 合计为 54.37 ms，首个 baseline 为 45.15 ms，使 layer A/A 达到 10.75%。第 2 组末次 baseline 的 recurrent core 两次分别为 13.88、21.20 ms，首个 baseline 为 13.59、14.27 ms，使 kernel A/A 达到 22.98%；该组 MoE 基本稳定。其它五组 kernel A/A 为 0.6%–6.8%。请求级 TTFT A/A 最大仅 1.73%。每 arm 使用相同 8K input IDs，并在测量前单独预热一次。
+
+Docker 事件确认 `amx-explore` 从 11:31:51 到 11:35:33 CST 暂停，覆盖测量窗口 11:33:24–11:35:26。`amx-a3b-bench` 无 CPU quota，cgroup `nr_throttled=0`。主机 `sar` 在包含启动和测量的 11:30–11:40 十分钟区间显示 240 CPU 整体空闲 87.90%、可用内存约 443 GB；因此没有持续的整机 CPU 或内存饱和证据。不过服务器还运行 QEMU VM 与平台进程，VM 的亲和性覆盖实验使用的 CPU；固定实验线程亲和性并不保证核心独占。历史 `sar` 只有十分钟粒度，且该区间包含模型加载，无法证明哪一个进程造成了单次尖峰。线程调度延迟、内部并行 barrier、缓存/内存干扰或频率变化仍需逐请求的 CPU 时间、上下文切换与核心频率记录才能区分。
+
 选定层的其他两次 4K 合计中位数：短卷积 V7/AMX 5.30/5.23 ms，gate/β 1.92/1.81 ms，gated RMSNorm 2.95/3.86 ms，输入投影 14.22/14.52 ms，输出投影 5.13/6.57 ms，MoE/FFN 42.87/44.58 ms。各项独立取中位数，不能简单相加求层总时间；而且短卷积、gated RMSNorm、输出投影和 MoE 的 A/A 也存在波动。AMX arm 的输出归一化和输出投影回退仍需固定输入与页放置后归因。
 
 ## 归一化本身的隔离证据
