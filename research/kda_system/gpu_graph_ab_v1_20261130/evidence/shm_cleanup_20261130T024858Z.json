@@ -1,0 +1,13 @@
+{
+  "utc": "2026-11-30T02:48:58.738109+00:00",
+  "container_uid": 1458538,
+  "removed_count": 1,
+  "removed_bytes": 270532628,
+  "removed": [
+    {
+      "name": "deepspeed_allreduce_buffer_1458538_0.0.0.0_23159_0",
+      "bytes": 270532628
+    }
+  ],
+  "selection": "Owned /dev/shm/deepspeed_allreduce_buffer_* with no live file descriptor"
+}

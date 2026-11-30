@@ -1,0 +1,357 @@
+{
+  "input": "trained A3B layer-0 trace, two sequential 4096-token forwards with persistent FP32 state",
+  "geometry": {
+    "T_per_forward": 4096,
+    "forwards": 2,
+    "total_T": 8192,
+    "H": 32,
+    "D": 128,
+    "B": 1,
+    "threads": 64
+  },
+  "independent_processes": 3,
+  "windows_per_process": 11,
+  "timed_calls_per_arm_per_window": 3,
+  "all_AA_max_below_5_percent": false,
+  "aa_by_process": [
+    {
+      "rep": 0,
+      "max_percent": 15.995511321195519,
+      "median_percent": 3.4655988021293167,
+      "values": [
+        3.2836071190078626,
+        2.231035670625943,
+        5.508668939453052,
+        5.9681815637134115,
+        1.4077998889153467,
+        0.491289136446074,
+        1.7383647538332572,
+        3.4655988021293167,
+        15.995511321195519,
+        5.910919376660674,
+        9.221149140830754
+      ]
+    },
+    {
+      "rep": 1,
+      "max_percent": 16.898535109761653,
+      "median_percent": 1.111339320101324,
+      "values": [
+        1.111339320101324,
+        3.961772349483692,
+        2.026559642090773,
+        0.6110629981829125,
+        0.09527911880474413,
+        0.16194103838237264,
+        16.898535109761653,
+        0.9902927195189922,
+        3.9451280657546035,
+        0.5719934273284383,
+        2.8213598372059225
+      ]
+    },
+    {
+      "rep": 2,
+      "max_percent": 2.983566096156579,
+      "median_percent": 0.8459590196482014,
+      "values": [
+        0.5080853851893091,
+        1.4266269597361518,
+        0.6068732662417152,
+        0.8459590196482014,
+        0.04612935444459906,
+        0.08989330222790629,
+        1.0813843339584692,
+        2.645956074977282,
+        0.7503759359503619,
+        1.0813115778742377,
+        2.983566096156579
+      ]
+    }
+  ],
+  "candidate_aa_by_process": [
+    {
+      "rep": 0,
+      "max_percent": 7.758215965969373,
+      "median_percent": 1.8682243438635882,
+      "values": [
+        0.7488653614632951,
+        0.864307599684587,
+        7.758215965969373,
+        2.148679514171916,
+        0.6039020624692999,
+        4.133663621985518,
+        4.84954236381681,
+        1.8682243438635882,
+        0.7243618783989055,
+        1.2370615261267124,
+        3.191019791948277
+      ]
+    },
+    {
+      "rep": 1,
+      "max_percent": 24.03637805786675,
+      "median_percent": 1.727704131293875,
+      "values": [
+        0.09815814368472162,
+        1.04996812888655,
+        1.844912138676153,
+        3.971312493483392,
+        0.25756553139036314,
+        1.563098071684402,
+        1.727704131293875,
+        24.03637805786675,
+        1.6345364258499033,
+        4.237769850426725,
+        5.429169541834089
+      ]
+    },
+    {
+      "rep": 2,
+      "max_percent": 56.489782329420834,
+      "median_percent": 3.001757539336175,
+      "values": [
+        5.750976355810023,
+        56.489782329420834,
+        1.5286455156235579,
+        12.247351331429416,
+        4.0856466122577695,
+        3.001757539336175,
+        8.051739788850558,
+        1.1772286937922654,
+        0.821239594156505,
+        2.453850189374141,
+        2.9971644860103117
+      ]
+    }
+  ],
+  "all_candidate_AA_max_below_5_percent": false,
+  "arms": {
+    "gpu_flow_A": {
+      "latency_median_ms": 25.483051,
+      "latency_process_medians_ms": [
+        25.483051,
+        25.567237,
+        25.457932
+      ],
+      "speedup_vs_gpu_flow_gmean": 0.9985556946007831,
+      "speedup_vs_gpu_flow_process_medians": [
+        1.0024624946666216,
+        0.9969539915244432,
+        0.9962621443050759
+      ],
+      "slowdown_if_selected_replaced_gmean": 2.3177009066574845,
+      "slowdown_if_selected_replaced_process_medians": [
+        2.340638717630514,
+        2.3342066052568815,
+        2.278759507630036
+      ],
+      "max_output_nrms": 0.0,
+      "max_state_nrms": 0.0
+    },
+    "gpu_flow_B": {
+      "latency_median_ms": 25.391142,
+      "latency_process_medians_ms": [
+        25.359346,
+        25.391142,
+        25.415735
+      ],
+      "speedup_vs_gpu_flow_gmean": 1.0014562239585352,
+      "speedup_vs_gpu_flow_process_medians": [
+        0.9975495736569795,
+        1.0030646785492283,
+        1.003766009293494
+      ],
+      "slowdown_if_selected_replaced_gmean": 2.299116459850157,
+      "slowdown_if_selected_replaced_process_medians": [
+        2.3253281368958607,
+        2.3184423105913714,
+        2.2542515210901026
+      ],
+      "max_output_nrms": 0.0,
+      "max_state_nrms": 0.0
+    },
+    "amx_C16": {
+      "latency_median_ms": 12.380549,
+      "latency_process_medians_ms": [
+        12.380549,
+        12.508276,
+        12.361883
+      ],
+      "speedup_vs_gpu_flow_gmean": 2.077603058918997,
+      "speedup_vs_gpu_flow_process_medians": [
+        2.0826130244373324,
+        2.0681098258465034,
+        2.0821190133629504
+      ],
+      "slowdown_if_selected_replaced_gmean": 1.1180996457533101,
+      "slowdown_if_selected_replaced_process_medians": [
+        1.1362270681745803,
+        1.1195578012476701,
+        1.0988284059681672
+      ],
+      "max_output_nrms": 0.0033257484213795973,
+      "max_state_nrms": 0.00347220386247794
+    },
+    "amx_C32_selected": {
+      "latency_median_ms": 10.951811,
+      "latency_process_medians_ms": [
+        10.887221,
+        10.951811,
+        11.093853
+      ],
+      "speedup_vs_gpu_flow_gmean": 2.329411059162135,
+      "speedup_vs_gpu_flow_process_medians": [
+        2.3961452436456527,
+        2.327386331805478,
+        2.266505514360069
+      ],
+      "slowdown_if_selected_replaced_gmean": 1.0,
+      "slowdown_if_selected_replaced_process_medians": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "max_output_nrms": 0.003345099297712395,
+      "max_state_nrms": 0.003928430909384133
+    },
+    "amx_C32_selected_B": {
+      "latency_median_ms": 10.976765,
+      "latency_process_medians_ms": [
+        10.98973,
+        10.976765,
+        10.827986
+      ],
+      "speedup_vs_gpu_flow_gmean": 2.3354274962384136,
+      "speedup_vs_gpu_flow_process_medians": [
+        2.3409499344474116,
+        2.342571152398636,
+        2.322813015072805
+      ],
+      "slowdown_if_selected_replaced_gmean": 1.000526782581687,
+      "slowdown_if_selected_replaced_process_medians": [
+        1.0124476075431872,
+        1.0009820634244608,
+        0.9882966009479721
+      ],
+      "max_output_nrms": 0.003345099297712395,
+      "max_state_nrms": 0.003928430909384133
+    },
+    "amx_C64": {
+      "latency_median_ms": 12.028687,
+      "latency_process_medians_ms": [
+        12.028687,
+        12.145362,
+        11.75455
+      ],
+      "speedup_vs_gpu_flow_gmean": 2.14127090703542,
+      "speedup_vs_gpu_flow_process_medians": [
+        2.1180471055641954,
+        2.1233337281557625,
+        2.18303639461643
+      ],
+      "slowdown_if_selected_replaced_gmean": 1.0972410332932292,
+      "slowdown_if_selected_replaced_process_medians": [
+        1.0959190285322118,
+        1.1158274115702869,
+        1.0802658012504764
+      ],
+      "max_output_nrms": 0.0033075988779406595,
+      "max_state_nrms": 0.003767367662238984
+    },
+    "amx_C128": {
+      "latency_median_ms": 18.441045,
+      "latency_process_medians_ms": [
+        18.550531,
+        18.441045,
+        18.423505
+      ],
+      "speedup_vs_gpu_flow_gmean": 1.3772939509047664,
+      "speedup_vs_gpu_flow_process_medians": [
+        1.3625071633260484,
+        1.3819914809601803,
+        1.387508844089876
+      ],
+      "slowdown_if_selected_replaced_gmean": 1.6706345290006253,
+      "slowdown_if_selected_replaced_process_medians": [
+        1.67878420274933,
+        1.6770970690872125,
+        1.6561180322111715
+      ],
+      "max_output_nrms": 0.0033444505259831742,
+      "max_state_nrms": 0.0037752796597165864
+    },
+    "amx_C32_no_direct_bf16": {
+      "latency_median_ms": 11.19232,
+      "latency_process_medians_ms": [
+        11.19232,
+        11.190545,
+        11.213294
+      ],
+      "speedup_vs_gpu_flow_gmean": 2.2780604375089437,
+      "speedup_vs_gpu_flow_process_medians": [
+        2.280683114974712,
+        2.2861691411526355,
+        2.267370124277895
+      ],
+      "slowdown_if_selected_replaced_gmean": 1.0130426028037594,
+      "slowdown_if_selected_replaced_process_medians": [
+        1.0118847102972957,
+        1.0134692791904463,
+        1.0137748354877247
+      ],
+      "max_output_nrms": 0.003345099297712395,
+      "max_state_nrms": 0.003928430909384133
+    },
+    "amx_C32_no_reg_coeff": {
+      "latency_median_ms": 11.465522,
+      "latency_process_medians_ms": [
+        11.465522,
+        11.609184,
+        11.382177
+      ],
+      "speedup_vs_gpu_flow_gmean": 2.2323284452065693,
+      "speedup_vs_gpu_flow_process_medians": [
+        2.2320901687916486,
+        2.2225131214788485,
+        2.2424264707884967
+      ],
+      "slowdown_if_selected_replaced_gmean": 1.0399904747172364,
+      "slowdown_if_selected_replaced_process_medians": [
+        1.044814833831333,
+        1.0494391373956806,
+        1.025868036160497
+      ],
+      "max_output_nrms": 0.003345099297712395,
+      "max_state_nrms": 0.003928430909384133
+    },
+    "amx_C32_no_row_solve": {
+      "latency_median_ms": 11.720709,
+      "latency_process_medians_ms": [
+        11.720709,
+        11.861473,
+        11.569655
+      ],
+      "speedup_vs_gpu_flow_gmean": 2.1783131667378313,
+      "speedup_vs_gpu_flow_process_medians": [
+        2.180787974783092,
+        2.1448656081753086,
+        2.209771766162007
+      ],
+      "slowdown_if_selected_replaced_gmean": 1.0635811658432734,
+      "slowdown_if_selected_replaced_process_medians": [
+        1.0697958416977902,
+        1.0672732146039752,
+        1.0537446893525124
+      ],
+      "max_output_nrms": 0.003345099297712395,
+      "max_state_nrms": 0.003928430909384133
+    }
+  },
+  "source_sha256": "89c996254bf4aa7aa5c2c95fe5d7690152c386fb4ff2b3f7e0dfe89e589280c3",
+  "trace_sha256": "4f7173a9c05aaf3a9b628816da8ecc20502eeff62f47b80fb9d7d9f76c6fe01d",
+  "baseline_binary_sha256": "45531b55eaa8f4d1523f356f8bb7f7a96f4311f44f7ac9d41cc6329d93591b8d",
+  "candidate_binary_sha256": "e2e8ee20ca64c0fc09f5bd1015ecaaf4ec628524fbf61529f513427e4cc31bee",
+  "pool_binary_sha256": "d50da959b6e6c2804419b205f472d2c5b35dfa5b3b558c08fd6d0dd4d8f498b2",
+  "all_timed_pool_misses_zero": true
+}

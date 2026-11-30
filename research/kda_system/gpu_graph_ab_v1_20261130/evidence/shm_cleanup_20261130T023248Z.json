@@ -1,0 +1,137 @@
+{
+  "utc": "2026-11-30T02:32:48.567470+00:00",
+  "container_uid": 1458538,
+  "removed_count": 32,
+  "removed_bytes": 8588202604,
+  "removed": [
+    {
+      "name": "deepspeed_allreduce_buffer_1458538_0.0.0.0_22417_0",
+      "bytes": 270532628
+    },
+    {
+      "name": "deepspeed_allreduce_buffer_1458538_0.0.0.0_22766_0",
+      "bytes": 201691136
+    },
+    {
+      "name": "deepspeed_allreduce_buffer_1458538_0.0.0.0_23154_0",
+      "bytes": 270532628
+    },
+    {
+      "name": "deepspeed_allreduce_buffer_1458538_0.0.0.0_23311_0",
+      "bytes": 270532628
+    },
+    {
+      "name": "deepspeed_allreduce_buffer_1458538_0.0.0.0_23490_0",
+      "bytes": 270532628
+    },
+    {
+      "name": "deepspeed_allreduce_buffer_1458538_0.0.0.0_23601_0",
+      "bytes": 270532628
+    },
+    {
+      "name": "deepspeed_allreduce_buffer_1458538_0.0.0.0_23750_0",
+      "bytes": 270532628
+    },
+    {
+      "name": "deepspeed_allreduce_buffer_1458538_0.0.0.0_23949_0",
+      "bytes": 270532628
+    },
+    {
+      "name": "deepspeed_allreduce_buffer_1458538_0.0.0.0_24128_0",
+      "bytes": 270532628
+    },
+    {
+      "name": "deepspeed_allreduce_buffer_1458538_0.0.0.0_24151_0",
+      "bytes": 270532628
+    },
+    {
+      "name": "deepspeed_allreduce_buffer_1458538_0.0.0.0_24614_0",
+      "bytes": 270532628
+    },
+    {
+      "name": "deepspeed_allreduce_buffer_1458538_0.0.0.0_25717_0",
+      "bytes": 270532628
+    },
+    {
+      "name": "deepspeed_allreduce_buffer_1458538_0.0.0.0_26789_0",
+      "bytes": 270532628
+    },
+    {
+      "name": "deepspeed_allreduce_buffer_1458538_0.0.0.0_27479_0",
+      "bytes": 270532628
+    },
+    {
+      "name": "deepspeed_allreduce_buffer_1458538_0.0.0.0_27888_0",
+      "bytes": 270532628
+    },
+    {
+      "name": "deepspeed_allreduce_buffer_1458538_0.0.0.0_27995_0",
+      "bytes": 270532628
+    },
+    {
+      "name": "deepspeed_allreduce_buffer_1458538_0.0.0.0_28505_0",
+      "bytes": 270532628
+    },
+    {
+      "name": "deepspeed_allreduce_buffer_1458538_0.0.0.0_28890_0",
+      "bytes": 270532628
+    },
+    {
+      "name": "deepspeed_allreduce_buffer_1458538_0.0.0.0_28993_0",
+      "bytes": 270532628
+    },
+    {
+      "name": "deepspeed_allreduce_buffer_1458538_0.0.0.0_29423_0",
+      "bytes": 270532628
+    },
+    {
+      "name": "deepspeed_allreduce_buffer_1458538_0.0.0.0_29544_0",
+      "bytes": 270532628
+    },
+    {
+      "name": "deepspeed_allreduce_buffer_1458538_0.0.0.0_29741_0",
+      "bytes": 270532628
+    },
+    {
+      "name": "deepspeed_allreduce_buffer_1458538_127.0.0.1_23533_0",
+      "bytes": 270532628
+    },
+    {
+      "name": "deepspeed_allreduce_buffer_1458538_127.0.0.1_23962_0",
+      "bytes": 270532628
+    },
+    {
+      "name": "deepspeed_allreduce_buffer_1458538_127.0.0.1_25166_0",
+      "bytes": 270532628
+    },
+    {
+      "name": "deepspeed_allreduce_buffer_1458538_127.0.0.1_25461_0",
+      "bytes": 270532628
+    },
+    {
+      "name": "deepspeed_allreduce_buffer_1458538_127.0.0.1_25927_0",
+      "bytes": 270532628
+    },
+    {
+      "name": "deepspeed_allreduce_buffer_1458538_127.0.0.1_27459_0",
+      "bytes": 270532628
+    },
+    {
+      "name": "deepspeed_allreduce_buffer_1458538_127.0.0.1_28143_0",
+      "bytes": 270532628
+    },
+    {
+      "name": "deepspeed_allreduce_buffer_1458538_127.0.0.1_28627_0",
+      "bytes": 270532628
+    },
+    {
+      "name": "deepspeed_allreduce_buffer_1458538_127.0.0.1_28702_0",
+      "bytes": 270532628
+    },
+    {
+      "name": "deepspeed_allreduce_buffer_1458538_127.0.0.1_28947_0",
+      "bytes": 270532628
+    }
+  ],
+  "selection": "Owned /dev/shm/deepspeed_allreduce_buffer_* with no live file descriptor"
+}
