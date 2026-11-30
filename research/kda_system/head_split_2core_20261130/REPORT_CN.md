@@ -1,5 +1,7 @@
 # A3B KDA：单个 head 拆给两个 AMX CPU core 的首轮探索
 
+新增同代码 128-value 单 owner 与 64-value 双 owner 的 [A3B 4K latency breakdown](LATENCY_BREAKDOWN_4K_CN.md)：双 owner 的共享准备约占新增 CPU 服务量的 76%，64-value 路径的 AMX/pack/solve 缩减也不理想；该阶段采样因 A/A 噪声仅供设计归因。
+
 ## 结论
 
 对单请求、32 heads、64 个绑定物理核的 A3B 4K prefill recurrence core，按 128 维 value 轴拆成两个 64-row owner 是可行的。两个 owner 分别持有同一 head 的 FP32 state 上下半部，独立按时间顺序推进所有 C32 chunks；它们写入不重叠的输出与 state，**不需要跨 core reduce**。最好的流式原型把 core 从约 4.81–4.91 ms 降至 3.82–3.85 ms，三进程配对加速比几何均值 **1.263×**（范围 1.258–1.266×）。
