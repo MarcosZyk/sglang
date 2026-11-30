@@ -1,0 +1,32 @@
+# AMX CPU KDA change log
+
+This log separates the **active A3B serving baseline** from the experimental recurrent-core redesign. Add a row when changing a source file, activation path, workload contract, or result claim. Keep source hashes and raw receipts alongside new experiments.
+
+| Date | Kind | Change | Active in latest A3B serving? | Validation / evidence |
+| --- | --- | --- | --- | --- |
+| 2026-11-11 to 2026-11-16 | Research candidate | AMX-aware recurrent core in `cache_tuning_20261111/kda_cache.cpp`: state-conditioned correction, local scratch, and cache/worker controls. | No | `cache_tuning_20261111/CACHE_MODEL.md`; original server-side campaign receipts |
+| 2026-11-27 to 2026-11-28 | Baseline engineering | FP32 short-convolution weights, direct CPU implementation, fused prefill SiLU/BF16 writeout, and reserved gate/output-norm buffers. | Yes, via the GPU-flow wrapper | `gate_prealloc_20261128/README.md` and local validation scripts |
+| 2026-11-28 | GPU-flow CPU baseline | Fixed C64 port and a single C++ operator between input and output projections. Preserves the GPU prefill factorization and separate state/readout stages. | Yes | `gpu_graph_cpu_baseline_20261128/BASELINE_REPORT_CN.md`; 8 staged checks, K3 layer check, A3B serving smoke |
+| 2026-11-29 | Baseline engineering | Reuse caller-owned A3B BF16 MoE scratch across sequential layers; retain original GEMM path and default expert chunk choices. | Yes | `moe_workspace_20261129/A3B_MOE_AUDIT_CHUNK_TEXT_20261129.md`; bitwise MoE checks and serving text comparison |
+| 2026-11-29 | Baseline engineering | Reserve and touch a bounded large-activation pool before A3B forward; reuse blocks across layers. | Yes | `allocator_reuse_20261129/ALLOCATOR_REUSE_REPORT.md` and `E2E_CORRECTNESS_REPORT.md` |
+| 2026-11-30 | Source publication | Snapshot the active source, optional AMX candidate, build/validation scripts, and scope documents in this fork branch. | Source snapshot only | Byte-for-byte comparison for the six active module directories; candidate has one blank-line whitespace normalization; no new performance campaign |
+
+## Last completed correctness checks
+
+- The frozen GPU-flow wrapper passed eight staged prefill/decode cases with bitwise output, convolution-state and KDA-state equality against the staged CPU reference. The K3 real-weight layer check passed its documented numerical tolerance.
+- The MoE workspace passed its BF16 reference and poisoned-scratch checks; tested A3B serving prompts produced identical text with and without that workspace.
+- With the bounded activation pool enabled and disabled, short answers and a roughly 6.6K-token long-text retrieval/summary prompt produced identical text. Fixed 128-token and 6843-token inputs each generated 64 output tokens with **64/64 identical token IDs**. The 6843-token request crossed the 4096-token prefill-forward boundary and continued through decode. See `allocator_reuse_20261129/E2E_CORRECTNESS_REPORT.md`.
+- These checks validate the named configurations. They do not establish correctness for concurrent model forwards, quantized A3B, speculative decoding, or other model geometries.
+
+## Publication checks on 2026-11-30
+
+The checks below ran inside the existing `amx-a3b-bench` Docker container against the server source copied into this branch. The six active module directories were compared byte-for-byte by `rsync -ainc` after transfer. The optional `kda_cache.cpp` has one blank-line whitespace normalization in the published copy.
+
+- `gpu_graph_cpu_baseline_20261128/validate_baseline.py`: `GPU_GRAPH_CPU_BASELINE_VALIDATION_COMPLETE 8`.
+- `moe_workspace_20261129/test_extension.py`: four BF16 cases equal with max absolute difference 0, stable workspace pointer, and insufficient capacity rejected.
+- `allocator_reuse_20261129/test_pool.py`: `POOL_TEST_OK`.
+- All published Python files parsed successfully. The new optional `cache_tuning_20261111/build_frozen.py` was not part of the original serving campaign.
+
+## Reporting boundary
+
+Report KDA performance in this order: `prefill-kernel`, `prefill-KDA-layer`, `e2e-prefill`, `decode-kernel`, `decode-KDA-layer`, `e2e-decode`, `e2e-total`. The exact timer definitions are in [METRIC_CONTRACT.md](METRIC_CONTRACT.md). Keep the GPU-flow port, MoE workspace, and activation pool fixed when measuring an AMX recurrent-core candidate.
