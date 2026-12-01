@@ -2,7 +2,7 @@
 
 ## 七项正式收益指标
 
-本轮只测训练后 A3B layer0 trace 的 **recurrent core 单次算子**，尚未接入真实 KDA layer 或 SGLang serving。因此七项正式指标按约定均为 N/A：
+以下性能计时只测训练后 A3B layer0 trace 的 **recurrent core 单次算子**。新增隔离的 A3B serving 生成正确性检查，但没有测量完整 layer 或 serving 收益。因此七项正式指标按约定均为 N/A：
 
 | prefill-kernel | prefill-KDA-layer | e2e-prefill | decode-kernel | decode-KDA-layer | e2e-decode | e2e-total |
 |---|---|---|---|---|---|---|
@@ -31,7 +31,13 @@
 
 针对双缓冲的跨核交接，单独编译测试专用二进制：在每个窗口 barrier 后让两个 rank 交替延迟 **250 µs** 再消费共享数据，刻意制造快核提前准备下一窗口的情况。W1/W8、H2/H32、65 至 1025 token 的 **15 次**对照仍然输出与最终 state 逐位一致。该二进制只用于时序压力测试，不能拿来计时，也没有替换正式候选。三项测试合计 **1107 次**逐位比对通过，其中 15 次来自测试专用衍生版。
 
-证据及复现脚本：[`validate_independent.py`](validate_independent.py)、[`run_independent.sh`](run_independent.sh)、[`build_skew.py`](build_skew.py)、[`validate_skew.py`](validate_skew.py)、[`run_skew.sh`](run_skew.sh)、[`evidence/independent_rep*.json`](evidence)、[`evidence/skew_rep*.json`](evidence) 和 [测试构建记录](evidence/skew_build_receipt.json)。这些测试提高了对缓冲复用和数值计算的信心，但仍不是 ThreadSanitizer 级别的数据竞争证明；协作候选也尚未接入真实 KDA layer 或 serving 路由。
+证据及复现脚本：[`validate_independent.py`](validate_independent.py)、[`run_independent.sh`](run_independent.sh)、[`build_skew.py`](build_skew.py)、[`validate_skew.py`](validate_skew.py)、[`run_skew.sh`](run_skew.sh)、[`evidence/independent_rep*.json`](evidence)、[`evidence/skew_rep*.json`](evidence) 和 [测试构建记录](evidence/skew_build_receipt.json)。这些测试提高了对缓冲复用和数值计算的信心，但仍不是 ThreadSanitizer 级别的数据竞争证明。协作候选随后通过隔离测试路由接入了真实 A3B serving，默认路由未改。
+
+### A3B 端到端生成正确性（2026-12-01）
+
+隔离测试路由保持真实 A3B serving 的短卷积、gate/β、gated RMSNorm、投影、MoE 与 activation pool，只将超过 16 tokens 的 prefill recurrent core 切到 **pv2、team W8**；decode 沿用原 AMX core。完整 C++ KDA operator 的五组预检中，输出、卷积 state 和 KDA state 均与现有 AMX 路径逐位一致。
+
+真实 SGLang 生成测试覆盖四个中文问答和两个固定 token 输入：短问答正确输出“红色”和快速排序的 `O(n log n)`；约 6.6K-token 长文正确找出“蓝色彗星-731”并给出自然摘要。两路的四组 chat 文本及停止原因完全相同；128/6843-token 固定输入的 **32/64 个生成 token IDs 和解码文本全部相同**。路由记录显示六个用例合计 **180 次双核 prefill operator 调用**，长输入按 4096-token chunk 运行。完整结果、生成文本及复现方式见 [端到端报告](e2e/README_CN.md)。这项检查不构成 serving 加速比证据。
 
 ## 核心算子耗时
 
