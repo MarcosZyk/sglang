@@ -1,5 +1,7 @@
 # Phase A 融合 gate_stage：A3B 4K 验证
 
+> **最终决策（2026-12-01）：不采用 gate_stage fusion。** 真实 A3B 的 prefill-KDA-layer 与 e2e-prefill 无稳定收益，且真实 4K 数值检查未达到预设阈值。此方案不进入默认路由，也不列为论文核心贡献；隔离代码和下述原始证据仅用于复现与负面消融。当前贡献主线是按 head 并行的简化 recurrence，以及 head 内共享 preparation、沿 value 维度多核并行。
+
 ## 结论
 
 在原有双核 team W8 core 上融合 raw gate / beta 激活后，**真实 A3B layer1 的 raw-gate→core 配对边界为 1.240×**（三独立进程范围 1.191–1.289×）。但完整 C++ KDA operator 的收益显著收窄：真实 serving 中观察到 1.059×，离线完整 operator 重放为 1.026×。单层与 TTFT 的波动范围跨过 1.00×，目前不能声称稳定的 layer 或 e2e prefill 收益。

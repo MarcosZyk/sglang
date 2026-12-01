@@ -15,6 +15,7 @@ This log separates the **active A3B serving baseline** from the experimental rec
 | 2026-11-30 | AMX core normalization | Replace the serial Q/K FP32 sum chain with 16-lane AVX-512 accumulation; keep the C32 state graph unchanged. | Yes, V2 AMX arm | `avx_norm_v1_20261201/VECNORM_CHECK_CN.md`; isolated numerical and A/A checks |
 | 2026-11-30 | A3B serving V2 | Route the one-call KDA operator to V7 baseline or vector-normalized AMX core. | Yes, current opt-in A/B serving path | `gpu_graph_ab_v2_20261201/INTEGRATION_8K_CN.md`; 7 operator cases, 6 paired 8K requests, 32-token smoke |
 | 2026-11-30 | A3B 4K core occupancy | Measure process CPU time and each pinned worker's scheduler runtime under the V2 baseline and AMX binaries. | Diagnostic only | `core_occupancy_20261201/CORE_OCCUPANCY_4K_CN.md`; 3 processes, 12 A/A windows each |
+| 2026-12-01 | Research scope decision | Focus on head-owned simplified recurrence and shared preparation with value-row parallelism. Stop gate-stage fusion: its 4K A3B layer and e2e-prefill gains were not stable, and its strict real-input numerical target was missed. Retain the isolated implementation as a negative ablation. | No; fusion remains opt-in only | `cooperative_head_20261130/fused_gate_20261201/REPORT_CN.md`; `cache_tuning_20261111/INTRA_HEAD_PARALLEL_PROPOSAL_CN.md` §5 |
 
 ## Last completed correctness checks
 

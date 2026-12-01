@@ -177,7 +177,9 @@
 
 ---
 
-## 5. 扩展方案：将前置 `gate_stage` 融进方案 B 的 Phase A
+## 5. 历史扩展方案：将前置 `gate_stage` 融进方案 B 的 Phase A（已停止）
+
+> **2026-12-01 后验结论：不采用。** 以下是实验前的设计假设与测试计划，不再是当前实现路线。真实 A3B 4K 中，raw-gate→core 配对边界达到 1.240×，但 prefill-KDA-layer 为 1.029×（进程范围 0.979–1.087×），e2e-prefill 为 1.003×（0.968–1.027×），均无稳定收益；真实 4K 的 output/state normalized RMS 也未达到预设的 <1e-5 阈值。融合代码仅保留在隔离的 opt-in 实验路径，作为负面消融和复现材料。详见[实验报告](../cooperative_head_20261130/fused_gate_20261201/REPORT_CN.md)。
 
 ### 5.1 动机（基于首轮实测与 8K Breakdown）
 
@@ -253,8 +255,8 @@
    | **F0（未融合基线）** | `gate_stage` + `kda_cache_vecnorm.reference (C32, TUNING=447)` | 当前未融合总耗时基线（1.00×） |
    | **F1（未融合 + 方案 B）** | `gate_stage` + `kda_cache_team.prefill (pv=2, team W8)` | 仅开方案 B、未融合 gate 的总耗时 |
    | **F2（融合 + 单 owner）** | `kda_cache_team.prefill_fused_gate (pv=1, W1)` | 隔离纯 `gate_stage` 融合收益 |
-   | **F3（融合 + 方案 B）** | `kda_cache_team.prefill_fused_gate (pv=2, team W8)`（及 `W4`） | **主候选**：方案 B + gate 融合叠加收益 |
+   | **F3（融合 + 方案 B）** | `kda_cache_team.prefill_fused_gate (pv=2, team W8)`（及 `W4`） | 当时的主候选（现已停止）：方案 B + gate 融合叠加收益 |
    | **F4（融合 + 方案 A）** | `kda_cache_team.prefill_fused_gate (pv=2, W1, replicated)` | 验证融合后 Phase A 变重，方案 B 相对方案 A 优势进一步扩大 |
 
    - 同时输出 observer-only profile，核对 `F3` 相对 `F1` 的 `prep_ns` 增量（应远小于省掉的 `gate_stage` wall 时间），并分别报告 `output_mode=0 (zeros)` 与 `output_mode=1 (empty)` 控制组结果。
-   - 若 F3 相对 F0/F1 取得明确净收益且数值达标，下一阶段即可将其接入 `kda_unified` 测完整 KDA operator（并同步评估后置 `output_norm_stage` 的单趟 AVX-512 融合）。
+   - 原计划是在 F3 相对 F0/F1 获得明确净收益且数值达标后接入完整 KDA operator。实际已完成隔离的完整 operator 和 serving A/B；结果未满足数值阈值，整层与 e2e-prefill 无稳定收益，因此停止推进融合路由。

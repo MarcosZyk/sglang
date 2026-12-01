@@ -1,5 +1,16 @@
 # AMX CPU KDA research snapshot
 
+## Current contribution scope (2026-12-01)
+
+The research focus is two AMX CPU graph designs:
+
+1. **Head-owned simplified recurrence.** Assign one request/head state chain to one CPU core. Keep its state and chunk scratch local, use a direct triangular solve, and avoid the GPU-flow port's full block inverse, U/Z recomputation, state snapshots, and separate readout. The KDA recurrence is unchanged; the execution graph and scheduling are redesigned for CPU locality.
+2. **Cooperative execution within a head.** Prepare Q/K-dependent chunk data once, share it within a small core team, then split the value rows and private state across cores. Local window synchronization lets A3B's 32 heads use up to 64 physical cores without duplicating preparation.
+
+These are the two design contributions to develop and ablate. Correct GPU-to-CPU porting, FP32 short convolution, MoE scratch reuse, and activation allocation remain baseline engineering.
+
+[Gate-stage fusion](cooperative_head_20261130/fused_gate_20261201/REPORT_CN.md) was evaluated and **dropped from the active design and paper contribution scope**. Its raw-gate-to-core microbenchmark improved, but the A3B layer and TTFT did not show a stable benefit, and its real 4K numerical check missed the proposal's strict threshold. The isolated code and measurements remain as a negative ablation; no default serving path selects it.
+
 The current opt-in A3B serving comparison is [V2](gpu_graph_ab_v2_20261201/README.md): GPU-flow baseline V7 and AMX core with AVX-512 Q/K reduction, both called through one C++ KDA operator per layer. Its [integration report](gpu_graph_ab_v2_20261201/INTEGRATION_8K_CN.md) records validation and 8K serving results. The [4K motivation study](motivation_20261201/MOTIVATION_4K_CN.md) analyzes why the 64-worker GPU-flow port is slower than the 32-head-owner AMX core. The [unchunked 8K–64K serving study](motivation_20261201/UNCHUNKED_LONG_CN.md) checks whether that result changes for a single long prefill forward. The V6 path below is the historical 2026-11-30 snapshot. This remains a research overlay for the installed SGLang CPU package, not a change to the upstream wheel.
 
 This directory records the CPU KDA implementation exercised in the A3B serving work through 2026-11-30. It is an **opt-in research overlay** for the installed SGLang CPU 0.5.22 package. The fork's `main` branch at `3178f3959fbf657bc0343529898d0b1f534890ad` is older than that installed package; copying this directory into a checkout alone does not integrate these operators into that checkout's wheel.
