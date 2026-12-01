@@ -174,3 +174,87 @@
 2. G0–G6 的 **端到端 wall-time** 与 **owner-loop time** 两套口径加速比（3 次独立进程中位数，附 A/A 控制偏差）；
 3. `team_spin` barrier 平均等待时间占比（验证同队两核负载均衡程度）及跨物理域配对统计；
 4. 明确结论：在 64 核下是否建议将 `(pv, window, sync_scope)` 纳入 `selected_runtime.py` 的 `N*H < P` 分支。
+
+---
+
+## 5. 扩展方案：将前置 `gate_stage` 融进方案 B 的 Phase A
+
+### 5.1 动机（基于首轮实测与 8K Breakdown）
+
+- 首轮验证（[REPORT_CN.md](../cooperative_head_20261130/REPORT_CN.md)）已将 64 核 `recurrent core` 压到 **4K 3.261 ms（1.474×）/ 8K 6.950 ms（1.454×）**（`pv=2, team W8`）。
+- 而在真实 A3B 8K（两次 4K）breakdown（[BASELINE_8K_BREAKDOWN_CN.md](../gpu_graph_cpu_baseline_v6_20261130/BASELINE_8K_BREAKDOWN_CN.md)）中，独立的 `gate / β` 阶段耗时约 **2.03 ms**（单次 4K 约 0.7–1.0 ms）。即便 AMX 路线不需要 GPU-flow 的 chunk prefix scan，[kda_unified_v5.cpp](../gate_prealloc_20261128/kda_unified_v5.cpp#L148-L206) 中的 `gate_stage` 仍对整张 **64 MB FP32 `gate[T, H, 128]`**（8K 为 128 MB）做 5–6 趟独立 PyTorch elementwise 读写，随后 KDA core Phase A 又把这 64–128 MB FP32 `gate` 读回 CPU 算 `exp(g)`。
+- 相对已经压到 3.26 ms 的新 core，前置 `gate_stage` 占比已放大到约 **20%–30%**。由于 `gate` 与 `beta` 激活完全 **$v$-无关、按 `(token, head)` 独立**，与方案 B 的 Phase A 数据依赖 100% 匹配：
+  1. **消灭整张 64–128 MB FP32 `gate` 中间张量**以及 `gate_stage` 的 5–6 趟 DRAM 读写和 OpenMP barrier；
+  2. **输入带宽直接减半**：Phase A 直接读 BF16 `raw_gate`（32 MB / 4K），在 AVX-512 ZMM 寄存器内一步算完 `g` → `alpha = exp(g)`，不落盘 FP32 `g`；
+  3. **零额外同步、零重复计算**：天然由 `team W8` 的 2 个核按 chunk 对半并行计算（且融合后 Phase A 算力占比略增，方案 B 相对复制准备的方案 A 优势会进一步扩大）。
+
+### 5.2 基于现有 `cooperative_head.inc` 的最小侵入设计
+
+基于 [cooperative_head.inc](../cooperative_head_20261130/cooperative_head.inc) 扩展，**保持原 `kda_cache_team::prefill` 接口与行为不变**，新增隔离入口：
+
+1. **`struct alignas(64) Prepared` 增加 128 字节缓存 `beta`**：
+   ```cpp
+   struct alignas(64) Prepared {
+     BF rb[2*C*D];
+     BF coeff[C*C];
+     float a[C*C];
+     BF wb[C*D];
+     alignas(64) float tail[D];
+     alignas(64) float beta[C]; // 新增：32 * 4B = 128B，总大小 31,360B（仍 64B 对齐）
+   };
+   static_assert(sizeof(Prepared) % 64 == 0);
+   ```
+   - `W8` 双缓冲每 head 仅多占 **2 KiB**（32 head 共多 64 KiB），几乎无容量代价。
+   - **零改动复用现有微内核**：`kc_coeff_regs`（Phase A）和 `solve32 / solve64 / kc_solve_128`（Phase B）均按 `beta[int64_t(i)*H + h]` 索引；直接传入 `dst.beta` / `p.beta` 并设 `H = 1, h = 0`，既无需改动任何 solver/coeff 实现，还把原来跨步 `H=32` 读 `bet` 变成了 L1 连续访问。
+
+2. **新增算子入口**：
+   - `kda_cache_team::prefill_fused_gate(q, k, v, raw_gate, raw_beta, A_log, dt_bias, states, indices, cu, lower_bound, chunk, pv, window, scope, prep_mode, output_mode, reuse_workspace) -> (Tensor, Tensor(a!))`
+   - 配套 observer-only `profile_prefill_fused_gate(...) -> (Tensor, Tensor(a!), Tensor)`（独立编译/入口，避免插桩混入计时）。
+   - **输入兼容性**：
+     - `raw_gate`：支持 BF16（主路径）与 FP32，形状支持 `[T, H, 128]` 或 `[T, H*128]`（只需 `numel() == T*H*D` 且末维连续，显式读取 stride）；
+     - `raw_beta`：支持 BF16 与 FP32，`[T, H]`；
+     - `A_log`（`H` 元素，BF16/FP32）与 `dt_bias`（`H*D` 元素，BF16/FP32）：在进入 `#pragma omp parallel` 前一次性预转换为连续 FP32 栈/小数组 `factor[h] = std::exp(float(A_log[h]))`（128 B）和 `bias_f32[H*D]`（16 KiB），开销 < 1 µs，循环内全程驻留 L1。
+
+3. **Phase A 寄存器内融合计算（`norm_row_fused_gate`）**：
+   在 `prepare()` 中用 `norm_row_fused_gate` 替换 `norm_row_vecnorm`：
+   - **Q/K 归一化**：完全复用现有 `norm_row_vecnorm` 的 AVX-512 路径；
+   - **`beta` 激活**：对当前 chunk 的 `i ∈ [0, m)`，计算 `dst.beta[i] = 1.f / (1.f + std::exp(-float(raw_beta[(start+i)*bs + h*bh])))`（可用 AVX-512 向量化算 16 路 sigmoid 或直接标量算 32 个 float，仅占极少周期）；
+   - **`gate -> alpha = exp(g)` 一步融合（每行 8 组 16-lane AVX-512）**：
+     - 加载 `raw_gate`（BF16 用 `kc_load_bf16`，FP32 用 `_mm512_loadu_ps`）并加上 `bias_f32[h*D + d]` 得 `x`；
+     - **分支 A：Normal gate（`std::isnan(lower_bound)`，A3B 默认）**：严格对齐 `at::softplus(x, beta=1, threshold=20)`：
+       - `x_clamped = min(x, 20.0f)`（**必须先 clamp 再 `exp`**，防止 `x > 20` 的 lane 触发 `exp` 溢出为 `inf`/`NaN`）；
+       - `sp_small = log1p(exp(x_clamped))`（优先使用 PyTorch `at::vec::Vectorized<float>` 的 `.exp()` 与 `.log1p()`，保证小正数不丢精度且全走 AVX-512 SLEEF）；
+       - `sp = select(x > 20.0f, x, sp_small)`；
+       - `g = -factor[h] * sp`；
+       - `alpha = exp(g)`，直接写入 `z.alpha + i*D + d`。
+     - **分支 B：Safe gate（`!std::isnan(lower_bound)`，要求 `lower_bound ∈ [-5, 0)`）**：严格对齐 `lower_bound * sigmoid(factor * (raw_gate + dt_bias))`：
+       - `u = factor[h] * x`；
+       - `sig = 1.0f / (1.0f + exp(-max(u, -88.0f)))`（clamp 防止 `u < -88` 时 `exp(-u)` 溢出为 `inf`）；
+       - `g = lower_bound * sig`；
+       - `alpha = exp(g)`，直接写入 `z.alpha + i*D + d`。
+   - **后续不变**：`z.alpha` 直接喂给 `kc_incoming_bf16`、`kc_coeff_regs(..., dst.beta, m, C, 1, 0)` 与 `paired_weight`。
+
+### 5.3 验证与配对基准测试计划
+
+1. **数值正确性验证**：
+   - **对照组**：`gate_stage`（复用 `kda_unified_v5` 精确公式）+ `kda_cache_vecnorm.reference (C32, mode=8, TUNING=447)`，外加独立 FP64 递推 oracle。
+   - **测试覆盖**：
+     - Normal gate（`lower_bound = NaN`）与 Safe gate（`lower_bound = -5.0`）；
+     - `raw_gate` / `raw_beta` 分别测 BF16 与 FP32，包含非连续/view 输入；
+     - 几何覆盖 `L ∈ {1, 16, 17, 32, 33, 64, 127, 256, 4096, 6843, 8192}`、B2 ragged、B4 含 `slot == -1` 与空序列、非零续接 state；
+     - **极值回归用例**：构造包含 `raw_gate + dt_bias ∈ {-100, -25, -1, 0, +1, +19.99, +20.01, +100}` 的输入，确认 `softplus` 阈值切换与 `sigmoid` 边界无 `NaN/Inf`；
+     - 验证 `pv=1`、`pv=2 team W8`、`pv=2 replicated` 三种路径之间 **逐位一致**，且相对未融合参考的 `output` / `states` normalized RMS error 远小于 `1e-5`。
+
+2. **同进程配对性能对比（64 物理核，4K / 6843 / 8K，A3B layer0 真实分布）**：
+   计时边界统一为 **“从 `raw_gate / raw_beta / Q / K / V` 到 `core_out / updated state`”**，保持与 [REPORT_CN.md](../cooperative_head_20261130/REPORT_CN.md) 相同的 3 进程随机配对窗口协议（并检查 A/A 控制偏差）：
+
+   | 实验组 | 执行路径 | 目的 |
+   | :--- | :--- | :--- |
+   | **F0（未融合基线）** | `gate_stage` + `kda_cache_vecnorm.reference (C32, TUNING=447)` | 当前未融合总耗时基线（1.00×） |
+   | **F1（未融合 + 方案 B）** | `gate_stage` + `kda_cache_team.prefill (pv=2, team W8)` | 仅开方案 B、未融合 gate 的总耗时 |
+   | **F2（融合 + 单 owner）** | `kda_cache_team.prefill_fused_gate (pv=1, W1)` | 隔离纯 `gate_stage` 融合收益 |
+   | **F3（融合 + 方案 B）** | `kda_cache_team.prefill_fused_gate (pv=2, team W8)`（及 `W4`） | **主候选**：方案 B + gate 融合叠加收益 |
+   | **F4（融合 + 方案 A）** | `kda_cache_team.prefill_fused_gate (pv=2, W1, replicated)` | 验证融合后 Phase A 变重，方案 B 相对方案 A 优势进一步扩大 |
+
+   - 同时输出 observer-only profile，核对 `F3` 相对 `F1` 的 `prep_ns` 增量（应远小于省掉的 `gate_stage` wall 时间），并分别报告 `output_mode=0 (zeros)` 与 `output_mode=1 (empty)` 控制组结果。
+   - 若 F3 相对 F0/F1 取得明确净收益且数值达标，下一阶段即可将其接入 `kda_unified` 测完整 KDA operator（并同步评估后置 `output_norm_stage` 的单趟 AVX-512 融合）。
