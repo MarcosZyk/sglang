@@ -23,6 +23,16 @@
 
 在 `amx-a3b-bench` Docker 内、64 个绑定物理核上，将候选与 mode8/tune447 基线对照。15 组几何覆盖 L1/16/17/32/33/64/127/256/4096/6843/8192、B2 等长与 ragged、B4 空序列与无效 slot；每组分别检查零 state 和非零续接 state。9 种参数配置共 **270 次比对，输出和最终 FP32 state 均逐位一致**。随后针对缓冲复用与连续 state 续接再做 3 个独立进程、每进程 231 次的压力测试，共 **693 次额外逐位一致**：包括 B1 4K 的 W1/W8 重复调用、B1 8K、B2 ragged、B4 无效 slot 和连续 16 次不重置 state 的 forward。team/W2 的实际 CPU 映射中，32 组双核 team 有 31 组处于同一物理域，所有 worker 均绑在单一物理核。
 
+### 追加正确性复核（2026-12-01）
+
+在相同的正式候选二进制（SHA256 `85f881057bade8a498284ba1432b38b22255d96d8e8973242605287e5a13599b`）上，新增三个独立进程的随机输入测试，共 **129 次输出及最终 state 逐位等于冻结 CPU reference**。覆盖 32-head 满 64 worker、C32 和 W8 的前后边界（31/32/33、255/256/257、511/512/513、1023/1024/1025 等）、非连续 Q/K、ragged batch、无效 slot、未使用 state 行、W1/W2/W8、pv2/pv4、三种输出分配模式，以及连续四次 state 续接。profile 入口与普通入口逐位一致；非法 metadata 在改写 state 之前被拒绝。此前的 963 次加本轮正式候选测试，共 **1092 次逐位比对通过**。
+
+为避免只与共享实现的 CPU reference 相比，另对 **18 组随机输入**运行独立的 FP64、逐 token KDA recurrence。输出最大归一化 RMS 误差 **0.00308**，活跃 state 最大归一化 RMS 误差 **0.00248**；最大绝对误差分别为 **4.14×10⁻⁵** 和 **4.19×10⁻⁴**。这些是数值误差，逐位检查仍以同 BF16/FP32 算法顺序的冻结 CPU reference 为准。
+
+针对双缓冲的跨核交接，单独编译测试专用二进制：在每个窗口 barrier 后让两个 rank 交替延迟 **250 µs** 再消费共享数据，刻意制造快核提前准备下一窗口的情况。W1/W8、H2/H32、65 至 1025 token 的 **15 次**对照仍然输出与最终 state 逐位一致。该二进制只用于时序压力测试，不能拿来计时，也没有替换正式候选。三项测试合计 **1107 次**逐位比对通过，其中 15 次来自测试专用衍生版。
+
+证据及复现脚本：[`validate_independent.py`](validate_independent.py)、[`run_independent.sh`](run_independent.sh)、[`build_skew.py`](build_skew.py)、[`validate_skew.py`](validate_skew.py)、[`run_skew.sh`](run_skew.sh)、[`evidence/independent_rep*.json`](evidence)、[`evidence/skew_rep*.json`](evidence) 和 [测试构建记录](evidence/skew_build_receipt.json)。这些测试提高了对缓冲复用和数值计算的信心，但仍不是 ThreadSanitizer 级别的数据竞争证明；协作候选也尚未接入真实 KDA layer 或 serving 路由。
+
 ## 核心算子耗时
 
 输入为训练后 A3B layer0 Q/K/V/g/β trace；6843/8192 长度通过重复 4096-token trace 构造。B1/H32/D128、64 物理核、FP32 零初始 state，输出统一使用 `at::zeros`，activation pool 在计时前预留。每长度 3 个新进程，每进程 10 个随机顺序窗口；每窗口 baseline 和关键候选各 2 次。加速比是窗口内配对比值的中位数，再对 3 进程取几何均值。表中 wall 是 3 个进程中位耗时的中位数。
