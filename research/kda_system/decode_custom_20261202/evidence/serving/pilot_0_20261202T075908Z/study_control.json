@@ -1,0 +1,7 @@
+{
+  "variant": "Legacy",
+  "case": "B16",
+  "phase": "main",
+  "arm": "warm_16_Legacy",
+  "detail": false
+}

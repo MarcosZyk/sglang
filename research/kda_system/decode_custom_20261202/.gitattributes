@@ -1,0 +1,2 @@
+# Preserve byte-for-byte experiment evidence, including CSV and objdump formatting.
+evidence/** -whitespace

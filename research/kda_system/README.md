@@ -2,6 +2,8 @@
 
 ## Current contribution scope (2026-12-02)
 
+The [decode repair and custom study](decode_custom_20261202/README_CN.md) now separates a clean AVX-512 three-stage GPU-shaped CPU baseline from whole-head fusion and row/algebra microkernel ablations. Three A3B model loads, 108 main cohorts and 783 requests give paired complete-decode-operator ratios of 1.438×/1.386×/1.364×/1.326× for B1/4/8/16; all operator contrasts fail the maximum A/A≤5% gate and remain diagnostic. E2E total changes by roughly 0–1%, with no stable gain established. The 687 primary numerical checks pass and all serving token IDs match; the strict historical 32-step state comparison passes 58/60 cases, with two safe-gate convolution-rounding exceptions preserved and isolated. This remains an opt-in overlay. [Report](decode_custom_20261202/evidence/REPORT_CN.md) and [publication notes](decode_custom_20261202/PUBLICATION_CN.md) give the boundaries and frozen dependencies.
+
 The AMX CPU prefill study follows three stages:
 
 1. **Head-owned simplified recurrence.** Use direct triangular substitution and immediate readout/state updates within each head, avoiding the GPU-flow port's full inverse, extra operand transforms and per-chunk state snapshots. Heads execute in parallel. The original GPU state kernel also advances chunks sequentially.

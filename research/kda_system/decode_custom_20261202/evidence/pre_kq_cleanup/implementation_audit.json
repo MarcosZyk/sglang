@@ -1,0 +1,311 @@
+{
+  "affinity": {
+    "requested_order": [
+      8,
+      48,
+      88,
+      9,
+      49,
+      89,
+      10,
+      50,
+      90,
+      11,
+      51,
+      91,
+      12,
+      52,
+      92,
+      13,
+      53,
+      93,
+      14,
+      54,
+      94,
+      15,
+      55,
+      95,
+      16,
+      56,
+      96,
+      17,
+      57,
+      97,
+      18,
+      58,
+      98,
+      19,
+      59,
+      99,
+      20,
+      60,
+      100,
+      21,
+      61,
+      101,
+      22,
+      62,
+      102,
+      23,
+      63,
+      103,
+      24,
+      64,
+      104,
+      25,
+      65,
+      105,
+      26,
+      66,
+      106,
+      27,
+      67,
+      107,
+      28,
+      68,
+      108,
+      29
+    ],
+    "worker_cpus": [
+      8,
+      48,
+      88,
+      9,
+      49,
+      89,
+      10,
+      50,
+      90,
+      11,
+      51,
+      91,
+      12,
+      52,
+      92,
+      13,
+      53,
+      93,
+      14,
+      54,
+      94,
+      15,
+      55,
+      95,
+      16,
+      56,
+      96,
+      17,
+      57,
+      97,
+      18,
+      58,
+      98,
+      19,
+      59,
+      99,
+      20,
+      60,
+      100,
+      21,
+      61,
+      101,
+      22,
+      62,
+      102,
+      23,
+      63,
+      103,
+      24,
+      64,
+      104,
+      25,
+      65,
+      105,
+      26,
+      66,
+      106,
+      27,
+      67,
+      107,
+      28,
+      68,
+      108,
+      29
+    ],
+    "worker_affinity_counts": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "domain_counts": [
+      22,
+      21,
+      21
+    ],
+    "physical_domain_basis": "User supplied 0-39/40-79/80-119; one logical OS NUMA node",
+    "omp_proc_bind": "true",
+    "omp_places": "{8},{48},{88},{9},{49},{89},{10},{50},{90},{11},{51},{91},{12},{52},{92},{13},{53},{93},{14},{54},{94},{15},{55},{95},{16},{56},{96},{17},{57},{97},{18},{58},{98},{19},{59},{99},{20},{60},{100},{21},{61},{101},{22},{62},{102},{23},{63},{103},{24},{64},{104},{25},{65},{105},{26},{66},{106},{27},{67},{107},{28},{68},{108},{29}",
+    "omp_wait_policy": "PASSIVE"
+  },
+  "allocation_scope": "PyTorch tensor allocator events, not Python/C10 metadata malloc",
+  "allocations": {
+    "Base": {
+      "steps": 32,
+      "tensor_allocation_ops": [],
+      "events": [
+        {
+          "op": "kda_decode_custom::forward",
+          "count": 32,
+          "self_cpu_bytes": 0
+        }
+      ]
+    },
+    "Alg2": {
+      "steps": 32,
+      "tensor_allocation_ops": [],
+      "events": [
+        {
+          "op": "kda_decode_custom::forward",
+          "count": 32,
+          "self_cpu_bytes": 0
+        }
+      ]
+    },
+    "FuseRow1": {
+      "steps": 32,
+      "tensor_allocation_ops": [],
+      "events": [
+        {
+          "op": "kda_decode_custom::forward",
+          "count": 32,
+          "self_cpu_bytes": 0
+        }
+      ]
+    },
+    "FuseAlg2": {
+      "steps": 32,
+      "tensor_allocation_ops": [],
+      "events": [
+        {
+          "op": "kda_decode_custom::forward",
+          "count": 32,
+          "self_cpu_bytes": 0
+        }
+      ]
+    }
+  },
+  "assembly_functions": [
+    {
+      "symbol": "000000000000bb90 <void kda_decode_custom::rows<0, 2>(float*, kda_decode_custom::Operands const&, int, int, float*)@plt>",
+      "zmm_stack_accesses": 0,
+      "lines": 4
+    },
+    {
+      "symbol": "000000000000bf20 <void kda_decode_custom::rows<2, 2>(float*, kda_decode_custom::Operands const&, int, int, float*)@plt>",
+      "zmm_stack_accesses": 0,
+      "lines": 4
+    },
+    {
+      "symbol": "000000000000c840 <kda_decode_custom::cold(at::Tensor const&, std::vector<at::Tensor, std::allocator<at::Tensor> > const&) [clone ._omp_fn.0]>",
+      "zmm_stack_accesses": 0,
+      "lines": 47
+    },
+    {
+      "symbol": "000000000000d550 <kda_decode_custom::forward(at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, std::vector<at::Tensor, std::allocator<at::Tensor> > const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, double, double, long, long, long, bool, bool) [clone ._omp_fn.0]>",
+      "zmm_stack_accesses": 0,
+      "lines": 93
+    },
+    {
+      "symbol": "000000000000d790 <kda_decode_custom::forward(at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, std::vector<at::Tensor, std::allocator<at::Tensor> > const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, double, double, long, long, long, bool, bool) [clone ._omp_fn.2]>",
+      "zmm_stack_accesses": 12,
+      "lines": 317
+    },
+    {
+      "symbol": "000000000000ddd0 <kda_decode_custom::forward(at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, std::vector<at::Tensor, std::allocator<at::Tensor> > const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, double, double, long, long, long, bool, bool) [clone ._omp_fn.4]>",
+      "zmm_stack_accesses": 12,
+      "lines": 1059
+    },
+    {
+      "symbol": "000000000000f390 <kda_decode_custom::forward(at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, std::vector<at::Tensor, std::allocator<at::Tensor> > const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, double, double, long, long, long, bool, bool) [clone ._omp_fn.3]>",
+      "zmm_stack_accesses": 123,
+      "lines": 893
+    },
+    {
+      "symbol": "00000000000104d0 <kda_decode_custom::forward(at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, std::vector<at::Tensor, std::allocator<at::Tensor> > const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, double, double, long, long, long, bool, bool) [clone ._omp_fn.1]>",
+      "zmm_stack_accesses": 58,
+      "lines": 674
+    },
+    {
+      "symbol": "0000000000019670 <void kda_decode_custom::rows<0, 2>(float*, kda_decode_custom::Operands const&, int, int, float*)>",
+      "zmm_stack_accesses": 0,
+      "lines": 186
+    },
+    {
+      "symbol": "0000000000019ab0 <void kda_decode_custom::rows<2, 2>(float*, kda_decode_custom::Operands const&, int, int, float*)>",
+      "zmm_stack_accesses": 0,
+      "lines": 193
+    }
+  ],
+  "source_sha256": "84a1be4f30885405465483eb42c398534a12d85ec0fcc097f811b130ee1c2378"
+}

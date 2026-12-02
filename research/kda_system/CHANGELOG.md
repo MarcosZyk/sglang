@@ -27,6 +27,15 @@ This log separates the **active A3B serving baseline** from the experimental rec
 | Three-step prefill ablation | G→serial head/W1→serial head/W8→two value workers/W8, with common serving stack and frozen AMX decode; include matched-C64 core control and direct cumulative contrast. | [Report](three_step_ablation_20261202/evidence/REPORT_CN.md): 3 loads, 108 main requests, identical output IDs; all core contrasts exceed the 5% maximum A/A gate |
 | Publication | Save experiment scripts, generated source and 39 frozen source/build/fixture inputs with SHA256 inventory. | [Publication notes](three_step_ablation_20261202/PUBLICATION_CN.md); execution, builds and validation require Docker |
 
+## Decode update on 2026-12-02
+
+| Kind | Change | Validation / evidence |
+| --- | --- | --- |
+| Decode baseline repair | Replace serial/copying short conv and eager gate/output norm with three AVX-512 parallel stages, cached FP32 constants, fixed worker scratch and caller-owned buffers. Retain BV32 grid and both BF16 boundaries. | [Decode study](decode_custom_20261202/README_CN.md); 687 primary numerical checks; strict historical 32-step check passes 58/60, with convolution BF16-rounding exceptions preserved |
+| CPU decode design | Implement same-grid row/algebra/unroll ablations, whole-head vertical fusion, and B1 RV64 local synchronization control. Select FuseRow1 for serving; algebra/unroll2 has weak cold-cache benefit. | [Report](decode_custom_20261202/evidence/REPORT_CN.md); six cold processes, 2484 A/C/A triplets; wait policies reported separately |
+| Decode serving verification | Fix launch affinity restoration, readiness-after-warmup, B-specific workspace warmup and equal 32-slot admission capacity; verify actual B1/4/8/16 pure decode geometry. | Three loads, 108 main cohorts, 783 requests, identical 32 output IDs; operator 1.33–1.44× is diagnostic because A/A exceeds 5%; no stable E2E gain established |
+| Source/evidence publication | Save generated serving route, numerical exceptions and isolation, raw traces, frozen plan/input IDs, native/dependency hashes and evidence inventory. No default production route replacement. | [Publication notes](decode_custom_20261202/PUBLICATION_CN.md); all builds, tests and analysis performed in Docker |
+
 ## Last completed correctness checks
 
 - V2 passed seven complete-operator cases. The V7 baseline remains bitwise equal to V6 on checked inputs; A3B 8K serving returned the same token ID across all paired arms, and the 32-token smoke returned identical token sequences and text in baseline→AMX→baseline order. See `gpu_graph_ab_v2_20261201/INTEGRATION_8K_CN.md`.
