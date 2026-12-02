@@ -260,3 +260,66 @@
 
    - 同时输出 observer-only profile，核对 `F3` 相对 `F1` 的 `prep_ns` 增量（应远小于省掉的 `gate_stage` wall 时间），并分别报告 `output_mode=0 (zeros)` 与 `output_mode=1 (empty)` 控制组结果。
    - 原计划是在 F3 相对 F0/F1 获得明确净收益且数值达标后接入完整 KDA operator。实际已完成隔离的完整 operator 和 serving A/B；结果未满足数值阈值，整层与 e2e-prefill 无稳定收益，因此停止推进融合路由。
+
+---
+
+## 6. Decode 扩展方案：干净 GPU 3-Kernel 迁移基线与 AMX CPU 定制优化（2026-12-02）
+
+> **目标负载**：A3B (`H=32, D=128`)、64 物理核、SGLang 默认串行 Prefill + 纯 Batch Decode（`B = 1..16`，等长 `L = 1`，不做混批）。
+> **核心原则**：**严格区分“实现粗糙 / 非忠实 GPU 移植”与“面向 AMX CPU 的定制化架构设计”**。先构造干净良好实现的 **GPU 3-Kernel CPU 迁移基线（`D-Base`）** 作为官方 `1.00×` 对照，再叠加定制化设计（`D1` / `D2`），既不拿工程清理冒充设计收益，也不把架构设计误归为实现粗糙。
+
+### 6.1 现状剖析与真实 GPU 3-Kernel Decode 参照
+
+在 `../head_graph_ablation_20261201/summary.json`（`detail_decode`，A3B layer 1，`B=1`，**31 步 DECODE 累计**）中，现有 `kda_graph_ab_v2.cpp` decode 路径合计耗掉 **~8.88 ms（~286 µs/step，占完整层 55.95 ms 的 ~15.8%）**：
+- `short_conv::decode`：**3.88 ms**（125 µs/step，43.7%）；
+- `gated_norm`（`output_norm_stage`）：**1.81 ms**（58 µs/step，20.4%）；
+- `recurrence`（`kda_cache_vecnorm mode=2`）：**1.61 ms**（52 µs/step，18.1%）；
+- `gate_beta`（`gate_stage`）：**1.47 ms**（47 µs/step，16.6%）；
+- `operator_prepare`：0.11 ms（3.5 µs/step）。
+
+对照 SGLang v0.5.23 真实 GPU Decode 参考源码（`kda_triton.py`、`fla/fused_recurrent.py:L213-L267`、`fla/fused_norm_gate.py:L27-L120`），GPU 侧本身是 **3 个干净的 fused Triton kernel**：
+1. **GPU Kernel 1 — `causal_conv1d_update`**：单 kernel 融合 4-tap conv + bias + `SiLU` + 原地更新 `conv_state` → 输出 BF16 `conv_out [B, 3*H*D]`；
+2. **GPU Kernel 2 — `fused_recurrent_kda_packed_decode`**：单 kernel **已内置融合** `Q/K/V` 切片 + `Q/K L2 norm` + `raw_gate`（softplus/safe sigmoid）与 `raw_beta`（sigmoid）激活 + `BV=32` 2D-tile 状态递推 → 输出 BF16 `core_out [B, H, 128]`；
+3. **GPU Kernel 3 — `layer_norm_gated_fwd_kernel`**：单 kernel 融合 FP32 RMSNorm + `weight/bias` + `sigmoid(raw_norm_gate)` → 输出最终 BF16 `output [B, H*128]`。
+
+### 6.2 实现粗糙 / 非忠实移植问题（全部先在 `D-Base` 修干净，不计为设计收益）
+
+1. **`short_conv::decode` 未忠实迁移 GPU Kernel 1**（[direct_short_conv.cpp:L163-L223](../short_conv_20261127/direct_short_conv.cpp#L163-L223)、[kda_graph_ab_v2.cpp:L96-L101](../gpu_graph_ab_v2_20261201/kda_graph_ab_v2.cpp#L96-L101)）：`B <= 3` 时 `grain=B*C+1` 强行单线程；每步 `capture_history` 堆分配 144 KiB 标量拷贝 + 未向量化卷积 + 单线程标量回写 `conv_state` + 尾部额外调 `at::silu_` 与 `.to(BF16)`（多引入 2 道 GPU 不存在的全局 OpenMP barrier）。
+2. **`gate_stage (is_decode)` 未忠实迁移 GPU Kernel 2 的内置融合**（[kda_graph_ab_v2.cpp:L162-L174](../gpu_graph_ab_v2_20261201/kda_graph_ab_v2.cpp#L162-L174)）：真实 GPU Decode 没有独立 `gate_stage`；当前 CPU 路径拆成 10+ 个 eager ATen 算子并每步重复算 `dt_bias.to(kFloat)` 与 `A_log.to(kFloat).exp()`。
+3. **`output_norm_stage (is_decode)` 未忠实迁移 GPU Kernel 3**（[kda_graph_ab_v2.cpp:L229-L242](../gpu_graph_ab_v2_20261201/kda_graph_ab_v2.cpp#L229-L242)）：拆成 12+ 个 eager 算子（对 `x.to(kFloat)` 调了两遍 `xf`/`xf2`），并每步重转 `weight/bias`。
+4. **热路径无意义堆分配与清零**（[kda_cache.cpp:L21, L261, L269](kda_cache.cpp#L261-L269)、[kda_gpu_port_v7.cpp:L452, L474](../gpu_graph_cpu_baseline_v7_20261201/kda_gpu_port_v7.cpp#L448-L475)）：每步每线程在 `parallel_for` 内堆分配 `Scratch` / `tile` 向量（应改为栈上 `alignas(64)` 数组或复用缓冲），每步 `at::zeros` 清零将被完全覆写的输出；基础逐元素运算在 `D-Base` 中也应统一使用干净的 AVX-512 向量化实现。
+
+### 6.3 干净良好实现的 GPU 3-Kernel CPU 迁移基线规格（`D-Base`，官方 `1.00×`）
+
+零每步堆分配、层常量 FP32 预缓存（`packed_conv_weight`、`conv_bias`、`exp_A_log`、`dt_bias_f32`、`norm_weight/bias_f32`）、干净 AVX-512 实现，同时**忠实保留 GPU 的 3-Kernel 结构特征**：
+1. **Stage 1（`causal_conv1d_update`）**：1 次 OpenMP 并行区，AVX-512 融合 4-tap conv + bias + `SiLU` + 原地更新 `conv_state` → 写入复用 BF16 `conv_out [B, 3*H*D]`；
+2. **Stage 2（`fused_recurrent_kda_packed_decode`）**：1 次 OpenMP 并行区，保留 GPU **`grid = (NV = D/BV = 4, N*H)`（`BV = 32`）**；每个 `(iv, n, h)` task 内置 `Q/K L2 norm` + `raw_gate/raw_beta` 激活，按 GPU **2D Tile-First** 顺序对 `[BV=32, D=128]`（16 KiB）块依次执行 `decay` → `dot(k)` → `rank-1 update` → `dot(q)`（保留更新后再算 `S_new·q` 的顺序）→ 写入复用 BF16 `core_out [B, H, 128]`；
+3. **Stage 3（`layer_norm_gated_fwd_kernel`）**：1 次 OpenMP 并行区，按 `B * H` 行单趟 AVX-512 完成 FP32 RMSNorm + `weight/bias` + `sigmoid(raw_norm_gate)` → 向量化写出最终 BF16 `output [B, H*128]`。
+
+### 6.4 面向 AMX CPU 的定制化 Decode 设计（`D-Cand`）
+
+**物理前提**：A3B 每步生成流式读取 ~6 GB MoE/投影权重，每次进入 Decode kernel 时 `kda_state` 必然处于**冷 DRAM 状态**（不假设跨步 L2/L3 常驻，只利用单次 kernel 执行内的 Intra-Kernel 局部性）。纯 Batch Decode `B = 2, 4, 8, 16` 时 `B × 32` 严格为 64 核整数倍，无需跨 request 动态调度。
+
+1. **Design D1 — Whole-Head 无栅栏垂直融合（3 个全局 Barrier → 1 个）**：
+   - **硬件根因**：GPU 因 `BV=32` 拆碎 head 边界，无法将沿完整 `D=128` 规约的 `gated RMSNorm` 无同步融进 Kernel 2；CPU 单核 `2 MiB` 私有 L2 轻松容纳整颗 head（`64 KiB` KDA state + `1.5 KiB` conv state + 栈上向量），保持 `1 Core = 1 Whole Head` 时四阶段归属边界 100% 一致。
+   - **实现**：全链路压入 **1 次 OpenMP 并行区、0 内部 barrier**；每个 `(n, h)` 在单核栈/L1 内依次完成 Head-Local AVX-512 `short_conv + SiLU` → `Q/K L2 norm + gate/beta`（**仅算 1 遍**，消除 GPU `BV=32` 4× 重复）→ 1D Row-Streaming 状态更新（产出栈上 `out_f32[128]`）→ Head-Local `gated RMSNorm`（**零跨核归约**）+ 8 条 `_mm512_cvtneps_pbh` 直接写出最终 BF16 `output`（附 `preserve_bf16_round` 开关核验中间 BF16 量化点对齐）。
+   - **活跃核数**：`B >= 2` 满 64 核静态分派；`B = 1` 默认 32 核保 Whole-Head 无同步融合（另配对测 `B=1` 下 64 核 `RV=64` + 轻量 2 核平方和交换对比冷 DRAM 延迟）。
+2. **Design D2 — 1D Row-Streaming 1-Pass 寄存器常驻 + Readout-Algebra + 2-Row 展开/预取**：
+   - **硬件根因**：GPU 单 SM 寄存器堆 256 KiB（装得下 16 KiB 2D tile），x86 CPU 单核仅 **32 个 ZMM = 2 KiB**（差 128×），照搬 2D Tile-First 必然溢出到 L1 退化为多趟遍历；且 AVX-512 水平归约 `_mm512_reduce_add_ps` 延迟高。
+   - **实现**：
+     - 反转为逐 `v` 行 **1D Row-Streaming**：单行 512 B 常驻 **8 个 ZMM `live[0..7]`**，从冷 DRAM 严格 **1-Read → 原地更新 → 1-Write**；
+     - **`readout-algebra`**：预计算 `kq = dot(kn, qn)`，在第一遍 `live = state[v] * alpha` 时并行累加 `pred = dot(live, kn)` 与 `old_out = dot(live, qn)`（总指令仍为 `1 mul + 3 FMA`，把第二次水平归约移出 `delta` 关键路径），随后仅做无归约依赖的 `live += delta * kn; store` 与 `out[v] = old_out + delta * kq`；
+     - **2-Row Unroll + `_mm_prefetch`**：同时推进两行（16 ZMM）隐藏冷 DRAM 访存与归约延迟（单独消融 `style=0` vs `2`、`unroll=1` vs `2` 验证冷 DRAM 净收益）。
+3. **`B = 8..16` NUMA 放置核查**：`B = 16` 单层冷状态读写达 `64 MiB`，核查 `kda_state` pool 跨多物理域/NUMA 分布，避免单 Socket 内存控制器拥塞。
+
+### 6.5 Decode 验证与冷缓存配对实验计划
+
+1. **正确性验收**：覆盖 `B ∈ {1, 2, 4, 8, 16}`、normal/safe gate、非零初始 `conv_state / kda_state`、`slot == -1`、连续 32 步 decode 递推，核对 `D-Base` / `D-Cand1` / `D-Cand2`（含 `preserve_bf16_round`）与现路径及 FP64 oracle 一致性，以及 A3B 32/32 输出 token IDs 一致。
+2. **冷缓存独立算子配对消融（`B = 1, 2, 4, 8, 16`，64 物理核）**：
+   - **强制冷缓存协议**：每次计时迭代前必须用 **> 2×L3（建议 ≥ 512 MiB）的 flush buffer** 刷冷 L2/L3（或跨总 footprint > 2×L3 的多组 state slots 轮转），**严禁在热 L2/L3 循环里报 Decode 加速比**。
+   - 统一完整 KDA Decode Operator 计时边界，3 独立进程配对对比：
+     - **`D-Legacy`**：现行 `kda_graph_ab_v2` decode（仅作历史诊断参考，不作设计加速比分母）；
+     - **`D-Base`（官方 `1.00×` 基线）**：干净良好实现的 GPU 3-Kernel CPU 迁移版；
+     - **`D-Cand1`（`D-Base` + D2）**：保留 3 Stage，仅 Stage 2 换为 D2（隔离寄存器堆微架构收益，附 `style=0/2`、`unroll=1/2` 消融）；
+     - **`D-Cand2`（D1 + D2）**：Whole-Head 垂直融合 + D2（`B=1` 附 32 核 vs 64 核；`B=8,16` 附 NUMA 对照；报告实测有效 DRAM 带宽 GB/s）。
+3. **真实 A3B Serving 验证（`B = 1, 4, 8, 16`，串行 Prefill + 纯 Batch Decode，32 output tokens）**：按 `METRIC_CONTRACT.md` 汇报 `D-Base` vs `D-Cand2` 的七项正式指标、`detail_decode` 细分耗时与 A/A 偏差（目标 ≤ 5%）。
