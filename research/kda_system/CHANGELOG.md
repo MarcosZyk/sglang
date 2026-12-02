@@ -18,6 +18,15 @@ This log separates the **active A3B serving baseline** from the experimental rec
 | 2026-12-01 | Research scope decision | Focus on head-owned simplified recurrence and shared preparation with value-row parallelism. Stop gate-stage fusion: its 4K A3B layer and e2e-prefill gains were not stable, and its strict real-input numerical target was missed. Retain the isolated implementation as a negative ablation. | No; fusion remains opt-in only | `cooperative_head_20261130/fused_gate_20261201/REPORT_CN.md`; `cache_tuning_20261111/INTRA_HEAD_PARALLEL_PROPOSAL_CN.md` §5 |
 | 2026-12-01 | Three-arm A3B serving ablation | Measure GPU-flow V7 → head owner → two-core shared-preparation team on 4K/8K input and 32-token generation, with seven metrics and selected-layer phase breakdown. Main measurement changes the recurrent graph and its required gate-prefix preparation; MoE and pool stay on the same route. | Isolated opt-in experiment; no default route change | `head_graph_ablation_20261201/REPORT_CN.md`; three independent model loads, 36 paired main requests and 18 detailed diagnostic requests |
 
+## Research updates on 2026-12-02
+
+| Kind | Change | Validation / evidence |
+| --- | --- | --- |
+| Temporary-buffer reuse | Persist native-worker preparation, per-value-width row scratch, private prepared capacity, caller metadata and barriers; retain required tail fills and brgemm release. Add private-window mode to the cooperative candidate. | [Allocation fix](intra_head_allocation_fix_20261202/evidence/REPORT_CN.md): 384 bitwise comparisons, zero steady scratch growth, paired serving and output-ID records |
+| Consumption/cache diagnosis | Save consumption-size probes, C16/32/64/128 × W1/2/4/8/16 replay, state cache-conditioning controls, and GPU/CPU pipeline-source audit. | [C/W report](state_io_cw_study_20261202/evidence/REPORT_CN.md), [origin audit](pipeline_origin_audit_20261202/README_CN.md); logical state passes remain unchanged by W |
+| Three-step prefill ablation | G→serial head/W1→serial head/W8→two value workers/W8, with common serving stack and frozen AMX decode; include matched-C64 core control and direct cumulative contrast. | [Report](three_step_ablation_20261202/evidence/REPORT_CN.md): 3 loads, 108 main requests, identical output IDs; all core contrasts exceed the 5% maximum A/A gate |
+| Publication | Save experiment scripts, generated source and 39 frozen source/build/fixture inputs with SHA256 inventory. | [Publication notes](three_step_ablation_20261202/PUBLICATION_CN.md); execution, builds and validation require Docker |
+
 ## Last completed correctness checks
 
 - V2 passed seven complete-operator cases. The V7 baseline remains bitwise equal to V6 on checked inputs; A3B 8K serving returned the same token ID across all paired arms, and the 32-token smoke returned identical token sequences and text in baseline→AMX→baseline order. See `gpu_graph_ab_v2_20261201/INTEGRATION_8K_CN.md`.

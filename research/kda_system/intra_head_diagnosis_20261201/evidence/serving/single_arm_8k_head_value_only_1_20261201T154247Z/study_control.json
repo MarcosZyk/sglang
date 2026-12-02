@@ -1,0 +1,7 @@
+{
+  "variant": "head_value_only",
+  "case": "L8192",
+  "phase": "main",
+  "arm": "main_8192_5",
+  "detail": false
+}

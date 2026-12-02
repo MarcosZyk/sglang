@@ -1,13 +1,18 @@
 # AMX CPU KDA research snapshot
 
-## Current contribution scope (2026-12-01)
+## Current contribution scope (2026-12-02)
 
-The research focus is two AMX CPU graph designs:
+The AMX CPU prefill study follows three stages:
 
-1. **Head-owned simplified recurrence.** Assign one request/head state chain to one CPU core. Keep its state and chunk scratch local, use a direct triangular solve, and avoid the GPU-flow port's full block inverse, U/Z recomputation, state snapshots, and separate readout. The KDA recurrence is unchanged; the execution graph and scheduling are redesigned for CPU locality.
-2. **Cooperative execution within a head.** Prepare Q/K-dependent chunk data once, share it within a small core team, then split the value rows and private state across cores. Local window synchronization lets A3B's 32 heads use up to 64 physical cores without duplicating preparation.
+1. **Head-owned simplified recurrence.** Use direct triangular substitution and immediate readout/state updates within each head, avoiding the GPU-flow port's full inverse, extra operand transforms and per-chunk state snapshots. Heads execute in parallel. The original GPU state kernel also advances chunks sequentially.
+2. **Bounded preparation/consume windows.** Prepare W chunks before consuming them consecutively to improve state/scratch locality under the CPU cache hierarchy. Logical per-chunk state accesses remain; the current private-window implementation has no asynchronous phase overlap.
+3. **Value parallelism within a head.** At fixed C/W, split value rows and disjoint state slices across two workers. The private mode repeats preparation on both workers; shared preparation is a separate synchronization/ownership choice.
 
-These are the two design contributions to develop and ablate. Correct GPU-to-CPU porting, FP32 short convolution, MoE scratch reuse, and activation allocation remain baseline engineering.
+The [three-step ablation](three_step_ablation_20261202/evidence/REPORT_CN.md) directly measures G → C32/pv1/W1 → C32/pv1/W8 → C32/pv2/W8 through one serving stack with fixed AMX decode. Three fresh A3B model loads and 108 main requests give paired prefill-core ratios of 2.327×, 1.086× and 1.164×; a separate direct G→final contrast gives 3.027× core, 1.129× e2e-prefill and 1.064× e2e-total. G is a GPU-dataflow CPU port; the first step includes implementation/microkernel and C64→C32 changes. All core contrasts fail the maximum A/A≤5% gate and remain diagnostic. Value parallelism alone has no stable total-request gain in this workload.
+
+Supporting evidence includes the [temporary-buffer reuse fix](intra_head_allocation_fix_20261202/evidence/REPORT_CN.md), [C/W state-I/O study](state_io_cw_study_20261202/evidence/REPORT_CN.md), [pipeline origin audit](pipeline_origin_audit_20261202/README_CN.md), and [theory](three_step_ablation_20261202/THEORY_CN.md). [Publication notes](three_step_ablation_20261202/PUBLICATION_CN.md) describe archived build inputs and Docker prerequisites.
+
+Correct GPU-to-CPU porting, FP32 short convolution, MoE scratch reuse, and activation allocation remain baseline engineering.
 
 [Gate-stage fusion](cooperative_head_20261130/fused_gate_20261201/REPORT_CN.md) was evaluated and **dropped from the active design and paper contribution scope**. Its raw-gate-to-core microbenchmark improved, but the A3B layer and TTFT did not show a stable benefit, and its real 4K numerical check missed the proposal's strict threshold. The isolated code and measurements remain as a negative ablation; no default serving path selects it.
 

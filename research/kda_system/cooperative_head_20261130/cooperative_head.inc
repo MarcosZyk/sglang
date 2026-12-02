@@ -17,15 +17,39 @@ struct alignas(64) Prepared {
 };
 static_assert(sizeof(Prepared)%64==0);
 
+#ifdef AMX_KDA_SCRATCH_AUDIT
+std::atomic<int64_t> scratch_growths{0};
+#endif
+inline void scratch_grew(int64_t count=1) {
+#ifdef AMX_KDA_SCRATCH_AUDIT
+  scratch_growths.fetch_add(count,std::memory_order_relaxed);
+#endif
+}
 struct Workspace {
   std::unique_ptr<Prepared[]> buffers;
   size_t capacity=0;
   void ensure(size_t count) {
-    if(count>capacity) { buffers.reset(new Prepared[count]); capacity=count; }
+    if(count>capacity) { buffers.reset(new Prepared[count]); capacity=count; scratch_grew(); }
   }
   Prepared* data() { return buffers.get(); }
 };
-thread_local Workspace reusable;
+// C is fixed. Keep one RowWork for each supported RV so alternating pv
+// does not resize scratch or reinterpret stale leading dimensions.
+struct WorkerScratch {
+  kda_cache_vecnorm_prefill::PrepWork prep{C};
+  std::array<std::unique_ptr<kda_cache_vecnorm_prefill::RowWork>,3> rows;
+  Workspace private_prepared;
+  WorkerScratch() { scratch_grew(4); }
+  kda_cache_vecnorm_prefill::RowWork& row_work(int RV) {
+    const int slot=RV==128?0:(RV==64?1:2);
+    if(!rows[slot]) {
+      rows[slot]=std::make_unique<kda_cache_vecnorm_prefill::RowWork>(C,RV);
+      scratch_grew(6); // RowWork object plus its five vector buffers.
+    }
+    return *rows[slot];
+  }
+};
+thread_local WorkerScratch reusable_worker;
 
 struct alignas(64) TeamBarrier {
   std::atomic<int> arrived{0}, generation{0};
@@ -41,6 +65,37 @@ struct alignas(64) TeamBarrier {
     if(waited_ns)*waited_ns+=kda_cache_vecnorm_prefill::flow_stamp()-start;
   }
 };
+
+struct CallScratch {
+  Workspace prepared;
+  std::vector<int64_t> chunks;
+  std::vector<int> cpus,domain,team_of,rank_of,order;
+  std::unique_ptr<TeamBarrier[]> barriers;
+  int barrier_capacity=0;
+  template<class T> void resize(std::vector<T>& v,size_t count) {
+    if(v.capacity()<count) { v.reserve(count); scratch_grew(); }
+    v.resize(count);
+  }
+  void workers(int P,int pv,int scope) {
+    resize(cpus,P);resize(domain,P);resize(team_of,P);resize(rank_of,P);resize(order,P);
+    std::fill(cpus.begin(),cpus.end(),-1);
+    std::fill(domain.begin(),domain.end(),-1);
+    std::fill(team_of.begin(),team_of.end(),-1);
+    std::fill(rank_of.begin(),rank_of.end(),-1);
+    if(scope==0) {
+      const int teams=P/pv;
+      if(teams>barrier_capacity) {
+        barriers.reset(new TeamBarrier[teams]);barrier_capacity=teams;scratch_grew();
+      }
+      // Previous call has left its synchronous OpenMP region before reset.
+      for(int t=0;t<teams;++t) {
+        barriers[t].arrived.store(0,std::memory_order_relaxed);
+        barriers[t].generation.store(0,std::memory_order_relaxed);
+      }
+    }
+  }
+};
+thread_local CallScratch reusable_call;
 
 inline void prepare(Prepared& dst,kda_cache_vecnorm_prefill::PrepWork& z,
                     const BF* qp,const BF* kp,const float* gp,const float* bet,
@@ -138,7 +193,7 @@ inline void consume(const Prepared& p,kda_cache_vecnorm_prefill::RowWork& z,
   at::native::cpublas::brgemm(RV,D,C,C,D,D,true,z.delta_t.data(),p.wb,state);
 }
 
-// scope: 0=domain-paired team, 1=global. prep_mode: 0=shared, 1=replicated.
+// scope: 0=domain-paired team, 1=global. prep_mode: 0=shared, 1=private W1, 2=private window.
 // Instrumentation is a separate entrypoint, never used in latency comparisons.
 FullResult execute(const at::Tensor& q,const at::Tensor& k,const at::Tensor& v,
                    const at::Tensor& g,const at::Tensor& beta,const at::Tensor& states,
@@ -164,13 +219,16 @@ FullResult execute(const at::Tensor& q,const at::Tensor& k,const at::Tensor& v,
               cu.scalar_type()==at::kInt&&cu.is_contiguous()&&cu.numel()==N+1,
               "indices/cu int32");
   TORCH_CHECK(chunk==C&&(pv==1||pv==2||pv==4)&&window>=1&&window<=16&&
-              (scope==0||scope==1)&&(prep_mode==0||prep_mode==1)&&
-              (scope==0||prep_mode==0)&&(prep_mode==0||window==1)&&
+              (scope==0||scope==1)&&(prep_mode>=0&&prep_mode<=2)&&
+              (scope==0||prep_mode==0)&&(prep_mode!=1||window==1)&&
               output_mode>=0&&output_mode<=2,"C32, pv1/2/4, valid window/scope/prep/output");
   const auto* ip=indices.data_ptr<int32_t>();
   const auto* cp=cu.data_ptr<int32_t>();
   TORCH_CHECK(cp[0]==0&&cp[N]==T,"cu covers tokens");
-  std::vector<int64_t> chunks(N);
+  CallScratch local_call;
+  CallScratch& call=reuse_workspace?reusable_call:local_call;
+  call.resize(call.chunks,N);
+  auto& chunks=call.chunks;
   int64_t max_chunks=0;
   for(int64_t n=0;n<N;++n) {
     TORCH_CHECK(ip[n]>=-1&&ip[n]<states.size(0)&&cp[n]>=0&&cp[n]<=cp[n+1],
@@ -196,12 +254,12 @@ FullResult execute(const at::Tensor& q,const at::Tensor& k,const at::Tensor& v,
   const int RV=D/int(pv),W=int(window);
   const int64_t heads=N*H;
   const int64_t max_slots=scope==0?(P/int(pv))*2*W:heads*2*W;
-  Workspace local;
-  Workspace& ws=reuse_workspace?reusable:local;
+  auto& ws=call.prepared;
   if(prep_mode==0)ws.ensure(max_slots);
-  std::vector<int> cpus(P,-1),domain(P,-1),team_of(P,-1),rank_of(P,-1),order(P);
-  std::unique_ptr<TeamBarrier[]> barriers;
-  if(scope==0)barriers.reset(new TeamBarrier[P/int(pv)]);
+  call.workers(P,int(pv),int(scope));
+  auto& cpus=call.cpus;auto& domain=call.domain;
+  auto& team_of=call.team_of;auto& rank_of=call.rank_of;auto& order=call.order;
+  auto& barriers=call.barriers;
   int actual_workers=0,team_count=0;
 
 #pragma omp parallel num_threads(P)
@@ -228,10 +286,14 @@ FullResult execute(const at::Tensor& q,const at::Tensor& k,const at::Tensor& v,
       }
     }
     ScopedFTZ denormal_scope;
-    kda_cache_vecnorm_prefill::PrepWork prep(C);
-    kda_cache_vecnorm_prefill::RowWork rows(C,RV);
-    std::unique_ptr<Prepared> private_prep;
-    if(prep_mode==1)private_prep=std::make_unique<Prepared>();
+    std::unique_ptr<WorkerScratch> local_worker;
+    if(!reuse_workspace)local_worker=std::make_unique<WorkerScratch>();
+    WorkerScratch& scratch=reuse_workspace?reusable_worker:*local_worker;
+    auto& prep=scratch.prep;
+    auto& rows=scratch.row_work(RV);
+    if(prep_mode!=0)scratch.private_prepared.ensure(prep_mode==1?1:W);
+    Prepared* private_prep=scratch.private_prepared.data();
+    Prepared* private_window=scratch.private_prepared.data();
     double prep_ns=0,consume_ns=0,wait_ns=0;
     const double loop_start=profile?kda_cache_vecnorm_prefill::flow_stamp():0;
     if(scope==0&&team_of[tid]>=0) {
@@ -251,6 +313,25 @@ FullResult execute(const at::Tensor& q,const at::Tensor& k,const at::Tensor& v,
             const double t1=profile?kda_cache_vecnorm_prefill::flow_stamp():0;
             consume(*private_prep,rows,op,state,vp,bet,start,m,h,rank*RV,RV,H,vs,vh);
             if(profile)consume_ns+=kda_cache_vecnorm_prefill::flow_stamp()-t1;
+          }
+        } else if(prep_mode==2) {
+          // Private window: duplicate preparation, then consume in time order.
+          for(int64_t first=0;first<total;first+=W) {
+            const int wc=int(std::min<int64_t>(W,total-first));
+            for(int c=0;c<wc;++c) {
+              const int64_t start=int64_t(cp[n])+(first+c)*C;
+              const int m=int(std::min<int64_t>(C,int64_t(cp[n+1])-start));
+              const double t0=profile?kda_cache_vecnorm_prefill::flow_stamp():0;
+              prepare(private_window[c],prep,qp,kp,gp,bet,start,m,h,H,qs,qh,ks,kh);
+              if(profile)prep_ns+=kda_cache_vecnorm_prefill::flow_stamp()-t0;
+            }
+            for(int c=0;c<wc;++c) {
+              const int64_t start=int64_t(cp[n])+(first+c)*C;
+              const int m=int(std::min<int64_t>(C,int64_t(cp[n+1])-start));
+              const double t0=profile?kda_cache_vecnorm_prefill::flow_stamp():0;
+              consume(private_window[c],rows,op,state,vp,bet,start,m,h,rank*RV,RV,H,vs,vh);
+              if(profile)consume_ns+=kda_cache_vecnorm_prefill::flow_stamp()-t0;
+            }
           }
         } else {
           for(int64_t first=0;first<total;first+=W) {
