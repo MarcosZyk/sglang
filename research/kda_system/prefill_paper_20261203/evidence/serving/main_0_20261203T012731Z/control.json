@@ -1,0 +1,8 @@
+{
+  "variant": "G",
+  "case": "L16384",
+  "length": 16384,
+  "phase": "main",
+  "arm": "L16384_r2_G_to_S64_b",
+  "capture": false
+}

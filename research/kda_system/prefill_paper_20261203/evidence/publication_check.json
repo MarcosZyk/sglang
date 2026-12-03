@@ -1,0 +1,234 @@
+{
+  "complete": true,
+  "config": {
+    "cores": 64,
+    "batch": 1,
+    "lengths": [
+      1024,
+      2048,
+      4096,
+      8192,
+      16384,
+      32768
+    ],
+    "chunked_prefill_size": -1,
+    "output_tokens": 1,
+    "selected_layer": 1,
+    "model": "Kimi-Linear-48B-A3B-Instruct",
+    "model_load_seeds": [
+      0,
+      1,
+      2
+    ],
+    "rounds": 3,
+    "warmup_rounds": 2,
+    "variants": {
+      "G": "GPU-flow CPU C64",
+      "S64": "serial head C64 pv1 W1",
+      "S1": "serial head C32 pv1 W1",
+      "S2": "serial head C32 pv1 W8",
+      "S3": "value split C32 pv2 private W8"
+    },
+    "contrasts": [
+      [
+        "G",
+        "S1"
+      ],
+      [
+        "S1",
+        "S2"
+      ],
+      [
+        "S2",
+        "S3"
+      ],
+      [
+        "G",
+        "S3"
+      ],
+      [
+        "G",
+        "S64"
+      ],
+      [
+        "S64",
+        "S1"
+      ]
+    ],
+    "wait_policy": "runtime_default",
+    "primary_metrics": [
+      "prefill_kernel_ms",
+      "prefill_layer_ms",
+      "model_prefill_ms"
+    ],
+    "service_metric": "e2e_prefill_ms",
+    "aa_gate": 0.05,
+    "baseline_scope": "GPU-dataflow CPU port, not GPU hardware",
+    "source_basis_commit": "fcb0a01d9ee62d2dabbcdb0aa5fade7a1e85aa95"
+  },
+  "main_requests": 972,
+  "paired_triplets": 324,
+  "independent_model_loads": 3,
+  "capture_validation_records": 48,
+  "native_receipt": {
+    "complete": true,
+    "parent_sha256": "79bfcb8c597bfd7257c1d2b71fc7f4a0cab59a501d2bcd53b9ec67d259f85985",
+    "generated_sha256": "ac4b0841ca6151c2031e89658958038b79040b8c59ba6be7b367988534732b90",
+    "binary_sha256": "8a6bfd24224c31f74d5f153458f48f4c78e39d640c9d7e5e6045e0fd8e3e2238",
+    "builder_sha256": "4da4ca19f52c60fa8be1394ac1b7399130069ee3b31ad7b63deeddf453dfb9a9",
+    "flags": [
+      "-O3",
+      "-march=native",
+      "-DCPU_CAPABILITY_AVX512",
+      "-fopenmp"
+    ],
+    "dependency_binaries": {
+      "three_step": "b0c8b7f25e32b8dda528ae0010b1c19d9c71cfa55447d1b529fe4ee70d098896",
+      "head_reuse": "ed9b12266187f9466c07ee056b73717ccc03f3d4834cd50f2736db21cb34784d",
+      "cw64": "95cfc3135ec619e60332233bc81f5f7b7e026213b11b3087dd3c5cf2c24e9f30",
+      "gpu_v7": "851c25a0a6ba82b95fa92516598214ae727acb56ad8979cb24a32e9d6f3bba26"
+    },
+    "changes": [
+      "new namespace",
+      "additional S64 dispatch only; no microkernel changes"
+    ]
+  },
+  "frozen_runtime_text_files": 66,
+  "native_binary_hashes": {
+    ".cache/affinity_probe/probe.so": "382377f9c360a280c63fc4252243ca85f438fe38ce2a29308dc85b6c9d88a025",
+    ".cache/moe_workspace_20261129/build/sgl_moe_workspace_20261129.so": "902583d30cac639fd6a6c3f5fe8141b58028e90a42ed907b85ed0e2c95fc3b55",
+    ".cache/torch_extensions/cpu_activation_pool_20261129/cpu_activation_pool_20261129.so": "d50da959b6e6c2804419b205f472d2c5b35dfa5b3b558c08fd6d0dd4d8f498b2",
+    ".cache/torch_extensions/kda_cache_20261111/kda_cache.so": "e2e8ee20ca64c0fc09f5bd1015ecaaf4ec628524fbf61529f513427e4cc31bee",
+    ".cache/torch_extensions/kda_cache_team_only_e2e_20261201/kda_cache_team_only_e2e_20261201.so": "d6eebe27977dd217e303314929159498f90290e6b922443091feb60808a613e8",
+    ".cache/torch_extensions/kda_cache_vecnorm_20261201/kda_cache_vecnorm.so": "cd61237401404a5d7cea83792927d94590d4de1dc9baa4ced1f5f7f570033700",
+    ".cache/torch_extensions/kda_gpu_port_v7_20261201/kda_gpu_port_v7.so": "851c25a0a6ba82b95fa92516598214ae727acb56ad8979cb24a32e9d6f3bba26",
+    ".cache/torch_extensions/kda_gpu_tuned_pad_20261112/kda_gpu_tuned_pad.so": "68e73624eca1e14d5cda617ff4d42998ffca8c82b080af994ae19d0e9d6079f6",
+    ".cache/torch_extensions/kda_graph_ab_v2_20261201/kda_graph_ab_v2_20261201.so": "f8cc428d7ab6e44f691aac1622a2a6caa16b0c952a1417e2335ed4289d931306",
+    ".cache/torch_extensions/kda_graph_coop_e2e_20261201/kda_graph_coop_e2e_20261201.so": "1db1c93f2919ac13cb96f590b774f7504691e7e3b759ea87485eb5483e51f5ea",
+    ".cache/torch_extensions/kda_head_reuse_20261202/kda_head_reuse_20261202.so": "ed9b12266187f9466c07ee056b73717ccc03f3d4834cd50f2736db21cb34784d",
+    ".cache/torch_extensions/kda_paper_prefill_20261203/kda_paper_prefill_20261203.so": "8a6bfd24224c31f74d5f153458f48f4c78e39d640c9d7e5e6045e0fd8e3e2238",
+    ".cache/torch_extensions/kda_short_conv_20261127/kda_short_conv_20261127.so": "d8d229df9f850b94041efe06dca4b96428da434ec2e2b7d213dcfddb16a16cac",
+    ".cache/torch_extensions/kda_short_conv_fused_v2_20261128/kda_short_conv_fused_v2_20261128.so": "d74456353f145933eaf19befff6df5d41b5fc10141892e8d8cc6e40546a6694a",
+    ".cache/torch_extensions/kda_state_io_cw_20261202/kda_state_io_cw_20261202.so": "95cfc3135ec619e60332233bc81f5f7b7e026213b11b3087dd3c5cf2c24e9f30",
+    ".cache/torch_extensions/kda_three_step_20261202/kda_three_step_20261202.so": "b0c8b7f25e32b8dda528ae0010b1c19d9c71cfa55447d1b529fe4ee70d098896"
+  },
+  "measured_source_sha256": {
+    "run_serving.py": "b43c712e983899e68cea9acc5db7be026645e674ffb2805d5630c2e397197e85",
+    "paper_runtime.py": "079bc09999894a6945e891dff64f5e7a2874207f126b62aa37255c3102becd44",
+    "plugin/sitecustomize.py": "7e51a3b0db9e806b0493e5e99f25bd26a39c8c786924de99c62999250a8ed65f"
+  },
+  "config_sha256": "43256971cb1030019a305ad756bd2203b3a48111d78e655560fd8cd608a47ff7",
+  "model_revision": "e1df551a447157d4658b573f9a695d57658590e9",
+  "image_digest": "sha256:803a155b27835721da96406a79bd12be027adb72eefacf7e2262a21239504503",
+  "figures": [
+    "prefill_latency.svg",
+    "prefill_speedup.png",
+    "prefill_latency.png",
+    "prefill_speedup.pdf",
+    "prefill_speedup.svg",
+    "prefill_ablation.png",
+    "prefill_latency.pdf",
+    "prefill_ablation.pdf",
+    "prefill_ablation.svg"
+  ],
+  "worker_cpus": [
+    8,
+    48,
+    88,
+    9,
+    49,
+    89,
+    10,
+    50,
+    90,
+    11,
+    51,
+    91,
+    12,
+    52,
+    92,
+    13,
+    53,
+    93,
+    14,
+    54,
+    94,
+    15,
+    55,
+    95,
+    16,
+    56,
+    96,
+    17,
+    57,
+    97,
+    18,
+    58,
+    98,
+    19,
+    59,
+    99,
+    20,
+    60,
+    100,
+    21,
+    61,
+    101,
+    22,
+    62,
+    102,
+    23,
+    63,
+    103,
+    24,
+    64,
+    104,
+    25,
+    65,
+    105,
+    26,
+    66,
+    106,
+    27,
+    67,
+    107,
+    28,
+    68,
+    108,
+    29
+  ],
+  "distinct_physical_cores": 64,
+  "input_ids_sha256": {
+    "1024": "213f094a8499548eef33e120db4dbfec56843a10d858eac63b00ae7634cc9acf",
+    "2048": "7eef088630689f98c2b318ea116a7ac8e86aace2edd534b6fe3325890d7f8632",
+    "4096": "1c538cf86ef83e8641a19c6b16a37d903aee91964f95724d2fa9fcc0fefb8488",
+    "8192": "2d0f10a54c3e1806907050e232c3fcc44790231fd5e6345ef1c09cbacf38661c",
+    "16384": "51c7df724dea445a913b509c94e6bb1882a15e4b84265605badd357d890e3ca7",
+    "32768": "91e8460fcf562299e038bfb8ced365c37923c31dd282aa8759f7896925f69071"
+  },
+  "source_sha256": {
+    "export_paper_tables.py": "d28c8fba35830c49e3bee5bd6fd2ecdb6cb1bf163229e3c8f2b077398611189e",
+    "monitor_campaign.py": "0a69b540f47e14beb29a1c5710b3241ff6a4b2a254ea77b1e436ebf0203f9a22",
+    "validate_captures.py": "d1170e5a79cca04c41136075df8b1a4035286857451f40c667fd5476995c3cbe",
+    "run_serving.py": "b43c712e983899e68cea9acc5db7be026645e674ffb2805d5630c2e397197e85",
+    "build.py": "4da4ca19f52c60fa8be1394ac1b7399130069ee3b31ad7b63deeddf453dfb9a9",
+    "explain_results.py": "475dc49d3459d5c846c1d20474191feb1df72d33430217af4679c89a6e236a92",
+    "write_report.py": "1f004180c167f07ebb5de8bdf4d2b915cf57fba8a9f4bb0640bc2a6015cd8bf9",
+    "publication_check.py": "29d25892f4f2d8a4bdc9f608ccb50210218b76ff9020f36f941a127627274305",
+    "cleanup_campaign_shm.py": "83ed188a955b48fa8e741d6d2b0d286dd9d423e8a031de2dc339d424356d8600",
+    "package_delivery.py": "504000f3d3805ac6250f118dce020824d9843b967f684db57d3ff53bdcd869a0",
+    "plots.py": "f1ec16907eaad9f92f9bbe05c082a737a415e2e8a35676289d01377c88c7ca84",
+    "paper_runtime.py": "079bc09999894a6945e891dff64f5e7a2874207f126b62aa37255c3102becd44",
+    "snapshot_runtime_inputs.py": "91a11de3773e77514c0acbd1d96d0bb91e3d9ab23e155cd55459704804b28940",
+    "analyze.py": "89de7e4bd1ddbf3b756445f2a0f7f3b3dd20b764a92a882700a16b5ca00e4561"
+  },
+  "main_aa_failed_cells": 19,
+  "failed_startup_attempts": [
+    {
+      "status": "serving/main_2_20261203T021832Z/status.json",
+      "error": "RuntimeError('startup exit 1')",
+      "main_rows": 0
+    }
+  ],
+  "note": "Geometries, provenance and raw clocks checked. A/A failure flags remain; no discarded samples. Failed zero-sample startup attempts are retained separately."
+}

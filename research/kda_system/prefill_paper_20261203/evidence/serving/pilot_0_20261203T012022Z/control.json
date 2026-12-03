@@ -1,0 +1,8 @@
+{
+  "variant": "S64",
+  "case": "L32768",
+  "length": 32768,
+  "phase": "warmup",
+  "arm": "warm_32768_S64_1",
+  "capture": false
+}

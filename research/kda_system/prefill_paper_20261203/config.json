@@ -1,0 +1,66 @@
+{
+  "cores": 64,
+  "batch": 1,
+  "lengths": [
+    1024,
+    2048,
+    4096,
+    8192,
+    16384,
+    32768
+  ],
+  "chunked_prefill_size": -1,
+  "output_tokens": 1,
+  "selected_layer": 1,
+  "model": "Kimi-Linear-48B-A3B-Instruct",
+  "model_load_seeds": [
+    0,
+    1,
+    2
+  ],
+  "rounds": 3,
+  "warmup_rounds": 2,
+  "variants": {
+    "G": "GPU-flow CPU C64",
+    "S64": "serial head C64 pv1 W1",
+    "S1": "serial head C32 pv1 W1",
+    "S2": "serial head C32 pv1 W8",
+    "S3": "value split C32 pv2 private W8"
+  },
+  "contrasts": [
+    [
+      "G",
+      "S1"
+    ],
+    [
+      "S1",
+      "S2"
+    ],
+    [
+      "S2",
+      "S3"
+    ],
+    [
+      "G",
+      "S3"
+    ],
+    [
+      "G",
+      "S64"
+    ],
+    [
+      "S64",
+      "S1"
+    ]
+  ],
+  "wait_policy": "runtime_default",
+  "primary_metrics": [
+    "prefill_kernel_ms",
+    "prefill_layer_ms",
+    "model_prefill_ms"
+  ],
+  "service_metric": "e2e_prefill_ms",
+  "aa_gate": 0.05,
+  "baseline_scope": "GPU-dataflow CPU port, not GPU hardware",
+  "source_basis_commit": "fcb0a01d9ee62d2dabbcdb0aa5fade7a1e85aa95"
+}

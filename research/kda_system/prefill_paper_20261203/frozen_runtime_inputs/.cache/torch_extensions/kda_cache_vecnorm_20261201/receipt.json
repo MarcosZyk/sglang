@@ -1,0 +1,14 @@
+{
+  "source_sha256": "7e243d25cc2ba55673c8f7e4ddcc0d04fb75ee56b3c7cb172c24fbf7069fe07e",
+  "helper_sha256": "08d524cf6198eb61febb3fd34bb124eb51a655f5f8682b06b12023b400cf59b7",
+  "generated_source_sha256": "9604e9756dc527735c2a5858797083a0b5d8468c8d848cd7f14d07a5e343692f",
+  "generated_helper_sha256": "08d524cf6198eb61febb3fd34bb124eb51a655f5f8682b06b12023b400cf59b7",
+  "binary_sha256": "cd61237401404a5d7cea83792927d94590d4de1dc9baa4ced1f5f7f570033700",
+  "flags": [
+    "-O3",
+    "-std=c++20",
+    "-march=native",
+    "-DCPU_CAPABILITY_AVX512",
+    "-fopenmp"
+  ]
+}
