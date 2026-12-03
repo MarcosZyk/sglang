@@ -1,0 +1,14 @@
+{
+  "native_receipt.json": "fc1937167ef1bdc2aebb3f852a712c4e31a6104043bf992490ec8ec457e7c5b3",
+  "decode_custom_20261202/run_serving.py": "b1f319ef886404cc76f24f2412de86fdb142e84cc238b74eea355a17f6a77a6d",
+  "decode_custom_20261202/build.py": "094b18baa74c0f4fd1a2797f3938f05e26840707cd8507fa3a1c474dee843c8b",
+  "decode_custom_20261202/decode_route.py": "e073ffec98442ea503b7b869fb1490de12e65565dbe0249c6663cbedf8c7ce4b",
+  "decode_custom_20261202/runtime_study.py": "2038b3f7582a643e54f973e4e77dcd87dff6576006b6f974a3caad83af222c55",
+  "decode_custom_20261202/decode.cpp": "47ed0334a4a74f4767a7f182344d8c765936b929874e8263fe8255e884b45114",
+  "research/kda_system/balanced_affinity.py": "0914af42097aeac857bb8f0d67b6214618a3c05551398b41db488079cfffb7e3",
+  "research/kda_system/gpu_graph_ab_v2_20261201/runtime_ab.py": "c45237ae26bf2d5700b8663b48e49168e9a4a2c0fc5e625ef72a74ef1e1e842e",
+  "research/kda_system/moe_workspace_20261129/runtime.py": "997b843168844eea3003d20e54a8bc84d2367a88038f01279b3cf5bb75685dc8",
+  "research/kda_system/cooperative_head_20261130/e2e/runtime_coop.py": "a972db71ba53e524f0b030ac3435d16414a2e14d487f82a550e4d86ea28b67d3",
+  "research/kda_system/cooperative_head_20261130/e2e/plugin/sitecustomize.py": "ae7829f2a478911b6f0335071f3a308d7554dda6958689f71e8f874991c0682c",
+  "research/kda_system/allocator_reuse_20261129/pool_plugin/pool_runtime.py": "087d623ff6bdc27ef6f77756bd0b4e82cca527cacf991a7420e5cf2bf7a99d2e"
+}

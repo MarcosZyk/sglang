@@ -1,0 +1,13 @@
+% kernel = complete fused decode operator; recurrence-only remains N/A.
+% Observed ratios; A/A failures are explicitly preserved.
+\begin{tabular}{rrrrrrr}
+\hline
+Batch & Base kernel ($\mu$s) & Fuse kernel ($\mu$s) & Kernel $\times$ & Base layer (ms) & Fuse layer (ms) & Layer $\times$ \\
+\hline
+1 & 105.034 & 73.841 & 1.422 & 1.4789 & 1.4158 & 1.042 \\
+2 & 114.243 & 79.453 & 1.434 & 1.6414 & 1.5995 & 1.034 \\
+4 & 130.781 & 92.889 & 1.388 & 2.0070 & 1.9831 & 1.020 \\
+8 & 171.804 & 122.381 & 1.371 & 1.9455 & 1.9327 & 1.006 \\
+16 & 217.637 & 174.105 & 1.264 & 2.2448 & 2.2701 & 0.996 \\
+\hline
+\end{tabular}

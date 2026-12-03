@@ -1,0 +1,3655 @@
+{
+  "complete": true,
+  "seed": 32,
+  "affinity": {
+    "requested_order": [
+      8,
+      48,
+      88,
+      9,
+      49,
+      89,
+      10,
+      50,
+      90,
+      11,
+      51,
+      91,
+      12,
+      52,
+      92,
+      13,
+      53,
+      93,
+      14,
+      54,
+      94,
+      15,
+      55,
+      95,
+      16,
+      56,
+      96,
+      17,
+      57,
+      97,
+      18,
+      58,
+      98,
+      19,
+      59,
+      99,
+      20,
+      60,
+      100,
+      21,
+      61,
+      101,
+      22,
+      62,
+      102,
+      23,
+      63,
+      103,
+      24,
+      64,
+      104,
+      25,
+      65,
+      105,
+      26,
+      66,
+      106,
+      27,
+      67,
+      107,
+      28,
+      68,
+      108,
+      29
+    ],
+    "worker_cpus": [
+      8,
+      48,
+      88,
+      9,
+      49,
+      89,
+      10,
+      50,
+      90,
+      11,
+      51,
+      91,
+      12,
+      52,
+      92,
+      13,
+      53,
+      93,
+      14,
+      54,
+      94,
+      15,
+      55,
+      95,
+      16,
+      56,
+      96,
+      17,
+      57,
+      97,
+      18,
+      58,
+      98,
+      19,
+      59,
+      99,
+      20,
+      60,
+      100,
+      21,
+      61,
+      101,
+      22,
+      62,
+      102,
+      23,
+      63,
+      103,
+      24,
+      64,
+      104,
+      25,
+      65,
+      105,
+      26,
+      66,
+      106,
+      27,
+      67,
+      107,
+      28,
+      68,
+      108,
+      29
+    ],
+    "worker_affinity_counts": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "domain_counts": [
+      22,
+      21,
+      21
+    ],
+    "physical_domain_basis": "User supplied 0-39/40-79/80-119; one logical OS NUMA node",
+    "omp_proc_bind": "true",
+    "omp_places": "{8},{48},{88},{9},{49},{89},{10},{50},{90},{11},{51},{91},{12},{52},{92},{13},{53},{93},{14},{54},{94},{15},{55},{95},{16},{56},{96},{17},{57},{97},{18},{58},{98},{19},{59},{99},{20},{60},{100},{21},{61},{101},{22},{62},{102},{23},{63},{103},{24},{64},{104},{25},{65},{105},{26},{66},{106},{27},{67},{107},{28},{68},{108},{29}",
+    "omp_wait_policy": "PASSIVE"
+  },
+  "records": [
+    {
+      "B": 1,
+      "safe": false,
+      "conv_dtype": "torch.float32",
+      "name": "Base",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 1,
+      "safe": false,
+      "conv_dtype": "torch.float32",
+      "name": "Row1",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 1,
+      "safe": false,
+      "conv_dtype": "torch.float32",
+      "name": "Alg1",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 1,
+      "safe": false,
+      "conv_dtype": "torch.float32",
+      "name": "Row2",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 1,
+      "safe": false,
+      "conv_dtype": "torch.float32",
+      "name": "Alg2",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 1,
+      "safe": false,
+      "conv_dtype": "torch.float32",
+      "name": "FuseRow1",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 1,
+      "safe": false,
+      "conv_dtype": "torch.float32",
+      "name": "FuseAlg1",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 1,
+      "safe": false,
+      "conv_dtype": "torch.float32",
+      "name": "FuseRow2",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 1,
+      "safe": false,
+      "conv_dtype": "torch.float32",
+      "name": "FuseAlg2",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 1,
+      "safe": false,
+      "conv_dtype": "torch.float32",
+      "name": "FuseNoRound",
+      "output_vs_base": {
+        "nrms": 0.002505795556591782,
+        "max_abs": 0.0078125
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 1,
+      "safe": false,
+      "conv_dtype": "torch.float32",
+      "name": "Team64",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 1,
+      "safe": false,
+      "conv_dtype": "torch.float32",
+      "name": "FP64_32step",
+      "output_vs_base": {
+        "nrms": 1.1685057054255908e-06,
+        "max_abs": 1.52587890625e-05
+      },
+      "state_vs_base": {
+        "nrms": 1.6122140350714588e-07,
+        "max_abs": 4.899589916007585e-07
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 1,
+      "name": "Legacy_active_1step",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 4.398926919086674e-09,
+        "max_abs": 1.4901161193847656e-08
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 1,
+      "safe": false,
+      "conv_dtype": "torch.bfloat16",
+      "name": "Base",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 1,
+      "safe": false,
+      "conv_dtype": "torch.bfloat16",
+      "name": "Row1",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 1,
+      "safe": false,
+      "conv_dtype": "torch.bfloat16",
+      "name": "Alg1",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 1,
+      "safe": false,
+      "conv_dtype": "torch.bfloat16",
+      "name": "Row2",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 1,
+      "safe": false,
+      "conv_dtype": "torch.bfloat16",
+      "name": "Alg2",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 1,
+      "safe": false,
+      "conv_dtype": "torch.bfloat16",
+      "name": "FuseRow1",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 1,
+      "safe": false,
+      "conv_dtype": "torch.bfloat16",
+      "name": "FuseAlg1",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 1,
+      "safe": false,
+      "conv_dtype": "torch.bfloat16",
+      "name": "FuseRow2",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 1,
+      "safe": false,
+      "conv_dtype": "torch.bfloat16",
+      "name": "FuseAlg2",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 1,
+      "safe": false,
+      "conv_dtype": "torch.bfloat16",
+      "name": "FuseNoRound",
+      "output_vs_base": {
+        "nrms": 0.0025330914472966558,
+        "max_abs": 0.0078125
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 1,
+      "safe": false,
+      "conv_dtype": "torch.bfloat16",
+      "name": "Team64",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 1,
+      "safe": false,
+      "conv_dtype": "torch.bfloat16",
+      "name": "FP64_32step",
+      "output_vs_base": {
+        "nrms": 4.817904650855849e-06,
+        "max_abs": 6.103515625e-05
+      },
+      "state_vs_base": {
+        "nrms": 1.600294775135427e-07,
+        "max_abs": 4.380025245831476e-07
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 1,
+      "safe": true,
+      "conv_dtype": "torch.float32",
+      "name": "Base",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 1,
+      "safe": true,
+      "conv_dtype": "torch.float32",
+      "name": "Row1",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 1,
+      "safe": true,
+      "conv_dtype": "torch.float32",
+      "name": "Alg1",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 1,
+      "safe": true,
+      "conv_dtype": "torch.float32",
+      "name": "Row2",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 1,
+      "safe": true,
+      "conv_dtype": "torch.float32",
+      "name": "Alg2",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 1,
+      "safe": true,
+      "conv_dtype": "torch.float32",
+      "name": "FuseRow1",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 1,
+      "safe": true,
+      "conv_dtype": "torch.float32",
+      "name": "FuseAlg1",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 1,
+      "safe": true,
+      "conv_dtype": "torch.float32",
+      "name": "FuseRow2",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 1,
+      "safe": true,
+      "conv_dtype": "torch.float32",
+      "name": "FuseAlg2",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 1,
+      "safe": true,
+      "conv_dtype": "torch.float32",
+      "name": "FuseNoRound",
+      "output_vs_base": {
+        "nrms": 0.00231691232788263,
+        "max_abs": 0.0078125
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 1,
+      "safe": true,
+      "conv_dtype": "torch.float32",
+      "name": "Team64",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 1,
+      "safe": true,
+      "conv_dtype": "torch.float32",
+      "name": "FP64_32step",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 1.3239570095907763e-05,
+        "max_abs": 0.00014249283439355526
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 1,
+      "safe": true,
+      "conv_dtype": "torch.bfloat16",
+      "name": "Base",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 1,
+      "safe": true,
+      "conv_dtype": "torch.bfloat16",
+      "name": "Row1",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 1,
+      "safe": true,
+      "conv_dtype": "torch.bfloat16",
+      "name": "Alg1",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 1,
+      "safe": true,
+      "conv_dtype": "torch.bfloat16",
+      "name": "Row2",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 1,
+      "safe": true,
+      "conv_dtype": "torch.bfloat16",
+      "name": "Alg2",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 1,
+      "safe": true,
+      "conv_dtype": "torch.bfloat16",
+      "name": "FuseRow1",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 1,
+      "safe": true,
+      "conv_dtype": "torch.bfloat16",
+      "name": "FuseAlg1",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 1,
+      "safe": true,
+      "conv_dtype": "torch.bfloat16",
+      "name": "FuseRow2",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 1,
+      "safe": true,
+      "conv_dtype": "torch.bfloat16",
+      "name": "FuseAlg2",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 1,
+      "safe": true,
+      "conv_dtype": "torch.bfloat16",
+      "name": "FuseNoRound",
+      "output_vs_base": {
+        "nrms": 0.00231691232788263,
+        "max_abs": 0.0078125
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 1,
+      "safe": true,
+      "conv_dtype": "torch.bfloat16",
+      "name": "Team64",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 1,
+      "safe": true,
+      "conv_dtype": "torch.bfloat16",
+      "name": "FP64_32step",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 1.323957009589159e-05,
+        "max_abs": 0.00014249283439355526
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 2,
+      "safe": false,
+      "conv_dtype": "torch.float32",
+      "name": "Base",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 2,
+      "safe": false,
+      "conv_dtype": "torch.float32",
+      "name": "Row1",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 2,
+      "safe": false,
+      "conv_dtype": "torch.float32",
+      "name": "Alg1",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 2,
+      "safe": false,
+      "conv_dtype": "torch.float32",
+      "name": "Row2",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 2,
+      "safe": false,
+      "conv_dtype": "torch.float32",
+      "name": "Alg2",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 2,
+      "safe": false,
+      "conv_dtype": "torch.float32",
+      "name": "FuseRow1",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 2,
+      "safe": false,
+      "conv_dtype": "torch.float32",
+      "name": "FuseAlg1",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 2,
+      "safe": false,
+      "conv_dtype": "torch.float32",
+      "name": "FuseRow2",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 2,
+      "safe": false,
+      "conv_dtype": "torch.float32",
+      "name": "FuseAlg2",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 2,
+      "safe": false,
+      "conv_dtype": "torch.float32",
+      "name": "FuseNoRound",
+      "output_vs_base": {
+        "nrms": 0.0028390890053437254,
+        "max_abs": 0.015625
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 2,
+      "safe": false,
+      "conv_dtype": "torch.float32",
+      "name": "FP64_32step",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 1.3649672444340707e-07,
+        "max_abs": 3.2174721753541746e-07
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 2,
+      "name": "Legacy_active_1step",
+      "output_vs_base": {
+        "nrms": 0.00010677516554367601,
+        "max_abs": 0.001953125
+      },
+      "state_vs_base": {
+        "nrms": 6.2418930747055154e-09,
+        "max_abs": 1.4901161193847656e-08
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 2,
+      "safe": false,
+      "conv_dtype": "torch.bfloat16",
+      "name": "Base",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 2,
+      "safe": false,
+      "conv_dtype": "torch.bfloat16",
+      "name": "Row1",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 2,
+      "safe": false,
+      "conv_dtype": "torch.bfloat16",
+      "name": "Alg1",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 2,
+      "safe": false,
+      "conv_dtype": "torch.bfloat16",
+      "name": "Row2",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 2,
+      "safe": false,
+      "conv_dtype": "torch.bfloat16",
+      "name": "Alg2",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 2,
+      "safe": false,
+      "conv_dtype": "torch.bfloat16",
+      "name": "FuseRow1",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 2,
+      "safe": false,
+      "conv_dtype": "torch.bfloat16",
+      "name": "FuseAlg1",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 2,
+      "safe": false,
+      "conv_dtype": "torch.bfloat16",
+      "name": "FuseRow2",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 2,
+      "safe": false,
+      "conv_dtype": "torch.bfloat16",
+      "name": "FuseAlg2",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 2,
+      "safe": false,
+      "conv_dtype": "torch.bfloat16",
+      "name": "FuseNoRound",
+      "output_vs_base": {
+        "nrms": 0.0028377793359576943,
+        "max_abs": 0.015625
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 2,
+      "safe": false,
+      "conv_dtype": "torch.bfloat16",
+      "name": "FP64_32step",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 1.3567199657626342e-07,
+        "max_abs": 3.5596610237220716e-07
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 2,
+      "safe": true,
+      "conv_dtype": "torch.float32",
+      "name": "Base",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 2,
+      "safe": true,
+      "conv_dtype": "torch.float32",
+      "name": "Row1",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 2,
+      "safe": true,
+      "conv_dtype": "torch.float32",
+      "name": "Alg1",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 2,
+      "safe": true,
+      "conv_dtype": "torch.float32",
+      "name": "Row2",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 2,
+      "safe": true,
+      "conv_dtype": "torch.float32",
+      "name": "Alg2",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 2,
+      "safe": true,
+      "conv_dtype": "torch.float32",
+      "name": "FuseRow1",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 2,
+      "safe": true,
+      "conv_dtype": "torch.float32",
+      "name": "FuseAlg1",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 2,
+      "safe": true,
+      "conv_dtype": "torch.float32",
+      "name": "FuseRow2",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 2,
+      "safe": true,
+      "conv_dtype": "torch.float32",
+      "name": "FuseAlg2",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 2,
+      "safe": true,
+      "conv_dtype": "torch.float32",
+      "name": "FuseNoRound",
+      "output_vs_base": {
+        "nrms": 0.002523018668179874,
+        "max_abs": 0.0078125
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 2,
+      "safe": true,
+      "conv_dtype": "torch.float32",
+      "name": "FP64_32step",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 2.2577609391185504e-08,
+        "max_abs": 8.254985162103878e-08
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 2,
+      "safe": true,
+      "conv_dtype": "torch.bfloat16",
+      "name": "Base",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 2,
+      "safe": true,
+      "conv_dtype": "torch.bfloat16",
+      "name": "Row1",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 2,
+      "safe": true,
+      "conv_dtype": "torch.bfloat16",
+      "name": "Alg1",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 2,
+      "safe": true,
+      "conv_dtype": "torch.bfloat16",
+      "name": "Row2",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 2,
+      "safe": true,
+      "conv_dtype": "torch.bfloat16",
+      "name": "Alg2",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 2,
+      "safe": true,
+      "conv_dtype": "torch.bfloat16",
+      "name": "FuseRow1",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 2,
+      "safe": true,
+      "conv_dtype": "torch.bfloat16",
+      "name": "FuseAlg1",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 2,
+      "safe": true,
+      "conv_dtype": "torch.bfloat16",
+      "name": "FuseRow2",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 2,
+      "safe": true,
+      "conv_dtype": "torch.bfloat16",
+      "name": "FuseAlg2",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 2,
+      "safe": true,
+      "conv_dtype": "torch.bfloat16",
+      "name": "FuseNoRound",
+      "output_vs_base": {
+        "nrms": 0.002523018668179874,
+        "max_abs": 0.0078125
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 2,
+      "safe": true,
+      "conv_dtype": "torch.bfloat16",
+      "name": "FP64_32step",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 2.257737550376986e-08,
+        "max_abs": 8.254985162103878e-08
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 4,
+      "safe": false,
+      "conv_dtype": "torch.float32",
+      "name": "Base",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 4,
+      "safe": false,
+      "conv_dtype": "torch.float32",
+      "name": "Row1",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 4,
+      "safe": false,
+      "conv_dtype": "torch.float32",
+      "name": "Alg1",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 4,
+      "safe": false,
+      "conv_dtype": "torch.float32",
+      "name": "Row2",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 4,
+      "safe": false,
+      "conv_dtype": "torch.float32",
+      "name": "Alg2",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 4,
+      "safe": false,
+      "conv_dtype": "torch.float32",
+      "name": "FuseRow1",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 4,
+      "safe": false,
+      "conv_dtype": "torch.float32",
+      "name": "FuseAlg1",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 4,
+      "safe": false,
+      "conv_dtype": "torch.float32",
+      "name": "FuseRow2",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 4,
+      "safe": false,
+      "conv_dtype": "torch.float32",
+      "name": "FuseAlg2",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 4,
+      "safe": false,
+      "conv_dtype": "torch.float32",
+      "name": "FuseNoRound",
+      "output_vs_base": {
+        "nrms": 0.0026461666951312557,
+        "max_abs": 0.015625
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 4,
+      "safe": false,
+      "conv_dtype": "torch.float32",
+      "name": "FP64_32step",
+      "output_vs_base": {
+        "nrms": 4.3329928103920314e-05,
+        "max_abs": 0.0009765625
+      },
+      "state_vs_base": {
+        "nrms": 1.3327197027803645e-06,
+        "max_abs": 2.377991350647167e-05
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 4,
+      "name": "Legacy_active_1step",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 1.9360349142755817e-09,
+        "max_abs": 2.2351741790771484e-08
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 4,
+      "safe": false,
+      "conv_dtype": "torch.bfloat16",
+      "name": "Base",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 4,
+      "safe": false,
+      "conv_dtype": "torch.bfloat16",
+      "name": "Row1",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 4,
+      "safe": false,
+      "conv_dtype": "torch.bfloat16",
+      "name": "Alg1",
+      "output_vs_base": {
+        "nrms": 1.1818015558725865e-06,
+        "max_abs": 3.0517578125e-05
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 4,
+      "safe": false,
+      "conv_dtype": "torch.bfloat16",
+      "name": "Row2",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 4,
+      "safe": false,
+      "conv_dtype": "torch.bfloat16",
+      "name": "Alg2",
+      "output_vs_base": {
+        "nrms": 1.1818015558725865e-06,
+        "max_abs": 3.0517578125e-05
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 4,
+      "safe": false,
+      "conv_dtype": "torch.bfloat16",
+      "name": "FuseRow1",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 4,
+      "safe": false,
+      "conv_dtype": "torch.bfloat16",
+      "name": "FuseAlg1",
+      "output_vs_base": {
+        "nrms": 1.1818015558725865e-06,
+        "max_abs": 3.0517578125e-05
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 4,
+      "safe": false,
+      "conv_dtype": "torch.bfloat16",
+      "name": "FuseRow2",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 4,
+      "safe": false,
+      "conv_dtype": "torch.bfloat16",
+      "name": "FuseAlg2",
+      "output_vs_base": {
+        "nrms": 1.1818015558725865e-06,
+        "max_abs": 3.0517578125e-05
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 4,
+      "safe": false,
+      "conv_dtype": "torch.bfloat16",
+      "name": "FuseNoRound",
+      "output_vs_base": {
+        "nrms": 0.0026217206288497636,
+        "max_abs": 0.015625
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 4,
+      "safe": false,
+      "conv_dtype": "torch.bfloat16",
+      "name": "FP64_32step",
+      "output_vs_base": {
+        "nrms": 1.8945721072858398e-05,
+        "max_abs": 0.00048828125
+      },
+      "state_vs_base": {
+        "nrms": 3.093739394610678e-07,
+        "max_abs": 4.3334816848365765e-06
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 4,
+      "safe": true,
+      "conv_dtype": "torch.float32",
+      "name": "Base",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 4,
+      "safe": true,
+      "conv_dtype": "torch.float32",
+      "name": "Row1",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 4,
+      "safe": true,
+      "conv_dtype": "torch.float32",
+      "name": "Alg1",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 4,
+      "safe": true,
+      "conv_dtype": "torch.float32",
+      "name": "Row2",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 4,
+      "safe": true,
+      "conv_dtype": "torch.float32",
+      "name": "Alg2",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 4,
+      "safe": true,
+      "conv_dtype": "torch.float32",
+      "name": "FuseRow1",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 4,
+      "safe": true,
+      "conv_dtype": "torch.float32",
+      "name": "FuseAlg1",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 4,
+      "safe": true,
+      "conv_dtype": "torch.float32",
+      "name": "FuseRow2",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 4,
+      "safe": true,
+      "conv_dtype": "torch.float32",
+      "name": "FuseAlg2",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 4,
+      "safe": true,
+      "conv_dtype": "torch.float32",
+      "name": "FuseNoRound",
+      "output_vs_base": {
+        "nrms": 0.002639446909747405,
+        "max_abs": 0.0078125
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 4,
+      "safe": true,
+      "conv_dtype": "torch.float32",
+      "name": "FP64_32step",
+      "output_vs_base": {
+        "nrms": 6.187884862081467e-05,
+        "max_abs": 0.0009765625
+      },
+      "state_vs_base": {
+        "nrms": 3.629864122025963e-08,
+        "max_abs": 8.270988449687877e-08
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 4,
+      "safe": true,
+      "conv_dtype": "torch.bfloat16",
+      "name": "Base",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 4,
+      "safe": true,
+      "conv_dtype": "torch.bfloat16",
+      "name": "Row1",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 4,
+      "safe": true,
+      "conv_dtype": "torch.bfloat16",
+      "name": "Alg1",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 4,
+      "safe": true,
+      "conv_dtype": "torch.bfloat16",
+      "name": "Row2",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 4,
+      "safe": true,
+      "conv_dtype": "torch.bfloat16",
+      "name": "Alg2",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 4,
+      "safe": true,
+      "conv_dtype": "torch.bfloat16",
+      "name": "FuseRow1",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 4,
+      "safe": true,
+      "conv_dtype": "torch.bfloat16",
+      "name": "FuseAlg1",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 4,
+      "safe": true,
+      "conv_dtype": "torch.bfloat16",
+      "name": "FuseRow2",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 4,
+      "safe": true,
+      "conv_dtype": "torch.bfloat16",
+      "name": "FuseAlg2",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 4,
+      "safe": true,
+      "conv_dtype": "torch.bfloat16",
+      "name": "FuseNoRound",
+      "output_vs_base": {
+        "nrms": 0.002639446909747405,
+        "max_abs": 0.0078125
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 4,
+      "safe": true,
+      "conv_dtype": "torch.bfloat16",
+      "name": "FP64_32step",
+      "output_vs_base": {
+        "nrms": 6.187884862081467e-05,
+        "max_abs": 0.0009765625
+      },
+      "state_vs_base": {
+        "nrms": 3.629868154724615e-08,
+        "max_abs": 8.270988449687877e-08
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 8,
+      "safe": false,
+      "conv_dtype": "torch.float32",
+      "name": "Base",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 8,
+      "safe": false,
+      "conv_dtype": "torch.float32",
+      "name": "Row1",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 8,
+      "safe": false,
+      "conv_dtype": "torch.float32",
+      "name": "Alg1",
+      "output_vs_base": {
+        "nrms": 1.2651828213423373e-05,
+        "max_abs": 0.00048828125
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 8,
+      "safe": false,
+      "conv_dtype": "torch.float32",
+      "name": "Row2",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 8,
+      "safe": false,
+      "conv_dtype": "torch.float32",
+      "name": "Alg2",
+      "output_vs_base": {
+        "nrms": 1.2651828213423373e-05,
+        "max_abs": 0.00048828125
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 8,
+      "safe": false,
+      "conv_dtype": "torch.float32",
+      "name": "FuseRow1",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 8,
+      "safe": false,
+      "conv_dtype": "torch.float32",
+      "name": "FuseAlg1",
+      "output_vs_base": {
+        "nrms": 1.2651828213423373e-05,
+        "max_abs": 0.00048828125
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 8,
+      "safe": false,
+      "conv_dtype": "torch.float32",
+      "name": "FuseRow2",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 8,
+      "safe": false,
+      "conv_dtype": "torch.float32",
+      "name": "FuseAlg2",
+      "output_vs_base": {
+        "nrms": 1.2651828213423373e-05,
+        "max_abs": 0.00048828125
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 8,
+      "safe": false,
+      "conv_dtype": "torch.float32",
+      "name": "FuseNoRound",
+      "output_vs_base": {
+        "nrms": 0.002699329101621055,
+        "max_abs": 0.015625
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 8,
+      "safe": false,
+      "conv_dtype": "torch.float32",
+      "name": "FP64_32step",
+      "output_vs_base": {
+        "nrms": 6.023131874742675e-05,
+        "max_abs": 0.001953125
+      },
+      "state_vs_base": {
+        "nrms": 2.5812524444719612e-05,
+        "max_abs": 0.00039540180590513785
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 8,
+      "name": "Legacy_active_1step",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 5.792195247306315e-09,
+        "max_abs": 2.2351741790771484e-08
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 8,
+      "safe": false,
+      "conv_dtype": "torch.bfloat16",
+      "name": "Base",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 8,
+      "safe": false,
+      "conv_dtype": "torch.bfloat16",
+      "name": "Row1",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 8,
+      "safe": false,
+      "conv_dtype": "torch.bfloat16",
+      "name": "Alg1",
+      "output_vs_base": {
+        "nrms": 1.5814780012371863e-06,
+        "max_abs": 6.103515625e-05
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 8,
+      "safe": false,
+      "conv_dtype": "torch.bfloat16",
+      "name": "Row2",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 8,
+      "safe": false,
+      "conv_dtype": "torch.bfloat16",
+      "name": "Alg2",
+      "output_vs_base": {
+        "nrms": 1.5814780012371863e-06,
+        "max_abs": 6.103515625e-05
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 8,
+      "safe": false,
+      "conv_dtype": "torch.bfloat16",
+      "name": "FuseRow1",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 8,
+      "safe": false,
+      "conv_dtype": "torch.bfloat16",
+      "name": "FuseAlg1",
+      "output_vs_base": {
+        "nrms": 1.5814780012371863e-06,
+        "max_abs": 6.103515625e-05
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 8,
+      "safe": false,
+      "conv_dtype": "torch.bfloat16",
+      "name": "FuseRow2",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 8,
+      "safe": false,
+      "conv_dtype": "torch.bfloat16",
+      "name": "FuseAlg2",
+      "output_vs_base": {
+        "nrms": 1.5814780012371863e-06,
+        "max_abs": 6.103515625e-05
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 8,
+      "safe": false,
+      "conv_dtype": "torch.bfloat16",
+      "name": "FuseNoRound",
+      "output_vs_base": {
+        "nrms": 0.0027058814282715565,
+        "max_abs": 0.015625
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 8,
+      "safe": false,
+      "conv_dtype": "torch.bfloat16",
+      "name": "FP64_32step",
+      "output_vs_base": {
+        "nrms": 5.897373328702604e-05,
+        "max_abs": 0.001953125
+      },
+      "state_vs_base": {
+        "nrms": 2.5809683298234813e-05,
+        "max_abs": 0.00039539324649362495
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 8,
+      "safe": true,
+      "conv_dtype": "torch.float32",
+      "name": "Base",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 8,
+      "safe": true,
+      "conv_dtype": "torch.float32",
+      "name": "Row1",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 8,
+      "safe": true,
+      "conv_dtype": "torch.float32",
+      "name": "Alg1",
+      "output_vs_base": {
+        "nrms": 5.585583834694017e-06,
+        "max_abs": 0.0001220703125
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 8,
+      "safe": true,
+      "conv_dtype": "torch.float32",
+      "name": "Row2",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 8,
+      "safe": true,
+      "conv_dtype": "torch.float32",
+      "name": "Alg2",
+      "output_vs_base": {
+        "nrms": 5.585583834694017e-06,
+        "max_abs": 0.0001220703125
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 8,
+      "safe": true,
+      "conv_dtype": "torch.float32",
+      "name": "FuseRow1",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 8,
+      "safe": true,
+      "conv_dtype": "torch.float32",
+      "name": "FuseAlg1",
+      "output_vs_base": {
+        "nrms": 5.585583834694017e-06,
+        "max_abs": 0.0001220703125
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 8,
+      "safe": true,
+      "conv_dtype": "torch.float32",
+      "name": "FuseRow2",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 8,
+      "safe": true,
+      "conv_dtype": "torch.float32",
+      "name": "FuseAlg2",
+      "output_vs_base": {
+        "nrms": 5.585583834694017e-06,
+        "max_abs": 0.0001220703125
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 8,
+      "safe": true,
+      "conv_dtype": "torch.float32",
+      "name": "FuseNoRound",
+      "output_vs_base": {
+        "nrms": 0.0026895238709402154,
+        "max_abs": 0.0078125
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 8,
+      "safe": true,
+      "conv_dtype": "torch.float32",
+      "name": "FP64_32step",
+      "output_vs_base": {
+        "nrms": 5.776695689547173e-06,
+        "max_abs": 0.0001220703125
+      },
+      "state_vs_base": {
+        "nrms": 4.290607280771627e-06,
+        "max_abs": 5.432759175261377e-05
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 8,
+      "safe": true,
+      "conv_dtype": "torch.bfloat16",
+      "name": "Base",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 8,
+      "safe": true,
+      "conv_dtype": "torch.bfloat16",
+      "name": "Row1",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 8,
+      "safe": true,
+      "conv_dtype": "torch.bfloat16",
+      "name": "Alg1",
+      "output_vs_base": {
+        "nrms": 5.585583834694017e-06,
+        "max_abs": 0.0001220703125
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 8,
+      "safe": true,
+      "conv_dtype": "torch.bfloat16",
+      "name": "Row2",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 8,
+      "safe": true,
+      "conv_dtype": "torch.bfloat16",
+      "name": "Alg2",
+      "output_vs_base": {
+        "nrms": 5.585583834694017e-06,
+        "max_abs": 0.0001220703125
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 8,
+      "safe": true,
+      "conv_dtype": "torch.bfloat16",
+      "name": "FuseRow1",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 8,
+      "safe": true,
+      "conv_dtype": "torch.bfloat16",
+      "name": "FuseAlg1",
+      "output_vs_base": {
+        "nrms": 5.585583834694017e-06,
+        "max_abs": 0.0001220703125
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 8,
+      "safe": true,
+      "conv_dtype": "torch.bfloat16",
+      "name": "FuseRow2",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 8,
+      "safe": true,
+      "conv_dtype": "torch.bfloat16",
+      "name": "FuseAlg2",
+      "output_vs_base": {
+        "nrms": 5.585583834694017e-06,
+        "max_abs": 0.0001220703125
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 8,
+      "safe": true,
+      "conv_dtype": "torch.bfloat16",
+      "name": "FuseNoRound",
+      "output_vs_base": {
+        "nrms": 0.0026895238709402154,
+        "max_abs": 0.0078125
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 8,
+      "safe": true,
+      "conv_dtype": "torch.bfloat16",
+      "name": "FP64_32step",
+      "output_vs_base": {
+        "nrms": 5.776695689547173e-06,
+        "max_abs": 0.0001220703125
+      },
+      "state_vs_base": {
+        "nrms": 4.290607269544623e-06,
+        "max_abs": 5.432759175261377e-05
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 16,
+      "safe": false,
+      "conv_dtype": "torch.float32",
+      "name": "Base",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 16,
+      "safe": false,
+      "conv_dtype": "torch.float32",
+      "name": "Row1",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 16,
+      "safe": false,
+      "conv_dtype": "torch.float32",
+      "name": "Alg1",
+      "output_vs_base": {
+        "nrms": 1.7219907142835732e-05,
+        "max_abs": 0.0009765625
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 16,
+      "safe": false,
+      "conv_dtype": "torch.float32",
+      "name": "Row2",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 16,
+      "safe": false,
+      "conv_dtype": "torch.float32",
+      "name": "Alg2",
+      "output_vs_base": {
+        "nrms": 1.7219907142835732e-05,
+        "max_abs": 0.0009765625
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 16,
+      "safe": false,
+      "conv_dtype": "torch.float32",
+      "name": "FuseRow1",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 16,
+      "safe": false,
+      "conv_dtype": "torch.float32",
+      "name": "FuseAlg1",
+      "output_vs_base": {
+        "nrms": 1.7219907142835732e-05,
+        "max_abs": 0.0009765625
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 16,
+      "safe": false,
+      "conv_dtype": "torch.float32",
+      "name": "FuseRow2",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 16,
+      "safe": false,
+      "conv_dtype": "torch.float32",
+      "name": "FuseAlg2",
+      "output_vs_base": {
+        "nrms": 1.7219907142835732e-05,
+        "max_abs": 0.0009765625
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 16,
+      "safe": false,
+      "conv_dtype": "torch.float32",
+      "name": "FuseNoRound",
+      "output_vs_base": {
+        "nrms": 0.002731670602648657,
+        "max_abs": 0.03125
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 16,
+      "safe": false,
+      "conv_dtype": "torch.float32",
+      "name": "FP64_32step",
+      "output_vs_base": {
+        "nrms": 4.463337656387102e-05,
+        "max_abs": 0.001953125
+      },
+      "state_vs_base": {
+        "nrms": 1.5932025255287837e-05,
+        "max_abs": 0.0007079611079770509
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 16,
+      "name": "Legacy_active_1step",
+      "output_vs_base": {
+        "nrms": 5.04459488584947e-05,
+        "max_abs": 0.001953125
+      },
+      "state_vs_base": {
+        "nrms": 5.193355088268193e-06,
+        "max_abs": 0.00011088140308856964
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 16,
+      "safe": false,
+      "conv_dtype": "torch.bfloat16",
+      "name": "Base",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 16,
+      "safe": false,
+      "conv_dtype": "torch.bfloat16",
+      "name": "Row1",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 16,
+      "safe": false,
+      "conv_dtype": "torch.bfloat16",
+      "name": "Alg1",
+      "output_vs_base": {
+        "nrms": 6.840243691511792e-05,
+        "max_abs": 0.00390625
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 16,
+      "safe": false,
+      "conv_dtype": "torch.bfloat16",
+      "name": "Row2",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 16,
+      "safe": false,
+      "conv_dtype": "torch.bfloat16",
+      "name": "Alg2",
+      "output_vs_base": {
+        "nrms": 6.840243691511792e-05,
+        "max_abs": 0.00390625
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 16,
+      "safe": false,
+      "conv_dtype": "torch.bfloat16",
+      "name": "FuseRow1",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 16,
+      "safe": false,
+      "conv_dtype": "torch.bfloat16",
+      "name": "FuseAlg1",
+      "output_vs_base": {
+        "nrms": 6.840243691511792e-05,
+        "max_abs": 0.00390625
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 16,
+      "safe": false,
+      "conv_dtype": "torch.bfloat16",
+      "name": "FuseRow2",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 16,
+      "safe": false,
+      "conv_dtype": "torch.bfloat16",
+      "name": "FuseAlg2",
+      "output_vs_base": {
+        "nrms": 6.840243691511792e-05,
+        "max_abs": 0.00390625
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 16,
+      "safe": false,
+      "conv_dtype": "torch.bfloat16",
+      "name": "FuseNoRound",
+      "output_vs_base": {
+        "nrms": 0.00273493566658013,
+        "max_abs": 0.03125
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 16,
+      "safe": false,
+      "conv_dtype": "torch.bfloat16",
+      "name": "FP64_32step",
+      "output_vs_base": {
+        "nrms": 8.12941125768169e-05,
+        "max_abs": 0.00390625
+      },
+      "state_vs_base": {
+        "nrms": 1.593506326353551e-05,
+        "max_abs": 0.0007079786875017896
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 16,
+      "safe": true,
+      "conv_dtype": "torch.float32",
+      "name": "Base",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 16,
+      "safe": true,
+      "conv_dtype": "torch.float32",
+      "name": "Row1",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 16,
+      "safe": true,
+      "conv_dtype": "torch.float32",
+      "name": "Alg1",
+      "output_vs_base": {
+        "nrms": 5.606208139134126e-05,
+        "max_abs": 0.001953125
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 16,
+      "safe": true,
+      "conv_dtype": "torch.float32",
+      "name": "Row2",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 16,
+      "safe": true,
+      "conv_dtype": "torch.float32",
+      "name": "Alg2",
+      "output_vs_base": {
+        "nrms": 5.606208139134126e-05,
+        "max_abs": 0.001953125
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 16,
+      "safe": true,
+      "conv_dtype": "torch.float32",
+      "name": "FuseRow1",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 16,
+      "safe": true,
+      "conv_dtype": "torch.float32",
+      "name": "FuseAlg1",
+      "output_vs_base": {
+        "nrms": 5.606208139134126e-05,
+        "max_abs": 0.001953125
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 16,
+      "safe": true,
+      "conv_dtype": "torch.float32",
+      "name": "FuseRow2",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 16,
+      "safe": true,
+      "conv_dtype": "torch.float32",
+      "name": "FuseAlg2",
+      "output_vs_base": {
+        "nrms": 5.606208139134126e-05,
+        "max_abs": 0.001953125
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 16,
+      "safe": true,
+      "conv_dtype": "torch.float32",
+      "name": "FuseNoRound",
+      "output_vs_base": {
+        "nrms": 0.00282526563238592,
+        "max_abs": 0.015625
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 16,
+      "safe": true,
+      "conv_dtype": "torch.float32",
+      "name": "FP64_32step",
+      "output_vs_base": {
+        "nrms": 7.185467167379623e-05,
+        "max_abs": 0.001953125
+      },
+      "state_vs_base": {
+        "nrms": 9.579243122828374e-06,
+        "max_abs": 0.0002526948409766333
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 16,
+      "safe": true,
+      "conv_dtype": "torch.bfloat16",
+      "name": "Base",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 16,
+      "safe": true,
+      "conv_dtype": "torch.bfloat16",
+      "name": "Row1",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 16,
+      "safe": true,
+      "conv_dtype": "torch.bfloat16",
+      "name": "Alg1",
+      "output_vs_base": {
+        "nrms": 5.606208139134126e-05,
+        "max_abs": 0.001953125
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 16,
+      "safe": true,
+      "conv_dtype": "torch.bfloat16",
+      "name": "Row2",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 16,
+      "safe": true,
+      "conv_dtype": "torch.bfloat16",
+      "name": "Alg2",
+      "output_vs_base": {
+        "nrms": 5.606208139134126e-05,
+        "max_abs": 0.001953125
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 16,
+      "safe": true,
+      "conv_dtype": "torch.bfloat16",
+      "name": "FuseRow1",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 16,
+      "safe": true,
+      "conv_dtype": "torch.bfloat16",
+      "name": "FuseAlg1",
+      "output_vs_base": {
+        "nrms": 5.606208139134126e-05,
+        "max_abs": 0.001953125
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 16,
+      "safe": true,
+      "conv_dtype": "torch.bfloat16",
+      "name": "FuseRow2",
+      "output_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 16,
+      "safe": true,
+      "conv_dtype": "torch.bfloat16",
+      "name": "FuseAlg2",
+      "output_vs_base": {
+        "nrms": 5.606208139134126e-05,
+        "max_abs": 0.001953125
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 16,
+      "safe": true,
+      "conv_dtype": "torch.bfloat16",
+      "name": "FuseNoRound",
+      "output_vs_base": {
+        "nrms": 0.00282526563238592,
+        "max_abs": 0.015625
+      },
+      "state_vs_base": {
+        "nrms": 0.0,
+        "max_abs": 0.0
+      },
+      "conv_bitwise": true
+    },
+    {
+      "B": 16,
+      "safe": true,
+      "conv_dtype": "torch.bfloat16",
+      "name": "FP64_32step",
+      "output_vs_base": {
+        "nrms": 7.185467167379623e-05,
+        "max_abs": 0.001953125
+      },
+      "state_vs_base": {
+        "nrms": 9.579243121572324e-06,
+        "max_abs": 0.0002526948409766333
+      },
+      "conv_bitwise": true
+    }
+  ],
+  "count": 229,
+  "receipt": {
+    "source_sha256": "47ed0334a4a74f4767a7f182344d8c765936b929874e8263fe8255e884b45114",
+    "build_sha256": "094b18baa74c0f4fd1a2797f3938f05e26840707cd8507fa3a1c474dee843c8b",
+    "binary_sha256": "348d340afe4f65427431163e34af3e80ad483fccb15b2afa36a3e68ffba6faf0",
+    "flags": [
+      "-O3",
+      "-march=native",
+      "-DCPU_CAPABILITY_AVX512",
+      "-fopenmp",
+      "-ffp-contract=off"
+    ],
+    "torch": "2.14.0+cpu"
+  },
+  "inactive_policy": "slot -1 returns zero output and does not update state; serving uses active slots only"
+}

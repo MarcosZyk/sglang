@@ -1,0 +1,9 @@
+{
+  "complete": true,
+  "runs": [
+    "serving/pilot_99_20261203T035213Z/status.json",
+    "serving/main_0_20261203T035409Z/status.json",
+    "serving/main_1_20261203T035950Z/status.json",
+    "serving/main_2_20261203T040539Z/status.json"
+  ]
+}

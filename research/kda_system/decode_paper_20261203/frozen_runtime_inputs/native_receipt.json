@@ -1,0 +1,13 @@
+{
+  "source_sha256": "47ed0334a4a74f4767a7f182344d8c765936b929874e8263fe8255e884b45114",
+  "build_sha256": "094b18baa74c0f4fd1a2797f3938f05e26840707cd8507fa3a1c474dee843c8b",
+  "binary_sha256": "348d340afe4f65427431163e34af3e80ad483fccb15b2afa36a3e68ffba6faf0",
+  "flags": [
+    "-O3",
+    "-march=native",
+    "-DCPU_CAPABILITY_AVX512",
+    "-fopenmp",
+    "-ffp-contract=off"
+  ],
+  "torch": "2.14.0+cpu"
+}
