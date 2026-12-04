@@ -15,7 +15,7 @@ if a.cores is None:
  for seed in cfg[phase+"_seeds"]:
   order=list(cfg["cores"]);random.Random(seed).shuffle(order)
   for n in order:
-   cmd=[sys.executable,str(HERE/"benchmark.py"),"--phase",phase,"--cores",str(n),"--seed",str(seed)]
+   cmd=[sys.executable,str(Path(__file__).resolve()),"--phase",phase,"--cores",str(n),"--seed",str(seed)]
    if phase=="confirm":cmd += ["--choice",chosen[str(n)]["variant"]]
    subprocess.run(cmd,env=env_for(n),check=True,timeout=180)
    records.append(json.loads((DEST/f"team_{phase}_c{n}_seed{seed}.json").read_text()))
