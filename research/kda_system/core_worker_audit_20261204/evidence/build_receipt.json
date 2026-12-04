@@ -1,0 +1,14 @@
+{
+  "complete": true,
+  "source_graph_sha256": "ac4b0841ca6151c2031e89658958038b79040b8c59ba6be7b367988534732b90",
+  "sources": {
+    "inputs.cpp": "eab28f718f2bb3a0f821df11543ee9f2ec35b7c31f4c6bf308df9aa9362a811b",
+    "inputs_tail.inc": "7cc3bd52ad8f097d86a8a0466006aac462377031ee40acb320b0e07358251b21",
+    "brgemm_probe.cpp": "ea171d046e2bacce0a1b001280ef6faefa8504583bfad903258fd56a22191000",
+    "build.py": "54f3cff9c90935facc04bb3575fb2f9c7bbd0c5a0f71fdcadb8cef330aa8e2dc"
+  },
+  "binaries": {
+    "kda_worker_inputs_20261204.so": "c442dbbe249ddb42b92c3d7f19efb3e70ac9ea668865107e0150edece8e951c2",
+    "kda_worker_brgemm_20261204.so": "98752ea231ab39d7b0ff21243136a76d38aef2d50bd969b8ed27e2c0b5ccbec1"
+  }
+}
