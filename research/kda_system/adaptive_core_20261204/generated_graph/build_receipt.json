@@ -1,0 +1,16 @@
+{
+  "complete": true,
+  "original_graph_source_sha256": "ac4b0841ca6151c2031e89658958038b79040b8c59ba6be7b367988534732b90",
+  "original_graph_binary_sha256": "8a6bfd24224c31f74d5f153458f48f4c78e39d640c9d7e5e6045e0fd8e3e2238",
+  "binary": "/workspace/.cache/torch_extensions/kda_budget_graph_20261204/kda_budget_graph_20261204.so",
+  "binary_sha256": "b87662076b196511ae915b82d552be75e32b6b66736e40a43f5385d0f4127bfe",
+  "source_sha256": "4ad14bae993356109b8f739dfa9d4d0b8c0e2351c4b0d8e6d2c44f84813b3edc",
+  "builder_sha256": "7f24e93c1e9faec037a3d0f509dcefca15189a0701ca02acd9474d36fbde16a9",
+  "namespace": "kda_budget_graph",
+  "flags": [
+    "-O3",
+    "-std=c++20",
+    "-march=native",
+    "-fvisibility=hidden"
+  ]
+}
