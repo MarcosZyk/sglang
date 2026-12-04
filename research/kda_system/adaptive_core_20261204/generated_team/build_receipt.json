@@ -1,0 +1,24 @@
+{
+  "complete": true,
+  "basis_commit": "28aab5b196",
+  "baseline_sha256": "ed9b12266187f9466c07ee056b73717ccc03f3d4834cd50f2736db21cb34784d",
+  "original_source_sha256": "15cac009213a276796461ef5085bc4598e6c97c9b7a2d19b554776dd58aeec20",
+  "source_sha256": {
+    "shared_team.inc": "95870b4c3315709d1b404d488bb62562e94a2c55856fae3b9130767f13020e63",
+    "build_team.py": "fa35f682bb8e329634afe00cca44ba85362016fd2f15b929ddbef6a065cf54c6",
+    "adaptive.cpp": "f0970e71da0e3714bf5fc05d0c0698fd0b7113b3e3846ef4ae0aa16c15dc58d0",
+    "cache_helpers.inc": "08d524cf6198eb61febb3fd34bb124eb51a655f5f8682b06b12023b400cf59b7"
+  },
+  "flags": [
+    "-O3",
+    "-std=c++20",
+    "-march=native",
+    "-DCPU_CAPABILITY_AVX512",
+    "-DAMX_KDA_SCRATCH_AUDIT",
+    "-fopenmp",
+    "-fvisibility=hidden"
+  ],
+  "binary_sha256": "23e26cf987d332fbb86105195b4ca7e01da35dcbf3c903a31e253f515f2d4f8c",
+  "namespace": "kda_budget_team",
+  "binary": "/workspace/.cache/torch_extensions/kda_budget_team_20261204/kda_budget_team_20261204.so"
+}
