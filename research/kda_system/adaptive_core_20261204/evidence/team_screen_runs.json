@@ -1,0 +1,65 @@
+{
+  "complete": true,
+  "runs": [
+    {
+      "cores": 80,
+      "seed": 10,
+      "file": "team_screen_c80_seed10.json"
+    },
+    {
+      "cores": 64,
+      "seed": 10,
+      "file": "team_screen_c64_seed10.json"
+    },
+    {
+      "cores": 48,
+      "seed": 10,
+      "file": "team_screen_c48_seed10.json"
+    },
+    {
+      "cores": 32,
+      "seed": 10,
+      "file": "team_screen_c32_seed10.json"
+    },
+    {
+      "cores": 32,
+      "seed": 11,
+      "file": "team_screen_c32_seed11.json"
+    },
+    {
+      "cores": 48,
+      "seed": 11,
+      "file": "team_screen_c48_seed11.json"
+    },
+    {
+      "cores": 64,
+      "seed": 11,
+      "file": "team_screen_c64_seed11.json"
+    },
+    {
+      "cores": 80,
+      "seed": 11,
+      "file": "team_screen_c80_seed11.json"
+    },
+    {
+      "cores": 32,
+      "seed": 12,
+      "file": "team_screen_c32_seed12.json"
+    },
+    {
+      "cores": 64,
+      "seed": 12,
+      "file": "team_screen_c64_seed12.json"
+    },
+    {
+      "cores": 48,
+      "seed": 12,
+      "file": "team_screen_c48_seed12.json"
+    },
+    {
+      "cores": 80,
+      "seed": 12,
+      "file": "team_screen_c80_seed12.json"
+    }
+  ]
+}

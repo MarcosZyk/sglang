@@ -1,0 +1,402 @@
+{
+  "complete": true,
+  "cores": 80,
+  "seed": 31,
+  "variant": "team_shared",
+  "pairs": [
+    {
+      "round": 0,
+      "variant": "team_shared",
+      "before": {
+        "samples_ms": [
+          43.474012,
+          41.012647,
+          41.776343
+        ],
+        "median_ms": 41.776343
+      },
+      "candidate": {
+        "samples_ms": [
+          36.086813,
+          35.727595,
+          35.155442
+        ],
+        "median_ms": 35.727595
+      },
+      "after": {
+        "samples_ms": [
+          43.100265,
+          42.989062,
+          43.185108
+        ],
+        "median_ms": 43.100265
+      },
+      "baseline_ms": 42.438304,
+      "speedup": 1.1878298553261142,
+      "aa_relative": 0.031196392768193637
+    },
+    {
+      "round": 1,
+      "variant": "team_shared",
+      "before": {
+        "samples_ms": [
+          44.084071,
+          43.030076,
+          43.940342
+        ],
+        "median_ms": 43.940342
+      },
+      "candidate": {
+        "samples_ms": [
+          35.645566,
+          35.307196,
+          35.180598
+        ],
+        "median_ms": 35.307196
+      },
+      "after": {
+        "samples_ms": [
+          43.325069,
+          42.140574,
+          43.31782
+        ],
+        "median_ms": 43.31782
+      },
+      "baseline_ms": 43.629081,
+      "speedup": 1.2356994024674177,
+      "aa_relative": 0.014268510491889654
+    },
+    {
+      "round": 2,
+      "variant": "team_shared",
+      "before": {
+        "samples_ms": [
+          44.369208,
+          42.944227,
+          41.849501
+        ],
+        "median_ms": 42.944227
+      },
+      "candidate": {
+        "samples_ms": [
+          36.088601,
+          35.071996,
+          35.31463
+        ],
+        "median_ms": 35.31463
+      },
+      "after": {
+        "samples_ms": [
+          43.047438,
+          42.371897,
+          42.786195
+        ],
+        "median_ms": 42.786195
+      },
+      "baseline_ms": 42.865211,
+      "speedup": 1.2138088661837885,
+      "aa_relative": 0.0036867192838499875
+    }
+  ],
+  "phases": [
+    {
+      "rep": 0,
+      "variant": "baseline",
+      "prepare_ms": 0.0052032470703125,
+      "short_conv_ms": 10.274803161621094,
+      "gate_beta_ms": 3.768627166748047,
+      "recurrence_ms": 18.885456085205078,
+      "gated_norm_ms": 8.719221115112305,
+      "total_ms": 41.653310775756836
+    },
+    {
+      "rep": 0,
+      "variant": "team_shared",
+      "prepare_ms": 0.006603240966796875,
+      "short_conv_ms": 10.253456115722656,
+      "gate_beta_ms": 4.109737396240234,
+      "recurrence_ms": 14.567955017089844,
+      "gated_norm_ms": 6.226688385009766,
+      "total_ms": 35.1644401550293
+    },
+    {
+      "rep": 1,
+      "variant": "baseline",
+      "prepare_ms": 0.003223419189453125,
+      "short_conv_ms": 10.490859985351562,
+      "gate_beta_ms": 4.141618728637695,
+      "recurrence_ms": 18.58454132080078,
+      "gated_norm_ms": 9.02570915222168,
+      "total_ms": 42.24595260620117
+    },
+    {
+      "rep": 1,
+      "variant": "team_shared",
+      "prepare_ms": 0.0052967071533203125,
+      "short_conv_ms": 10.031923294067383,
+      "gate_beta_ms": 3.6633872985839844,
+      "recurrence_ms": 13.070280075073242,
+      "gated_norm_ms": 6.153499603271484,
+      "total_ms": 32.924386978149414
+    },
+    {
+      "rep": 2,
+      "variant": "baseline",
+      "prepare_ms": 0.0039882659912109375,
+      "short_conv_ms": 9.385797500610352,
+      "gate_beta_ms": 4.030893325805664,
+      "recurrence_ms": 16.327486038208008,
+      "gated_norm_ms": 9.179311752319336,
+      "total_ms": 38.92747688293457
+    },
+    {
+      "rep": 2,
+      "variant": "team_shared",
+      "prepare_ms": 0.0048065185546875,
+      "short_conv_ms": 9.391643524169922,
+      "gate_beta_ms": 4.11341667175293,
+      "recurrence_ms": 13.699127197265625,
+      "gated_norm_ms": 6.177087783813477,
+      "total_ms": 33.38608169555664
+    }
+  ],
+  "checks": [
+    {
+      "variant": "frozen",
+      "output_bitwise": true,
+      "state_bitwise": true,
+      "conv_state_bitwise": true
+    },
+    {
+      "variant": "uniform1",
+      "output_bitwise": true,
+      "state_bitwise": true,
+      "conv_state_bitwise": true
+    },
+    {
+      "variant": "balanced",
+      "output_bitwise": true,
+      "state_bitwise": true,
+      "conv_state_bitwise": true
+    },
+    {
+      "variant": "queue32",
+      "output_bitwise": true,
+      "state_bitwise": true,
+      "conv_state_bitwise": true
+    },
+    {
+      "variant": "team_shared",
+      "output_bitwise": true,
+      "state_bitwise": true,
+      "conv_state_bitwise": true
+    }
+  ],
+  "workers": {
+    "threads": 80,
+    "worker_cpus": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      69,
+      70,
+      71,
+      72,
+      73,
+      74,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99,
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113
+    ],
+    "worker_affinity_counts": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "physical_cores": 80,
+    "OMP_WAIT_POLICY": "unset(runtime default)",
+    "omp_max_threads": 80,
+    "openmp_libraries": [
+      "/opt/.venv/lib/python3.12/site-packages/torch/lib/libgomp.so.1"
+    ],
+    "protocol": "Static process startup; inspect only; no thread reconfiguration in model path"
+  },
+  "receipt": {
+    "complete": true,
+    "original_graph_source_sha256": "ac4b0841ca6151c2031e89658958038b79040b8c59ba6be7b367988534732b90",
+    "original_graph_binary_sha256": "8a6bfd24224c31f74d5f153458f48f4c78e39d640c9d7e5e6045e0fd8e3e2238",
+    "binary": "/workspace/.cache/torch_extensions/kda_budget_graph_20261204/kda_budget_graph_20261204.so",
+    "binary_sha256": "b87662076b196511ae915b82d552be75e32b6b66736e40a43f5385d0f4127bfe",
+    "source_sha256": "4ad14bae993356109b8f739dfa9d4d0b8c0e2351c4b0d8e6d2c44f84813b3edc",
+    "builder_sha256": "7f24e93c1e9faec037a3d0f509dcefca15189a0701ca02acd9474d36fbde16a9",
+    "namespace": "kda_budget_graph",
+    "flags": [
+      "-O3",
+      "-std=c++20",
+      "-march=native",
+      "-fvisibility=hidden"
+    ]
+  },
+  "capture_sha256": "ad3669154f42d104acd8e7c4bc96f6e551bcf78500f5f35e01aa609904013108",
+  "zero_warm_scratch_growth": true,
+  "zero_pool_misses": true,
+  "counter_before": {
+    "old": 887,
+    "adaptive": 1461,
+    "team": 886,
+    "pool_misses": 0
+  },
+  "counter_after": {
+    "old": 887,
+    "adaptive": 1461,
+    "team": 886,
+    "pool_misses": 0
+  },
+  "selection_sha256": "d955ac80fafead037b4a5bdb2dc308bf68bc17608f7324c2520ee405161535c0",
+  "script_sha256": "8e962acae51a3e9a355794257911ebfbbb1eefc402e83ac2f7999ae149535d92"
+}

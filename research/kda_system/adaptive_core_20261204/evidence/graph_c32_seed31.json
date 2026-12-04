@@ -1,0 +1,306 @@
+{
+  "complete": true,
+  "cores": 32,
+  "seed": 31,
+  "variant": "uniform1",
+  "pairs": [
+    {
+      "round": 0,
+      "variant": "uniform1",
+      "before": {
+        "samples_ms": [
+          71.425241,
+          74.621219,
+          88.973181
+        ],
+        "median_ms": 74.621219
+      },
+      "candidate": {
+        "samples_ms": [
+          56.386366,
+          59.338792,
+          58.610861
+        ],
+        "median_ms": 58.610861
+      },
+      "after": {
+        "samples_ms": [
+          73.615617,
+          74.897742,
+          77.26342
+        ],
+        "median_ms": 74.897742
+      },
+      "baseline_ms": 74.7594805,
+      "speedup": 1.275522645879575,
+      "aa_relative": 0.003698835226657272
+    },
+    {
+      "round": 1,
+      "variant": "uniform1",
+      "before": {
+        "samples_ms": [
+          76.126539,
+          78.123732,
+          74.041925
+        ],
+        "median_ms": 76.126539
+      },
+      "candidate": {
+        "samples_ms": [
+          59.717411,
+          59.73011,
+          58.936697
+        ],
+        "median_ms": 59.717411
+      },
+      "after": {
+        "samples_ms": [
+          74.003794,
+          74.30989,
+          73.277914
+        ],
+        "median_ms": 74.003794
+      },
+      "baseline_ms": 75.0651665,
+      "speedup": 1.2570063779221776,
+      "aa_relative": 0.028278695685035143
+    },
+    {
+      "round": 2,
+      "variant": "uniform1",
+      "before": {
+        "samples_ms": [
+          81.380509,
+          71.788138,
+          76.741318
+        ],
+        "median_ms": 76.741318
+      },
+      "candidate": {
+        "samples_ms": [
+          58.926665,
+          59.161685,
+          57.138073
+        ],
+        "median_ms": 58.926665
+      },
+      "after": {
+        "samples_ms": [
+          74.550775,
+          74.689326,
+          73.123189
+        ],
+        "median_ms": 74.550775
+      },
+      "baseline_ms": 75.64604650000001,
+      "speedup": 1.2837320167363961,
+      "aa_relative": 0.028957798871881626
+    }
+  ],
+  "phases": [
+    {
+      "rep": 0,
+      "variant": "baseline",
+      "prepare_ms": 0.005825042724609375,
+      "short_conv_ms": 18.35233497619629,
+      "gate_beta_ms": 7.409812927246094,
+      "recurrence_ms": 34.1163272857666,
+      "gated_norm_ms": 12.67616081237793,
+      "total_ms": 72.56046104431152
+    },
+    {
+      "rep": 0,
+      "variant": "uniform1",
+      "prepare_ms": 0.0059909820556640625,
+      "short_conv_ms": 18.467466354370117,
+      "gate_beta_ms": 8.69297981262207,
+      "recurrence_ms": 22.021255493164062,
+      "gated_norm_ms": 10.324735641479492,
+      "total_ms": 59.512428283691406
+    },
+    {
+      "rep": 1,
+      "variant": "baseline",
+      "prepare_ms": 0.005100250244140625,
+      "short_conv_ms": 18.502395629882812,
+      "gate_beta_ms": 7.834117889404297,
+      "recurrence_ms": 52.650901794433594,
+      "gated_norm_ms": 12.073091506958008,
+      "total_ms": 91.06560707092285
+    },
+    {
+      "rep": 1,
+      "variant": "uniform1",
+      "prepare_ms": 0.0061969757080078125,
+      "short_conv_ms": 20.603675842285156,
+      "gate_beta_ms": 9.016647338867188,
+      "recurrence_ms": 22.4709529876709,
+      "gated_norm_ms": 10.12112045288086,
+      "total_ms": 62.21859359741211
+    },
+    {
+      "rep": 2,
+      "variant": "baseline",
+      "prepare_ms": 0.006252288818359375,
+      "short_conv_ms": 18.42750358581543,
+      "gate_beta_ms": 8.441705703735352,
+      "recurrence_ms": 36.87107467651367,
+      "gated_norm_ms": 13.194995880126953,
+      "total_ms": 76.94153213500977
+    },
+    {
+      "rep": 2,
+      "variant": "uniform1",
+      "prepare_ms": 0.0043430328369140625,
+      "short_conv_ms": 20.63795280456543,
+      "gate_beta_ms": 9.343469619750977,
+      "recurrence_ms": 22.517972946166992,
+      "gated_norm_ms": 10.777008056640625,
+      "total_ms": 63.28074645996094
+    }
+  ],
+  "checks": [
+    {
+      "variant": "frozen",
+      "output_bitwise": true,
+      "state_bitwise": true,
+      "conv_state_bitwise": true
+    },
+    {
+      "variant": "uniform1",
+      "output_bitwise": true,
+      "state_bitwise": true,
+      "conv_state_bitwise": true
+    },
+    {
+      "variant": "balanced",
+      "output_bitwise": true,
+      "state_bitwise": true,
+      "conv_state_bitwise": true
+    },
+    {
+      "variant": "queue32",
+      "output_bitwise": true,
+      "state_bitwise": true,
+      "conv_state_bitwise": true
+    },
+    {
+      "variant": "team_shared",
+      "output_bitwise": true,
+      "state_bitwise": true,
+      "conv_state_bitwise": true
+    }
+  ],
+  "workers": {
+    "threads": 32,
+    "worker_cpus": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97
+    ],
+    "worker_affinity_counts": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "physical_cores": 32,
+    "OMP_WAIT_POLICY": "unset(runtime default)",
+    "omp_max_threads": 32,
+    "openmp_libraries": [
+      "/opt/.venv/lib/python3.12/site-packages/torch/lib/libgomp.so.1"
+    ],
+    "protocol": "Static process startup; inspect only; no thread reconfiguration in model path"
+  },
+  "receipt": {
+    "complete": true,
+    "original_graph_source_sha256": "ac4b0841ca6151c2031e89658958038b79040b8c59ba6be7b367988534732b90",
+    "original_graph_binary_sha256": "8a6bfd24224c31f74d5f153458f48f4c78e39d640c9d7e5e6045e0fd8e3e2238",
+    "binary": "/workspace/.cache/torch_extensions/kda_budget_graph_20261204/kda_budget_graph_20261204.so",
+    "binary_sha256": "b87662076b196511ae915b82d552be75e32b6b66736e40a43f5385d0f4127bfe",
+    "source_sha256": "4ad14bae993356109b8f739dfa9d4d0b8c0e2351c4b0d8e6d2c44f84813b3edc",
+    "builder_sha256": "7f24e93c1e9faec037a3d0f509dcefca15189a0701ca02acd9474d36fbde16a9",
+    "namespace": "kda_budget_graph",
+    "flags": [
+      "-O3",
+      "-std=c++20",
+      "-march=native",
+      "-fvisibility=hidden"
+    ]
+  },
+  "capture_sha256": "ad3669154f42d104acd8e7c4bc96f6e551bcf78500f5f35e01aa609904013108",
+  "zero_warm_scratch_growth": true,
+  "zero_pool_misses": true,
+  "counter_before": {
+    "old": 359,
+    "adaptive": 549,
+    "team": 358,
+    "pool_misses": 0
+  },
+  "counter_after": {
+    "old": 359,
+    "adaptive": 549,
+    "team": 358,
+    "pool_misses": 0
+  },
+  "selection_sha256": "d955ac80fafead037b4a5bdb2dc308bf68bc17608f7324c2520ee405161535c0",
+  "script_sha256": "8e962acae51a3e9a355794257911ebfbbb1eefc402e83ac2f7999ae149535d92"
+}

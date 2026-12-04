@@ -1,0 +1,42 @@
+{
+  "complete": true,
+  "rule": "Median screening paired speedup, four candidates; retain frozen S3 when best <=1.03. Three independent confirm seeds20/21/22. All samples retained. Screen is exploratory and does not satisfy AA<=5%.",
+  "by_core": {
+    "32": {
+      "variant": "uniform1",
+      "screen_median_speedups": {
+        "queue32": 1.1419654579153546,
+        "uniform1": 1.6085543655986552,
+        "balanced": 1.5860007750084069,
+        "team_shared": 1.5478219305160557
+      }
+    },
+    "48": {
+      "variant": "team_shared",
+      "screen_median_speedups": {
+        "balanced": 1.3504084133428484,
+        "queue32": 1.33767779960893,
+        "uniform1": 1.5668870772807917,
+        "team_shared": 1.5951775094666463
+      }
+    },
+    "64": {
+      "variant": "team_shared",
+      "screen_median_speedups": {
+        "uniform1": 0.8459263248561834,
+        "queue32": 0.7772606317916765,
+        "balanced": 0.9977789124273219,
+        "team_shared": 1.2712627308657103
+      }
+    },
+    "80": {
+      "variant": "team_shared",
+      "screen_median_speedups": {
+        "balanced": 1.0103492895725614,
+        "uniform1": 0.828997883543455,
+        "queue32": 0.9250240894709792,
+        "team_shared": 1.3399441372526828
+      }
+    }
+  }
+}

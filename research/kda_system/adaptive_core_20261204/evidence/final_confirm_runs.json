@@ -1,0 +1,65 @@
+{
+  "complete": true,
+  "runs": [
+    {
+      "cores": 64,
+      "seed": 20,
+      "file": "final_confirm_c64_seed20.json"
+    },
+    {
+      "cores": 32,
+      "seed": 20,
+      "file": "final_confirm_c32_seed20.json"
+    },
+    {
+      "cores": 80,
+      "seed": 20,
+      "file": "final_confirm_c80_seed20.json"
+    },
+    {
+      "cores": 48,
+      "seed": 20,
+      "file": "final_confirm_c48_seed20.json"
+    },
+    {
+      "cores": 32,
+      "seed": 21,
+      "file": "final_confirm_c32_seed21.json"
+    },
+    {
+      "cores": 64,
+      "seed": 21,
+      "file": "final_confirm_c64_seed21.json"
+    },
+    {
+      "cores": 80,
+      "seed": 21,
+      "file": "final_confirm_c80_seed21.json"
+    },
+    {
+      "cores": 48,
+      "seed": 21,
+      "file": "final_confirm_c48_seed21.json"
+    },
+    {
+      "cores": 80,
+      "seed": 22,
+      "file": "final_confirm_c80_seed22.json"
+    },
+    {
+      "cores": 64,
+      "seed": 22,
+      "file": "final_confirm_c64_seed22.json"
+    },
+    {
+      "cores": 32,
+      "seed": 22,
+      "file": "final_confirm_c32_seed22.json"
+    },
+    {
+      "cores": 48,
+      "seed": 22,
+      "file": "final_confirm_c48_seed22.json"
+    }
+  ]
+}

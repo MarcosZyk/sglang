@@ -1,0 +1,38 @@
+{
+  "complete": true,
+  "basis_commit": "28aab5b196",
+  "totals": {
+    "screen": {
+      "processes": 12,
+      "pairs": 180,
+      "aa_passing_pairs": 128
+    },
+    "team_screen": {
+      "processes": 12,
+      "pairs": 60,
+      "aa_passing_pairs": 55
+    },
+    "confirm": {
+      "processes": 12,
+      "pairs": 60,
+      "aa_passing_pairs": 40
+    },
+    "graph": {
+      "processes": 12,
+      "pairs": 36,
+      "aa_passing_pairs": 32
+    }
+  },
+  "all_numerical_bitwise": true,
+  "all_measured_warm_scratch_growth_zero": true,
+  "all_measured_pool_misses_zero": true,
+  "actual_workers_and_physical_binding_verified": true,
+  "worker_consumption_counts_verified": true,
+  "frozen_native_binaries_unchanged": true,
+  "source_hashes_verified": true,
+  "core_aa_failed_cells": 4,
+  "graph_aa_failed_cells": 2,
+  "publication_ready_performance": false,
+  "limits": "AA failures retained, no exclusive CPU isolation; work counts are not AMX peak utilization; core and graph replay are not layer/model serving.",
+  "capture_sha256": "ad3669154f42d104acd8e7c4bc96f6e551bcf78500f5f35e01aa609904013108"
+}

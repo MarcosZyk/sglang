@@ -1,0 +1,370 @@
+{
+  "complete": true,
+  "cores": 64,
+  "seed": 30,
+  "variant": "team_shared",
+  "pairs": [
+    {
+      "round": 0,
+      "variant": "team_shared",
+      "before": {
+        "samples_ms": [
+          43.763678,
+          41.302889,
+          43.606527
+        ],
+        "median_ms": 43.606527
+      },
+      "candidate": {
+        "samples_ms": [
+          37.873143,
+          37.48893,
+          36.43039
+        ],
+        "median_ms": 37.48893
+      },
+      "after": {
+        "samples_ms": [
+          44.539918,
+          44.645603,
+          46.918618
+        ],
+        "median_ms": 44.645603
+      },
+      "baseline_ms": 44.126065,
+      "speedup": 1.1770425296214106,
+      "aa_relative": 0.023547896237745232
+    },
+    {
+      "round": 1,
+      "variant": "team_shared",
+      "before": {
+        "samples_ms": [
+          45.707712,
+          44.47281,
+          42.974053
+        ],
+        "median_ms": 44.47281
+      },
+      "candidate": {
+        "samples_ms": [
+          36.034701,
+          35.900651,
+          34.728665
+        ],
+        "median_ms": 35.900651
+      },
+      "after": {
+        "samples_ms": [
+          46.466841,
+          46.37244,
+          44.485723
+        ],
+        "median_ms": 46.37244
+      },
+      "baseline_ms": 45.422625,
+      "speedup": 1.2652312349433439,
+      "aa_relative": 0.04182122895803567
+    },
+    {
+      "round": 2,
+      "variant": "team_shared",
+      "before": {
+        "samples_ms": [
+          43.62239,
+          46.388502,
+          44.796665
+        ],
+        "median_ms": 44.796665
+      },
+      "candidate": {
+        "samples_ms": [
+          36.886744,
+          36.111692,
+          37.561763
+        ],
+        "median_ms": 36.886744
+      },
+      "after": {
+        "samples_ms": [
+          45.00802,
+          42.544409,
+          43.971388
+        ],
+        "median_ms": 43.971388
+      },
+      "baseline_ms": 44.3840265,
+      "speedup": 1.2032514038105395,
+      "aa_relative": 0.01859400926592363
+    }
+  ],
+  "phases": [
+    {
+      "rep": 0,
+      "variant": "baseline",
+      "prepare_ms": 0.00475311279296875,
+      "short_conv_ms": 9.665594100952148,
+      "gate_beta_ms": 4.77531623840332,
+      "recurrence_ms": 19.94986915588379,
+      "gated_norm_ms": 10.105768203735352,
+      "total_ms": 44.50130081176758
+    },
+    {
+      "rep": 0,
+      "variant": "team_shared",
+      "prepare_ms": 0.0057239532470703125,
+      "short_conv_ms": 10.549551010131836,
+      "gate_beta_ms": 4.845346450805664,
+      "recurrence_ms": 15.581233978271484,
+      "gated_norm_ms": 6.995025634765625,
+      "total_ms": 37.97688102722168
+    },
+    {
+      "rep": 1,
+      "variant": "baseline",
+      "prepare_ms": 0.00380706787109375,
+      "short_conv_ms": 10.040914535522461,
+      "gate_beta_ms": 4.552927017211914,
+      "recurrence_ms": 17.944072723388672,
+      "gated_norm_ms": 9.387475967407227,
+      "total_ms": 41.92919731140137
+    },
+    {
+      "rep": 1,
+      "variant": "team_shared",
+      "prepare_ms": 0.00574493408203125,
+      "short_conv_ms": 9.894699096679688,
+      "gate_beta_ms": 4.607084274291992,
+      "recurrence_ms": 15.076051712036133,
+      "gated_norm_ms": 6.983295440673828,
+      "total_ms": 36.56687545776367
+    },
+    {
+      "rep": 2,
+      "variant": "baseline",
+      "prepare_ms": 0.0042896270751953125,
+      "short_conv_ms": 10.198417663574219,
+      "gate_beta_ms": 4.963226318359375,
+      "recurrence_ms": 19.898855209350586,
+      "gated_norm_ms": 10.186738967895508,
+      "total_ms": 45.25152778625488
+    },
+    {
+      "rep": 2,
+      "variant": "team_shared",
+      "prepare_ms": 0.00626373291015625,
+      "short_conv_ms": 10.45001220703125,
+      "gate_beta_ms": 4.885263442993164,
+      "recurrence_ms": 15.421993255615234,
+      "gated_norm_ms": 6.773885726928711,
+      "total_ms": 37.537418365478516
+    }
+  ],
+  "checks": [
+    {
+      "variant": "frozen",
+      "output_bitwise": true,
+      "state_bitwise": true,
+      "conv_state_bitwise": true
+    },
+    {
+      "variant": "uniform1",
+      "output_bitwise": true,
+      "state_bitwise": true,
+      "conv_state_bitwise": true
+    },
+    {
+      "variant": "balanced",
+      "output_bitwise": true,
+      "state_bitwise": true,
+      "conv_state_bitwise": true
+    },
+    {
+      "variant": "queue32",
+      "output_bitwise": true,
+      "state_bitwise": true,
+      "conv_state_bitwise": true
+    },
+    {
+      "variant": "team_shared",
+      "output_bitwise": true,
+      "state_bitwise": true,
+      "conv_state_bitwise": true
+    }
+  ],
+  "workers": {
+    "threads": 64,
+    "worker_cpus": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99,
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108
+    ],
+    "worker_affinity_counts": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "physical_cores": 64,
+    "OMP_WAIT_POLICY": "unset(runtime default)",
+    "omp_max_threads": 64,
+    "openmp_libraries": [
+      "/opt/.venv/lib/python3.12/site-packages/torch/lib/libgomp.so.1"
+    ],
+    "protocol": "Static process startup; inspect only; no thread reconfiguration in model path"
+  },
+  "receipt": {
+    "complete": true,
+    "original_graph_source_sha256": "ac4b0841ca6151c2031e89658958038b79040b8c59ba6be7b367988534732b90",
+    "original_graph_binary_sha256": "8a6bfd24224c31f74d5f153458f48f4c78e39d640c9d7e5e6045e0fd8e3e2238",
+    "binary": "/workspace/.cache/torch_extensions/kda_budget_graph_20261204/kda_budget_graph_20261204.so",
+    "binary_sha256": "b87662076b196511ae915b82d552be75e32b6b66736e40a43f5385d0f4127bfe",
+    "source_sha256": "4ad14bae993356109b8f739dfa9d4d0b8c0e2351c4b0d8e6d2c44f84813b3edc",
+    "builder_sha256": "7f24e93c1e9faec037a3d0f509dcefca15189a0701ca02acd9474d36fbde16a9",
+    "namespace": "kda_budget_graph",
+    "flags": [
+      "-O3",
+      "-std=c++20",
+      "-march=native",
+      "-fvisibility=hidden"
+    ]
+  },
+  "capture_sha256": "ad3669154f42d104acd8e7c4bc96f6e551bcf78500f5f35e01aa609904013108",
+  "zero_warm_scratch_growth": true,
+  "zero_pool_misses": true,
+  "counter_before": {
+    "old": 711,
+    "adaptive": 1285,
+    "team": 710,
+    "pool_misses": 0
+  },
+  "counter_after": {
+    "old": 711,
+    "adaptive": 1285,
+    "team": 710,
+    "pool_misses": 0
+  },
+  "selection_sha256": "d955ac80fafead037b4a5bdb2dc308bf68bc17608f7324c2520ee405161535c0",
+  "script_sha256": "8e962acae51a3e9a355794257911ebfbbb1eefc402e83ac2f7999ae149535d92"
+}

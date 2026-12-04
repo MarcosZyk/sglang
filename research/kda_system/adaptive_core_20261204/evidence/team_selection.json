@@ -1,0 +1,30 @@
+{
+  "complete": true,
+  "rule": "Highest median paired speedup in screening; confirmation uses independent seeds. No serving route change.",
+  "by_core": {
+    "32": {
+      "variant": "team_shared",
+      "screen_median_speedups": {
+        "team_shared": 1.5478219305160557
+      }
+    },
+    "48": {
+      "variant": "team_shared",
+      "screen_median_speedups": {
+        "team_shared": 1.5951775094666463
+      }
+    },
+    "64": {
+      "variant": "team_shared",
+      "screen_median_speedups": {
+        "team_shared": 1.2712627308657103
+      }
+    },
+    "80": {
+      "variant": "team_shared",
+      "screen_median_speedups": {
+        "team_shared": 1.3399441372526828
+      }
+    }
+  }
+}
