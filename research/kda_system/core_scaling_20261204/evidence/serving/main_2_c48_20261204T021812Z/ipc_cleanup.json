@@ -1,0 +1,11 @@
+{
+  "status": "/workspace/reports/kda_system/core_scaling_20261204/serving/main_2_c48_20261204T021812Z/status.json",
+  "removed": [
+    {
+      "name": "deepspeed_allreduce_buffer_1458538_0.0.0.0_29213_0",
+      "bytes": 270532628
+    }
+  ],
+  "scope": "New objects since this finished load; audited at owner UID; no process has them open or mapped.",
+  "free_bytes_after": 740208640
+}

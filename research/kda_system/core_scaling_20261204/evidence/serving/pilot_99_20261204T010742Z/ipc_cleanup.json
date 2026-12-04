@@ -1,0 +1,11 @@
+{
+  "status": "reports/kda_system/core_scaling_20261204/serving/pilot_99_20261204T010742Z/status.json",
+  "removed": [
+    {
+      "name": "deepspeed_allreduce_buffer_1458538_0.0.0.0_29402_0",
+      "bytes": 270532628
+    }
+  ],
+  "scope": "New objects since this completed load; no process has them open or mapped.",
+  "free_bytes_after": 1011138560
+}

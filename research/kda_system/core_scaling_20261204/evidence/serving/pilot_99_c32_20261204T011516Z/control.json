@@ -1,0 +1,9 @@
+{
+  "workload": "prefill",
+  "cores": 32,
+  "variant": "G",
+  "case": "prefill",
+  "phase": "pilot",
+  "arm": "prefill_32_r0_b",
+  "capture": false
+}

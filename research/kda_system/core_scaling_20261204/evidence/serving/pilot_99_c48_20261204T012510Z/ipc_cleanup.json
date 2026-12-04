@@ -1,0 +1,6 @@
+{
+  "status": "reports/kda_system/core_scaling_20261204/serving/pilot_99_c48_20261204T012510Z/status.json",
+  "removed": [],
+  "scope": "New objects since this finished load; audited at owner UID; no process has them open or mapped.",
+  "free_bytes_after": 1011064832
+}

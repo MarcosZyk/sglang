@@ -1,0 +1,771 @@
+{
+  "complete": true,
+  "count": 28,
+  "records": [
+    {
+      "workload": "prefill",
+      "cores": 32,
+      "variant": "G",
+      "reference": "same_variant_32cores",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "workload": "prefill",
+      "cores": 32,
+      "variant": "S3",
+      "reference": "same_variant_32cores",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "workload": "prefill",
+      "cores": 32,
+      "variant": "S3",
+      "reference": "G_cross_algorithm",
+      "errors": [
+        {
+          "bitwise": false,
+          "nrms": 0.003985135804744645,
+          "max_abs": 0.0029296875,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": false,
+          "nrms": 0.0008159771832099393,
+          "max_abs": 0.0035573840141296387,
+          "finite": true
+        }
+      ],
+      "nrms_tolerance": 0.03
+    },
+    {
+      "workload": "prefill",
+      "cores": 48,
+      "variant": "G",
+      "reference": "same_variant_32cores",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "workload": "prefill",
+      "cores": 48,
+      "variant": "S3",
+      "reference": "same_variant_32cores",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "workload": "prefill",
+      "cores": 48,
+      "variant": "S3",
+      "reference": "G_cross_algorithm",
+      "errors": [
+        {
+          "bitwise": false,
+          "nrms": 0.003985135804744646,
+          "max_abs": 0.0029296875,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": false,
+          "nrms": 0.0008159771832099393,
+          "max_abs": 0.0035573840141296387,
+          "finite": true
+        }
+      ],
+      "nrms_tolerance": 0.03
+    },
+    {
+      "workload": "prefill",
+      "cores": 64,
+      "variant": "G",
+      "reference": "same_variant_32cores",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "workload": "prefill",
+      "cores": 64,
+      "variant": "S3",
+      "reference": "same_variant_32cores",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "workload": "prefill",
+      "cores": 64,
+      "variant": "S3",
+      "reference": "G_cross_algorithm",
+      "errors": [
+        {
+          "bitwise": false,
+          "nrms": 0.003985135804744645,
+          "max_abs": 0.0029296875,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": false,
+          "nrms": 0.0008159771832099393,
+          "max_abs": 0.0035573840141296387,
+          "finite": true
+        }
+      ],
+      "nrms_tolerance": 0.03
+    },
+    {
+      "workload": "prefill",
+      "cores": 80,
+      "variant": "G",
+      "reference": "same_variant_32cores",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "workload": "prefill",
+      "cores": 80,
+      "variant": "S3",
+      "reference": "same_variant_32cores",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "workload": "prefill",
+      "cores": 80,
+      "variant": "S3",
+      "reference": "G_cross_algorithm",
+      "errors": [
+        {
+          "bitwise": false,
+          "nrms": 0.003985135804744645,
+          "max_abs": 0.0029296875,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": false,
+          "nrms": 0.0008159771832099393,
+          "max_abs": 0.0035573840141296387,
+          "finite": true
+        }
+      ],
+      "nrms_tolerance": 0.03
+    },
+    {
+      "workload": "decode",
+      "cores": 32,
+      "safe": false,
+      "conv_dtype": "torch.float32",
+      "steps": 64,
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ],
+      "cross_core_bitwise": true
+    },
+    {
+      "workload": "decode",
+      "cores": 48,
+      "safe": false,
+      "conv_dtype": "torch.float32",
+      "steps": 64,
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ],
+      "cross_core_bitwise": true
+    },
+    {
+      "workload": "decode",
+      "cores": 64,
+      "safe": false,
+      "conv_dtype": "torch.float32",
+      "steps": 64,
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ],
+      "cross_core_bitwise": true
+    },
+    {
+      "workload": "decode",
+      "cores": 80,
+      "safe": false,
+      "conv_dtype": "torch.float32",
+      "steps": 64,
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ],
+      "cross_core_bitwise": true
+    },
+    {
+      "workload": "decode",
+      "cores": 32,
+      "safe": false,
+      "conv_dtype": "torch.bfloat16",
+      "steps": 64,
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ],
+      "cross_core_bitwise": true
+    },
+    {
+      "workload": "decode",
+      "cores": 48,
+      "safe": false,
+      "conv_dtype": "torch.bfloat16",
+      "steps": 64,
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ],
+      "cross_core_bitwise": true
+    },
+    {
+      "workload": "decode",
+      "cores": 64,
+      "safe": false,
+      "conv_dtype": "torch.bfloat16",
+      "steps": 64,
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ],
+      "cross_core_bitwise": true
+    },
+    {
+      "workload": "decode",
+      "cores": 80,
+      "safe": false,
+      "conv_dtype": "torch.bfloat16",
+      "steps": 64,
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ],
+      "cross_core_bitwise": true
+    },
+    {
+      "workload": "decode",
+      "cores": 32,
+      "safe": true,
+      "conv_dtype": "torch.float32",
+      "steps": 64,
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ],
+      "cross_core_bitwise": true
+    },
+    {
+      "workload": "decode",
+      "cores": 48,
+      "safe": true,
+      "conv_dtype": "torch.float32",
+      "steps": 64,
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ],
+      "cross_core_bitwise": true
+    },
+    {
+      "workload": "decode",
+      "cores": 64,
+      "safe": true,
+      "conv_dtype": "torch.float32",
+      "steps": 64,
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ],
+      "cross_core_bitwise": true
+    },
+    {
+      "workload": "decode",
+      "cores": 80,
+      "safe": true,
+      "conv_dtype": "torch.float32",
+      "steps": 64,
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ],
+      "cross_core_bitwise": true
+    },
+    {
+      "workload": "decode",
+      "cores": 32,
+      "safe": true,
+      "conv_dtype": "torch.bfloat16",
+      "steps": 64,
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ],
+      "cross_core_bitwise": true
+    },
+    {
+      "workload": "decode",
+      "cores": 48,
+      "safe": true,
+      "conv_dtype": "torch.bfloat16",
+      "steps": 64,
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ],
+      "cross_core_bitwise": true
+    },
+    {
+      "workload": "decode",
+      "cores": 64,
+      "safe": true,
+      "conv_dtype": "torch.bfloat16",
+      "steps": 64,
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ],
+      "cross_core_bitwise": true
+    },
+    {
+      "workload": "decode",
+      "cores": 80,
+      "safe": true,
+      "conv_dtype": "torch.bfloat16",
+      "steps": 64,
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ],
+      "cross_core_bitwise": true
+    }
+  ],
+  "capture_sha256": "ad3669154f42d104acd8e7c4bc96f6e551bcf78500f5f35e01aa609904013108"
+}

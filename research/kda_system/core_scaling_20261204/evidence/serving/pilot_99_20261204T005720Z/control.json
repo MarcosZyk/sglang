@@ -1,0 +1,9 @@
+{
+  "workload": "prefill",
+  "cores": 80,
+  "variant": "G",
+  "case": "prefill",
+  "phase": "warmup",
+  "arm": "warm_prefill_80_G_0",
+  "capture": true
+}

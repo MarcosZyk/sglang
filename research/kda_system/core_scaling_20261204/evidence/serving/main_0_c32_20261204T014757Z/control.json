@@ -1,0 +1,9 @@
+{
+  "workload": "decode",
+  "cores": 32,
+  "variant": "Base",
+  "case": "decode",
+  "phase": "main",
+  "arm": "decode_32_r2_b",
+  "capture": false
+}

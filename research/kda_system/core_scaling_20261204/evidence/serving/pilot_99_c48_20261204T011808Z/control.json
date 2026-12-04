@@ -1,0 +1,9 @@
+{
+  "workload": "decode",
+  "cores": 48,
+  "variant": "Base",
+  "case": "decode",
+  "phase": "warmup",
+  "arm": "warm_decode_48_Base_1",
+  "capture": false
+}
