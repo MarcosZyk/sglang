@@ -1,0 +1,541 @@
+{
+  "complete": true,
+  "started_utc": "2026-11-28T09:56:29.762508+00:00",
+  "layer_id": 1,
+  "core": "gpu_graph_baseline",
+  "shadow": false,
+  "cases": [
+    "M_B1"
+  ],
+  "repetitions": 6,
+  "output_tokens": 1,
+  "warmups": [
+    {
+      "case_id": "M_B1",
+      "phase": "warmup",
+      "rep": 0,
+      "output_tokens": 1,
+      "elapsed_ms": 2237.309359,
+      "requests": [
+        {
+          "request": "M_B1_source42290",
+          "output_ids": [
+            1008
+          ],
+          "output_sha256": "7d2acf41698086bffc12e7fbfb2e45152a0782040abca00e71a17fca747005f3"
+        }
+      ]
+    },
+    {
+      "case_id": "M_B1",
+      "phase": "warmup",
+      "rep": 1,
+      "output_tokens": 1,
+      "elapsed_ms": 1112.039864,
+      "requests": [
+        {
+          "request": "M_B1_source42290",
+          "output_ids": [
+            1008
+          ],
+          "output_sha256": "7d2acf41698086bffc12e7fbfb2e45152a0782040abca00e71a17fca747005f3"
+        }
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "case_id": "M_B1",
+      "phase": "measurement",
+      "rep": 0,
+      "output_tokens": 1,
+      "elapsed_ms": 1126.932307,
+      "requests": [
+        {
+          "request": "M_B1_source42290",
+          "output_ids": [
+            1008
+          ],
+          "output_sha256": "7d2acf41698086bffc12e7fbfb2e45152a0782040abca00e71a17fca747005f3"
+        }
+      ]
+    },
+    {
+      "case_id": "M_B1",
+      "phase": "measurement",
+      "rep": 1,
+      "output_tokens": 1,
+      "elapsed_ms": 1052.962208,
+      "requests": [
+        {
+          "request": "M_B1_source42290",
+          "output_ids": [
+            1008
+          ],
+          "output_sha256": "7d2acf41698086bffc12e7fbfb2e45152a0782040abca00e71a17fca747005f3"
+        }
+      ]
+    },
+    {
+      "case_id": "M_B1",
+      "phase": "measurement",
+      "rep": 2,
+      "output_tokens": 1,
+      "elapsed_ms": 1137.088465,
+      "requests": [
+        {
+          "request": "M_B1_source42290",
+          "output_ids": [
+            1008
+          ],
+          "output_sha256": "7d2acf41698086bffc12e7fbfb2e45152a0782040abca00e71a17fca747005f3"
+        }
+      ]
+    },
+    {
+      "case_id": "M_B1",
+      "phase": "measurement",
+      "rep": 3,
+      "output_tokens": 1,
+      "elapsed_ms": 1143.212589,
+      "requests": [
+        {
+          "request": "M_B1_source42290",
+          "output_ids": [
+            1008
+          ],
+          "output_sha256": "7d2acf41698086bffc12e7fbfb2e45152a0782040abca00e71a17fca747005f3"
+        }
+      ]
+    },
+    {
+      "case_id": "M_B1",
+      "phase": "measurement",
+      "rep": 4,
+      "output_tokens": 1,
+      "elapsed_ms": 1257.795606,
+      "requests": [
+        {
+          "request": "M_B1_source42290",
+          "output_ids": [
+            1008
+          ],
+          "output_sha256": "7d2acf41698086bffc12e7fbfb2e45152a0782040abca00e71a17fca747005f3"
+        }
+      ]
+    },
+    {
+      "case_id": "M_B1",
+      "phase": "measurement",
+      "rep": 5,
+      "output_tokens": 1,
+      "elapsed_ms": 1094.305234,
+      "requests": [
+        {
+          "request": "M_B1_source42290",
+          "output_ids": [
+            1008
+          ],
+          "output_sha256": "7d2acf41698086bffc12e7fbfb2e45152a0782040abca00e71a17fca747005f3"
+        }
+      ]
+    }
+  ],
+  "trace": {
+    "records": 9,
+    "measured_records": 6,
+    "counts": {
+      "M_B1_r0": {
+        "prefill": 1,
+        "decode": 0
+      },
+      "M_B1_r1": {
+        "prefill": 1,
+        "decode": 0
+      },
+      "M_B1_r2": {
+        "prefill": 1,
+        "decode": 0
+      },
+      "M_B1_r3": {
+        "prefill": 1,
+        "decode": 0
+      },
+      "M_B1_r4": {
+        "prefill": 1,
+        "decode": 0
+      },
+      "M_B1_r5": {
+        "prefill": 1,
+        "decode": 0
+      }
+    },
+    "all_selected_operator_calls_once": true,
+    "outputs_stable_across_repetitions": true
+  },
+  "source_sha256": {
+    "research/kda_system/gpu_graph_cpu_baseline_20261128/kda_gpu_graph_baseline.cpp": "0a9fd981361857ae5959fc307f6744fd1d3cd8410d3c1b4ffd2ce9dd53bb22ef",
+    "research/kda_system/gpu_naive_port_v5_20261111/kda_gpu_port_v5.cpp": "ebf196a798a209f595c90fcf8fb9bfa380408c1e8d407ea3eb71f19be574af67",
+    "research/kda_system/gate_prealloc_20261128/direct_short_conv_fused_v2.cpp": "c468e5ce5c9ab03d493405f5bc2cb7611fdeaefecb54f10beb15bb81cebac8d6",
+    "research/kda_system/gpu_graph_cpu_baseline_20261128/unified_runtime_baseline.py": "770768f942c04d6d5bae785c5d8241ea4d8039590719a8ac11649bfccd780b39",
+    "research/kda_system/gpu_graph_cpu_baseline_20261128/profile_plugin/profile_runtime.py": "cd49e47d677029f69f5e0d8e07ebfecabd747d607e453604b87803fa5c991d37",
+    "research/kda_system/gpu_graph_cpu_baseline_20261128/profile_plugin/sitecustomize.py": "73de1af289666063d29c78c8375e43d252a1e9d2b1ad17e2cb6c6750d54c17d3",
+    "research/kda_system/gpu_graph_cpu_baseline_20261128/profile_a3b_prefill_layer.py": "5aab3f544d4bd2666d935bff90d4a7edde819aa64555323cb1b36c2761555189"
+  },
+  "binary_receipt": {
+    "complete": true,
+    "source": "research/kda_system/gpu_graph_cpu_baseline_20261128/kda_gpu_graph_baseline.cpp",
+    "source_sha256": "0a9fd981361857ae5959fc307f6744fd1d3cd8410d3c1b4ffd2ce9dd53bb22ef",
+    "binary": ".cache/torch_extensions/kda_gpu_graph_baseline_20261128/kda_gpu_graph_baseline_20261128.so",
+    "binary_sha256": "9d456b2f5c474d2cd87c98796571a0802717b8686dead5e57566bebc5ed96c30",
+    "gpu_flow_port_sha256": "ebf196a798a209f595c90fcf8fb9bfa380408c1e8d407ea3eb71f19be574af67",
+    "chunk": 64,
+    "port_op": "kda_gpu_port_v5::core",
+    "flags": [
+      "-O3",
+      "-march=native",
+      "-DCPU_CAPABILITY_AVX512",
+      "-fopenmp"
+    ]
+  },
+  "conv_binary_receipt": {
+    "complete": true,
+    "source": "research/kda_system/gate_prealloc_20261128/direct_short_conv_fused_v2.cpp",
+    "source_sha256": "c468e5ce5c9ab03d493405f5bc2cb7611fdeaefecb54f10beb15bb81cebac8d6",
+    "binary": ".cache/torch_extensions/kda_short_conv_fused_v2_20261128/kda_short_conv_fused_v2_20261128.so",
+    "binary_sha256": "d74456353f145933eaf19befff6df5d41b5fc10141892e8d8cc6e40546a6694a",
+    "cflags": [
+      "-O3",
+      "-march=native",
+      "-DCPU_CAPABILITY_AVX512",
+      "-fopenmp"
+    ]
+  },
+  "model_revision": "e1df551a447157d4658b573f9a695d57658590e9",
+  "image_digest": "sha256:803a155b27835721da96406a79bd12be027adb72eefacf7e2262a21239504503",
+  "launch_affinity": {
+    "requested_order": [
+      8,
+      48,
+      88,
+      9,
+      49,
+      89,
+      10,
+      50,
+      90,
+      11,
+      51,
+      91,
+      12,
+      52,
+      92,
+      13,
+      53,
+      93,
+      14,
+      54,
+      94,
+      15,
+      55,
+      95,
+      16,
+      56,
+      96,
+      17,
+      57,
+      97,
+      18,
+      58,
+      98,
+      19,
+      59,
+      99,
+      20,
+      60,
+      100,
+      21,
+      61,
+      101,
+      22,
+      62,
+      102,
+      23,
+      63,
+      103,
+      24,
+      64,
+      104,
+      25,
+      65,
+      105,
+      26,
+      66,
+      106,
+      27,
+      67,
+      107,
+      28,
+      68,
+      108,
+      29
+    ],
+    "worker_cpus": [
+      8,
+      48,
+      88,
+      9,
+      49,
+      89,
+      10,
+      50,
+      90,
+      11,
+      51,
+      91,
+      12,
+      52,
+      92,
+      13,
+      53,
+      93,
+      14,
+      54,
+      94,
+      15,
+      55,
+      95,
+      16,
+      56,
+      96,
+      17,
+      57,
+      97,
+      18,
+      58,
+      98,
+      19,
+      59,
+      99,
+      20,
+      60,
+      100,
+      21,
+      61,
+      101,
+      22,
+      62,
+      102,
+      23,
+      63,
+      103,
+      24,
+      64,
+      104,
+      25,
+      65,
+      105,
+      26,
+      66,
+      106,
+      27,
+      67,
+      107,
+      28,
+      68,
+      108,
+      29
+    ],
+    "worker_affinity_counts": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "domain_counts": [
+      22,
+      21,
+      21
+    ],
+    "physical_domain_basis": "User supplied 0-39/40-79/80-119; one logical OS NUMA node",
+    "omp_proc_bind": "true",
+    "omp_places": "{8},{48},{88},{9},{49},{89},{10},{50},{90},{11},{51},{91},{12},{52},{92},{13},{53},{93},{14},{54},{94},{15},{55},{95},{16},{56},{96},{17},{57},{97},{18},{58},{98},{19},{59},{99},{20},{60},{100},{21},{61},{101},{22},{62},{102},{23},{63},{103},{24},{64},{104},{25},{65},{105},{26},{66},{106},{27},{67},{107},{28},{68},{108},{29}",
+    "omp_wait_policy": "PASSIVE"
+  },
+  "command": [
+    "/opt/.venv/bin/python",
+    "-m",
+    "sglang.launch_server",
+    "--model-path",
+    "/workspace/models/Kimi-Linear-48B-A3B-Instruct",
+    "--served-model-name",
+    "kimi-linear-48b-a3b",
+    "--device",
+    "cpu",
+    "--attention-backend",
+    "intel_amx",
+    "--dtype",
+    "bfloat16",
+    "--tp",
+    "1",
+    "--random-seed",
+    "20261108",
+    "--disable-overlap-schedule",
+    "--cuda-graph-backend-decode",
+    "disabled",
+    "--cuda-graph-backend-prefill",
+    "disabled",
+    "--disable-radix-cache",
+    "--mamba-radix-cache-strategy",
+    "no_buffer",
+    "--context-length",
+    "262144",
+    "--chunked-prefill-size",
+    "4096",
+    "--max-prefill-tokens",
+    "4096",
+    "--max-total-tokens",
+    "266240",
+    "--max-running-requests",
+    "8",
+    "--mem-fraction-static",
+    "0.85",
+    "--watchdog-timeout",
+    "1800",
+    "--trust-remote-code",
+    "--host",
+    "0.0.0.0",
+    "--port",
+    "30000"
+  ],
+  "affinity_cpus": [
+    8,
+    48,
+    88,
+    9,
+    49,
+    89,
+    10,
+    50,
+    90,
+    11,
+    51,
+    91,
+    12,
+    52,
+    92,
+    13,
+    53,
+    93,
+    14,
+    54,
+    94,
+    15,
+    55,
+    95,
+    16,
+    56,
+    96,
+    17,
+    57,
+    97,
+    18,
+    58,
+    98,
+    19,
+    59,
+    99,
+    20,
+    60,
+    100,
+    21,
+    61,
+    101,
+    22,
+    62,
+    102,
+    23,
+    63,
+    103,
+    24,
+    64,
+    104,
+    25,
+    65,
+    105,
+    26,
+    66,
+    106,
+    27,
+    67,
+    107,
+    28,
+    68,
+    108,
+    29
+  ],
+  "server_pid": 10430,
+  "ready_utc": "2026-11-28T09:58:02.105802+00:00",
+  "active": null,
+  "finished_utc": "2026-11-28T09:58:22.275835+00:00"
+}

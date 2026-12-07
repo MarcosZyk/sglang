@@ -1,0 +1,44 @@
+{
+  "complete": true,
+  "frozen_before_final_confirmation": true,
+  "parameters": {
+    "chunk": 64,
+    "state_tile": 64,
+    "output_tile": 128,
+    "dot_n": 64,
+    "inverse_padding": 16
+  },
+  "training_score": 1.09871250650593,
+  "training_cases": [
+    "M_B1",
+    "L_B1"
+  ],
+  "held_out_cases": [
+    "S_B1",
+    "M_B4_equal",
+    "M_B4_ragged"
+  ],
+  "held_out_core_budgets": [
+    32,
+    48,
+    80,
+    96
+  ],
+  "source_grid_size": 144,
+  "shortlist_size": 14,
+  "padding_extension_configs": 7,
+  "total_distinct_searched_configs": 151,
+  "selection": "One global maximum geometric-mean paired score among wholly accepted three-process shortlist cohorts",
+  "unchanged_flow": true,
+  "source_derivation_sha256": "53c5541ee866a57d07e8cea762e472119f5704d5792fd73f48550c6b765eb93c",
+  "padding_derivation_sha256": "32c7b663de33c10294ed9c211ab6b92811bda46f0d234c35abdda398f758922d",
+  "binary_sha256": "68e73624eca1e14d5cda617ff4d42998ffca8c82b080af994ae19d0e9d6079f6",
+  "evidence_hashes": {
+    "reports/kda_system/gpu_parameter_tuning_20261112/shortlist/plan.json": "3e7c8a588079d1f20f5e617003d521865a19ef461fddbd8ac78f37c35f60bb6a",
+    "reports/kda_system/gpu_parameter_tuning_20261112/shortlist/ENVIRONMENT_RESTORED.json": "8fce68df23ad91cb0a67fabec4ef664be7cc80ce225f35295d82f80ada9b88f4",
+    "reports/kda_system/gpu_parameter_tuning_20261112/shortlist/worker_c64_r2.json": "9c290cb8bf71026945ae2e4b6956317b080ee7266e4cc67edf7ba2437a868b74",
+    "reports/kda_system/gpu_parameter_tuning_20261112/shortlist/worker_c64_r0.json": "c0656d649e987b765aae6fc80259ff1db0224e9abc19f4fc77b7d61758f56252",
+    "reports/kda_system/gpu_parameter_tuning_20261112/shortlist/worker_c64_r1.json": "d635ed2b10a1fc6c7a57b2762a96e14269cb613989651f52e50be77dd349e315"
+  },
+  "utc": "2026-11-12T02:25:40.606595+00:00"
+}

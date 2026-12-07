@@ -1,0 +1,108 @@
+{
+  "complete": true,
+  "scope": "K3 trained layer0; 1024-token SGLang serving input; independent native layer-return calculation",
+  "residual_semantics": "K3 FFN boundary returns the MLP contribution and carries the attention residual separately",
+  "input_shape": [
+    1024,
+    7168
+  ],
+  "output_error": {
+    "finite": true,
+    "normalized_rms": 0.007718199398368597,
+    "max_abs": 1.1444091796875e-05
+  },
+  "candidate_errors": {
+    "attention_only": {
+      "finite": true,
+      "normalized_rms": 6.620857238769531,
+      "max_abs": 0.0115966796875
+    },
+    "mlp_only": {
+      "finite": true,
+      "normalized_rms": 0.007718199398368597,
+      "max_abs": 1.1444091796875e-05
+    },
+    "attention_plus_mlp": {
+      "finite": true,
+      "normalized_rms": 6.54080867767334,
+      "max_abs": 0.010494232177734375
+    }
+  },
+  "intermediate_errors": {
+    "attention_input": {
+      "finite": true,
+      "normalized_rms": 0.0028472368139773607,
+      "max_abs": 0.001953125
+    },
+    "attention_output": {
+      "finite": true,
+      "normalized_rms": 0.00992586463689804,
+      "max_abs": 6.103515625e-05
+    },
+    "mlp_input": {
+      "finite": true,
+      "normalized_rms": 0.005830548703670502,
+      "max_abs": 0.0001220703125
+    },
+    "mlp_output": {
+      "finite": true,
+      "normalized_rms": 0.007718199398368597,
+      "max_abs": 1.1444091796875e-05
+    }
+  },
+  "attention_internal_errors": {
+    "attention_input": {
+      "finite": true,
+      "normalized_rms": 0.0028472368139773607,
+      "max_abs": 0.001953125
+    },
+    "mixed": {
+      "finite": true,
+      "normalized_rms": 0.003634003223851323,
+      "max_abs": 0.0078125
+    },
+    "beta": {
+      "finite": true,
+      "normalized_rms": 0.003779621794819832,
+      "max_abs": 0.00390625
+    },
+    "forget": {
+      "finite": true,
+      "normalized_rms": 0.004160165321081877,
+      "max_abs": 0.0078125
+    },
+    "norm_gate": {
+      "finite": true,
+      "normalized_rms": 0.003611474297940731,
+      "max_abs": 0.00390625
+    },
+    "operator_output": {
+      "finite": true,
+      "normalized_rms": 0.010189955122768879,
+      "max_abs": 6.103515625e-05
+    },
+    "projected": {
+      "finite": true,
+      "normalized_rms": 0.00992586463689804,
+      "max_abs": 6.103515625e-05
+    }
+  },
+  "initial_state_rms": {
+    "conv": 0.0,
+    "core": 0.0
+  },
+  "rms": {
+    "expected": 4.562012691167183e-05,
+    "attn": 0.0002983944723382592,
+    "mlp": 4.56037450931035e-05,
+    "completed_sum": 0.00030167412478476763
+  },
+  "operator_phases_ms": [
+    0.34637451171875,
+    8.350170135498047,
+    1.6121902465820312,
+    151.61223220825195,
+    6.7639923095703125
+  ],
+  "capture_sha256": "9c2b62ed867866a04b15807a9220c2ac755c037589bffe1a6c5e95c87548f74f"
+}

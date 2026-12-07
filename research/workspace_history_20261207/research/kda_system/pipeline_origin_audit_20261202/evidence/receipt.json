@@ -1,0 +1,215 @@
+{
+  "utc": "2026-12-02T03:22:56.805931+00:00",
+  "scope": "source inspection only; no GPU execution or performance measurements",
+  "image_id": "sha256:803a155b27835721da96406a79bd12be027adb72eefacf7e2262a21239504503",
+  "sglang_installed_version": "N/A: runtime source snapshot has no distribution metadata",
+  "files": {
+    "gpu_runtime/kda.py": {
+      "source": "/opt/.venv/lib/python3.12/site-packages/sglang/kernels/ops/attention/fla/kda.py",
+      "sha256": "83fcb9362f153c6e14b1ef15948a63dba6283ff4ef3134bf92fa56b532926ef8",
+      "anchors": [
+        {
+          "line": 476,
+          "text": "    grid = (NT, NC * NC, B * H)"
+        },
+        {
+          "line": 497,
+          "text": "    grid = (NT, NC, B * H)"
+        },
+        {
+          "line": 1147,
+          "text": "def chunk_kda_fwd("
+        },
+        {
+          "line": 1167,
+          "text": "    chunk_size = 64"
+        },
+        {
+          "line": 1220,
+          "text": "    w, u, _, kg, Aqk, _ = chunk_kda_fwd_intra("
+        },
+        {
+          "line": 1235,
+          "text": "    h, v_new = chunk_gated_delta_rule_fwd_h("
+        },
+        {
+          "line": 1251,
+          "text": "    o = chunk_gla_fwd_o_gk("
+        }
+      ]
+    },
+    "gpu_runtime/chunk_intra.py": {
+      "source": "/opt/.venv/lib/python3.12/site-packages/sglang/kernels/ops/attention/fla/chunk_intra.py",
+      "sha256": "137c173d4aabe90d089c25bb51e670ee3cb372d5101ea1e597dc4468ffcbec4e",
+      "anchors": [
+        {
+          "line": 914,
+          "text": "def chunk_kda_fwd_intra("
+        },
+        {
+          "line": 947,
+          "text": "            grid = (NT, NC, B * H)"
+        },
+        {
+          "line": 982,
+          "text": "    grid = (NT, B * H)"
+        }
+      ]
+    },
+    "gpu_runtime/chunk_delta_h.py": {
+      "source": "/opt/.venv/lib/python3.12/site-packages/sglang/kernels/ops/attention/fla/chunk_delta_h.py",
+      "sha256": "e37fa6885dd50e945fb470ef3b858573f812c2d7590ed8decc627f15f4bea1c2",
+      "anchors": [
+        {
+          "line": 102,
+          "text": "    b_h1 = tl.zeros([BV, 64], dtype=tl.float32)"
+        },
+        {
+          "line": 149,
+          "text": "        b_h1 += tl.load(p_h0_1, boundary_check=(0, 1)).to(tl.float32)"
+        },
+        {
+          "line": 167,
+          "text": "    for i_t in range(NT):"
+        },
+        {
+          "line": 171,
+          "text": "        tl.store(p_h1, b_h1.to(p_h1.dtype.element_ty), boundary_check=(0, 1))"
+        },
+        {
+          "line": 397,
+          "text": "    h = k.new_empty(B, NT, H, V, K)"
+        }
+      ]
+    },
+    "gpu_runtime/kda_triton.py": {
+      "source": "/opt/.venv/lib/python3.12/site-packages/sglang/srt/layers/attention/linear/kernels/kda_triton.py",
+      "sha256": "cbe8608f245792c4241d9d13eb3ccb8ca314b35e76014688e57fadaef28500bf",
+      "anchors": []
+    },
+    "cpu/selected_runtime.py": {
+      "source": "/workspace/research/kda_system/cache_tuning_20261111/selected_runtime.py",
+      "sha256": "e5278353d1b73461b60ddaa422eeadc2c135b2251a7b5b9c2b1b65aae09715d7",
+      "anchors": [
+        {
+          "line": 30,
+          "text": " op=torch.ops.kda_cache.balanced if balanced else torch.ops.kda_cache.reference"
+        },
+        {
+          "line": 33,
+          "text": " return op(q,k,v,g,beta,states,indices,cu,CHUNK,7 if phase==\"prefill\" else 2,TUNING)"
+        }
+      ]
+    },
+    "cpu/kda_graph_ab_v2.cpp": {
+      "source": "/workspace/research/kda_system/gpu_graph_ab_v2_20261201/kda_graph_ab_v2.cpp",
+      "sha256": "4379d07b072a5b6f73e8924eea3c3fab78b343015f60c7782ad37dc158bad5c4",
+      "anchors": [
+        {
+          "line": 79,
+          "text": "    name=(!is_decode && use_balanced_core(idx,cu,q.size(1)))?"
+        }
+      ]
+    },
+    "cpu/kda_cache.cpp": {
+      "source": "/workspace/research/kda_system/cache_tuning_20261111/kda_cache.cpp",
+      "sha256": "7e243d25cc2ba55673c8f7e4ddcc0d04fb75ee56b3c7cb172c24fbf7069fe07e",
+      "anchors": [
+        {
+          "line": 203,
+          "text": "  for(int start=cp[n];start<cp[n+1];start+=C){int m=std::min<int64_t>(C,cp[n+1]-start);z.clear(C,rows,flags,m);alignas(64) float tail[D];std::fill(tail,tail+D,1.f);"
+        },
+        {
+          "line": 310,
+          "text": "    for(int start=cp[n];start<cp[n+1];start+=C){"
+        },
+        {
+          "line": 472,
+          "text": "   for(int start=cp[n];start<cp[n+1];start+=C){int m=std::min<int64_t>(C,cp[n+1]-start);alignas(64) float decay[D];std::fill(decay,decay+D,1.f);"
+        },
+        {
+          "line": 1598,
+          "text": "    for(int start=cp[n];start<cp[n+1];start+=C){"
+        },
+        {
+          "line": 1764,
+          "text": " try{result=kda_cache_prefill::window_prefill(q,k,v,g,beta,states,indices,cu,chunk,window,rows);}"
+        },
+        {
+          "line": 1773,
+          "text": " PrepScope scope;return kda_cache_prefill::window_prefill(q,k,v,g,beta,states,indices,cu,chunk,window,rows);"
+        },
+        {
+          "line": 1803,
+          "text": " m.impl(\"prefill\",kda_cache_prefill::window_prefill);"
+        }
+      ]
+    },
+    "cpu/cooperative_head.inc": {
+      "source": "/workspace/research/kda_system/cooperative_head_20261130/cooperative_head.inc",
+      "sha256": "82b3c21d188f8098de206be3858afee83c4a69e5d5a1126c8720940a45c10372",
+      "anchors": [
+        {
+          "line": 294,
+          "text": "    if(prep_mode!=0)scratch.private_prepared.ensure(prep_mode==1?1:W);"
+        },
+        {
+          "line": 306,
+          "text": "        if(prep_mode==1) {"
+        },
+        {
+          "line": 317,
+          "text": "        } else if(prep_mode==2) {"
+        },
+        {
+          "line": 319,
+          "text": "          for(int64_t first=0;first<total;first+=W) {"
+        },
+        {
+          "line": 337,
+          "text": "          for(int64_t first=0;first<total;first+=W) {"
+        },
+        {
+          "line": 363,
+          "text": "      for(int64_t first=0;first<max_chunks;first+=W) {"
+        }
+      ]
+    },
+    "cpu/INTRA_HEAD_PARALLEL_PROPOSAL_CN.md": {
+      "source": "/workspace/research/kda_system/cache_tuning_20261111/INTRA_HEAD_PARALLEL_PROPOSAL_CN.md",
+      "sha256": "05ea556e3e8e0f71de3a4a48cd96f7f91e94ae84c958b4b9f7ce76b5f6bdcbdb",
+      "anchors": [
+        {
+          "line": 42,
+          "text": "**\u7edf\u4e00\u62bd\u8c61**\uff1a\u65b9\u6848 B \u548c\u65b9\u6848 C \u672c\u8d28\u4e0a\u90fd\u662f **\u201c\u5148\u5e76\u884c Prep $W$ \u4e2a chunk\uff08Phase A\uff09\uff0c\u540c\u6b65\u4e00\u6b21\uff0c\u518d\u6cbf $V$ \u7ef4\u5e76\u884c\u6d41\u5f0f\u66f4\u65b0\u8fd9 $W$ \u4e2a chunk \u7684 state\uff08Phase B\uff09\u201d**\uff0c\u533a\u522b\u4ec5\u5728\u4e8e 4 \u4e2a\u53c2\u6570\uff1a"
+        },
+        {
+          "line": 55,
+          "text": "| **Baseline** | `1` | `1` | `team` | `replicated` | \u7b49\u4ef7\u4e8e\u5f53\u524d head \u7ea7\u4e32\u884c `reference` |"
+        },
+        {
+          "line": 65,
+          "text": "> \u6ce8\uff1a\u4ed3\u5e93\u73b0\u6709 `kda_cache.cpp`\uff08[L1222-L1474](kda_cache.cpp#L1222-L1474)\uff09\u5df2\u6709\u4e00\u4e2a\u65e9\u671f `kda_cache_prefill::window_prefill`\uff08\u65b9\u6848 C \u96cf\u5f62\uff09\uff0c\u4f46**\u7f3a\u5931\u591a\u9879\u6700\u65b0\u5fae\u67b6\u6784\u4f18\u5316**\uff0c\u76f4\u63a5\u5bf9\u6bd4\u4f1a\u660e\u663e\u504f\u6162\u3002\u65b0\u5b9e\u73b0\u5fc5\u987b\u4fee\u590d\u4ee5\u4e0b\u5168\u90e8\u95ee\u9898\u3002"
+        }
+      ]
+    },
+    "cpu/experimental_graph_builder.py": {
+      "source": "/workspace/research/kda_system/cooperative_head_20261130/e2e/build_graph.py",
+      "sha256": "c04b0af950f7310e5b4bf70280c5249ce8b0fc08322784d0bafe940aef0629e5",
+      "anchors": [
+        {
+          "line": 23,
+          "text": "    name=(!is_decode && use_balanced_core(idx,cu,q.size(1)))?"
+        },
+        {
+          "line": 30,
+          "text": "    name=(!is_decode && use_balanced_core(idx,cu,q.size(1)))?"
+        },
+        {
+          "line": 36,
+          "text": "    name=\"kda_cache_team::prefill\";"
+        }
+      ]
+    }
+  }
+}

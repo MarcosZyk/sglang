@@ -1,0 +1,281 @@
+{
+  "scope": "synthetic values, Ling layer-1 exact MoE dimensions, balanced top-8 routing",
+  "configuration": {
+    "M": 1024,
+    "K": 1536,
+    "N": 512,
+    "E": 128,
+    "topk": 8,
+    "cores": 64,
+    "warmups": 3,
+    "reps": 10,
+    "weights_packed_before_timing": true,
+    "is_vnni": true
+  },
+  "cpu_bf16_and_fp8_paths": "sgl_kernel.fused_experts_cpu, BF16=0, FP8_W8A16=2",
+  "weight_bytes": {
+    "bf16": 603979776,
+    "fp8": 301989888
+  },
+  "output_diff": {
+    "max_abs": 0.0,
+    "mean_abs": 0.0
+  },
+  "samples_ms": {
+    "fp8": [
+      27.908975,
+      26.196688,
+      25.765882,
+      23.797692,
+      27.192165,
+      25.034869,
+      24.774325,
+      26.232927,
+      25.545693,
+      25.854123
+    ],
+    "bf16": [
+      15.49828,
+      15.609592,
+      13.409779,
+      12.631798,
+      14.805536,
+      15.072961,
+      14.980126,
+      16.464274,
+      15.340992,
+      16.402862
+    ]
+  },
+  "median_ms": {
+    "fp8": 25.810002500000003,
+    "bf16": 15.2069765
+  },
+  "bf16_over_fp8": 0.5891892687728333,
+  "profiler": {
+    "fp8": [
+      {
+        "key": "sgl_kernel::fused_experts_cpu",
+        "count": 3,
+        "self_cpu_time_total_us": 90955.25599999996,
+        "cpu_time_total_us": 91432.807,
+        "self_cpu_memory_usage_bytes": -247196088,
+        "cpu_memory_usage_bytes": 9437184
+      },
+      {
+        "key": "aten::to",
+        "count": 3,
+        "self_cpu_time_total_us": 4.075000000017667,
+        "cpu_time_total_us": 4.075000000017667,
+        "self_cpu_memory_usage_bytes": 0,
+        "cpu_memory_usage_bytes": 0
+      },
+      {
+        "key": "aten::empty_like",
+        "count": 3,
+        "self_cpu_time_total_us": 393.4170000000039,
+        "cpu_time_total_us": 430.28500000000247,
+        "self_cpu_memory_usage_bytes": 0,
+        "cpu_memory_usage_bytes": 9437184
+      },
+      {
+        "key": "aten::empty_strided",
+        "count": 3,
+        "self_cpu_time_total_us": 36.867999999998574,
+        "cpu_time_total_us": 36.867999999998574,
+        "self_cpu_memory_usage_bytes": 9437184,
+        "cpu_memory_usage_bytes": 9437184
+      },
+      {
+        "key": "aten::empty",
+        "count": 6,
+        "self_cpu_time_total_us": 43.19100000000276,
+        "cpu_time_total_us": 43.19100000000276,
+        "self_cpu_memory_usage_bytes": 247196088,
+        "cpu_memory_usage_bytes": 247196088
+      }
+    ],
+    "bf16": [
+      {
+        "key": "sgl_kernel::fused_experts_cpu",
+        "count": 3,
+        "self_cpu_time_total_us": 43488.507,
+        "cpu_time_total_us": 43564.509000000005,
+        "self_cpu_memory_usage_bytes": -121366968,
+        "cpu_memory_usage_bytes": 9437184
+      },
+      {
+        "key": "aten::to",
+        "count": 3,
+        "self_cpu_time_total_us": 2.3739999999969825,
+        "cpu_time_total_us": 2.3739999999969825,
+        "self_cpu_memory_usage_bytes": 0,
+        "cpu_memory_usage_bytes": 0
+      },
+      {
+        "key": "aten::empty_like",
+        "count": 3,
+        "self_cpu_time_total_us": 9.403999999999698,
+        "cpu_time_total_us": 27.771000000001592,
+        "self_cpu_memory_usage_bytes": 0,
+        "cpu_memory_usage_bytes": 9437184
+      },
+      {
+        "key": "aten::empty_strided",
+        "count": 3,
+        "self_cpu_time_total_us": 18.367000000001894,
+        "cpu_time_total_us": 18.367000000001894,
+        "self_cpu_memory_usage_bytes": 9437184,
+        "cpu_memory_usage_bytes": 9437184
+      },
+      {
+        "key": "aten::empty",
+        "count": 6,
+        "self_cpu_time_total_us": 45.85700000000031,
+        "cpu_time_total_us": 45.85700000000031,
+        "self_cpu_memory_usage_bytes": 121366968,
+        "cpu_memory_usage_bytes": 121366968
+      }
+    ]
+  },
+  "empty_alloc_free_probe": {
+    "fp8": {
+      "bytes": 82313216,
+      "create_median_ms": 0.003509,
+      "release_median_ms": 0.005238,
+      "create_samples_ms": [
+        0.095332,
+        0.006462,
+        0.003806,
+        0.003815,
+        0.003738,
+        0.003679,
+        0.003934,
+        0.004025,
+        0.003292,
+        0.003424,
+        0.00323,
+        0.010588,
+        0.003433,
+        0.003386,
+        0.0034,
+        0.003427,
+        0.003299,
+        0.003327,
+        0.003398,
+        0.003394,
+        0.003494,
+        0.003335,
+        0.010195,
+        0.003614,
+        0.003524,
+        0.003374,
+        0.003552,
+        0.003656,
+        0.003455,
+        0.003554
+      ],
+      "release_samples_ms": [
+        0.029976,
+        0.007327,
+        0.005667,
+        0.005921,
+        0.006441,
+        0.00496,
+        0.005139,
+        0.004942,
+        0.005234,
+        0.005034,
+        0.005159,
+        0.005242,
+        0.005081,
+        0.004605,
+        0.0055,
+        0.005807,
+        0.005485,
+        0.005425,
+        0.005111,
+        0.004897,
+        0.005178,
+        0.004902,
+        0.005542,
+        0.00542,
+        0.005188,
+        0.005166,
+        0.005448,
+        0.005054,
+        0.005768,
+        0.005372
+      ]
+    },
+    "bf16": {
+      "bytes": 40370176,
+      "create_median_ms": 0.0032365,
+      "release_median_ms": 0.0052985,
+      "create_samples_ms": [
+        0.007385,
+        0.00338,
+        0.003283,
+        0.003359,
+        0.003284,
+        0.003431,
+        0.00327,
+        0.003231,
+        0.003308,
+        0.003222,
+        0.003311,
+        0.00326,
+        0.003205,
+        0.003178,
+        0.0032,
+        0.003159,
+        0.003181,
+        0.003247,
+        0.003188,
+        0.003188,
+        0.003268,
+        0.003203,
+        0.003133,
+        0.00323,
+        0.003252,
+        0.003145,
+        0.003242,
+        0.003247,
+        0.003215,
+        0.003223
+      ],
+      "release_samples_ms": [
+        0.007356,
+        0.005626,
+        0.005401,
+        0.00525,
+        0.005451,
+        0.005131,
+        0.005363,
+        0.00539,
+        0.004971,
+        0.005106,
+        0.005131,
+        0.005156,
+        0.004866,
+        0.006638,
+        0.005452,
+        0.005103,
+        0.005061,
+        0.005129,
+        0.005095,
+        0.005432,
+        0.005347,
+        0.005078,
+        0.005105,
+        0.005385,
+        0.006667,
+        0.006171,
+        0.005088,
+        0.005224,
+        0.00538,
+        0.005398
+      ]
+    }
+  }
+}

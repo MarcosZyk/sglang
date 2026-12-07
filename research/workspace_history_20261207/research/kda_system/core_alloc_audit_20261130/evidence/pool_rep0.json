@@ -1,0 +1,1112 @@
+{
+  "complete": true,
+  "rep": 0,
+  "length": 6843,
+  "output_bytes": 56057856,
+  "reserved_bytes": 56057856,
+  "checks": {
+    "gpu_default": {
+      "bitwise_vs_gpu": true
+    },
+    "gpu_pool": {
+      "bitwise_vs_gpu": true
+    },
+    "amx_default": {
+      "bitwise_vs_gpu": false
+    },
+    "amx_pool": {
+      "bitwise_vs_gpu": false
+    }
+  },
+  "median_ms": {
+    "gpu_default_A": 29.446101499999997,
+    "gpu_default_B": 28.9585045,
+    "gpu_pool_A": 20.799796999999998,
+    "gpu_pool_B": 20.7912915,
+    "amx_default": 19.3059655,
+    "amx_pool": 11.5875735
+  },
+  "AA_deviation": {
+    "gpu_default": 0.01683778248976897,
+    "gpu_pool": 0.00040908954597651537
+  },
+  "AA_pass_5pct": true,
+  "trials": [
+    {
+      "order": [
+        "gpu_pool_B",
+        "gpu_pool_A",
+        "amx_pool",
+        "gpu_default_A",
+        "amx_default",
+        "gpu_default_B"
+      ],
+      "ms": {
+        "gpu_pool_B": 20.318619,
+        "gpu_pool_A": 20.273934,
+        "amx_pool": 11.642525,
+        "gpu_default_A": 28.287019,
+        "amx_default": 20.160974,
+        "gpu_default_B": 28.133592
+      },
+      "minor_faults": {
+        "gpu_pool_B": 0,
+        "gpu_pool_A": 1,
+        "amx_pool": 0,
+        "gpu_default_A": 13687,
+        "amx_default": 13687,
+        "gpu_default_B": 13687
+      },
+      "pool_hits": {
+        "gpu_pool_B": 1,
+        "gpu_pool_A": 1,
+        "amx_pool": 1,
+        "gpu_default_A": 0,
+        "amx_default": 0,
+        "gpu_default_B": 0
+      },
+      "pool_misses": {
+        "gpu_pool_B": 0,
+        "gpu_pool_A": 0,
+        "amx_pool": 0,
+        "gpu_default_A": 0,
+        "amx_default": 0,
+        "gpu_default_B": 0
+      }
+    },
+    {
+      "order": [
+        "amx_pool",
+        "amx_default",
+        "gpu_pool_B",
+        "gpu_default_B",
+        "gpu_default_A",
+        "gpu_pool_A"
+      ],
+      "ms": {
+        "amx_pool": 11.455467,
+        "amx_default": 18.09654,
+        "gpu_pool_B": 21.919948,
+        "gpu_default_B": 60.790445,
+        "gpu_default_A": 32.001518,
+        "gpu_pool_A": 24.720394
+      },
+      "minor_faults": {
+        "amx_pool": 0,
+        "amx_default": 13687,
+        "gpu_pool_B": 0,
+        "gpu_default_B": 13687,
+        "gpu_default_A": 13687,
+        "gpu_pool_A": 0
+      },
+      "pool_hits": {
+        "amx_pool": 1,
+        "amx_default": 0,
+        "gpu_pool_B": 1,
+        "gpu_default_B": 0,
+        "gpu_default_A": 0,
+        "gpu_pool_A": 1
+      },
+      "pool_misses": {
+        "amx_pool": 0,
+        "amx_default": 0,
+        "gpu_pool_B": 0,
+        "gpu_default_B": 0,
+        "gpu_default_A": 0,
+        "gpu_pool_A": 0
+      }
+    },
+    {
+      "order": [
+        "amx_default",
+        "gpu_pool_B",
+        "gpu_pool_A",
+        "gpu_default_A",
+        "gpu_default_B",
+        "amx_pool"
+      ],
+      "ms": {
+        "amx_default": 20.021502,
+        "gpu_pool_B": 22.15767,
+        "gpu_pool_A": 20.680635,
+        "gpu_default_A": 28.494862,
+        "gpu_default_B": 27.555601,
+        "amx_pool": 11.11867
+      },
+      "minor_faults": {
+        "amx_default": 13687,
+        "gpu_pool_B": 0,
+        "gpu_pool_A": 0,
+        "gpu_default_A": 13687,
+        "gpu_default_B": 13687,
+        "amx_pool": 0
+      },
+      "pool_hits": {
+        "amx_default": 0,
+        "gpu_pool_B": 1,
+        "gpu_pool_A": 1,
+        "gpu_default_A": 0,
+        "gpu_default_B": 0,
+        "amx_pool": 1
+      },
+      "pool_misses": {
+        "amx_default": 0,
+        "gpu_pool_B": 0,
+        "gpu_pool_A": 0,
+        "gpu_default_A": 0,
+        "gpu_default_B": 0,
+        "amx_pool": 0
+      }
+    },
+    {
+      "order": [
+        "gpu_default_B",
+        "amx_default",
+        "gpu_default_A",
+        "amx_pool",
+        "gpu_pool_B",
+        "gpu_pool_A"
+      ],
+      "ms": {
+        "gpu_default_B": 29.301598,
+        "amx_default": 19.678522,
+        "gpu_default_A": 28.607193,
+        "amx_pool": 11.241001,
+        "gpu_pool_B": 20.733557,
+        "gpu_pool_A": 20.038885
+      },
+      "minor_faults": {
+        "gpu_default_B": 13687,
+        "amx_default": 13687,
+        "gpu_default_A": 13687,
+        "amx_pool": 0,
+        "gpu_pool_B": 0,
+        "gpu_pool_A": 0
+      },
+      "pool_hits": {
+        "gpu_default_B": 0,
+        "amx_default": 0,
+        "gpu_default_A": 0,
+        "amx_pool": 1,
+        "gpu_pool_B": 1,
+        "gpu_pool_A": 1
+      },
+      "pool_misses": {
+        "gpu_default_B": 0,
+        "amx_default": 0,
+        "gpu_default_A": 0,
+        "amx_pool": 0,
+        "gpu_pool_B": 0,
+        "gpu_pool_A": 0
+      }
+    },
+    {
+      "order": [
+        "gpu_pool_A",
+        "amx_pool",
+        "amx_default",
+        "gpu_pool_B",
+        "gpu_default_B",
+        "gpu_default_A"
+      ],
+      "ms": {
+        "gpu_pool_A": 20.17326,
+        "amx_pool": 11.740684,
+        "amx_default": 18.625024,
+        "gpu_pool_B": 20.863891,
+        "gpu_default_B": 28.720945,
+        "gpu_default_A": 30.721468
+      },
+      "minor_faults": {
+        "gpu_pool_A": 0,
+        "amx_pool": 0,
+        "amx_default": 13687,
+        "gpu_pool_B": 0,
+        "gpu_default_B": 13687,
+        "gpu_default_A": 13687
+      },
+      "pool_hits": {
+        "gpu_pool_A": 1,
+        "amx_pool": 1,
+        "amx_default": 0,
+        "gpu_pool_B": 1,
+        "gpu_default_B": 0,
+        "gpu_default_A": 0
+      },
+      "pool_misses": {
+        "gpu_pool_A": 0,
+        "amx_pool": 0,
+        "amx_default": 0,
+        "gpu_pool_B": 0,
+        "gpu_default_B": 0,
+        "gpu_default_A": 0
+      }
+    },
+    {
+      "order": [
+        "gpu_pool_A",
+        "gpu_pool_B",
+        "amx_default",
+        "amx_pool",
+        "gpu_default_A",
+        "gpu_default_B"
+      ],
+      "ms": {
+        "gpu_pool_A": 23.503442,
+        "gpu_pool_B": 23.329294,
+        "amx_default": 20.168038,
+        "amx_pool": 11.077319,
+        "gpu_default_A": 29.45736,
+        "gpu_default_B": 31.389196
+      },
+      "minor_faults": {
+        "gpu_pool_A": 0,
+        "gpu_pool_B": 0,
+        "amx_default": 13687,
+        "amx_pool": 0,
+        "gpu_default_A": 13687,
+        "gpu_default_B": 13687
+      },
+      "pool_hits": {
+        "gpu_pool_A": 1,
+        "gpu_pool_B": 1,
+        "amx_default": 0,
+        "amx_pool": 1,
+        "gpu_default_A": 0,
+        "gpu_default_B": 0
+      },
+      "pool_misses": {
+        "gpu_pool_A": 0,
+        "gpu_pool_B": 0,
+        "amx_default": 0,
+        "amx_pool": 0,
+        "gpu_default_A": 0,
+        "gpu_default_B": 0
+      }
+    },
+    {
+      "order": [
+        "gpu_pool_B",
+        "amx_pool",
+        "gpu_default_B",
+        "amx_default",
+        "gpu_pool_A",
+        "gpu_default_A"
+      ],
+      "ms": {
+        "gpu_pool_B": 23.473147,
+        "amx_pool": 11.635579,
+        "gpu_default_B": 29.152911,
+        "amx_default": 18.919335,
+        "gpu_pool_A": 20.342683,
+        "gpu_default_A": 28.624921
+      },
+      "minor_faults": {
+        "gpu_pool_B": 0,
+        "amx_pool": 0,
+        "gpu_default_B": 13687,
+        "amx_default": 13687,
+        "gpu_pool_A": 0,
+        "gpu_default_A": 13687
+      },
+      "pool_hits": {
+        "gpu_pool_B": 1,
+        "amx_pool": 1,
+        "gpu_default_B": 0,
+        "amx_default": 0,
+        "gpu_pool_A": 1,
+        "gpu_default_A": 0
+      },
+      "pool_misses": {
+        "gpu_pool_B": 0,
+        "amx_pool": 0,
+        "gpu_default_B": 0,
+        "amx_default": 0,
+        "gpu_pool_A": 0,
+        "gpu_default_A": 0
+      }
+    },
+    {
+      "order": [
+        "amx_pool",
+        "gpu_pool_B",
+        "gpu_default_B",
+        "gpu_pool_A",
+        "amx_default",
+        "gpu_default_A"
+      ],
+      "ms": {
+        "amx_pool": 11.791313,
+        "gpu_pool_B": 24.131992,
+        "gpu_default_B": 31.678399,
+        "gpu_pool_A": 20.563091,
+        "amx_default": 20.819596,
+        "gpu_default_A": 29.421055
+      },
+      "minor_faults": {
+        "amx_pool": 0,
+        "gpu_pool_B": 0,
+        "gpu_default_B": 13687,
+        "gpu_pool_A": 0,
+        "amx_default": 13687,
+        "gpu_default_A": 13687
+      },
+      "pool_hits": {
+        "amx_pool": 1,
+        "gpu_pool_B": 1,
+        "gpu_default_B": 0,
+        "gpu_pool_A": 1,
+        "amx_default": 0,
+        "gpu_default_A": 0
+      },
+      "pool_misses": {
+        "amx_pool": 0,
+        "gpu_pool_B": 0,
+        "gpu_default_B": 0,
+        "gpu_pool_A": 0,
+        "amx_default": 0,
+        "gpu_default_A": 0
+      }
+    },
+    {
+      "order": [
+        "gpu_pool_B",
+        "amx_pool",
+        "amx_default",
+        "gpu_default_A",
+        "gpu_pool_A",
+        "gpu_default_B"
+      ],
+      "ms": {
+        "gpu_pool_B": 19.895845,
+        "amx_pool": 11.572253,
+        "amx_default": 18.566879,
+        "gpu_default_A": 30.467764,
+        "gpu_pool_A": 21.562239,
+        "gpu_default_B": 28.981073
+      },
+      "minor_faults": {
+        "gpu_pool_B": 0,
+        "amx_pool": 0,
+        "amx_default": 13687,
+        "gpu_default_A": 13687,
+        "gpu_pool_A": 0,
+        "gpu_default_B": 13687
+      },
+      "pool_hits": {
+        "gpu_pool_B": 1,
+        "amx_pool": 1,
+        "amx_default": 0,
+        "gpu_default_A": 0,
+        "gpu_pool_A": 1,
+        "gpu_default_B": 0
+      },
+      "pool_misses": {
+        "gpu_pool_B": 0,
+        "amx_pool": 0,
+        "amx_default": 0,
+        "gpu_default_A": 0,
+        "gpu_pool_A": 0,
+        "gpu_default_B": 0
+      }
+    },
+    {
+      "order": [
+        "gpu_default_B",
+        "amx_pool",
+        "gpu_pool_A",
+        "gpu_pool_B",
+        "amx_default",
+        "gpu_default_A"
+      ],
+      "ms": {
+        "gpu_default_B": 28.462114,
+        "amx_pool": 11.388652,
+        "gpu_pool_A": 30.700806,
+        "gpu_pool_B": 20.322667,
+        "amx_default": 19.358352,
+        "gpu_default_A": 28.085535
+      },
+      "minor_faults": {
+        "gpu_default_B": 13687,
+        "amx_pool": 0,
+        "gpu_pool_A": 0,
+        "gpu_pool_B": 0,
+        "amx_default": 13687,
+        "gpu_default_A": 13687
+      },
+      "pool_hits": {
+        "gpu_default_B": 0,
+        "amx_pool": 1,
+        "gpu_pool_A": 1,
+        "gpu_pool_B": 1,
+        "amx_default": 0,
+        "gpu_default_A": 0
+      },
+      "pool_misses": {
+        "gpu_default_B": 0,
+        "amx_pool": 0,
+        "gpu_pool_A": 0,
+        "gpu_pool_B": 0,
+        "amx_default": 0,
+        "gpu_default_A": 0
+      }
+    },
+    {
+      "order": [
+        "amx_pool",
+        "gpu_default_A",
+        "gpu_pool_A",
+        "amx_default",
+        "gpu_default_B",
+        "gpu_pool_B"
+      ],
+      "ms": {
+        "amx_pool": 11.926628,
+        "gpu_default_A": 28.648436,
+        "gpu_pool_A": 20.894264,
+        "amx_default": 20.510965,
+        "gpu_default_B": 29.227252,
+        "gpu_pool_B": 22.669701
+      },
+      "minor_faults": {
+        "amx_pool": 0,
+        "gpu_default_A": 13687,
+        "gpu_pool_A": 0,
+        "amx_default": 13687,
+        "gpu_default_B": 13687,
+        "gpu_pool_B": 0
+      },
+      "pool_hits": {
+        "amx_pool": 1,
+        "gpu_default_A": 0,
+        "gpu_pool_A": 1,
+        "amx_default": 0,
+        "gpu_default_B": 0,
+        "gpu_pool_B": 1
+      },
+      "pool_misses": {
+        "amx_pool": 0,
+        "gpu_default_A": 0,
+        "gpu_pool_A": 0,
+        "amx_default": 0,
+        "gpu_default_B": 0,
+        "gpu_pool_B": 0
+      }
+    },
+    {
+      "order": [
+        "amx_default",
+        "gpu_pool_A",
+        "amx_pool",
+        "gpu_default_A",
+        "gpu_default_B",
+        "gpu_pool_B"
+      ],
+      "ms": {
+        "amx_default": 19.361927,
+        "gpu_pool_A": 20.914798,
+        "amx_pool": 11.779076,
+        "gpu_default_A": 32.81626,
+        "gpu_default_B": 34.015409,
+        "gpu_pool_B": 22.177566
+      },
+      "minor_faults": {
+        "amx_default": 13687,
+        "gpu_pool_A": 0,
+        "amx_pool": 0,
+        "gpu_default_A": 13687,
+        "gpu_default_B": 13687,
+        "gpu_pool_B": 0
+      },
+      "pool_hits": {
+        "amx_default": 0,
+        "gpu_pool_A": 1,
+        "amx_pool": 1,
+        "gpu_default_A": 0,
+        "gpu_default_B": 0,
+        "gpu_pool_B": 1
+      },
+      "pool_misses": {
+        "amx_default": 0,
+        "gpu_pool_A": 0,
+        "amx_pool": 0,
+        "gpu_default_A": 0,
+        "gpu_default_B": 0,
+        "gpu_pool_B": 0
+      }
+    },
+    {
+      "order": [
+        "gpu_default_B",
+        "gpu_default_A",
+        "gpu_pool_A",
+        "amx_default",
+        "gpu_pool_B",
+        "amx_pool"
+      ],
+      "ms": {
+        "gpu_default_B": 28.935936,
+        "gpu_default_A": 30.461468,
+        "gpu_pool_A": 21.544263,
+        "amx_default": 19.920191,
+        "gpu_pool_B": 20.807341,
+        "amx_pool": 11.522345
+      },
+      "minor_faults": {
+        "gpu_default_B": 13687,
+        "gpu_default_A": 13687,
+        "gpu_pool_A": 0,
+        "amx_default": 13687,
+        "gpu_pool_B": 0,
+        "amx_pool": 0
+      },
+      "pool_hits": {
+        "gpu_default_B": 0,
+        "gpu_default_A": 0,
+        "gpu_pool_A": 1,
+        "amx_default": 0,
+        "gpu_pool_B": 1,
+        "amx_pool": 1
+      },
+      "pool_misses": {
+        "gpu_default_B": 0,
+        "gpu_default_A": 0,
+        "gpu_pool_A": 0,
+        "amx_default": 0,
+        "gpu_pool_B": 0,
+        "amx_pool": 0
+      }
+    },
+    {
+      "order": [
+        "amx_pool",
+        "gpu_default_A",
+        "amx_default",
+        "gpu_pool_B",
+        "gpu_default_B",
+        "gpu_pool_A"
+      ],
+      "ms": {
+        "amx_pool": 10.938115,
+        "gpu_default_A": 31.041503,
+        "amx_default": 18.686199,
+        "gpu_pool_B": 20.775242,
+        "gpu_default_B": 28.842341,
+        "gpu_pool_A": 20.38073
+      },
+      "minor_faults": {
+        "amx_pool": 1,
+        "gpu_default_A": 13687,
+        "amx_default": 13687,
+        "gpu_pool_B": 0,
+        "gpu_default_B": 13687,
+        "gpu_pool_A": 0
+      },
+      "pool_hits": {
+        "amx_pool": 1,
+        "gpu_default_A": 0,
+        "amx_default": 0,
+        "gpu_pool_B": 1,
+        "gpu_default_B": 0,
+        "gpu_pool_A": 1
+      },
+      "pool_misses": {
+        "amx_pool": 0,
+        "gpu_default_A": 0,
+        "amx_default": 0,
+        "gpu_pool_B": 0,
+        "gpu_default_B": 0,
+        "gpu_pool_A": 0
+      }
+    },
+    {
+      "order": [
+        "gpu_default_B",
+        "gpu_pool_B",
+        "amx_pool",
+        "gpu_pool_A",
+        "amx_default",
+        "gpu_default_A"
+      ],
+      "ms": {
+        "gpu_default_B": 28.580969,
+        "gpu_pool_B": 19.909093,
+        "amx_pool": 11.447247,
+        "gpu_pool_A": 21.318339,
+        "amx_default": 18.993091,
+        "gpu_default_A": 29.590923
+      },
+      "minor_faults": {
+        "gpu_default_B": 13687,
+        "gpu_pool_B": 0,
+        "amx_pool": 0,
+        "gpu_pool_A": 0,
+        "amx_default": 13687,
+        "gpu_default_A": 13687
+      },
+      "pool_hits": {
+        "gpu_default_B": 0,
+        "gpu_pool_B": 1,
+        "amx_pool": 1,
+        "gpu_pool_A": 1,
+        "amx_default": 0,
+        "gpu_default_A": 0
+      },
+      "pool_misses": {
+        "gpu_default_B": 0,
+        "gpu_pool_B": 0,
+        "amx_pool": 0,
+        "gpu_pool_A": 0,
+        "amx_default": 0,
+        "gpu_default_A": 0
+      }
+    },
+    {
+      "order": [
+        "gpu_pool_A",
+        "amx_pool",
+        "gpu_pool_B",
+        "amx_default",
+        "gpu_default_B",
+        "gpu_default_A"
+      ],
+      "ms": {
+        "gpu_pool_A": 20.70533,
+        "amx_pool": 11.726963,
+        "gpu_pool_B": 21.159217,
+        "amx_default": 19.051257,
+        "gpu_default_B": 28.340274,
+        "gpu_default_A": 29.450252
+      },
+      "minor_faults": {
+        "gpu_pool_A": 0,
+        "amx_pool": 0,
+        "gpu_pool_B": 0,
+        "amx_default": 13687,
+        "gpu_default_B": 13687,
+        "gpu_default_A": 13687
+      },
+      "pool_hits": {
+        "gpu_pool_A": 1,
+        "amx_pool": 1,
+        "gpu_pool_B": 1,
+        "amx_default": 0,
+        "gpu_default_B": 0,
+        "gpu_default_A": 0
+      },
+      "pool_misses": {
+        "gpu_pool_A": 0,
+        "amx_pool": 0,
+        "gpu_pool_B": 0,
+        "amx_default": 0,
+        "gpu_default_B": 0,
+        "gpu_default_A": 0
+      }
+    },
+    {
+      "order": [
+        "amx_pool",
+        "amx_default",
+        "gpu_default_B",
+        "gpu_pool_B",
+        "gpu_default_A",
+        "gpu_pool_A"
+      ],
+      "ms": {
+        "amx_pool": 12.474749,
+        "amx_default": 18.458833,
+        "gpu_default_B": 29.432989,
+        "gpu_pool_B": 20.18432,
+        "gpu_default_A": 28.397756,
+        "gpu_pool_A": 23.535641
+      },
+      "minor_faults": {
+        "amx_pool": 0,
+        "amx_default": 13687,
+        "gpu_default_B": 13687,
+        "gpu_pool_B": 0,
+        "gpu_default_A": 13687,
+        "gpu_pool_A": 0
+      },
+      "pool_hits": {
+        "amx_pool": 1,
+        "amx_default": 0,
+        "gpu_default_B": 0,
+        "gpu_pool_B": 1,
+        "gpu_default_A": 0,
+        "gpu_pool_A": 1
+      },
+      "pool_misses": {
+        "amx_pool": 0,
+        "amx_default": 0,
+        "gpu_default_B": 0,
+        "gpu_pool_B": 0,
+        "gpu_default_A": 0,
+        "gpu_pool_A": 0
+      }
+    },
+    {
+      "order": [
+        "gpu_default_A",
+        "amx_default",
+        "gpu_pool_B",
+        "gpu_default_B",
+        "gpu_pool_A",
+        "amx_pool"
+      ],
+      "ms": {
+        "gpu_default_A": 29.441951,
+        "amx_default": 19.253579,
+        "gpu_pool_B": 20.341893,
+        "gpu_default_B": 31.505364,
+        "gpu_pool_A": 20.384894,
+        "amx_pool": 11.602894
+      },
+      "minor_faults": {
+        "gpu_default_A": 13687,
+        "amx_default": 13687,
+        "gpu_pool_B": 0,
+        "gpu_default_B": 13687,
+        "gpu_pool_A": 0,
+        "amx_pool": 0
+      },
+      "pool_hits": {
+        "gpu_default_A": 0,
+        "amx_default": 0,
+        "gpu_pool_B": 1,
+        "gpu_default_B": 0,
+        "gpu_pool_A": 1,
+        "amx_pool": 1
+      },
+      "pool_misses": {
+        "gpu_default_A": 0,
+        "amx_default": 0,
+        "gpu_pool_B": 0,
+        "gpu_default_B": 0,
+        "gpu_pool_A": 0,
+        "amx_pool": 0
+      }
+    },
+    {
+      "order": [
+        "gpu_default_A",
+        "gpu_default_B",
+        "gpu_pool_A",
+        "amx_default",
+        "gpu_pool_B",
+        "amx_pool"
+      ],
+      "ms": {
+        "gpu_default_A": 30.659805,
+        "gpu_default_B": 28.382931,
+        "gpu_pool_A": 19.694251,
+        "amx_default": 19.111203,
+        "gpu_pool_B": 19.812497,
+        "amx_pool": 11.953863
+      },
+      "minor_faults": {
+        "gpu_default_A": 13687,
+        "gpu_default_B": 13687,
+        "gpu_pool_A": 0,
+        "amx_default": 13687,
+        "gpu_pool_B": 0,
+        "amx_pool": 0
+      },
+      "pool_hits": {
+        "gpu_default_A": 0,
+        "gpu_default_B": 0,
+        "gpu_pool_A": 1,
+        "amx_default": 0,
+        "gpu_pool_B": 1,
+        "amx_pool": 1
+      },
+      "pool_misses": {
+        "gpu_default_A": 0,
+        "gpu_default_B": 0,
+        "gpu_pool_A": 0,
+        "amx_default": 0,
+        "gpu_pool_B": 0,
+        "amx_pool": 0
+      }
+    },
+    {
+      "order": [
+        "amx_default",
+        "gpu_default_A",
+        "gpu_default_B",
+        "amx_pool",
+        "gpu_pool_A",
+        "gpu_pool_B"
+      ],
+      "ms": {
+        "amx_default": 23.017106,
+        "gpu_default_A": 29.413191,
+        "gpu_default_B": 27.377393,
+        "amx_pool": 11.429965,
+        "gpu_pool_A": 21.309086,
+        "gpu_pool_B": 20.218716
+      },
+      "minor_faults": {
+        "amx_default": 13687,
+        "gpu_default_A": 13687,
+        "gpu_default_B": 13687,
+        "amx_pool": 0,
+        "gpu_pool_A": 0,
+        "gpu_pool_B": 0
+      },
+      "pool_hits": {
+        "amx_default": 0,
+        "gpu_default_A": 0,
+        "gpu_default_B": 0,
+        "amx_pool": 1,
+        "gpu_pool_A": 1,
+        "gpu_pool_B": 1
+      },
+      "pool_misses": {
+        "amx_default": 0,
+        "gpu_default_A": 0,
+        "gpu_default_B": 0,
+        "amx_pool": 0,
+        "gpu_pool_A": 0,
+        "gpu_pool_B": 0
+      }
+    }
+  ],
+  "pool_stats": {
+    "enabled": false,
+    "cached_bytes": 56057856,
+    "peak_cached_bytes": 56057856,
+    "live_bytes": 0,
+    "peak_live_bytes": 56057856,
+    "hits": 71,
+    "misses": 0,
+    "reserved_blocks": 1,
+    "total_upstream_bytes": 56057856,
+    "max_cached_bytes": 2147483648,
+    "min_bytes": 1048576,
+    "classes": 1,
+    "requests_by_size": {
+      "56057856": 71
+    },
+    "misses_by_size": {},
+    "peak_live_by_capacity": {
+      "56057856": 1
+    }
+  },
+  "affinity": {
+    "requested_order": [
+      8,
+      48,
+      88,
+      9,
+      49,
+      89,
+      10,
+      50,
+      90,
+      11,
+      51,
+      91,
+      12,
+      52,
+      92,
+      13,
+      53,
+      93,
+      14,
+      54,
+      94,
+      15,
+      55,
+      95,
+      16,
+      56,
+      96,
+      17,
+      57,
+      97,
+      18,
+      58,
+      98,
+      19,
+      59,
+      99,
+      20,
+      60,
+      100,
+      21,
+      61,
+      101,
+      22,
+      62,
+      102,
+      23,
+      63,
+      103,
+      24,
+      64,
+      104,
+      25,
+      65,
+      105,
+      26,
+      66,
+      106,
+      27,
+      67,
+      107,
+      28,
+      68,
+      108,
+      29
+    ],
+    "worker_cpus": [
+      8,
+      48,
+      88,
+      9,
+      49,
+      89,
+      10,
+      50,
+      90,
+      11,
+      51,
+      91,
+      12,
+      52,
+      92,
+      13,
+      53,
+      93,
+      14,
+      54,
+      94,
+      15,
+      55,
+      95,
+      16,
+      56,
+      96,
+      17,
+      57,
+      97,
+      18,
+      58,
+      98,
+      19,
+      59,
+      99,
+      20,
+      60,
+      100,
+      21,
+      61,
+      101,
+      22,
+      62,
+      102,
+      23,
+      63,
+      103,
+      24,
+      64,
+      104,
+      25,
+      65,
+      105,
+      26,
+      66,
+      106,
+      27,
+      67,
+      107,
+      28,
+      68,
+      108,
+      29
+    ],
+    "worker_affinity_counts": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "domain_counts": [
+      22,
+      21,
+      21
+    ],
+    "physical_domain_basis": "User supplied 0-39/40-79/80-119; one logical OS NUMA node",
+    "omp_proc_bind": "true",
+    "omp_places": "{8},{48},{88},{9},{49},{89},{10},{50},{90},{11},{51},{91},{12},{52},{92},{13},{53},{93},{14},{54},{94},{15},{55},{95},{16},{56},{96},{17},{57},{97},{18},{58},{98},{19},{59},{99},{20},{60},{100},{21},{61},{101},{22},{62},{102},{23},{63},{103},{24},{64},{104},{25},{65},{105},{26},{66},{106},{27},{67},{107},{28},{68},{108},{29}",
+    "omp_wait_policy": "PASSIVE"
+  },
+  "trace_sha256": "4f7173a9c05aaf3a9b628816da8ecc20502eeff62f47b80fb9d7d9f76c6fe01d",
+  "binary_sha256": {
+    "gpu": "d6c42a5c942e5bb5bde277f3c59ca0175167c02eed26f950dcb8dd3722df5128",
+    "amx": "e2e8ee20ca64c0fc09f5bd1015ecaaf4ec628524fbf61529f513427e4cc31bee",
+    "pool": "d50da959b6e6c2804419b205f472d2c5b35dfa5b3b558c08fd6d0dd4d8f498b2"
+  }
+}

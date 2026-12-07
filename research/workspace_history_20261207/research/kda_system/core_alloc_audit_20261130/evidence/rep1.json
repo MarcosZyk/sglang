@@ -1,0 +1,1547 @@
+{
+  "complete": true,
+  "rep": 1,
+  "source_sha256": {
+    "baseline": "ebf196a798a209f595c90fcf8fb9bfa380408c1e8d407ea3eb71f19be574af67",
+    "scratch_reuse": "27d074145d9fd7685be88a9de8f518e688ea45d40282ebb91fd34a67d559e245",
+    "amx_candidate": "7e243d25cc2ba55673c8f7e4ddcc0d04fb75ee56b3c7cb172c24fbf7069fe07e"
+  },
+  "binary_sha256": {
+    "gpu_port": "d6c42a5c942e5bb5bde277f3c59ca0175167c02eed26f950dcb8dd3722df5128",
+    "scratch_reuse": "b1b29b27dd63eddca5b7fbc50b33a9b409fc20c0bebfd3b7a9bb60e600b6db30",
+    "amx_candidate": "e2e8ee20ca64c0fc09f5bd1015ecaaf4ec628524fbf61529f513427e4cc31bee"
+  },
+  "trace_sha256": "4f7173a9c05aaf3a9b628816da8ecc20502eeff62f47b80fb9d7d9f76c6fe01d",
+  "affinity": {
+    "requested_order": [
+      8,
+      48,
+      88,
+      9,
+      49,
+      89,
+      10,
+      50,
+      90,
+      11,
+      51,
+      91,
+      12,
+      52,
+      92,
+      13,
+      53,
+      93,
+      14,
+      54,
+      94,
+      15,
+      55,
+      95,
+      16,
+      56,
+      96,
+      17,
+      57,
+      97,
+      18,
+      58,
+      98,
+      19,
+      59,
+      99,
+      20,
+      60,
+      100,
+      21,
+      61,
+      101,
+      22,
+      62,
+      102,
+      23,
+      63,
+      103,
+      24,
+      64,
+      104,
+      25,
+      65,
+      105,
+      26,
+      66,
+      106,
+      27,
+      67,
+      107,
+      28,
+      68,
+      108,
+      29
+    ],
+    "worker_cpus": [
+      8,
+      48,
+      88,
+      9,
+      49,
+      89,
+      10,
+      50,
+      90,
+      11,
+      51,
+      91,
+      12,
+      52,
+      92,
+      13,
+      53,
+      93,
+      14,
+      54,
+      94,
+      15,
+      55,
+      95,
+      16,
+      56,
+      96,
+      17,
+      57,
+      97,
+      18,
+      58,
+      98,
+      19,
+      59,
+      99,
+      20,
+      60,
+      100,
+      21,
+      61,
+      101,
+      22,
+      62,
+      102,
+      23,
+      63,
+      103,
+      24,
+      64,
+      104,
+      25,
+      65,
+      105,
+      26,
+      66,
+      106,
+      27,
+      67,
+      107,
+      28,
+      68,
+      108,
+      29
+    ],
+    "worker_affinity_counts": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "domain_counts": [
+      22,
+      21,
+      21
+    ],
+    "physical_domain_basis": "User supplied 0-39/40-79/80-119; one logical OS NUMA node",
+    "omp_proc_bind": "true",
+    "omp_places": "{8},{48},{88},{9},{49},{89},{10},{50},{90},{11},{51},{91},{12},{52},{92},{13},{53},{93},{14},{54},{94},{15},{55},{95},{16},{56},{96},{17},{57},{97},{18},{58},{98},{19},{59},{99},{20},{60},{100},{21},{61},{101},{22},{62},{102},{23},{63},{103},{24},{64},{104},{25},{65},{105},{26},{66},{106},{27},{67},{107},{28},{68},{108},{29}",
+    "omp_wait_policy": "PASSIVE"
+  },
+  "torch_version": "2.14.0+cpu",
+  "cases": [
+    {
+      "length": 326,
+      "checks": {
+        "gpu_A": {
+          "bitwise_output": true,
+          "bitwise_state": true,
+          "output_nrms": 0.0,
+          "state_nrms": 0.0
+        },
+        "gpu_B": {
+          "bitwise_output": true,
+          "bitwise_state": true,
+          "output_nrms": 0.0,
+          "state_nrms": 0.0
+        },
+        "cached": {
+          "bitwise_output": true,
+          "bitwise_state": true,
+          "output_nrms": 0.0,
+          "state_nrms": 0.0
+        },
+        "amx_C64": {
+          "bitwise_output": false,
+          "bitwise_state": false,
+          "output_nrms": 0.0035190372727811337,
+          "state_nrms": 0.0025027638766914606
+        }
+      },
+      "trials": [
+        {
+          "order": [
+            "gpu_A",
+            "gpu_B",
+            "cached",
+            "amx_C64"
+          ],
+          "ms": {
+            "gpu_A": 2.277212,
+            "gpu_B": 2.251595,
+            "cached": 2.224535,
+            "amx_C64": 0.865956
+          },
+          "minor_faults": {
+            "gpu_A": 0,
+            "gpu_B": 0,
+            "cached": 0,
+            "amx_C64": 0
+          }
+        },
+        {
+          "order": [
+            "amx_C64",
+            "gpu_A",
+            "cached",
+            "gpu_B"
+          ],
+          "ms": {
+            "amx_C64": 0.839346,
+            "gpu_A": 2.242963,
+            "cached": 2.192955,
+            "gpu_B": 2.199878
+          },
+          "minor_faults": {
+            "amx_C64": 0,
+            "gpu_A": 0,
+            "cached": 0,
+            "gpu_B": 0
+          }
+        },
+        {
+          "order": [
+            "amx_C64",
+            "gpu_A",
+            "cached",
+            "gpu_B"
+          ],
+          "ms": {
+            "amx_C64": 0.865568,
+            "gpu_A": 2.219774,
+            "cached": 3.295287,
+            "gpu_B": 2.23967
+          },
+          "minor_faults": {
+            "amx_C64": 0,
+            "gpu_A": 0,
+            "cached": 0,
+            "gpu_B": 0
+          }
+        },
+        {
+          "order": [
+            "gpu_A",
+            "cached",
+            "gpu_B",
+            "amx_C64"
+          ],
+          "ms": {
+            "gpu_A": 2.291836,
+            "cached": 2.275107,
+            "gpu_B": 2.200298,
+            "amx_C64": 0.864569
+          },
+          "minor_faults": {
+            "gpu_A": 0,
+            "cached": 0,
+            "gpu_B": 0,
+            "amx_C64": 0
+          }
+        },
+        {
+          "order": [
+            "amx_C64",
+            "gpu_B",
+            "cached",
+            "gpu_A"
+          ],
+          "ms": {
+            "amx_C64": 0.83967,
+            "gpu_B": 2.254414,
+            "cached": 2.274886,
+            "gpu_A": 2.258334
+          },
+          "minor_faults": {
+            "amx_C64": 0,
+            "gpu_B": 0,
+            "cached": 0,
+            "gpu_A": 0
+          }
+        },
+        {
+          "order": [
+            "gpu_B",
+            "gpu_A",
+            "cached",
+            "amx_C64"
+          ],
+          "ms": {
+            "gpu_B": 2.222818,
+            "gpu_A": 2.161484,
+            "cached": 2.180809,
+            "amx_C64": 0.877864
+          },
+          "minor_faults": {
+            "gpu_B": 0,
+            "gpu_A": 0,
+            "cached": 0,
+            "amx_C64": 0
+          }
+        },
+        {
+          "order": [
+            "cached",
+            "amx_C64",
+            "gpu_B",
+            "gpu_A"
+          ],
+          "ms": {
+            "cached": 2.306815,
+            "amx_C64": 0.859238,
+            "gpu_B": 2.281812,
+            "gpu_A": 2.261799
+          },
+          "minor_faults": {
+            "cached": 0,
+            "amx_C64": 0,
+            "gpu_B": 0,
+            "gpu_A": 0
+          }
+        },
+        {
+          "order": [
+            "gpu_A",
+            "gpu_B",
+            "cached",
+            "amx_C64"
+          ],
+          "ms": {
+            "gpu_A": 2.179705,
+            "gpu_B": 2.051675,
+            "cached": 2.229163,
+            "amx_C64": 0.876234
+          },
+          "minor_faults": {
+            "gpu_A": 0,
+            "gpu_B": 0,
+            "cached": 0,
+            "amx_C64": 0
+          }
+        },
+        {
+          "order": [
+            "amx_C64",
+            "cached",
+            "gpu_A",
+            "gpu_B"
+          ],
+          "ms": {
+            "amx_C64": 0.856159,
+            "cached": 2.242242,
+            "gpu_A": 2.325378,
+            "gpu_B": 2.183457
+          },
+          "minor_faults": {
+            "amx_C64": 0,
+            "cached": 0,
+            "gpu_A": 0,
+            "gpu_B": 0
+          }
+        },
+        {
+          "order": [
+            "cached",
+            "gpu_A",
+            "amx_C64",
+            "gpu_B"
+          ],
+          "ms": {
+            "cached": 2.285625,
+            "gpu_A": 2.219693,
+            "amx_C64": 0.859806,
+            "gpu_B": 2.242424
+          },
+          "minor_faults": {
+            "cached": 0,
+            "gpu_A": 0,
+            "amx_C64": 0,
+            "gpu_B": 0
+          }
+        },
+        {
+          "order": [
+            "gpu_A",
+            "cached",
+            "amx_C64",
+            "gpu_B"
+          ],
+          "ms": {
+            "gpu_A": 2.252217,
+            "cached": 2.560469,
+            "amx_C64": 0.852816,
+            "gpu_B": 2.280169
+          },
+          "minor_faults": {
+            "gpu_A": 0,
+            "cached": 0,
+            "amx_C64": 0,
+            "gpu_B": 0
+          }
+        },
+        {
+          "order": [
+            "cached",
+            "amx_C64",
+            "gpu_B",
+            "gpu_A"
+          ],
+          "ms": {
+            "cached": 2.26965,
+            "amx_C64": 0.867165,
+            "gpu_B": 2.261266,
+            "gpu_A": 2.406449
+          },
+          "minor_faults": {
+            "cached": 0,
+            "amx_C64": 0,
+            "gpu_B": 0,
+            "gpu_A": 0
+          }
+        },
+        {
+          "order": [
+            "gpu_B",
+            "amx_C64",
+            "cached",
+            "gpu_A"
+          ],
+          "ms": {
+            "gpu_B": 2.161264,
+            "amx_C64": 0.825056,
+            "cached": 2.304389,
+            "gpu_A": 2.210224
+          },
+          "minor_faults": {
+            "gpu_B": 0,
+            "amx_C64": 0,
+            "cached": 0,
+            "gpu_A": 0
+          }
+        },
+        {
+          "order": [
+            "gpu_B",
+            "cached",
+            "gpu_A",
+            "amx_C64"
+          ],
+          "ms": {
+            "gpu_B": 2.13066,
+            "cached": 2.202055,
+            "gpu_A": 2.26417,
+            "amx_C64": 0.86038
+          },
+          "minor_faults": {
+            "gpu_B": 0,
+            "cached": 0,
+            "gpu_A": 0,
+            "amx_C64": 0
+          }
+        },
+        {
+          "order": [
+            "gpu_B",
+            "cached",
+            "gpu_A",
+            "amx_C64"
+          ],
+          "ms": {
+            "gpu_B": 2.966494,
+            "cached": 2.27136,
+            "gpu_A": 3.364467,
+            "amx_C64": 0.864047
+          },
+          "minor_faults": {
+            "gpu_B": 0,
+            "cached": 0,
+            "gpu_A": 0,
+            "amx_C64": 0
+          }
+        },
+        {
+          "order": [
+            "gpu_A",
+            "amx_C64",
+            "cached",
+            "gpu_B"
+          ],
+          "ms": {
+            "gpu_A": 2.341995,
+            "amx_C64": 0.837063,
+            "cached": 2.249796,
+            "gpu_B": 2.242757
+          },
+          "minor_faults": {
+            "gpu_A": 0,
+            "amx_C64": 0,
+            "cached": 0,
+            "gpu_B": 0
+          }
+        },
+        {
+          "order": [
+            "cached",
+            "amx_C64",
+            "gpu_B",
+            "gpu_A"
+          ],
+          "ms": {
+            "cached": 2.249049,
+            "amx_C64": 0.861191,
+            "gpu_B": 2.259192,
+            "gpu_A": 2.232093
+          },
+          "minor_faults": {
+            "cached": 0,
+            "amx_C64": 0,
+            "gpu_B": 0,
+            "gpu_A": 0
+          }
+        },
+        {
+          "order": [
+            "gpu_A",
+            "gpu_B",
+            "cached",
+            "amx_C64"
+          ],
+          "ms": {
+            "gpu_A": 2.246152,
+            "gpu_B": 2.193183,
+            "cached": 2.264481,
+            "amx_C64": 0.865706
+          },
+          "minor_faults": {
+            "gpu_A": 0,
+            "gpu_B": 0,
+            "cached": 0,
+            "amx_C64": 0
+          }
+        },
+        {
+          "order": [
+            "gpu_B",
+            "amx_C64",
+            "cached",
+            "gpu_A"
+          ],
+          "ms": {
+            "gpu_B": 2.32302,
+            "amx_C64": 0.856104,
+            "cached": 2.25154,
+            "gpu_A": 2.242773
+          },
+          "minor_faults": {
+            "gpu_B": 0,
+            "amx_C64": 0,
+            "cached": 0,
+            "gpu_A": 0
+          }
+        },
+        {
+          "order": [
+            "gpu_B",
+            "amx_C64",
+            "cached",
+            "gpu_A"
+          ],
+          "ms": {
+            "gpu_B": 2.228914,
+            "amx_C64": 0.852345,
+            "cached": 2.237696,
+            "gpu_A": 2.236149
+          },
+          "minor_faults": {
+            "gpu_B": 0,
+            "amx_C64": 0,
+            "cached": 0,
+            "gpu_A": 0
+          }
+        }
+      ],
+      "median_ms": {
+        "gpu_A": 2.2491845,
+        "gpu_B": 2.241047,
+        "cached": 2.2580105,
+        "amx_C64": 0.860093
+      },
+      "AA_deviation": 0.003631115277814345,
+      "AA_pass_5pct": true,
+      "cached_vs_gpu_mean": 0.9942893312497882
+    },
+    {
+      "length": 1286,
+      "checks": {
+        "gpu_A": {
+          "bitwise_output": true,
+          "bitwise_state": true,
+          "output_nrms": 0.0,
+          "state_nrms": 0.0
+        },
+        "gpu_B": {
+          "bitwise_output": true,
+          "bitwise_state": true,
+          "output_nrms": 0.0,
+          "state_nrms": 0.0
+        },
+        "cached": {
+          "bitwise_output": true,
+          "bitwise_state": true,
+          "output_nrms": 0.0,
+          "state_nrms": 0.0
+        },
+        "amx_C64": {
+          "bitwise_output": false,
+          "bitwise_state": false,
+          "output_nrms": 0.003431330667808652,
+          "state_nrms": 0.0026926530990749598
+        }
+      },
+      "trials": [
+        {
+          "order": [
+            "amx_C64",
+            "cached",
+            "gpu_B",
+            "gpu_A"
+          ],
+          "ms": {
+            "amx_C64": 2.387106,
+            "cached": 5.29216,
+            "gpu_B": 4.903014,
+            "gpu_A": 4.95844
+          },
+          "minor_faults": {
+            "amx_C64": 0,
+            "cached": 0,
+            "gpu_B": 0,
+            "gpu_A": 0
+          }
+        },
+        {
+          "order": [
+            "gpu_A",
+            "gpu_B",
+            "amx_C64",
+            "cached"
+          ],
+          "ms": {
+            "gpu_A": 5.198941,
+            "gpu_B": 5.138399,
+            "amx_C64": 2.276593,
+            "cached": 5.328878
+          },
+          "minor_faults": {
+            "gpu_A": 0,
+            "gpu_B": 0,
+            "amx_C64": 0,
+            "cached": 0
+          }
+        },
+        {
+          "order": [
+            "cached",
+            "amx_C64",
+            "gpu_B",
+            "gpu_A"
+          ],
+          "ms": {
+            "cached": 5.069588,
+            "amx_C64": 2.294398,
+            "gpu_B": 5.308207,
+            "gpu_A": 5.353013
+          },
+          "minor_faults": {
+            "cached": 0,
+            "amx_C64": 0,
+            "gpu_B": 0,
+            "gpu_A": 0
+          }
+        },
+        {
+          "order": [
+            "cached",
+            "gpu_B",
+            "gpu_A",
+            "amx_C64"
+          ],
+          "ms": {
+            "cached": 5.45059,
+            "gpu_B": 5.36004,
+            "gpu_A": 4.858945,
+            "amx_C64": 2.327947
+          },
+          "minor_faults": {
+            "cached": 0,
+            "gpu_B": 0,
+            "gpu_A": 0,
+            "amx_C64": 0
+          }
+        },
+        {
+          "order": [
+            "amx_C64",
+            "cached",
+            "gpu_B",
+            "gpu_A"
+          ],
+          "ms": {
+            "amx_C64": 2.267611,
+            "cached": 5.320325,
+            "gpu_B": 4.958521,
+            "gpu_A": 4.856032
+          },
+          "minor_faults": {
+            "amx_C64": 0,
+            "cached": 0,
+            "gpu_B": 0,
+            "gpu_A": 0
+          }
+        },
+        {
+          "order": [
+            "cached",
+            "gpu_B",
+            "amx_C64",
+            "gpu_A"
+          ],
+          "ms": {
+            "cached": 4.940809,
+            "gpu_B": 6.023462,
+            "amx_C64": 2.352996,
+            "gpu_A": 6.947161
+          },
+          "minor_faults": {
+            "cached": 0,
+            "gpu_B": 0,
+            "amx_C64": 0,
+            "gpu_A": 0
+          }
+        },
+        {
+          "order": [
+            "gpu_A",
+            "gpu_B",
+            "cached",
+            "amx_C64"
+          ],
+          "ms": {
+            "gpu_A": 6.185797,
+            "gpu_B": 5.233845,
+            "cached": 4.7724,
+            "amx_C64": 2.364826
+          },
+          "minor_faults": {
+            "gpu_A": 0,
+            "gpu_B": 0,
+            "cached": 0,
+            "amx_C64": 0
+          }
+        },
+        {
+          "order": [
+            "gpu_A",
+            "amx_C64",
+            "cached",
+            "gpu_B"
+          ],
+          "ms": {
+            "gpu_A": 5.193537,
+            "amx_C64": 2.139974,
+            "cached": 25.210489,
+            "gpu_B": 7.494006
+          },
+          "minor_faults": {
+            "gpu_A": 0,
+            "amx_C64": 0,
+            "cached": 0,
+            "gpu_B": 0
+          }
+        },
+        {
+          "order": [
+            "amx_C64",
+            "cached",
+            "gpu_A",
+            "gpu_B"
+          ],
+          "ms": {
+            "amx_C64": 2.315951,
+            "cached": 6.178934,
+            "gpu_A": 5.256196,
+            "gpu_B": 4.965442
+          },
+          "minor_faults": {
+            "amx_C64": 0,
+            "cached": 0,
+            "gpu_A": 0,
+            "gpu_B": 0
+          }
+        },
+        {
+          "order": [
+            "gpu_B",
+            "amx_C64",
+            "gpu_A",
+            "cached"
+          ],
+          "ms": {
+            "gpu_B": 5.022311,
+            "amx_C64": 2.12899,
+            "gpu_A": 5.128316,
+            "cached": 4.934365
+          },
+          "minor_faults": {
+            "gpu_B": 0,
+            "amx_C64": 0,
+            "gpu_A": 0,
+            "cached": 0
+          }
+        },
+        {
+          "order": [
+            "cached",
+            "amx_C64",
+            "gpu_B",
+            "gpu_A"
+          ],
+          "ms": {
+            "cached": 5.083717,
+            "amx_C64": 2.441065,
+            "gpu_B": 5.162201,
+            "gpu_A": 5.036159
+          },
+          "minor_faults": {
+            "cached": 0,
+            "amx_C64": 0,
+            "gpu_B": 0,
+            "gpu_A": 0
+          }
+        },
+        {
+          "order": [
+            "amx_C64",
+            "gpu_A",
+            "gpu_B",
+            "cached"
+          ],
+          "ms": {
+            "amx_C64": 2.210277,
+            "gpu_A": 5.332405,
+            "gpu_B": 4.837894,
+            "cached": 4.777579
+          },
+          "minor_faults": {
+            "amx_C64": 0,
+            "gpu_A": 0,
+            "gpu_B": 0,
+            "cached": 0
+          }
+        },
+        {
+          "order": [
+            "gpu_A",
+            "gpu_B",
+            "cached",
+            "amx_C64"
+          ],
+          "ms": {
+            "gpu_A": 4.787213,
+            "gpu_B": 4.703712,
+            "cached": 4.783101,
+            "amx_C64": 2.282302
+          },
+          "minor_faults": {
+            "gpu_A": 0,
+            "gpu_B": 0,
+            "cached": 0,
+            "amx_C64": 0
+          }
+        },
+        {
+          "order": [
+            "amx_C64",
+            "gpu_B",
+            "gpu_A",
+            "cached"
+          ],
+          "ms": {
+            "amx_C64": 2.333312,
+            "gpu_B": 5.092716,
+            "gpu_A": 4.890583,
+            "cached": 4.826355
+          },
+          "minor_faults": {
+            "amx_C64": 0,
+            "gpu_B": 0,
+            "gpu_A": 0,
+            "cached": 0
+          }
+        },
+        {
+          "order": [
+            "cached",
+            "amx_C64",
+            "gpu_A",
+            "gpu_B"
+          ],
+          "ms": {
+            "cached": 4.989973,
+            "amx_C64": 2.210327,
+            "gpu_A": 4.971341,
+            "gpu_B": 4.92028
+          },
+          "minor_faults": {
+            "cached": 0,
+            "amx_C64": 0,
+            "gpu_A": 0,
+            "gpu_B": 0
+          }
+        },
+        {
+          "order": [
+            "gpu_B",
+            "gpu_A",
+            "amx_C64",
+            "cached"
+          ],
+          "ms": {
+            "gpu_B": 4.837591,
+            "gpu_A": 4.892847,
+            "amx_C64": 2.117675,
+            "cached": 5.750586
+          },
+          "minor_faults": {
+            "gpu_B": 0,
+            "gpu_A": 0,
+            "amx_C64": 0,
+            "cached": 0
+          }
+        },
+        {
+          "order": [
+            "amx_C64",
+            "gpu_B",
+            "cached",
+            "gpu_A"
+          ],
+          "ms": {
+            "amx_C64": 2.597288,
+            "gpu_B": 5.104075,
+            "cached": 5.012648,
+            "gpu_A": 4.94078
+          },
+          "minor_faults": {
+            "amx_C64": 0,
+            "gpu_B": 0,
+            "cached": 0,
+            "gpu_A": 0
+          }
+        },
+        {
+          "order": [
+            "gpu_B",
+            "gpu_A",
+            "cached",
+            "amx_C64"
+          ],
+          "ms": {
+            "gpu_B": 4.815629,
+            "gpu_A": 4.805557,
+            "cached": 4.945363,
+            "amx_C64": 2.244176
+          },
+          "minor_faults": {
+            "gpu_B": 0,
+            "gpu_A": 0,
+            "cached": 0,
+            "amx_C64": 0
+          }
+        },
+        {
+          "order": [
+            "gpu_B",
+            "cached",
+            "amx_C64",
+            "gpu_A"
+          ],
+          "ms": {
+            "gpu_B": 5.133953,
+            "cached": 4.905942,
+            "amx_C64": 2.210636,
+            "gpu_A": 5.060779
+          },
+          "minor_faults": {
+            "gpu_B": 0,
+            "cached": 0,
+            "amx_C64": 0,
+            "gpu_A": 0
+          }
+        },
+        {
+          "order": [
+            "gpu_B",
+            "gpu_A",
+            "cached",
+            "amx_C64"
+          ],
+          "ms": {
+            "gpu_B": 5.010344,
+            "gpu_A": 5.013528,
+            "cached": 4.901063,
+            "amx_C64": 2.15817
+          },
+          "minor_faults": {
+            "gpu_B": 0,
+            "gpu_A": 0,
+            "cached": 0,
+            "amx_C64": 0
+          }
+        }
+      ],
+      "median_ms": {
+        "gpu_A": 5.024843499999999,
+        "gpu_B": 5.057513500000001,
+        "cached": 5.001310500000001,
+        "amx_C64": 2.2794475
+      },
+      "AA_deviation": 0.006501695027915089,
+      "AA_pass_5pct": true,
+      "cached_vs_gpu_mean": 1.007971510667054
+    },
+    {
+      "length": 6843,
+      "checks": {
+        "gpu_A": {
+          "bitwise_output": true,
+          "bitwise_state": true,
+          "output_nrms": 0.0,
+          "state_nrms": 0.0
+        },
+        "gpu_B": {
+          "bitwise_output": true,
+          "bitwise_state": true,
+          "output_nrms": 0.0,
+          "state_nrms": 0.0
+        },
+        "cached": {
+          "bitwise_output": true,
+          "bitwise_state": true,
+          "output_nrms": 0.0,
+          "state_nrms": 0.0
+        },
+        "amx_C64": {
+          "bitwise_output": false,
+          "bitwise_state": false,
+          "output_nrms": 0.0032973685301840305,
+          "state_nrms": 0.003302167169749737
+        }
+      },
+      "trials": [
+        {
+          "order": [
+            "amx_C64",
+            "cached",
+            "gpu_A",
+            "gpu_B"
+          ],
+          "ms": {
+            "amx_C64": 18.751881,
+            "cached": 29.261612,
+            "gpu_A": 31.707731,
+            "gpu_B": 28.449115
+          },
+          "minor_faults": {
+            "amx_C64": 13687,
+            "cached": 13687,
+            "gpu_A": 13687,
+            "gpu_B": 13687
+          }
+        },
+        {
+          "order": [
+            "gpu_B",
+            "amx_C64",
+            "cached",
+            "gpu_A"
+          ],
+          "ms": {
+            "gpu_B": 27.714483,
+            "amx_C64": 19.139672,
+            "cached": 30.156737,
+            "gpu_A": 28.23288
+          },
+          "minor_faults": {
+            "gpu_B": 13687,
+            "amx_C64": 13687,
+            "cached": 13687,
+            "gpu_A": 13687
+          }
+        },
+        {
+          "order": [
+            "amx_C64",
+            "gpu_B",
+            "cached",
+            "gpu_A"
+          ],
+          "ms": {
+            "amx_C64": 18.301439,
+            "gpu_B": 29.146106,
+            "cached": 32.049428,
+            "gpu_A": 29.225102
+          },
+          "minor_faults": {
+            "amx_C64": 13687,
+            "gpu_B": 13687,
+            "cached": 13687,
+            "gpu_A": 13687
+          }
+        },
+        {
+          "order": [
+            "gpu_B",
+            "cached",
+            "gpu_A",
+            "amx_C64"
+          ],
+          "ms": {
+            "gpu_B": 27.273072,
+            "cached": 30.585176,
+            "gpu_A": 28.585552,
+            "amx_C64": 17.790125
+          },
+          "minor_faults": {
+            "gpu_B": 13687,
+            "cached": 13687,
+            "gpu_A": 13687,
+            "amx_C64": 13687
+          }
+        },
+        {
+          "order": [
+            "cached",
+            "gpu_A",
+            "gpu_B",
+            "amx_C64"
+          ],
+          "ms": {
+            "cached": 29.836387,
+            "gpu_A": 30.086957,
+            "gpu_B": 28.256478,
+            "amx_C64": 18.25358
+          },
+          "minor_faults": {
+            "cached": 13687,
+            "gpu_A": 13687,
+            "gpu_B": 13687,
+            "amx_C64": 13687
+          }
+        },
+        {
+          "order": [
+            "gpu_B",
+            "amx_C64",
+            "gpu_A",
+            "cached"
+          ],
+          "ms": {
+            "gpu_B": 29.774167,
+            "amx_C64": 18.352016,
+            "gpu_A": 28.439212,
+            "cached": 28.108476
+          },
+          "minor_faults": {
+            "gpu_B": 13687,
+            "amx_C64": 13687,
+            "gpu_A": 13687,
+            "cached": 13687
+          }
+        },
+        {
+          "order": [
+            "gpu_B",
+            "gpu_A",
+            "cached",
+            "amx_C64"
+          ],
+          "ms": {
+            "gpu_B": 29.419584,
+            "gpu_A": 26.95632,
+            "cached": 28.863395,
+            "amx_C64": 18.494016
+          },
+          "minor_faults": {
+            "gpu_B": 13687,
+            "gpu_A": 13687,
+            "cached": 13687,
+            "amx_C64": 13687
+          }
+        },
+        {
+          "order": [
+            "gpu_B",
+            "cached",
+            "amx_C64",
+            "gpu_A"
+          ],
+          "ms": {
+            "gpu_B": 27.721258,
+            "cached": 28.982356,
+            "amx_C64": 18.318917,
+            "gpu_A": 28.488672
+          },
+          "minor_faults": {
+            "gpu_B": 13687,
+            "cached": 13687,
+            "amx_C64": 13687,
+            "gpu_A": 13687
+          }
+        },
+        {
+          "order": [
+            "gpu_A",
+            "cached",
+            "amx_C64",
+            "gpu_B"
+          ],
+          "ms": {
+            "gpu_A": 32.111544,
+            "cached": 29.60272,
+            "amx_C64": 17.919734,
+            "gpu_B": 29.87338
+          },
+          "minor_faults": {
+            "gpu_A": 13687,
+            "cached": 13687,
+            "amx_C64": 13687,
+            "gpu_B": 13687
+          }
+        },
+        {
+          "order": [
+            "gpu_A",
+            "amx_C64",
+            "gpu_B",
+            "cached"
+          ],
+          "ms": {
+            "gpu_A": 29.819377,
+            "amx_C64": 18.182913,
+            "gpu_B": 28.957923,
+            "cached": 29.32602
+          },
+          "minor_faults": {
+            "gpu_A": 13687,
+            "amx_C64": 13687,
+            "gpu_B": 13687,
+            "cached": 13687
+          }
+        },
+        {
+          "order": [
+            "gpu_A",
+            "amx_C64",
+            "gpu_B",
+            "cached"
+          ],
+          "ms": {
+            "gpu_A": 29.202584,
+            "amx_C64": 19.124371,
+            "gpu_B": 29.017567,
+            "cached": 31.007997
+          },
+          "minor_faults": {
+            "gpu_A": 13687,
+            "amx_C64": 13687,
+            "gpu_B": 13687,
+            "cached": 13687
+          }
+        },
+        {
+          "order": [
+            "gpu_A",
+            "gpu_B",
+            "cached",
+            "amx_C64"
+          ],
+          "ms": {
+            "gpu_A": 30.064197,
+            "gpu_B": 28.286997,
+            "cached": 32.695393,
+            "amx_C64": 19.001392
+          },
+          "minor_faults": {
+            "gpu_A": 13687,
+            "gpu_B": 13687,
+            "cached": 13687,
+            "amx_C64": 13687
+          }
+        },
+        {
+          "order": [
+            "gpu_A",
+            "amx_C64",
+            "gpu_B",
+            "cached"
+          ],
+          "ms": {
+            "gpu_A": 31.729637,
+            "amx_C64": 19.26524,
+            "gpu_B": 34.675266,
+            "cached": 32.617187
+          },
+          "minor_faults": {
+            "gpu_A": 13687,
+            "amx_C64": 13687,
+            "gpu_B": 13687,
+            "cached": 13687
+          }
+        },
+        {
+          "order": [
+            "amx_C64",
+            "gpu_B",
+            "cached",
+            "gpu_A"
+          ],
+          "ms": {
+            "amx_C64": 18.337068,
+            "gpu_B": 29.238728,
+            "cached": 29.896728,
+            "gpu_A": 28.823038
+          },
+          "minor_faults": {
+            "amx_C64": 13687,
+            "gpu_B": 13687,
+            "cached": 13687,
+            "gpu_A": 13687
+          }
+        },
+        {
+          "order": [
+            "gpu_A",
+            "cached",
+            "gpu_B",
+            "amx_C64"
+          ],
+          "ms": {
+            "gpu_A": 28.236431,
+            "cached": 29.177211,
+            "gpu_B": 28.53051,
+            "amx_C64": 19.13149
+          },
+          "minor_faults": {
+            "gpu_A": 13687,
+            "cached": 13687,
+            "gpu_B": 13687,
+            "amx_C64": 13687
+          }
+        },
+        {
+          "order": [
+            "cached",
+            "gpu_A",
+            "amx_C64",
+            "gpu_B"
+          ],
+          "ms": {
+            "cached": 29.254124,
+            "gpu_A": 29.007687,
+            "amx_C64": 19.251532,
+            "gpu_B": 28.836089
+          },
+          "minor_faults": {
+            "cached": 13687,
+            "gpu_A": 13687,
+            "amx_C64": 13687,
+            "gpu_B": 13687
+          }
+        },
+        {
+          "order": [
+            "gpu_A",
+            "amx_C64",
+            "cached",
+            "gpu_B"
+          ],
+          "ms": {
+            "gpu_A": 27.752392,
+            "amx_C64": 18.2049,
+            "cached": 29.266916,
+            "gpu_B": 28.590365
+          },
+          "minor_faults": {
+            "gpu_A": 13687,
+            "amx_C64": 13687,
+            "cached": 13687,
+            "gpu_B": 13687
+          }
+        },
+        {
+          "order": [
+            "cached",
+            "gpu_A",
+            "gpu_B",
+            "amx_C64"
+          ],
+          "ms": {
+            "cached": 28.379235,
+            "gpu_A": 29.146846,
+            "gpu_B": 29.499896,
+            "amx_C64": 22.046819
+          },
+          "minor_faults": {
+            "cached": 13687,
+            "gpu_A": 13687,
+            "gpu_B": 13687,
+            "amx_C64": 13687
+          }
+        },
+        {
+          "order": [
+            "amx_C64",
+            "gpu_B",
+            "gpu_A",
+            "cached"
+          ],
+          "ms": {
+            "amx_C64": 18.942612,
+            "gpu_B": 28.965109,
+            "gpu_A": 27.316251,
+            "cached": 28.513674
+          },
+          "minor_faults": {
+            "amx_C64": 13687,
+            "gpu_B": 13687,
+            "gpu_A": 13687,
+            "cached": 13687
+          }
+        },
+        {
+          "order": [
+            "amx_C64",
+            "gpu_A",
+            "gpu_B",
+            "cached"
+          ],
+          "ms": {
+            "amx_C64": 18.326129,
+            "gpu_A": 31.660867,
+            "gpu_B": 26.904398,
+            "cached": 28.63013
+          },
+          "minor_faults": {
+            "amx_C64": 13687,
+            "gpu_A": 13687,
+            "gpu_B": 13687,
+            "cached": 13688
+          }
+        }
+      ],
+      "median_ms": {
+        "gpu_A": 29.0772665,
+        "gpu_B": 28.897006,
+        "cached": 29.296467999999997,
+        "amx_C64": 18.423015999999997
+      },
+      "AA_deviation": 0.006238033794919717,
+      "AA_pass_5pct": true,
+      "cached_vs_gpu_mean": 0.9894413295828016
+    }
+  ]
+}

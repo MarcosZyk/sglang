@@ -1,0 +1,621 @@
+{
+  "complete": true,
+  "started_utc": "2026-11-27T07:20:13.348609+00:00",
+  "active": null,
+  "rows": [
+    {
+      "case": "M_B4_equal",
+      "label": "reference_A",
+      "measurement": "profile_M_B4_equal_r0_reference_A",
+      "profile": true,
+      "elapsed_ms": 6763.096011,
+      "requests": [
+        {
+          "request": "M_B4_equal_source48437",
+          "input_tokens": 1286,
+          "output_tokens": 2,
+          "ttft_ms": 5497.052607,
+          "e2e_ms": 6763.096011,
+          "output_sha256": "b5164d7537c22b852a0e74b2398d7094514f3c949ca711aa42b6647f068126ad"
+        },
+        {
+          "request": "M_B4_equal_source39616",
+          "input_tokens": 1286,
+          "output_tokens": 2,
+          "ttft_ms": 5497.098806,
+          "e2e_ms": 6763.081536,
+          "output_sha256": "b5164d7537c22b852a0e74b2398d7094514f3c949ca711aa42b6647f068126ad"
+        },
+        {
+          "request": "M_B4_equal_source74297",
+          "input_tokens": 1286,
+          "output_tokens": 2,
+          "ttft_ms": 5497.113365,
+          "e2e_ms": 6763.028589,
+          "output_sha256": "b5164d7537c22b852a0e74b2398d7094514f3c949ca711aa42b6647f068126ad"
+        },
+        {
+          "request": "M_B4_equal_source64400",
+          "input_tokens": 1286,
+          "output_tokens": 2,
+          "ttft_ms": 6674.745983,
+          "e2e_ms": 6763.066302,
+          "output_sha256": "b5164d7537c22b852a0e74b2398d7094514f3c949ca711aa42b6647f068126ad"
+        }
+      ],
+      "rep": 0
+    },
+    {
+      "case": "M_B4_equal",
+      "label": "core_only",
+      "measurement": "profile_M_B4_equal_r0_core_only",
+      "profile": true,
+      "elapsed_ms": 6588.033276,
+      "requests": [
+        {
+          "request": "M_B4_equal_source48437",
+          "input_tokens": 1286,
+          "output_tokens": 2,
+          "ttft_ms": 5305.820763,
+          "e2e_ms": 6587.964157,
+          "output_sha256": "b5164d7537c22b852a0e74b2398d7094514f3c949ca711aa42b6647f068126ad"
+        },
+        {
+          "request": "M_B4_equal_source39616",
+          "input_tokens": 1286,
+          "output_tokens": 2,
+          "ttft_ms": 5305.885565,
+          "e2e_ms": 6588.033276,
+          "output_sha256": "b5164d7537c22b852a0e74b2398d7094514f3c949ca711aa42b6647f068126ad"
+        },
+        {
+          "request": "M_B4_equal_source74297",
+          "input_tokens": 1286,
+          "output_tokens": 2,
+          "ttft_ms": 5305.871864,
+          "e2e_ms": 6588.004632,
+          "output_sha256": "b5164d7537c22b852a0e74b2398d7094514f3c949ca711aa42b6647f068126ad"
+        },
+        {
+          "request": "M_B4_equal_source64400",
+          "input_tokens": 1286,
+          "output_tokens": 2,
+          "ttft_ms": 6494.706433,
+          "e2e_ms": 6588.020796,
+          "output_sha256": "b5164d7537c22b852a0e74b2398d7094514f3c949ca711aa42b6647f068126ad"
+        }
+      ],
+      "rep": 0
+    },
+    {
+      "case": "M_B4_equal",
+      "label": "reference_B",
+      "measurement": "profile_M_B4_equal_r0_reference_B",
+      "profile": true,
+      "elapsed_ms": 7367.665586,
+      "requests": [
+        {
+          "request": "M_B4_equal_source48437",
+          "input_tokens": 1286,
+          "output_tokens": 2,
+          "ttft_ms": 5515.278672,
+          "e2e_ms": 7367.636521,
+          "output_sha256": "b5164d7537c22b852a0e74b2398d7094514f3c949ca711aa42b6647f068126ad"
+        },
+        {
+          "request": "M_B4_equal_source39616",
+          "input_tokens": 1286,
+          "output_tokens": 2,
+          "ttft_ms": 5515.294182,
+          "e2e_ms": 7367.651674,
+          "output_sha256": "b5164d7537c22b852a0e74b2398d7094514f3c949ca711aa42b6647f068126ad"
+        },
+        {
+          "request": "M_B4_equal_source74297",
+          "input_tokens": 1286,
+          "output_tokens": 2,
+          "ttft_ms": 5515.227157,
+          "e2e_ms": 7367.595155,
+          "output_sha256": "b5164d7537c22b852a0e74b2398d7094514f3c949ca711aa42b6647f068126ad"
+        },
+        {
+          "request": "M_B4_equal_source64400",
+          "input_tokens": 1286,
+          "output_tokens": 2,
+          "ttft_ms": 7281.73803,
+          "e2e_ms": 7367.665586,
+          "output_sha256": "b5164d7537c22b852a0e74b2398d7094514f3c949ca711aa42b6647f068126ad"
+        }
+      ],
+      "rep": 0
+    }
+  ],
+  "warmups": [
+    {
+      "case": "warmup1024",
+      "label": "reference_A",
+      "measurement": "warmup1024_reference_A",
+      "profile": false,
+      "elapsed_ms": 2314.586568,
+      "requests": [
+        {
+          "request": "pilot_L1024_O32_B1_r0",
+          "input_tokens": 1024,
+          "output_tokens": 8,
+          "ttft_ms": 1829.285476,
+          "e2e_ms": 2314.586568,
+          "output_sha256": "3bcba73d3cbf56891aa02719c65d30996f912f2486f4e2acd3e2b0db05dc251b"
+        }
+      ]
+    },
+    {
+      "case": "warmup1024",
+      "label": "core_only",
+      "measurement": "warmup1024_core_only",
+      "profile": false,
+      "elapsed_ms": 1797.828837,
+      "requests": [
+        {
+          "request": "pilot_L1024_O32_B1_r0",
+          "input_tokens": 1024,
+          "output_tokens": 8,
+          "ttft_ms": 1142.634945,
+          "e2e_ms": 1797.828837,
+          "output_sha256": "3bcba73d3cbf56891aa02719c65d30996f912f2486f4e2acd3e2b0db05dc251b"
+        }
+      ]
+    },
+    {
+      "case": "warmup1024",
+      "label": "reference_B",
+      "measurement": "warmup1024_reference_B",
+      "profile": false,
+      "elapsed_ms": 1596.538947,
+      "requests": [
+        {
+          "request": "pilot_L1024_O32_B1_r0",
+          "input_tokens": 1024,
+          "output_tokens": 8,
+          "ttft_ms": 1088.83128,
+          "e2e_ms": 1596.538947,
+          "output_sha256": "3bcba73d3cbf56891aa02719c65d30996f912f2486f4e2acd3e2b0db05dc251b"
+        }
+      ]
+    },
+    {
+      "case": "M_B4_equal",
+      "label": "reference_A",
+      "measurement": "shape_warmup_M_B4_equal_reference_A",
+      "profile": false,
+      "elapsed_ms": 8467.863329,
+      "requests": [
+        {
+          "request": "M_B4_equal_source48437",
+          "input_tokens": 1286,
+          "output_tokens": 8,
+          "ttft_ms": 6489.151563,
+          "e2e_ms": 8467.833833,
+          "output_sha256": "a8eba8f98d767442e71cc3a167f0449f38cd4167a70ac3f244281574159c7069"
+        },
+        {
+          "request": "M_B4_equal_source39616",
+          "input_tokens": 1286,
+          "output_tokens": 8,
+          "ttft_ms": 6489.202685,
+          "e2e_ms": 8467.863329,
+          "output_sha256": "a8eba8f98d767442e71cc3a167f0449f38cd4167a70ac3f244281574159c7069"
+        },
+        {
+          "request": "M_B4_equal_source74297",
+          "input_tokens": 1286,
+          "output_tokens": 8,
+          "ttft_ms": 6489.218496,
+          "e2e_ms": 8467.849555,
+          "output_sha256": "a8eba8f98d767442e71cc3a167f0449f38cd4167a70ac3f244281574159c7069"
+        },
+        {
+          "request": "M_B4_equal_source64400",
+          "input_tokens": 1286,
+          "output_tokens": 8,
+          "ttft_ms": 7973.833441,
+          "e2e_ms": 8467.799441,
+          "output_sha256": "a8eba8f98d767442e71cc3a167f0449f38cd4167a70ac3f244281574159c7069"
+        }
+      ]
+    },
+    {
+      "case": "M_B4_equal",
+      "label": "core_only",
+      "measurement": "shape_warmup_M_B4_equal_core_only",
+      "profile": false,
+      "elapsed_ms": 7197.828554,
+      "requests": [
+        {
+          "request": "M_B4_equal_source48437",
+          "input_tokens": 1286,
+          "output_tokens": 8,
+          "ttft_ms": 5350.64135,
+          "e2e_ms": 7197.763351,
+          "output_sha256": "a8eba8f98d767442e71cc3a167f0449f38cd4167a70ac3f244281574159c7069"
+        },
+        {
+          "request": "M_B4_equal_source39616",
+          "input_tokens": 1286,
+          "output_tokens": 8,
+          "ttft_ms": 5350.688737,
+          "e2e_ms": 7197.797898,
+          "output_sha256": "a8eba8f98d767442e71cc3a167f0449f38cd4167a70ac3f244281574159c7069"
+        },
+        {
+          "request": "M_B4_equal_source74297",
+          "input_tokens": 1286,
+          "output_tokens": 8,
+          "ttft_ms": 5350.704979,
+          "e2e_ms": 7197.828554,
+          "output_sha256": "a8eba8f98d767442e71cc3a167f0449f38cd4167a70ac3f244281574159c7069"
+        },
+        {
+          "request": "M_B4_equal_source64400",
+          "input_tokens": 1286,
+          "output_tokens": 8,
+          "ttft_ms": 6749.263573,
+          "e2e_ms": 7197.813643,
+          "output_sha256": "a8eba8f98d767442e71cc3a167f0449f38cd4167a70ac3f244281574159c7069"
+        }
+      ]
+    },
+    {
+      "case": "M_B4_equal",
+      "label": "reference_B",
+      "measurement": "shape_warmup_M_B4_equal_reference_B",
+      "profile": false,
+      "elapsed_ms": 7284.65423,
+      "requests": [
+        {
+          "request": "M_B4_equal_source48437",
+          "input_tokens": 1286,
+          "output_tokens": 8,
+          "ttft_ms": 5394.841362,
+          "e2e_ms": 7284.64016,
+          "output_sha256": "a8eba8f98d767442e71cc3a167f0449f38cd4167a70ac3f244281574159c7069"
+        },
+        {
+          "request": "M_B4_equal_source39616",
+          "input_tokens": 1286,
+          "output_tokens": 8,
+          "ttft_ms": 5394.891083,
+          "e2e_ms": 7284.65423,
+          "output_sha256": "a8eba8f98d767442e71cc3a167f0449f38cd4167a70ac3f244281574159c7069"
+        },
+        {
+          "request": "M_B4_equal_source74297",
+          "input_tokens": 1286,
+          "output_tokens": 8,
+          "ttft_ms": 5394.907337,
+          "e2e_ms": 7284.625366,
+          "output_sha256": "a8eba8f98d767442e71cc3a167f0449f38cd4167a70ac3f244281574159c7069"
+        },
+        {
+          "request": "M_B4_equal_source64400",
+          "input_tokens": 1286,
+          "output_tokens": 8,
+          "ttft_ms": 6799.89682,
+          "e2e_ms": 7284.589492,
+          "output_sha256": "a8eba8f98d767442e71cc3a167f0449f38cd4167a70ac3f244281574159c7069"
+        }
+      ]
+    }
+  ],
+  "server": {
+    "command": [
+      "/opt/.venv/bin/python",
+      "-m",
+      "sglang.launch_server",
+      "--model-path",
+      "/workspace/models/Kimi-Linear-48B-A3B-Instruct",
+      "--served-model-name",
+      "kimi-linear-48b-a3b",
+      "--device",
+      "cpu",
+      "--attention-backend",
+      "intel_amx",
+      "--dtype",
+      "bfloat16",
+      "--tp",
+      "1",
+      "--random-seed",
+      "20261108",
+      "--disable-overlap-schedule",
+      "--cuda-graph-backend-decode",
+      "disabled",
+      "--cuda-graph-backend-prefill",
+      "disabled",
+      "--disable-radix-cache",
+      "--mamba-radix-cache-strategy",
+      "no_buffer",
+      "--context-length",
+      "262144",
+      "--chunked-prefill-size",
+      "4096",
+      "--max-prefill-tokens",
+      "4096",
+      "--max-total-tokens",
+      "266240",
+      "--max-running-requests",
+      "8",
+      "--mem-fraction-static",
+      "0.85",
+      "--watchdog-timeout",
+      "1800",
+      "--trust-remote-code",
+      "--host",
+      "0.0.0.0",
+      "--port",
+      "30000"
+    ],
+    "environment": {
+      "SGLANG_USE_CPU_ENGINE": "1",
+      "OMP_NUM_THREADS": "64",
+      "MKL_NUM_THREADS": "64",
+      "AMX_KIMI_CPU_PLUGIN": "1",
+      "AMX_KIMI_KDA_VARIANT": "baseline",
+      "SGLANG_CPU_OMP_THREADS_BIND": "8,48,88,9,49,89,10,50,90,11,51,91,12,52,92,13,53,93,14,54,94,15,55,95,16,56,96,17,57,97,18,58,98,19,59,99,20,60,100,21,61,101,22,62,102,23,63,103,24,64,104,25,65,105,26,66,106,27,67,107,28,68,108,29",
+      "AMX_KIMI_AFFINITY_PATH": "/workspace/reports/kda_system/short_conv_support_20261127/a3b_kernel_path_audit_v1/affinity.json",
+      "AMX_DIAG_CONTROL": "/workspace/reports/kda_system/short_conv_support_20261127/a3b_kernel_path_audit_v1/control.json",
+      "AMX_DIAG_PROFILE": "/workspace/reports/kda_system/short_conv_support_20261127/a3b_kernel_path_audit_v1/profile.jsonl",
+      "AMX_KERNEL_AUDIT": "/workspace/reports/kda_system/short_conv_support_20261127/a3b_kernel_path_audit_v1/kernel_ops.jsonl",
+      "AMX_REVALIDATION_GEOMETRY": "/workspace/reports/kda_system/short_conv_support_20261127/a3b_kernel_path_audit_v1/geometry.jsonl",
+      "SGLANG_ENABLE_HEALTH_ENDPOINT_GENERATION": "false",
+      "SGLANG_DIAG_BYPASS_HEALTH_GENERATE": "1"
+    },
+    "pid": 53479,
+    "model_info": {
+      "model_type": "kimi_linear",
+      "version": "0.5.22",
+      "device": "cpu",
+      "max_running_requests": 8
+    },
+    "affinity": {
+      "complete": true,
+      "one_cpu_per_worker": true,
+      "workers": 64
+    }
+  },
+  "launch_affinity": {
+    "requested_order": [
+      8,
+      48,
+      88,
+      9,
+      49,
+      89,
+      10,
+      50,
+      90,
+      11,
+      51,
+      91,
+      12,
+      52,
+      92,
+      13,
+      53,
+      93,
+      14,
+      54,
+      94,
+      15,
+      55,
+      95,
+      16,
+      56,
+      96,
+      17,
+      57,
+      97,
+      18,
+      58,
+      98,
+      19,
+      59,
+      99,
+      20,
+      60,
+      100,
+      21,
+      61,
+      101,
+      22,
+      62,
+      102,
+      23,
+      63,
+      103,
+      24,
+      64,
+      104,
+      25,
+      65,
+      105,
+      26,
+      66,
+      106,
+      27,
+      67,
+      107,
+      28,
+      68,
+      108,
+      29
+    ],
+    "worker_cpus": [
+      8,
+      48,
+      88,
+      9,
+      49,
+      89,
+      10,
+      50,
+      90,
+      11,
+      51,
+      91,
+      12,
+      52,
+      92,
+      13,
+      53,
+      93,
+      14,
+      54,
+      94,
+      15,
+      55,
+      95,
+      16,
+      56,
+      96,
+      17,
+      57,
+      97,
+      18,
+      58,
+      98,
+      19,
+      59,
+      99,
+      20,
+      60,
+      100,
+      21,
+      61,
+      101,
+      22,
+      62,
+      102,
+      23,
+      63,
+      103,
+      24,
+      64,
+      104,
+      25,
+      65,
+      105,
+      26,
+      66,
+      106,
+      27,
+      67,
+      107,
+      28,
+      68,
+      108,
+      29
+    ],
+    "worker_affinity_counts": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "domain_counts": [
+      22,
+      21,
+      21
+    ],
+    "physical_domain_basis": "User supplied 0-39/40-79/80-119; one logical OS NUMA node",
+    "omp_proc_bind": "true",
+    "omp_places": "{8},{48},{88},{9},{49},{89},{10},{50},{90},{11},{51},{91},{12},{52},{92},{13},{53},{93},{14},{54},{94},{15},{55},{95},{16},{56},{96},{17},{57},{97},{18},{58},{98},{19},{59},{99},{20},{60},{100},{21},{61},{101},{22},{62},{102},{23},{63},{103},{24},{64},{104},{25},{65},{105},{26},{66},{106},{27},{67},{107},{28},{68},{108},{29}",
+    "omp_wait_policy": "PASSIVE"
+  },
+  "validation": {
+    "checks": [
+      {
+        "rep": 0,
+        "baseline_output_match": true,
+        "baseline_geometry_match": true,
+        "candidate_geometry_match": true,
+        "forward_count": 3,
+        "dispatch": {
+          "reference_A": {
+            "decode_interleaved_v5": 20,
+            "prefill_direct": 40
+          },
+          "core_only": {
+            "decode_interleaved_v5": 20,
+            "prefill_direct": 40
+          },
+          "reference_B": {
+            "decode_interleaved_v5": 20,
+            "prefill_direct": 40
+          }
+        }
+      }
+    ],
+    "profile_forward_records": 9,
+    "candidate_geometry_matched_reps": 1
+  },
+  "finished_utc": "2026-11-27T07:22:41.704500+00:00"
+}

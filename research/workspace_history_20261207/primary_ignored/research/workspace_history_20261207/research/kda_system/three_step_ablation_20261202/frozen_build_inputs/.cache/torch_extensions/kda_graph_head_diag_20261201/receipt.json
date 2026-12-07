@@ -1,0 +1,35 @@
+{
+  "test_only": true,
+  "observer": false,
+  "source_sha256": "4379d07b072a5b6f73e8924eea3c3fab78b343015f60c7782ad37dc158bad5c4",
+  "previous_generated_source_sha256": "bcf1612064eb3eb33a3913f0f87f769b54271066ec7f230de46e9858077920a9",
+  "generated_sha256": "3c6220b8a4c5260b1dc56f6cf1c662a8411c4ec0c9e4d37753b638d501baf0ad",
+  "binary_sha256": "253b56175241a3ebe542f2b5355b0bcc4aa8368cfba155c3f72e0d390538d20f",
+  "flags": [
+    "-O3",
+    "-march=native",
+    "-DCPU_CAPABILITY_AVX512",
+    "-fopenmp"
+  ],
+  "diagnostic_core_receipt": {
+    "test_only": true,
+    "base_sha256": "9604e9756dc527735c2a5858797083a0b5d8468c8d848cd7f14d07a5e343692f",
+    "candidate_sha256": "fb7153e496bbc77aafdbebc897ee7d60792aa42732fb73218c2d75eb576d9b47",
+    "generated_sha256": "90f55bd518e2fc70f23bd64f46bf077ed9082d140f9712906e72b70f74494453",
+    "builder_sha256": "461a329a9730fe4f5a1413464933889a58273e530ca826dc2be0c0c9cf4c8c6b",
+    "binary_sha256": "ed47b39513b5706588e73afe4b8dbe8c7e96272f40365eb7514c649759a83cf4",
+    "helper_sha256": "08d524cf6198eb61febb3fd34bb124eb51a655f5f8682b06b12023b400cf59b7",
+    "flags": [
+      "-O3",
+      "-std=c++20",
+      "-march=native",
+      "-DCPU_CAPABILITY_AVX512",
+      "-fopenmp"
+    ],
+    "changes": [
+      "isolated namespace",
+      "private replicated window mode=2",
+      "observer-only phase thread CPU clocks and call counts"
+    ]
+  }
+}

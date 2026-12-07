@@ -1,0 +1,4828 @@
+{
+  "metadata": {
+    "utc": "2026-12-02T03:07:25.602909+00:00",
+    "image_id": "sha256:803a155b27835721da96406a79bd12be027adb72eefacf7e2262a21239504503",
+    "cpu_model": "Intel(R) Xeon(R) 6982P-C",
+    "kernel": "5.10.134-010.ali5000.al8.x86_64",
+    "trace_sha256": "d8f1da08e7a139f2a63714458a9f71adbd090bee5757297e440271e14d0b9398",
+    "build_receipt": {
+      "base_sha256": "15cac009213a276796461ef5085bc4598e6c97c9b7a2d19b554776dd58aeec20",
+      "include_sha256": "82b3c21d188f8098de206be3858afee83c4a69e5d5a1126c8720940a45c10372",
+      "source_sha256": "80d592dd01cf7943363c8a67863a6b6e1aff53986e0fb48f1e5c3121d8974f79",
+      "helper_sha256": "08d524cf6198eb61febb3fd34bb124eb51a655f5f8682b06b12023b400cf59b7",
+      "binary_sha256": "95cfc3135ec619e60332233bc81f5f7b7e026213b11b3087dd3c5cf2c24e9f30",
+      "builder_sha256": "c65b7391f2c26b228c4401234d698a5476697110536d866a2513cf261605cc85",
+      "flags": [
+        "-O3",
+        "-std=c++20",
+        "-march=native",
+        "-DCPU_CAPABILITY_AVX512",
+        "-DAMX_KDA_SCRATCH_AUDIT",
+        "-fopenmp"
+      ],
+      "scope": "detached generated C16/32/64/128 private windows; no production routing change; phase timers and state cache controls"
+    },
+    "source_commit": "N/A: remote source snapshot without .git; frozen source SHA256 retained",
+    "sources": {
+      "build.py": "c65b7391f2c26b228c4401234d698a5476697110536d866a2513cf261605cc85",
+      "bench.py": "af4c5fa36af152a51765367ee102206ef6350297d5cd898638e14ddc673e6887",
+      "clock_cost.cpp": "606141cd67e651b684ae4622b840b5eda2cab4c8618f157044ec754fd8091a84",
+      "analyze.py": "6b7f8a99199f0134ac8885d7f80412f6416a3245b1815d12fb7c5801db5e7c6b"
+    },
+    "raw_hashes": {
+      "run_seed31.json": "555268f384a8782bdf9119d37dd56616b7e52bb2ebace5140c27587a0a6fd305",
+      "run_seed33.json": "0aaa2d6d8e210b925ab0bc49d345bc5508b720e45913d23345a69ac411aa3ef4",
+      "run_seed32.json": "cc7e520e73036d3425f2f3b4263aa84c543a3ded436c91fc20666966849c3ae4"
+    },
+    "pmu": [
+      {
+        "perf_event_open_fd": -1,
+        "errno": 1,
+        "perf_event_paranoid": "-1"
+      },
+      {
+        "perf_event_open_fd": -1,
+        "errno": 1,
+        "perf_event_paranoid": "-1"
+      },
+      {
+        "perf_event_open_fd": -1,
+        "errno": 1,
+        "perf_event_paranoid": "-1"
+      }
+    ],
+    "clock_cost": {
+      "clock_tick_ns_median": 19.287,
+      "range_ns": [
+        19.2483,
+        19.3242
+      ],
+      "method": "single CPU8 steady_clock + mark bookkeeping; no subtraction from phase data"
+    }
+  },
+  "latency": {
+    "C16W1": {
+      "C": 16,
+      "W": 1,
+      "core_ms": {
+        "median": 3.8986955,
+        "process_range": [
+          3.837283,
+          4.360116
+        ]
+      },
+      "paired_speedup_gm": 0.9951481948469212,
+      "speedup_process_range": [
+        0.9908897232790399,
+        1.0033374772995074
+      ],
+      "aa_max": 0.1453531475744244,
+      "aa_median": 0.021030230356674603,
+      "aa_over_5pct_count": 4,
+      "pairs": 24,
+      "prepared_bytes_worker": 14336,
+      "window_tokens": 16
+    },
+    "C16W2": {
+      "C": 16,
+      "W": 2,
+      "core_ms": {
+        "median": 3.713566,
+        "process_range": [
+          3.6698865,
+          4.240092000000001
+        ]
+      },
+      "paired_speedup_gm": 1.0396035540251944,
+      "speedup_process_range": [
+        1.0191966718048553,
+        1.051822980457987
+      ],
+      "aa_max": 0.07180328181649401,
+      "aa_median": 0.01682901065125129,
+      "aa_over_5pct_count": 3,
+      "pairs": 24,
+      "prepared_bytes_worker": 28672,
+      "window_tokens": 32
+    },
+    "C16W4": {
+      "C": 16,
+      "W": 4,
+      "core_ms": {
+        "median": 3.4686505,
+        "process_range": [
+          3.4041495,
+          4.0387175
+        ]
+      },
+      "paired_speedup_gm": 1.0898881986099829,
+      "speedup_process_range": [
+        1.048619758407012,
+        1.1244204362534598
+      ],
+      "aa_max": 0.11610603208670982,
+      "aa_median": 0.0310885539780045,
+      "aa_over_5pct_count": 5,
+      "pairs": 24,
+      "prepared_bytes_worker": 57344,
+      "window_tokens": 64
+    },
+    "C16W8": {
+      "C": 16,
+      "W": 8,
+      "core_ms": {
+        "median": 3.306003,
+        "process_range": [
+          3.2944794999999996,
+          4.100859
+        ]
+      },
+      "paired_speedup_gm": 1.1139844380349526,
+      "speedup_process_range": [
+        1.0609839612666645,
+        1.146428972835017
+      ],
+      "aa_max": 0.1575327275895292,
+      "aa_median": 0.02235069092322542,
+      "aa_over_5pct_count": 6,
+      "pairs": 24,
+      "prepared_bytes_worker": 114688,
+      "window_tokens": 128
+    },
+    "C16W16": {
+      "C": 16,
+      "W": 16,
+      "core_ms": {
+        "median": 3.5654325,
+        "process_range": [
+          3.227031,
+          3.9972785
+        ]
+      },
+      "paired_speedup_gm": 1.1266467559632807,
+      "speedup_process_range": [
+        1.0711248847028538,
+        1.1691964080119084
+      ],
+      "aa_max": 0.15418167958237539,
+      "aa_median": 0.019432239542065043,
+      "aa_over_5pct_count": 5,
+      "pairs": 24,
+      "prepared_bytes_worker": 229376,
+      "window_tokens": 256
+    },
+    "C32W1": {
+      "C": 32,
+      "W": 1,
+      "core_ms": {
+        "median": 3.6639025,
+        "process_range": [
+          3.6609,
+          4.146924
+        ]
+      },
+      "paired_speedup_gm": 0.9876297253241457,
+      "speedup_process_range": [
+        0.9658935475229719,
+        1.0056811243060293
+      ],
+      "aa_max": 0.13109328912381982,
+      "aa_median": 0.01697330267051977,
+      "aa_over_5pct_count": 4,
+      "pairs": 24,
+      "prepared_bytes_worker": 31232,
+      "window_tokens": 32
+    },
+    "C32W2": {
+      "C": 32,
+      "W": 2,
+      "core_ms": {
+        "median": 3.455082,
+        "process_range": [
+          3.400339,
+          4.0557885
+        ]
+      },
+      "paired_speedup_gm": 1.0495573977121553,
+      "speedup_process_range": [
+        1.02406234405935,
+        1.0650122499550585
+      ],
+      "aa_max": 0.12784159227962535,
+      "aa_median": 0.01976894285390865,
+      "aa_over_5pct_count": 4,
+      "pairs": 24,
+      "prepared_bytes_worker": 62464,
+      "window_tokens": 64
+    },
+    "C32W4": {
+      "C": 32,
+      "W": 4,
+      "core_ms": {
+        "median": 3.361533,
+        "process_range": [
+          3.190473,
+          4.0640045
+        ]
+      },
+      "paired_speedup_gm": 1.0573148295791703,
+      "speedup_process_range": [
+        1.0251819393830197,
+        1.114598449787414
+      ],
+      "aa_max": 0.09108042171509376,
+      "aa_median": 0.01753480544273163,
+      "aa_over_5pct_count": 5,
+      "pairs": 24,
+      "prepared_bytes_worker": 124928,
+      "window_tokens": 128
+    },
+    "C32W8": {
+      "C": 32,
+      "W": 8,
+      "core_ms": {
+        "median": 3.4609145000000003,
+        "process_range": [
+          3.1631655,
+          4.0397704999999995
+        ]
+      },
+      "paired_speedup_gm": 1.0881463336091222,
+      "speedup_process_range": [
+        1.0197319487939558,
+        1.1377207404062937
+      ],
+      "aa_max": 0.1488957949733133,
+      "aa_median": 0.02414975981029711,
+      "aa_over_5pct_count": 7,
+      "pairs": 24,
+      "prepared_bytes_worker": 249856,
+      "window_tokens": 256
+    },
+    "C32W16": {
+      "C": 32,
+      "W": 16,
+      "core_ms": {
+        "median": 3.4888265,
+        "process_range": [
+          3.2436974999999997,
+          4.1854905
+        ]
+      },
+      "paired_speedup_gm": 1.0554974455469244,
+      "speedup_process_range": [
+        0.9964859416894237,
+        1.1092725790708378
+      ],
+      "aa_max": 0.1660745476496547,
+      "aa_median": 0.01570144199051145,
+      "aa_over_5pct_count": 5,
+      "pairs": 24,
+      "prepared_bytes_worker": 499712,
+      "window_tokens": 512
+    },
+    "C64W1": {
+      "C": 64,
+      "W": 1,
+      "core_ms": {
+        "median": 4.6396605,
+        "process_range": [
+          4.241453,
+          5.25788
+        ]
+      },
+      "paired_speedup_gm": 0.9784658053436668,
+      "speedup_process_range": [
+        0.9604414264237069,
+        0.9975804542293517
+      ],
+      "aa_max": 0.159436488713099,
+      "aa_median": 0.03315893741117201,
+      "aa_over_5pct_count": 5,
+      "pairs": 24,
+      "prepared_bytes_worker": 74240,
+      "window_tokens": 64
+    },
+    "C64W2": {
+      "C": 64,
+      "W": 2,
+      "core_ms": {
+        "median": 4.3506715,
+        "process_range": [
+          3.9897565,
+          5.28464
+        ]
+      },
+      "paired_speedup_gm": 1.020766635134255,
+      "speedup_process_range": [
+        0.9857900435307329,
+        1.0447239983676102
+      ],
+      "aa_max": 0.1944070290616882,
+      "aa_median": 0.022338072244321924,
+      "aa_over_5pct_count": 8,
+      "pairs": 24,
+      "prepared_bytes_worker": 148480,
+      "window_tokens": 128
+    },
+    "C64W4": {
+      "C": 64,
+      "W": 4,
+      "core_ms": {
+        "median": 4.3914159999999995,
+        "process_range": [
+          4.1973935,
+          5.3252765
+        ]
+      },
+      "paired_speedup_gm": 1.0078207031924027,
+      "speedup_process_range": [
+        0.9941861655512619,
+        1.0185115861043827
+      ],
+      "aa_max": 0.2112078583346924,
+      "aa_median": 0.05317497177300759,
+      "aa_over_5pct_count": 12,
+      "pairs": 24,
+      "prepared_bytes_worker": 296960,
+      "window_tokens": 256
+    },
+    "C64W8": {
+      "C": 64,
+      "W": 8,
+      "core_ms": {
+        "median": 4.091279500000001,
+        "process_range": [
+          4.0426395,
+          5.326162
+        ]
+      },
+      "paired_speedup_gm": 1.0153476910632455,
+      "speedup_process_range": [
+        0.9831780947780605,
+        1.0388390589146534
+      ],
+      "aa_max": 0.0889984342469761,
+      "aa_median": 0.018620719687525128,
+      "aa_over_5pct_count": 6,
+      "pairs": 24,
+      "prepared_bytes_worker": 593920,
+      "window_tokens": 512
+    },
+    "C64W16": {
+      "C": 64,
+      "W": 16,
+      "core_ms": {
+        "median": 4.471218,
+        "process_range": [
+          4.115684,
+          5.3550640000000005
+        ]
+      },
+      "paired_speedup_gm": 0.9788561502926064,
+      "speedup_process_range": [
+        0.9545130592647639,
+        1.0082946739013576
+      ],
+      "aa_max": 0.19647097580859965,
+      "aa_median": 0.058715730155847266,
+      "aa_over_5pct_count": 14,
+      "pairs": 24,
+      "prepared_bytes_worker": 1187840,
+      "window_tokens": 1024
+    },
+    "C128W1": {
+      "C": 128,
+      "W": 1,
+      "core_ms": {
+        "median": 7.1132445,
+        "process_range": [
+          5.90595,
+          8.2509745
+        ]
+      },
+      "paired_speedup_gm": 0.960451731203553,
+      "speedup_process_range": [
+        0.9254312431712168,
+        0.9904233512072956
+      ],
+      "aa_max": 0.28091302771521987,
+      "aa_median": 0.05920253503266402,
+      "aa_over_5pct_count": 9,
+      "pairs": 24,
+      "prepared_bytes_worker": 197120,
+      "window_tokens": 128
+    },
+    "C128W2": {
+      "C": 128,
+      "W": 2,
+      "core_ms": {
+        "median": 5.999674000000001,
+        "process_range": [
+          5.8891694999999995,
+          8.138856
+        ]
+      },
+      "paired_speedup_gm": 0.977740496872251,
+      "speedup_process_range": [
+        0.9541936035807735,
+        1.0016810871639639
+      ],
+      "aa_max": 0.1092327850730167,
+      "aa_median": 0.022489128661320842,
+      "aa_over_5pct_count": 7,
+      "pairs": 24,
+      "prepared_bytes_worker": 394240,
+      "window_tokens": 256
+    },
+    "C128W4": {
+      "C": 128,
+      "W": 4,
+      "core_ms": {
+        "median": 5.814922,
+        "process_range": [
+          5.8093305,
+          8.0588065
+        ]
+      },
+      "paired_speedup_gm": 1.0022526899004087,
+      "speedup_process_range": [
+        0.9869026246358993,
+        1.0130044895051635
+      ],
+      "aa_max": 0.4196984926830649,
+      "aa_median": 0.009791588967465934,
+      "aa_over_5pct_count": 7,
+      "pairs": 24,
+      "prepared_bytes_worker": 788480,
+      "window_tokens": 512
+    },
+    "C128W8": {
+      "C": 128,
+      "W": 8,
+      "core_ms": {
+        "median": 6.4314475,
+        "process_range": [
+          5.9277875,
+          8.105483
+        ]
+      },
+      "paired_speedup_gm": 0.9905238967346569,
+      "speedup_process_range": [
+        0.9794908091371287,
+        1.003571339842709
+      ],
+      "aa_max": 0.3288526212555089,
+      "aa_median": 0.033493687789233215,
+      "aa_over_5pct_count": 6,
+      "pairs": 24,
+      "prepared_bytes_worker": 1576960,
+      "window_tokens": 1024
+    },
+    "C128W16": {
+      "C": 128,
+      "W": 16,
+      "core_ms": {
+        "median": 6.291235,
+        "process_range": [
+          6.2234324999999995,
+          8.0829155
+        ]
+      },
+      "paired_speedup_gm": 0.9929480292978747,
+      "speedup_process_range": [
+        0.9831753704991278,
+        0.9989931284766657
+      ],
+      "aa_max": 0.3771567253498276,
+      "aa_median": 0.06242486257748209,
+      "aa_over_5pct_count": 11,
+      "pairs": 24,
+      "prepared_bytes_worker": 3153920,
+      "window_tokens": 2048
+    }
+  },
+  "cross_C": {
+    "16": {
+      "paired_speedup_vs_C32W1_gm": 0.9726624946866214,
+      "process_range": [
+        0.9594031599293507,
+        0.9821394175459862
+      ],
+      "aa_max": 0.14209019112998897
+    },
+    "32": {
+      "paired_speedup_vs_C32W1_gm": 1.0064715373650437,
+      "process_range": [
+        0.9994082008316814,
+        1.0124777376193899
+      ],
+      "aa_max": 0.09148392747002598
+    },
+    "64": {
+      "paired_speedup_vs_C32W1_gm": 0.8267360825259525,
+      "process_range": [
+        0.7834528342231902,
+        0.863147319804462
+      ],
+      "aa_max": 0.09716232266574334
+    },
+    "128": {
+      "paired_speedup_vs_C32W1_gm": 0.5718498630167776,
+      "process_range": [
+        0.5247653086526156,
+        0.6072509191378254
+      ],
+      "aa_max": 0.1578268767510453
+    }
+  },
+  "phases": {
+    "C16W1": {
+      "state_pack_us": {
+        "median": 1.8805751953124998,
+        "process_range": [
+          1.8733744506835937,
+          1.9962344970703123
+        ]
+      },
+      "incoming_us": {
+        "median": 1.8076770019531248,
+        "process_range": [
+          1.7124805908203125,
+          1.9955358276367186
+        ]
+      },
+      "solve_us": {
+        "median": 0.6719680786132811,
+        "process_range": [
+          0.6636201782226563,
+          0.7209000244140624
+        ]
+      },
+      "delta_pack_us": {
+        "median": 0.118322509765625,
+        "process_range": [
+          0.11824627685546875,
+          0.12044860839843749
+        ]
+      },
+      "readout_us": {
+        "median": 0.7618054199218749,
+        "process_range": [
+          0.7536867065429688,
+          0.7645557861328125
+        ]
+      },
+      "output_write_us": {
+        "median": 0.37225701904296876,
+        "process_range": [
+          0.3557212524414063,
+          0.38786437988281247
+        ]
+      },
+      "delta_transpose_us": {
+        "median": 0.26447674560546874,
+        "process_range": [
+          0.26111322021484373,
+          0.2830909423828125
+        ]
+      },
+      "state_decay_us": {
+        "median": 1.1710610961914063,
+        "process_range": [
+          1.1339810791015623,
+          1.304112365722656
+        ]
+      },
+      "outgoing_us": {
+        "median": 1.5574974365234375,
+        "process_range": [
+          1.515664611816406,
+          1.62298388671875
+        ]
+      },
+      "consume_us": {
+        "median": 8.604012390136718,
+        "process_range": [
+          8.482519104003906,
+          9.12375897216797
+        ]
+      },
+      "state_pack_decay_us": {
+        "median": 3.051636291503906,
+        "process_range": [
+          3.046868469238281,
+          3.300346862792969
+        ]
+      },
+      "state_share": {
+        "median": 0.35994846326389796,
+        "process_range": [
+          0.3542877897667138,
+          0.3614030311402335
+        ]
+      },
+      "first_consume_us": {
+        "median": 8.604012390136718,
+        "process_range": [
+          8.482519104003906,
+          9.12375897216797
+        ]
+      },
+      "first_state_pack_us": {
+        "median": 1.8805751953124998,
+        "process_range": [
+          1.8733744506835937,
+          1.9962344970703123
+        ]
+      }
+    },
+    "C16W2": {
+      "state_pack_us": {
+        "median": 1.7402607421875,
+        "process_range": [
+          1.7380831909179686,
+          1.8508253784179687
+        ]
+      },
+      "incoming_us": {
+        "median": 1.6675264892578125,
+        "process_range": [
+          1.520630859375,
+          1.8448038330078123
+        ]
+      },
+      "solve_us": {
+        "median": 0.6467739257812499,
+        "process_range": [
+          0.6409221801757812,
+          0.7388276977539062
+        ]
+      },
+      "delta_pack_us": {
+        "median": 0.119324951171875,
+        "process_range": [
+          0.11923583984375,
+          0.11957885742187499
+        ]
+      },
+      "readout_us": {
+        "median": 0.7696449584960937,
+        "process_range": [
+          0.7632965087890624,
+          0.7801891479492187
+        ]
+      },
+      "output_write_us": {
+        "median": 0.3258330078125,
+        "process_range": [
+          0.324133056640625,
+          0.3618438110351562
+        ]
+      },
+      "delta_transpose_us": {
+        "median": 0.2698692626953125,
+        "process_range": [
+          0.26221154785156253,
+          0.3017528076171875
+        ]
+      },
+      "state_decay_us": {
+        "median": 1.0265339965820313,
+        "process_range": [
+          1.014299865722656,
+          1.1800697631835937
+        ]
+      },
+      "outgoing_us": {
+        "median": 1.4724359741210935,
+        "process_range": [
+          1.4375797729492188,
+          1.6171706542968751
+        ]
+      },
+      "consume_us": {
+        "median": 8.080221069335938,
+        "process_range": [
+          7.9052708740234365,
+          8.826257202148437
+        ]
+      },
+      "state_pack_decay_us": {
+        "median": 2.766794738769531,
+        "process_range": [
+          2.7523830566406247,
+          3.01518359375
+        ]
+      },
+      "state_share": {
+        "median": 0.3456565295519649,
+        "process_range": [
+          0.3450902355639992,
+          0.35298547322009755
+        ]
+      },
+      "first_consume_us": {
+        "median": 8.91832189941406,
+        "process_range": [
+          8.624276245117187,
+          9.980662597656249
+        ]
+      },
+      "first_state_pack_us": {
+        "median": 1.92998876953125,
+        "process_range": [
+          1.9204234619140625,
+          2.1377291259765627
+        ]
+      },
+      "inner_consume_us": {
+        "median": 7.214513183593749,
+        "process_range": [
+          7.184224853515625,
+          7.63742724609375
+        ]
+      },
+      "inner_state_pack_us": {
+        "median": 1.555742919921875,
+        "process_range": [
+          1.55053271484375,
+          1.5645504150390623
+        ]
+      }
+    },
+    "C16W4": {
+      "state_pack_us": {
+        "median": 1.6938200683593747,
+        "process_range": [
+          1.6685800781249998,
+          1.7345682983398438
+        ]
+      },
+      "incoming_us": {
+        "median": 1.5788995361328124,
+        "process_range": [
+          1.5016922607421874,
+          1.664501037597656
+        ]
+      },
+      "solve_us": {
+        "median": 0.664070068359375,
+        "process_range": [
+          0.6604982299804687,
+          0.7478422241210938
+        ]
+      },
+      "delta_pack_us": {
+        "median": 0.1196851806640625,
+        "process_range": [
+          0.11913421630859375,
+          0.11995458984375
+        ]
+      },
+      "readout_us": {
+        "median": 0.7798286743164062,
+        "process_range": [
+          0.7702539672851563,
+          0.7884437255859373
+        ]
+      },
+      "output_write_us": {
+        "median": 0.3389892578125,
+        "process_range": [
+          0.33264575195312496,
+          0.37661297607421873
+        ]
+      },
+      "delta_transpose_us": {
+        "median": 0.2635379638671875,
+        "process_range": [
+          0.262566162109375,
+          0.3036448364257812
+        ]
+      },
+      "state_decay_us": {
+        "median": 0.9663421020507812,
+        "process_range": [
+          0.9421486206054688,
+          1.079288146972656
+        ]
+      },
+      "outgoing_us": {
+        "median": 1.4598656005859374,
+        "process_range": [
+          1.442519836425781,
+          1.5330046997070312
+        ]
+      },
+      "consume_us": {
+        "median": 7.829681823730468,
+        "process_range": [
+          7.800889038085938,
+          8.292195983886717
+        ]
+      },
+      "state_pack_decay_us": {
+        "median": 2.660162170410156,
+        "process_range": [
+          2.6107286987304685,
+          2.8152387084960937
+        ]
+      },
+      "state_share": {
+        "median": 0.3380804811008686,
+        "process_range": [
+          0.33231281568583104,
+          0.34066965781332237
+        ]
+      },
+      "first_consume_us": {
+        "median": 9.489015869140623,
+        "process_range": [
+          9.435188476562498,
+          10.550766845703123
+        ]
+      },
+      "first_state_pack_us": {
+        "median": 2.085293212890625,
+        "process_range": [
+          2.019726806640625,
+          2.1984631347656247
+        ]
+      },
+      "inner_consume_us": {
+        "median": 7.250473714192708,
+        "process_range": [
+          7.236702962239583,
+          7.580732666015625
+        ]
+      },
+      "inner_state_pack_us": {
+        "median": 1.5610793457031251,
+        "process_range": [
+          1.55061279296875,
+          1.5629634602864584
+        ]
+      }
+    },
+    "C16W8": {
+      "state_pack_us": {
+        "median": 1.626314453125,
+        "process_range": [
+          1.6221353149414062,
+          1.6602982788085936
+        ]
+      },
+      "incoming_us": {
+        "median": 1.3891920776367188,
+        "process_range": [
+          1.3837014770507812,
+          1.4268282470703126
+        ]
+      },
+      "solve_us": {
+        "median": 0.6731700439453125,
+        "process_range": [
+          0.6504470825195312,
+          0.7752153930664062
+        ]
+      },
+      "delta_pack_us": {
+        "median": 0.1196536865234375,
+        "process_range": [
+          0.11919299316406248,
+          0.1201248779296875
+        ]
+      },
+      "readout_us": {
+        "median": 0.7743984374999999,
+        "process_range": [
+          0.772333740234375,
+          0.7788646850585937
+        ]
+      },
+      "output_write_us": {
+        "median": 0.35124908447265624,
+        "process_range": [
+          0.33979382324218743,
+          0.3847564697265625
+        ]
+      },
+      "delta_transpose_us": {
+        "median": 0.26394787597656244,
+        "process_range": [
+          0.2583004150390625,
+          0.30435791015624997
+        ]
+      },
+      "state_decay_us": {
+        "median": 0.9209013061523437,
+        "process_range": [
+          0.8917775878906249,
+          1.049085510253906
+        ]
+      },
+      "outgoing_us": {
+        "median": 1.4242008666992187,
+        "process_range": [
+          1.406350402832031,
+          1.5153822021484373
+        ]
+      },
+      "consume_us": {
+        "median": 7.543880798339844,
+        "process_range": [
+          7.442172424316405,
+          8.00658709716797
+        ]
+      },
+      "state_pack_decay_us": {
+        "median": 2.5452473144531247,
+        "process_range": [
+          2.5132211914062497,
+          2.7093837890624997
+        ]
+      },
+      "state_share": {
+        "median": 0.3376780559217807,
+        "process_range": [
+          0.33674323106401793,
+          0.33787302760232074
+        ]
+      },
+      "first_consume_us": {
+        "median": 9.772045410156249,
+        "process_range": [
+          9.536981445312499,
+          10.86464208984375
+        ]
+      },
+      "first_state_pack_us": {
+        "median": 2.14776904296875,
+        "process_range": [
+          2.10879638671875,
+          2.3932255859374996
+        ]
+      },
+      "inner_consume_us": {
+        "median": 7.225439034598214,
+        "process_range": [
+          7.142913992745536,
+          7.598293526785714
+        ]
+      },
+      "inner_state_pack_us": {
+        "median": 1.5539072265625,
+        "process_range": [
+          1.5508375418526785,
+          1.5555943777901784
+        ]
+      }
+    },
+    "C16W16": {
+      "state_pack_us": {
+        "median": 1.6126614990234374,
+        "process_range": [
+          1.596344482421875,
+          1.6129753417968749
+        ]
+      },
+      "incoming_us": {
+        "median": 1.3487627563476563,
+        "process_range": [
+          1.3102042846679687,
+          1.357029296875
+        ]
+      },
+      "solve_us": {
+        "median": 0.6870728149414063,
+        "process_range": [
+          0.6397877807617187,
+          0.7401776123046875
+        ]
+      },
+      "delta_pack_us": {
+        "median": 0.11971990966796875,
+        "process_range": [
+          0.1193248291015625,
+          0.12044903564453124
+        ]
+      },
+      "readout_us": {
+        "median": 0.7787017822265625,
+        "process_range": [
+          0.7734513549804687,
+          0.7855825805664063
+        ]
+      },
+      "output_write_us": {
+        "median": 0.3398148193359375,
+        "process_range": [
+          0.32056689453125,
+          0.357034423828125
+        ]
+      },
+      "delta_transpose_us": {
+        "median": 0.2623668212890625,
+        "process_range": [
+          0.247474365234375,
+          0.28611663818359373
+        ]
+      },
+      "state_decay_us": {
+        "median": 0.9187677001953125,
+        "process_range": [
+          0.8746170043945312,
+          0.9953638916015625
+        ]
+      },
+      "outgoing_us": {
+        "median": 1.4801527709960935,
+        "process_range": [
+          1.433757629394531,
+          1.5226889038085938
+        ]
+      },
+      "consume_us": {
+        "median": 7.552989318847656,
+        "process_range": [
+          7.3256337890625,
+          7.778789978027344
+        ]
+      },
+      "state_pack_decay_us": {
+        "median": 2.531743041992187,
+        "process_range": [
+          2.475612060546875,
+          2.608025390625
+        ]
+      },
+      "state_share": {
+        "median": 0.33521095790072886,
+        "process_range": [
+          0.3349543017103215,
+          0.3386588469467079
+        ]
+      },
+      "first_consume_us": {
+        "median": 10.514359375,
+        "process_range": [
+          9.8289443359375,
+          11.269452148437498
+        ]
+      },
+      "first_state_pack_us": {
+        "median": 2.37328125,
+        "process_range": [
+          2.253154296875,
+          2.5448662109375
+        ]
+      },
+      "inner_consume_us": {
+        "median": 7.3555646484375,
+        "process_range": [
+          7.158368684895833,
+          7.546079166666666
+        ]
+      },
+      "inner_state_pack_us": {
+        "median": 1.5515477864583331,
+        "process_range": [
+          1.5505145182291669,
+          1.5648158203124996
+        ]
+      }
+    },
+    "C32W1": {
+      "state_pack_us": {
+        "median": 1.940115478515625,
+        "process_range": [
+          1.841901123046875,
+          1.9759556884765623
+        ]
+      },
+      "incoming_us": {
+        "median": 2.5490966796874996,
+        "process_range": [
+          2.2643248291015627,
+          2.9935994873046874
+        ]
+      },
+      "solve_us": {
+        "median": 1.7134688720703126,
+        "process_range": [
+          1.6033204345703123,
+          1.7808367919921875
+        ]
+      },
+      "delta_pack_us": {
+        "median": 0.21413085937499998,
+        "process_range": [
+          0.213915771484375,
+          0.214244140625
+        ]
+      },
+      "readout_us": {
+        "median": 0.8331397705078125,
+        "process_range": [
+          0.813724365234375,
+          0.8371621093749999
+        ]
+      },
+      "output_write_us": {
+        "median": 0.63163525390625,
+        "process_range": [
+          0.6044423828125,
+          0.6545045166015624
+        ]
+      },
+      "delta_transpose_us": {
+        "median": 0.8530192871093749,
+        "process_range": [
+          0.8371932373046875,
+          0.897530517578125
+        ]
+      },
+      "state_decay_us": {
+        "median": 1.1997677001953124,
+        "process_range": [
+          1.0593212890625,
+          1.2509329833984375
+        ]
+      },
+      "outgoing_us": {
+        "median": 1.6238294677734375,
+        "process_range": [
+          1.5448139648437498,
+          1.762599365234375
+        ]
+      },
+      "consume_us": {
+        "median": 11.711338012695311,
+        "process_range": [
+          11.178571044921874,
+          11.980694213867187
+        ]
+      },
+      "state_pack_decay_us": {
+        "median": 3.1318924560546875,
+        "process_range": [
+          2.901222412109375,
+          3.2439370117187503
+        ]
+      },
+      "state_share": {
+        "median": 0.2770421778473283,
+        "process_range": [
+          0.24150368193685762,
+          0.2861962382531582
+        ]
+      },
+      "first_consume_us": {
+        "median": 11.711338012695313,
+        "process_range": [
+          11.178571044921874,
+          11.980694213867187
+        ]
+      },
+      "first_state_pack_us": {
+        "median": 1.940115478515625,
+        "process_range": [
+          1.841901123046875,
+          1.9759556884765623
+        ]
+      }
+    },
+    "C32W2": {
+      "state_pack_us": {
+        "median": 1.8144111328124999,
+        "process_range": [
+          1.7569982910156248,
+          1.8205599365234375
+        ]
+      },
+      "incoming_us": {
+        "median": 2.181865478515625,
+        "process_range": [
+          2.0982327880859373,
+          2.206107788085937
+        ]
+      },
+      "solve_us": {
+        "median": 1.5858680419921873,
+        "process_range": [
+          1.5768448486328124,
+          1.7730380859375
+        ]
+      },
+      "delta_pack_us": {
+        "median": 0.21363903808593748,
+        "process_range": [
+          0.21351904296875,
+          0.21517138671875
+        ]
+      },
+      "readout_us": {
+        "median": 0.8300471191406249,
+        "process_range": [
+          0.8167320556640625,
+          0.87450537109375
+        ]
+      },
+      "output_write_us": {
+        "median": 0.6078349609375,
+        "process_range": [
+          0.5886116943359374,
+          0.6183828124999999
+        ]
+      },
+      "delta_transpose_us": {
+        "median": 0.8073078613281248,
+        "process_range": [
+          0.7979678955078124,
+          0.8655845947265624
+        ]
+      },
+      "state_decay_us": {
+        "median": 1.0403641357421876,
+        "process_range": [
+          0.911747802734375,
+          1.0447770996093748
+        ]
+      },
+      "outgoing_us": {
+        "median": 1.5532764892578124,
+        "process_range": [
+          1.5350571289062498,
+          1.6582686767578125
+        ]
+      },
+      "consume_us": {
+        "median": 10.625041748046876,
+        "process_range": [
+          10.5404130859375,
+          10.905036987304687
+        ]
+      },
+      "state_pack_decay_us": {
+        "median": 2.860924072265625,
+        "process_range": [
+          2.66874609375,
+          2.8690765380859373
+        ]
+      },
+      "state_share": {
+        "median": 0.2700549546308225,
+        "process_range": [
+          0.24498450626567891,
+          0.2720555999451463
+        ]
+      },
+      "first_consume_us": {
+        "median": 11.6690283203125,
+        "process_range": [
+          11.477018554687499,
+          11.935153076171876
+        ]
+      },
+      "first_state_pack_us": {
+        "median": 2.058446533203125,
+        "process_range": [
+          1.9704406738281248,
+          2.0706599121093747
+        ]
+      },
+      "inner_consume_us": {
+        "median": 9.58105517578125,
+        "process_range": [
+          9.57075439453125,
+          9.8749208984375
+        ]
+      },
+      "inner_state_pack_us": {
+        "median": 1.565100341796875,
+        "process_range": [
+          1.5447641601562498,
+          1.5676752929687499
+        ]
+      }
+    },
+    "C32W4": {
+      "state_pack_us": {
+        "median": 1.7026445312499998,
+        "process_range": [
+          1.6713978271484375,
+          1.7183088378906248
+        ]
+      },
+      "incoming_us": {
+        "median": 1.9163497314453126,
+        "process_range": [
+          1.8804794921874999,
+          1.9318569335937499
+        ]
+      },
+      "solve_us": {
+        "median": 1.5641647949218749,
+        "process_range": [
+          1.5486033935546875,
+          1.6826275634765624
+        ]
+      },
+      "delta_pack_us": {
+        "median": 0.2135244140625,
+        "process_range": [
+          0.2131546630859375,
+          0.214082763671875
+        ]
+      },
+      "readout_us": {
+        "median": 0.8236158447265625,
+        "process_range": [
+          0.8099267578125,
+          0.8239267578124999
+        ]
+      },
+      "output_write_us": {
+        "median": 0.5704613037109375,
+        "process_range": [
+          0.548322021484375,
+          0.5996239013671875
+        ]
+      },
+      "delta_transpose_us": {
+        "median": 0.7870513916015625,
+        "process_range": [
+          0.7790786132812499,
+          0.814620361328125
+        ]
+      },
+      "state_decay_us": {
+        "median": 0.9417364501953125,
+        "process_range": [
+          0.8298470458984375,
+          0.9528908691406249
+        ]
+      },
+      "outgoing_us": {
+        "median": 1.609529296875,
+        "process_range": [
+          1.560205078125,
+          1.6221748046875
+        ]
+      },
+      "consume_us": {
+        "median": 10.167936767578125,
+        "process_range": [
+          10.022302368164063,
+          10.206360351562498
+        ]
+      },
+      "state_pack_decay_us": {
+        "median": 2.6547922363281247,
+        "process_range": [
+          2.5016650390625,
+          2.6600452880859375
+        ]
+      },
+      "state_share": {
+        "median": 0.2637360972028203,
+        "process_range": [
+          0.24588165790406297,
+          0.26506259495429474
+        ]
+      },
+      "first_consume_us": {
+        "median": 11.789044921875,
+        "process_range": [
+          11.65808203125,
+          12.0513251953125
+        ]
+      },
+      "first_state_pack_us": {
+        "median": 2.1621889648437502,
+        "process_range": [
+          2.07501318359375,
+          2.2113720703124997
+        ]
+      },
+      "inner_consume_us": {
+        "median": 9.591372070312499,
+        "process_range": [
+          9.454145507812498,
+          9.650541015625
+        ]
+      },
+      "inner_state_pack_us": {
+        "median": 1.5469519856770835,
+        "process_range": [
+          1.5362801106770831,
+          1.5476041666666664
+        ]
+      }
+    },
+    "C32W8": {
+      "state_pack_us": {
+        "median": 1.661555419921875,
+        "process_range": [
+          1.6561575927734373,
+          1.678392578125
+        ]
+      },
+      "incoming_us": {
+        "median": 1.8308319091796874,
+        "process_range": [
+          1.8161644287109375,
+          1.8438656005859375
+        ]
+      },
+      "solve_us": {
+        "median": 1.6494046630859374,
+        "process_range": [
+          1.649364990234375,
+          1.7648927001953125
+        ]
+      },
+      "delta_pack_us": {
+        "median": 0.2127952880859375,
+        "process_range": [
+          0.21270031738281248,
+          0.21426000976562498
+        ]
+      },
+      "readout_us": {
+        "median": 0.8411098632812499,
+        "process_range": [
+          0.8288298339843749,
+          0.8605231933593749
+        ]
+      },
+      "output_write_us": {
+        "median": 0.5384429931640624,
+        "process_range": [
+          0.5330019531249999,
+          0.564951171875
+        ]
+      },
+      "delta_transpose_us": {
+        "median": 0.807652587890625,
+        "process_range": [
+          0.7881811523437499,
+          0.84815869140625
+        ]
+      },
+      "state_decay_us": {
+        "median": 0.9174252929687499,
+        "process_range": [
+          0.836213134765625,
+          0.9550772705078125
+        ]
+      },
+      "outgoing_us": {
+        "median": 1.7057862548828124,
+        "process_range": [
+          1.6661605224609373,
+          1.7518652343749999
+        ]
+      },
+      "consume_us": {
+        "median": 10.209449340820312,
+        "process_range": [
+          10.178774047851562,
+          10.301855224609374
+        ]
+      },
+      "state_pack_decay_us": {
+        "median": 2.5764884033203126,
+        "process_range": [
+          2.4923707275390625,
+          2.6424163818359374
+        ]
+      },
+      "state_share": {
+        "median": 0.2532041895785422,
+        "process_range": [
+          0.24090746016319986,
+          0.2589755375344641
+        ]
+      },
+      "first_consume_us": {
+        "median": 12.943447265624998,
+        "process_range": [
+          12.857673828124998,
+          13.150522460937498
+        ]
+      },
+      "first_state_pack_us": {
+        "median": 2.458220703125,
+        "process_range": [
+          2.409171875,
+          2.5267128906250003
+        ]
+      },
+      "inner_consume_us": {
+        "median": 9.807008928571427,
+        "process_range": [
+          9.783820731026786,
+          9.938510044642856
+        ]
+      },
+      "inner_state_pack_us": {
+        "median": 1.5522282366071427,
+        "process_range": [
+          1.541372349330357,
+          1.561624302455357
+        ]
+      }
+    },
+    "C32W16": {
+      "state_pack_us": {
+        "median": 1.62656103515625,
+        "process_range": [
+          1.6220989990234373,
+          1.63849658203125
+        ]
+      },
+      "incoming_us": {
+        "median": 1.8076013183593749,
+        "process_range": [
+          1.7916177978515624,
+          1.8203038330078123
+        ]
+      },
+      "solve_us": {
+        "median": 1.6944987792968749,
+        "process_range": [
+          1.6069787597656249,
+          1.7997264404296875
+        ]
+      },
+      "delta_pack_us": {
+        "median": 0.2127867431640625,
+        "process_range": [
+          0.21164416503906247,
+          0.21357104492187498
+        ]
+      },
+      "readout_us": {
+        "median": 0.8468013916015624,
+        "process_range": [
+          0.8136290283203125,
+          0.87217626953125
+        ]
+      },
+      "output_write_us": {
+        "median": 0.5205963134765625,
+        "process_range": [
+          0.4974731445312499,
+          0.5432464599609375
+        ]
+      },
+      "delta_transpose_us": {
+        "median": 0.77928564453125,
+        "process_range": [
+          0.737436767578125,
+          0.8118333740234375
+        ]
+      },
+      "state_decay_us": {
+        "median": 0.9829921875,
+        "process_range": [
+          0.8609349365234374,
+          1.02723486328125
+        ]
+      },
+      "outgoing_us": {
+        "median": 1.7223651123046873,
+        "process_range": [
+          1.7171314697265625,
+          1.797083984375
+        ]
+      },
+      "consume_us": {
+        "median": 10.272631103515625,
+        "process_range": [
+          10.011807861328125,
+          10.321746215820312
+        ]
+      },
+      "state_pack_decay_us": {
+        "median": 2.6228884277343747,
+        "process_range": [
+          2.488010009765625,
+          2.667954833984375
+        ]
+      },
+      "state_share": {
+        "median": 0.2587585543916628,
+        "process_range": [
+          0.24376848353435288,
+          0.26255173904669726
+        ]
+      },
+      "first_consume_us": {
+        "median": 13.711175781249999,
+        "process_range": [
+          13.192673828124999,
+          13.859675781249999
+        ]
+      },
+      "first_state_pack_us": {
+        "median": 2.6934707031249996,
+        "process_range": [
+          2.54989453125,
+          2.79885546875
+        ]
+      },
+      "inner_consume_us": {
+        "median": 10.04205169270833,
+        "process_range": [
+          9.799750130208333,
+          10.095784244791666
+        ]
+      },
+      "inner_state_pack_us": {
+        "median": 1.5619595052083333,
+        "process_range": [
+          1.5429251302083333,
+          1.56500546875
+        ]
+      }
+    },
+    "C64W1": {
+      "state_pack_us": {
+        "median": 1.945990234375,
+        "process_range": [
+          1.931206298828125,
+          1.96389111328125
+        ]
+      },
+      "incoming_us": {
+        "median": 3.85834619140625,
+        "process_range": [
+          3.789141357421875,
+          3.9041418457031254
+        ]
+      },
+      "solve_us": {
+        "median": 4.495156005859375,
+        "process_range": [
+          4.421242919921875,
+          4.7191313476562495
+        ]
+      },
+      "delta_pack_us": {
+        "median": 0.408326171875,
+        "process_range": [
+          0.40572827148437496,
+          0.41771826171875
+        ]
+      },
+      "readout_us": {
+        "median": 1.750750244140625,
+        "process_range": [
+          1.68692626953125,
+          1.8027556152343749
+        ]
+      },
+      "output_write_us": {
+        "median": 1.5104882812499998,
+        "process_range": [
+          1.5063916015625,
+          1.659703369140625
+        ]
+      },
+      "delta_transpose_us": {
+        "median": 1.2491357421874998,
+        "process_range": [
+          1.2121662597656249,
+          1.284759521484375
+        ]
+      },
+      "state_decay_us": {
+        "median": 0.973416748046875,
+        "process_range": [
+          0.935845458984375,
+          1.0178630371093749
+        ]
+      },
+      "outgoing_us": {
+        "median": 2.045163818359375,
+        "process_range": [
+          2.016025390625,
+          2.05692626953125
+        ]
+      },
+      "consume_us": {
+        "median": 18.2375263671875,
+        "process_range": [
+          18.031310546874998,
+          18.703695800781247
+        ]
+      },
+      "state_pack_decay_us": {
+        "median": 2.919406982421875,
+        "process_range": [
+          2.8941015625,
+          2.981754150390625
+        ]
+      },
+      "state_share": {
+        "median": 0.1602036676559109,
+        "process_range": [
+          0.15785585942192124,
+          0.16046026139329783
+        ]
+      },
+      "first_consume_us": {
+        "median": 18.2375263671875,
+        "process_range": [
+          18.031310546874998,
+          18.703695800781247
+        ]
+      },
+      "first_state_pack_us": {
+        "median": 1.945990234375,
+        "process_range": [
+          1.931206298828125,
+          1.96389111328125
+        ]
+      }
+    },
+    "C64W2": {
+      "state_pack_us": {
+        "median": 1.7951591796875,
+        "process_range": [
+          1.7815817871093749,
+          1.812698486328125
+        ]
+      },
+      "incoming_us": {
+        "median": 3.3325395507812496,
+        "process_range": [
+          3.316117431640625,
+          3.4108132324218747
+        ]
+      },
+      "solve_us": {
+        "median": 4.472805908203124,
+        "process_range": [
+          4.4198671874999995,
+          4.84876708984375
+        ]
+      },
+      "delta_pack_us": {
+        "median": 0.41054565429687495,
+        "process_range": [
+          0.40998535156249993,
+          0.4121884765625
+        ]
+      },
+      "readout_us": {
+        "median": 1.7720002441406248,
+        "process_range": [
+          1.683695068359375,
+          2.009518798828125
+        ]
+      },
+      "output_write_us": {
+        "median": 1.4382705078124998,
+        "process_range": [
+          1.3830788574218749,
+          1.490672119140625
+        ]
+      },
+      "delta_transpose_us": {
+        "median": 1.180096923828125,
+        "process_range": [
+          1.1419780273437499,
+          1.2074526367187497
+        ]
+      },
+      "state_decay_us": {
+        "median": 0.8867336425781249,
+        "process_range": [
+          0.8715671386718749,
+          0.9169230957031249
+        ]
+      },
+      "outgoing_us": {
+        "median": 2.05032080078125,
+        "process_range": [
+          1.9780288085937499,
+          2.135811279296875
+        ]
+      },
+      "consume_us": {
+        "median": 17.238391845703124,
+        "process_range": [
+          17.13332470703125,
+          18.20392578125
+        ]
+      },
+      "state_pack_decay_us": {
+        "median": 2.6725432128906252,
+        "process_range": [
+          2.6640927734375,
+          2.7296215820312497
+        ]
+      },
+      "state_share": {
+        "median": 0.15555214797831085,
+        "process_range": [
+          0.15018317563212497,
+          0.15577247234102193
+        ]
+      },
+      "first_consume_us": {
+        "median": 18.1876611328125,
+        "process_range": [
+          18.0650576171875,
+          19.2934228515625
+        ]
+      },
+      "first_state_pack_us": {
+        "median": 2.02141796875,
+        "process_range": [
+          2.00271484375,
+          2.07191650390625
+        ]
+      },
+      "inner_consume_us": {
+        "median": 16.28912255859375,
+        "process_range": [
+          16.2257744140625,
+          17.1144287109375
+        ]
+      },
+      "inner_state_pack_us": {
+        "median": 1.56046826171875,
+        "process_range": [
+          1.55348046875,
+          1.5619677734375
+        ]
+      }
+    },
+    "C64W4": {
+      "state_pack_us": {
+        "median": 1.8225200195312499,
+        "process_range": [
+          1.798238037109375,
+          1.82915576171875
+        ]
+      },
+      "incoming_us": {
+        "median": 3.2417143554687495,
+        "process_range": [
+          3.2149990234374997,
+          3.2500351562499996
+        ]
+      },
+      "solve_us": {
+        "median": 4.81314697265625,
+        "process_range": [
+          4.608713623046874,
+          5.1163610839843745
+        ]
+      },
+      "delta_pack_us": {
+        "median": 0.43157324218750004,
+        "process_range": [
+          0.42838183593749996,
+          0.43504296875
+        ]
+      },
+      "readout_us": {
+        "median": 2.1536274414062495,
+        "process_range": [
+          2.0621699218750003,
+          2.272107421875
+        ]
+      },
+      "output_write_us": {
+        "median": 1.314994140625,
+        "process_range": [
+          1.246400634765625,
+          1.3342031249999997
+        ]
+      },
+      "delta_transpose_us": {
+        "median": 1.168591796875,
+        "process_range": [
+          1.128877685546875,
+          1.172292236328125
+        ]
+      },
+      "state_decay_us": {
+        "median": 0.8768193359374999,
+        "process_range": [
+          0.8642058105468748,
+          0.890052978515625
+        ]
+      },
+      "outgoing_us": {
+        "median": 2.1332939453125,
+        "process_range": [
+          2.1199450683593746,
+          2.21389794921875
+        ]
+      },
+      "consume_us": {
+        "median": 18.006563232421875,
+        "process_range": [
+          17.533960937499998,
+          18.554230224609373
+        ]
+      },
+      "state_pack_decay_us": {
+        "median": 2.6993393554687497,
+        "process_range": [
+          2.6624438476562498,
+          2.714152587890625
+        ]
+      },
+      "state_share": {
+        "median": 0.14991954763106408,
+        "process_range": [
+          0.14766091189011704,
+          0.15224760229974604
+        ]
+      },
+      "first_consume_us": {
+        "median": 20.372962890624997,
+        "process_range": [
+          19.7306044921875,
+          20.901600585937498
+        ]
+      },
+      "first_state_pack_us": {
+        "median": 2.4143330078125,
+        "process_range": [
+          2.2811748046875,
+          2.4407197265624996
+        ]
+      },
+      "inner_consume_us": {
+        "median": 17.217763346354168,
+        "process_range": [
+          16.801746419270835,
+          17.771773437500002
+        ]
+      },
+      "inner_state_pack_us": {
+        "median": 1.6366930338541668,
+        "process_range": [
+          1.6185595703125,
+          1.6443694661458332
+        ]
+      }
+    },
+    "C64W8": {
+      "state_pack_us": {
+        "median": 1.72416259765625,
+        "process_range": [
+          1.7235397949218751,
+          1.7374409179687498
+        ]
+      },
+      "incoming_us": {
+        "median": 3.14430908203125,
+        "process_range": [
+          3.1179140625,
+          3.1682072753906247
+        ]
+      },
+      "solve_us": {
+        "median": 4.723409912109375,
+        "process_range": [
+          4.6036474609375,
+          5.034162841796874
+        ]
+      },
+      "delta_pack_us": {
+        "median": 0.415211181640625,
+        "process_range": [
+          0.41312744140624996,
+          0.41781787109375
+        ]
+      },
+      "readout_us": {
+        "median": 2.184532958984375,
+        "process_range": [
+          2.0413544921874998,
+          2.311471435546875
+        ]
+      },
+      "output_write_us": {
+        "median": 1.17862451171875,
+        "process_range": [
+          1.1541015625,
+          1.2967512207031249
+        ]
+      },
+      "delta_transpose_us": {
+        "median": 1.0741562499999997,
+        "process_range": [
+          1.0646650390625,
+          1.150932373046875
+        ]
+      },
+      "state_decay_us": {
+        "median": 0.8890300292968749,
+        "process_range": [
+          0.880146728515625,
+          0.9371015625000001
+        ]
+      },
+      "outgoing_us": {
+        "median": 2.2720483398437494,
+        "process_range": [
+          2.2564238281250004,
+          2.3248876953125
+        ]
+      },
+      "consume_us": {
+        "median": 17.69778344726562,
+        "process_range": [
+          17.320626708984374,
+          18.2988935546875
+        ]
+      },
+      "state_pack_decay_us": {
+        "median": 2.6231848144531247,
+        "process_range": [
+          2.6131926269531247,
+          2.67454248046875
+        ]
+      },
+      "state_share": {
+        "median": 0.14862532982993382,
+        "process_range": [
+          0.14717306232019434,
+          0.1512646671314228
+        ]
+      },
+      "first_consume_us": {
+        "median": 21.1742890625,
+        "process_range": [
+          20.946314453124998,
+          22.029669921874998
+        ]
+      },
+      "first_state_pack_us": {
+        "median": 2.706181640625,
+        "process_range": [
+          2.65087890625,
+          2.9430859375000002
+        ]
+      },
+      "inner_consume_us": {
+        "median": 17.201139787946428,
+        "process_range": [
+          16.79410853794643,
+          17.722114676339285
+        ]
+      },
+      "inner_state_pack_us": {
+        "median": 1.5838741629464284,
+        "process_range": [
+          1.5634813058035713,
+          1.5847706473214287
+        ]
+      }
+    },
+    "C64W16": {
+      "state_pack_us": {
+        "median": 1.6515451660156248,
+        "process_range": [
+          1.647711181640625,
+          1.6613015136718747
+        ]
+      },
+      "incoming_us": {
+        "median": 3.220421630859375,
+        "process_range": [
+          3.168445556640625,
+          3.3016413574218753
+        ]
+      },
+      "solve_us": {
+        "median": 4.6869611816406245,
+        "process_range": [
+          4.68029052734375,
+          5.093080810546875
+        ]
+      },
+      "delta_pack_us": {
+        "median": 0.40484985351562497,
+        "process_range": [
+          0.40389331054687494,
+          0.40485839843749993
+        ]
+      },
+      "readout_us": {
+        "median": 2.1049267578124997,
+        "process_range": [
+          2.0276491699218746,
+          2.2830693359375
+        ]
+      },
+      "output_write_us": {
+        "median": 1.0511020507812499,
+        "process_range": [
+          1.03827294921875,
+          1.154021728515625
+        ]
+      },
+      "delta_transpose_us": {
+        "median": 0.9784169921874999,
+        "process_range": [
+          0.97318359375,
+          1.0471511230468749
+        ]
+      },
+      "state_decay_us": {
+        "median": 0.914895751953125,
+        "process_range": [
+          0.912762451171875,
+          1.00342431640625
+        ]
+      },
+      "outgoing_us": {
+        "median": 2.449126953125,
+        "process_range": [
+          2.368353271484375,
+          2.4676088867187502
+        ]
+      },
+      "consume_us": {
+        "median": 17.445538330078122,
+        "process_range": [
+          17.22614404296875,
+          18.34266259765625
+        ]
+      },
+      "state_pack_decay_us": {
+        "median": 2.568974609375,
+        "process_range": [
+          2.55252294921875,
+          2.6554987792968747
+        ]
+      },
+      "state_share": {
+        "median": 0.14617814359288725,
+        "process_range": [
+          0.14465572499762747,
+          0.1496175278515725
+        ]
+      },
+      "first_consume_us": {
+        "median": 22.51790234375,
+        "process_range": [
+          22.261640625,
+          23.923222656249997
+        ]
+      },
+      "first_state_pack_us": {
+        "median": 3.23274609375,
+        "process_range": [
+          3.1229453124999997,
+          3.4823046875
+        ]
+      },
+      "inner_consume_us": {
+        "median": 17.12446484375,
+        "process_range": [
+          16.87336015625,
+          17.970625260416664
+        ]
+      },
+      "inner_state_pack_us": {
+        "median": 1.542466145833333,
+        "process_range": [
+          1.5404869791666664,
+          1.55235390625
+        ]
+      }
+    },
+    "C128W1": {
+      "state_pack_us": {
+        "median": 1.9418500976562498,
+        "process_range": [
+          1.91799658203125,
+          2.0007377929687498
+        ]
+      },
+      "incoming_us": {
+        "median": 6.485031738281251,
+        "process_range": [
+          6.3971708984374995,
+          6.64904052734375
+        ]
+      },
+      "solve_us": {
+        "median": 13.783835937500001,
+        "process_range": [
+          13.60099365234375,
+          14.036041015624999
+        ]
+      },
+      "delta_pack_us": {
+        "median": 0.80663720703125,
+        "process_range": [
+          0.7992724609374999,
+          0.80819140625
+        ]
+      },
+      "readout_us": {
+        "median": 4.8402236328125,
+        "process_range": [
+          4.83757861328125,
+          4.99904541015625
+        ]
+      },
+      "output_write_us": {
+        "median": 3.1157954101562497,
+        "process_range": [
+          2.8568427734375,
+          3.2303974609374997
+        ]
+      },
+      "delta_transpose_us": {
+        "median": 1.8019877929687498,
+        "process_range": [
+          1.7544677734374998,
+          1.8556357421874998
+        ]
+      },
+      "state_decay_us": {
+        "median": 0.9592377929687499,
+        "process_range": [
+          0.9185771484375,
+          1.0409291992187502
+        ]
+      },
+      "outgoing_us": {
+        "median": 3.4409990234374996,
+        "process_range": [
+          3.2992968749999996,
+          3.4908798828125
+        ]
+      },
+      "consume_us": {
+        "median": 37.57486181640625,
+        "process_range": [
+          36.377060546875,
+          37.656208007812495
+        ]
+      },
+      "state_pack_decay_us": {
+        "median": 2.89527197265625,
+        "process_range": [
+          2.83657373046875,
+          3.0416669921875
+        ]
+      },
+      "state_share": {
+        "median": 0.07840418902391147,
+        "process_range": [
+          0.07799465226111207,
+          0.08087719505701581
+        ]
+      },
+      "first_consume_us": {
+        "median": 37.57486181640625,
+        "process_range": [
+          36.377060546875,
+          37.656208007812495
+        ]
+      },
+      "first_state_pack_us": {
+        "median": 1.9418500976562498,
+        "process_range": [
+          1.91799658203125,
+          2.0007377929687498
+        ]
+      }
+    },
+    "C128W2": {
+      "state_pack_us": {
+        "median": 1.8505439453124999,
+        "process_range": [
+          1.8175664062499997,
+          1.91800830078125
+        ]
+      },
+      "incoming_us": {
+        "median": 6.20151318359375,
+        "process_range": [
+          6.12454931640625,
+          6.27000634765625
+        ]
+      },
+      "solve_us": {
+        "median": 14.0267763671875,
+        "process_range": [
+          13.721814941406251,
+          14.203481445312502
+        ]
+      },
+      "delta_pack_us": {
+        "median": 0.80607470703125,
+        "process_range": [
+          0.8047099609374999,
+          0.8092329101562499
+        ]
+      },
+      "readout_us": {
+        "median": 5.1233642578125,
+        "process_range": [
+          5.112274414062499,
+          5.205423828124999
+        ]
+      },
+      "output_write_us": {
+        "median": 2.7376503906250003,
+        "process_range": [
+          2.6976552734375,
+          3.1993837890625
+        ]
+      },
+      "delta_transpose_us": {
+        "median": 1.7218017578125,
+        "process_range": [
+          1.7081708984375,
+          1.8270302734375
+        ]
+      },
+      "state_decay_us": {
+        "median": 0.876333984375,
+        "process_range": [
+          0.8631577148437499,
+          0.9672998046874999
+        ]
+      },
+      "outgoing_us": {
+        "median": 3.5270766601562498,
+        "process_range": [
+          3.5075908203125,
+          3.70330810546875
+        ]
+      },
+      "consume_us": {
+        "median": 37.0021376953125,
+        "process_range": [
+          36.42655859375,
+          38.089210449218754
+        ]
+      },
+      "state_pack_decay_us": {
+        "median": 2.6935107421874998,
+        "process_range": [
+          2.6771440429687496,
+          2.888509765625
+        ]
+      },
+      "state_share": {
+        "median": 0.07405917908130828,
+        "process_range": [
+          0.07333787222483723,
+          0.0763138460522036
+        ]
+      },
+      "first_consume_us": {
+        "median": 38.538132812499995,
+        "process_range": [
+          38.044716796874994,
+          39.677048828124995
+        ]
+      },
+      "first_state_pack_us": {
+        "median": 2.1244365234375,
+        "process_range": [
+          2.05863671875,
+          2.2415878906249995
+        ]
+      },
+      "inner_consume_us": {
+        "median": 35.466142578125,
+        "process_range": [
+          34.724203125,
+          36.48540625
+        ]
+      },
+      "inner_state_pack_us": {
+        "median": 1.569779296875,
+        "process_range": [
+          1.560791015625,
+          1.5780410156249998
+        ]
+      }
+    },
+    "C128W4": {
+      "state_pack_us": {
+        "median": 1.7938994140625,
+        "process_range": [
+          1.76755078125,
+          1.8182050781249999
+        ]
+      },
+      "incoming_us": {
+        "median": 6.073836425781249,
+        "process_range": [
+          6.062326171875,
+          6.181662597656249
+        ]
+      },
+      "solve_us": {
+        "median": 14.06783056640625,
+        "process_range": [
+          14.061309082031249,
+          14.81943798828125
+        ]
+      },
+      "delta_pack_us": {
+        "median": 0.803025390625,
+        "process_range": [
+          0.800650390625,
+          0.8081450195312501
+        ]
+      },
+      "readout_us": {
+        "median": 5.268495117187499,
+        "process_range": [
+          5.26400244140625,
+          5.362832031249999
+        ]
+      },
+      "output_write_us": {
+        "median": 3.1175292968750004,
+        "process_range": [
+          3.0214023437499997,
+          3.2895478515625
+        ]
+      },
+      "delta_transpose_us": {
+        "median": 1.72874755859375,
+        "process_range": [
+          1.7238276367187497,
+          1.7612709960937498
+        ]
+      },
+      "state_decay_us": {
+        "median": 0.9223818359375,
+        "process_range": [
+          0.90326611328125,
+          1.0009956054687499
+        ]
+      },
+      "outgoing_us": {
+        "median": 3.874830078125,
+        "process_range": [
+          3.83062255859375,
+          3.9422119140625
+        ]
+      },
+      "consume_us": {
+        "median": 37.6038720703125,
+        "process_range": [
+          37.50750732421875,
+          38.796505859375
+        ]
+      },
+      "state_pack_decay_us": {
+        "median": 2.70838916015625,
+        "process_range": [
+          2.6886337890625,
+          2.81314453125
+        ]
+      },
+      "state_share": {
+        "median": 0.07189073961302053,
+        "process_range": [
+          0.07162256710849735,
+          0.07296569102011086
+        ]
+      },
+      "first_consume_us": {
+        "median": 40.49147265625,
+        "process_range": [
+          40.455050781249994,
+          41.893125
+        ]
+      },
+      "first_state_pack_us": {
+        "median": 2.4535078125,
+        "process_range": [
+          2.43153125,
+          2.5687851562499997
+        ]
+      },
+      "inner_consume_us": {
+        "median": 36.64133854166667,
+        "process_range": [
+          36.524992838541664,
+          37.76429947916667
+        ]
+      },
+      "inner_state_pack_us": {
+        "median": 1.560702473958333,
+        "process_range": [
+          1.555814453125,
+          1.5726497395833332
+        ]
+      }
+    },
+    "C128W8": {
+      "state_pack_us": {
+        "median": 1.72615283203125,
+        "process_range": [
+          1.7016420898437499,
+          1.7468749999999997
+        ]
+      },
+      "incoming_us": {
+        "median": 6.663944824218749,
+        "process_range": [
+          6.356612304687499,
+          6.685238281249999
+        ]
+      },
+      "solve_us": {
+        "median": 14.545474121093749,
+        "process_range": [
+          14.033909179687498,
+          14.697320800781249
+        ]
+      },
+      "delta_pack_us": {
+        "median": 0.79869677734375,
+        "process_range": [
+          0.79439990234375,
+          0.8176762695312499
+        ]
+      },
+      "readout_us": {
+        "median": 5.63774560546875,
+        "process_range": [
+          5.53038525390625,
+          5.7839243164062495
+        ]
+      },
+      "output_write_us": {
+        "median": 3.31940576171875,
+        "process_range": [
+          3.13561474609375,
+          3.48493212890625
+        ]
+      },
+      "delta_transpose_us": {
+        "median": 1.72580029296875,
+        "process_range": [
+          1.67915869140625,
+          1.7693334960937501
+        ]
+      },
+      "state_decay_us": {
+        "median": 1.0097558593749998,
+        "process_range": [
+          0.9674941406249999,
+          1.09257080078125
+        ]
+      },
+      "outgoing_us": {
+        "median": 4.4470888671874995,
+        "process_range": [
+          4.20235986328125,
+          4.4908159179687495
+        ]
+      },
+      "consume_us": {
+        "median": 40.14202197265625,
+        "process_range": [
+          38.387104003906245,
+          40.31804687499999
+        ]
+      },
+      "state_pack_decay_us": {
+        "median": 2.7458505859374998,
+        "process_range": [
+          2.66913623046875,
+          2.81985498046875
+        ]
+      },
+      "state_share": {
+        "median": 0.06976815465315561,
+        "process_range": [
+          0.06855208173542102,
+          0.06987635971434202
+        ]
+      },
+      "first_consume_us": {
+        "median": 44.00717578125,
+        "process_range": [
+          42.151062499999995,
+          44.5106328125
+        ]
+      },
+      "first_state_pack_us": {
+        "median": 3.06733984375,
+        "process_range": [
+          2.8656210937499997,
+          3.070484375
+        ]
+      },
+      "inner_consume_us": {
+        "median": 39.58985714285714,
+        "process_range": [
+          37.84939564732143,
+          39.71910602678571
+        ]
+      },
+      "inner_state_pack_us": {
+        "median": 1.5414213169642856,
+        "process_range": [
+          1.5318331473214286,
+          1.557494419642857
+        ]
+      }
+    },
+    "C128W16": {
+      "state_pack_us": {
+        "median": 1.7016743164062498,
+        "process_range": [
+          1.7000439453124998,
+          1.7256372070312498
+        ]
+      },
+      "incoming_us": {
+        "median": 7.99896240234375,
+        "process_range": [
+          7.619537597656249,
+          8.24252783203125
+        ]
+      },
+      "solve_us": {
+        "median": 15.792697265624998,
+        "process_range": [
+          15.433786621093748,
+          16.415634765625
+        ]
+      },
+      "delta_pack_us": {
+        "median": 0.79852099609375,
+        "process_range": [
+          0.7914501953124999,
+          0.8138017578125001
+        ]
+      },
+      "readout_us": {
+        "median": 6.191410644531249,
+        "process_range": [
+          6.123078613281249,
+          6.25454296875
+        ]
+      },
+      "output_write_us": {
+        "median": 3.4798349609374997,
+        "process_range": [
+          3.4755283203125,
+          3.822802734375
+        ]
+      },
+      "delta_transpose_us": {
+        "median": 1.7677978515625,
+        "process_range": [
+          1.7227734375,
+          1.8017373046874998
+        ]
+      },
+      "state_decay_us": {
+        "median": 1.14969970703125,
+        "process_range": [
+          1.13684130859375,
+          1.28046826171875
+        ]
+      },
+      "outgoing_us": {
+        "median": 5.2751088867187494,
+        "process_range": [
+          5.2420419921875,
+          5.2880595703125
+        ]
+      },
+      "consume_us": {
+        "median": 44.2294072265625,
+        "process_range": [
+          43.203343749999995,
+          45.56248095703125
+        ]
+      },
+      "state_pack_decay_us": {
+        "median": 2.8559541015625,
+        "process_range": [
+          2.8487802734375,
+          3.005921875
+        ]
+      },
+      "state_share": {
+        "median": 0.06559810696324611,
+        "process_range": [
+          0.06431065266145422,
+          0.06587652482897294
+        ]
+      },
+      "first_consume_us": {
+        "median": 48.399148437499996,
+        "process_range": [
+          47.144921874999994,
+          50.385195312499995
+        ]
+      },
+      "first_state_pack_us": {
+        "median": 3.9064921874999996,
+        "process_range": [
+          3.7879531249999996,
+          4.23578125
+        ]
+      },
+      "inner_consume_us": {
+        "median": 43.989655729166664,
+        "process_range": [
+          42.90571302083333,
+          45.240966666666665
+        ]
+      },
+      "inner_state_pack_us": {
+        "median": 1.5559739583333334,
+        "process_range": [
+          1.5546864583333333,
+          1.5778541666666666
+        ]
+      }
+    }
+  },
+  "controls": {
+    "C16W1M0": {},
+    "C16W4M0": {},
+    "C16W8M0": {},
+    "C16W1M1": {},
+    "C16W4M1": {},
+    "C16W8M1": {},
+    "C16W1M2": {},
+    "C16W4M2": {},
+    "C16W8M2": {},
+    "C32W1M0": {
+      "state_pack_us": {
+        "median": 2.0406900634765623,
+        "process_range": [
+          1.9374285888671876,
+          2.0613267822265624
+        ]
+      },
+      "incoming_us": {
+        "median": 2.7430283203125,
+        "process_range": [
+          2.7344779052734376,
+          2.871947998046875
+        ]
+      },
+      "solve_us": {
+        "median": 1.7895959472656249,
+        "process_range": [
+          1.76034228515625,
+          1.9173353271484372
+        ]
+      },
+      "delta_pack_us": {
+        "median": 0.21466723632812498,
+        "process_range": [
+          0.2135968017578125,
+          0.2147020263671875
+        ]
+      },
+      "readout_us": {
+        "median": 0.8457763671874999,
+        "process_range": [
+          0.829133056640625,
+          0.9033104248046875
+        ]
+      },
+      "output_write_us": {
+        "median": 0.686459228515625,
+        "process_range": [
+          0.6764898681640625,
+          0.7326654052734375
+        ]
+      },
+      "delta_transpose_us": {
+        "median": 0.958689208984375,
+        "process_range": [
+          0.9466552734375,
+          1.016517578125
+        ]
+      },
+      "state_decay_us": {
+        "median": 1.3586783447265627,
+        "process_range": [
+          1.135025390625,
+          1.43456201171875
+        ]
+      },
+      "outgoing_us": {
+        "median": 1.7713173828125,
+        "process_range": [
+          1.7073592529296875,
+          1.7898056640625
+        ]
+      },
+      "consume_us": {
+        "median": 12.446729003906249,
+        "process_range": [
+          12.31702294921875,
+          12.672262451171875
+        ]
+      },
+      "state_pack_decay_us": {
+        "median": 3.399368408203125,
+        "process_range": [
+          3.0724539794921872,
+          3.50028857421875
+        ]
+      },
+      "state_share": {
+        "median": 0.2746269190344253,
+        "process_range": [
+          0.2494460881276786,
+          0.28626086548005814
+        ]
+      },
+      "first_consume_us": {
+        "median": 12.446729003906249,
+        "process_range": [
+          12.31702294921875,
+          12.672262451171875
+        ]
+      },
+      "first_state_pack_us": {
+        "median": 2.0406900634765623,
+        "process_range": [
+          1.9374285888671876,
+          2.0613267822265624
+        ]
+      }
+    },
+    "C32W4M0": {
+      "state_pack_us": {
+        "median": 1.7289815673828124,
+        "process_range": [
+          1.7268408203125,
+          1.8141882324218748
+        ]
+      },
+      "incoming_us": {
+        "median": 1.9434512939453126,
+        "process_range": [
+          1.922444580078125,
+          1.951228271484375
+        ]
+      },
+      "solve_us": {
+        "median": 1.805882080078125,
+        "process_range": [
+          1.6180588378906249,
+          1.967659912109375
+        ]
+      },
+      "delta_pack_us": {
+        "median": 0.2136715087890625,
+        "process_range": [
+          0.212024169921875,
+          0.21413293457031246
+        ]
+      },
+      "readout_us": {
+        "median": 0.866384765625,
+        "process_range": [
+          0.8269890136718749,
+          0.9170325927734375
+        ]
+      },
+      "output_write_us": {
+        "median": 0.6682539062499999,
+        "process_range": [
+          0.5789625244140626,
+          0.69638818359375
+        ]
+      },
+      "delta_transpose_us": {
+        "median": 0.9478308105468749,
+        "process_range": [
+          0.8064560546874999,
+          0.9600695800781249
+        ]
+      },
+      "state_decay_us": {
+        "median": 0.9917645263671875,
+        "process_range": [
+          0.9261721191406249,
+          1.1267391357421874
+        ]
+      },
+      "outgoing_us": {
+        "median": 1.6590589599609373,
+        "process_range": [
+          1.5593669433593749,
+          1.6953979492187499
+        ]
+      },
+      "consume_us": {
+        "median": 10.989338012695313,
+        "process_range": [
+          10.283469970703125,
+          11.0712529296875
+        ]
+      },
+      "state_pack_decay_us": {
+        "median": 2.72074609375,
+        "process_range": [
+          2.644506103515625,
+          2.940927368164062
+        ]
+      },
+      "state_share": {
+        "median": 0.26461186127507896,
+        "process_range": [
+          0.24036269964186077,
+          0.2666408779757181
+        ]
+      },
+      "first_consume_us": {
+        "median": 12.959818359375,
+        "process_range": [
+          12.15182861328125,
+          13.264119140624999
+        ]
+      },
+      "first_state_pack_us": {
+        "median": 2.2933457031249995,
+        "process_range": [
+          2.2368979492187497,
+          2.54430908203125
+        ]
+      },
+      "inner_consume_us": {
+        "median": 10.332511230468748,
+        "process_range": [
+          9.660683756510416,
+          10.340297526041667
+        ]
+      },
+      "inner_state_pack_us": {
+        "median": 1.5596761067708333,
+        "process_range": [
+          1.5408894856770832,
+          1.5726075846354166
+        ]
+      }
+    },
+    "C32W8M0": {
+      "state_pack_us": {
+        "median": 1.6953997802734375,
+        "process_range": [
+          1.68961962890625,
+          1.720533447265625
+        ]
+      },
+      "incoming_us": {
+        "median": 1.8531193847656249,
+        "process_range": [
+          1.84427392578125,
+          1.8779213867187499
+        ]
+      },
+      "solve_us": {
+        "median": 1.7949442138671876,
+        "process_range": [
+          1.747563720703125,
+          1.9594014892578124
+        ]
+      },
+      "delta_pack_us": {
+        "median": 0.21566491699218748,
+        "process_range": [
+          0.21259118652343748,
+          0.216466064453125
+        ]
+      },
+      "readout_us": {
+        "median": 0.8400793457031249,
+        "process_range": [
+          0.837078369140625,
+          0.973992431640625
+        ]
+      },
+      "output_write_us": {
+        "median": 0.5952518310546875,
+        "process_range": [
+          0.5705018310546874,
+          0.6413535156249999
+        ]
+      },
+      "delta_transpose_us": {
+        "median": 0.8967572021484375,
+        "process_range": [
+          0.8626346435546874,
+          0.96199365234375
+        ]
+      },
+      "state_decay_us": {
+        "median": 0.98519580078125,
+        "process_range": [
+          0.8924215087890626,
+          1.0436943359375
+        ]
+      },
+      "outgoing_us": {
+        "median": 1.6458537597656249,
+        "process_range": [
+          1.6114266357421876,
+          1.79265478515625
+        ]
+      },
+      "consume_us": {
+        "median": 10.567945556640625,
+        "process_range": [
+          10.361537475585937,
+          10.987328247070312
+        ]
+      },
+      "state_pack_decay_us": {
+        "median": 2.6748154296875,
+        "process_range": [
+          2.5893890380859377,
+          2.764227783203125
+        ]
+      },
+      "state_share": {
+        "median": 0.25619283521645625,
+        "process_range": [
+          0.23253973229922859,
+          0.26155502366798994
+        ]
+      },
+      "first_consume_us": {
+        "median": 13.728810546875,
+        "process_range": [
+          13.4221865234375,
+          14.176905273437498
+        ]
+      },
+      "first_state_pack_us": {
+        "median": 2.647537109375,
+        "process_range": [
+          2.589333984375,
+          2.6620732421874997
+        ]
+      },
+      "inner_consume_us": {
+        "median": 10.116393415178571,
+        "process_range": [
+          9.92430189732143,
+          10.531674386160713
+        ]
+      },
+      "inner_state_pack_us": {
+        "median": 1.5610890066964287,
+        "process_range": [
+          1.559095284598214,
+          1.5716312779017856
+        ]
+      }
+    },
+    "C32W1M1": {
+      "state_pack_us": {
+        "median": 6.220614501953125,
+        "process_range": [
+          6.033323364257813,
+          6.3117916259765625
+        ]
+      },
+      "incoming_us": {
+        "median": 2.410599853515625,
+        "process_range": [
+          2.3526337890624998,
+          2.4575252685546873
+        ]
+      },
+      "solve_us": {
+        "median": 1.9057276611328122,
+        "process_range": [
+          1.8216361083984374,
+          1.9346872558593748
+        ]
+      },
+      "delta_pack_us": {
+        "median": 0.2112528076171875,
+        "process_range": [
+          0.21124499511718747,
+          0.21144201660156248
+        ]
+      },
+      "readout_us": {
+        "median": 0.8315356445312501,
+        "process_range": [
+          0.8255518798828124,
+          0.86562060546875
+        ]
+      },
+      "output_write_us": {
+        "median": 0.724154296875,
+        "process_range": [
+          0.699297119140625,
+          0.7505141601562499
+        ]
+      },
+      "delta_transpose_us": {
+        "median": 1.0327091064453124,
+        "process_range": [
+          0.9911707763671874,
+          1.0349963378906248
+        ]
+      },
+      "state_decay_us": {
+        "median": 1.1834581298828124,
+        "process_range": [
+          1.02675341796875,
+          1.2683568115234374
+        ]
+      },
+      "outgoing_us": {
+        "median": 1.4289577636718749,
+        "process_range": [
+          1.4238897705078126,
+          1.4455225830078124
+        ]
+      },
+      "consume_us": {
+        "median": 15.788347412109374,
+        "process_range": [
+          15.604112915039062,
+          16.54149475097656
+        ]
+      },
+      "state_pack_decay_us": {
+        "median": 7.247367919921874,
+        "process_range": [
+          7.2167814941406245,
+          7.5801484375
+        ]
+      },
+      "state_share": {
+        "median": 0.45929188643412355,
+        "process_range": [
+          0.4586178732085957,
+          0.4626603858112878
+        ]
+      },
+      "first_consume_us": {
+        "median": 15.788347412109376,
+        "process_range": [
+          15.604112915039062,
+          16.54149475097656
+        ]
+      },
+      "first_state_pack_us": {
+        "median": 6.220614501953125,
+        "process_range": [
+          6.033323364257813,
+          6.3117916259765625
+        ]
+      }
+    },
+    "C32W4M1": {
+      "state_pack_us": {
+        "median": 7.066927734375,
+        "process_range": [
+          7.05584765625,
+          7.9439586181640625
+        ]
+      },
+      "incoming_us": {
+        "median": 2.1944622802734375,
+        "process_range": [
+          2.1550565185546873,
+          2.2131489257812498
+        ]
+      },
+      "solve_us": {
+        "median": 1.8203775634765624,
+        "process_range": [
+          1.8145537109375,
+          2.137231201171875
+        ]
+      },
+      "delta_pack_us": {
+        "median": 0.21215258789062502,
+        "process_range": [
+          0.211884033203125,
+          0.2123336181640625
+        ]
+      },
+      "readout_us": {
+        "median": 0.8198945312499999,
+        "process_range": [
+          0.8106541748046875,
+          0.8219267578125
+        ]
+      },
+      "output_write_us": {
+        "median": 0.652874267578125,
+        "process_range": [
+          0.6489747314453125,
+          0.7213072509765625
+        ]
+      },
+      "delta_transpose_us": {
+        "median": 0.964866943359375,
+        "process_range": [
+          0.9529234619140624,
+          1.0703385009765625
+        ]
+      },
+      "state_decay_us": {
+        "median": 1.13013671875,
+        "process_range": [
+          1.0993255615234374,
+          1.1455560302734376
+        ]
+      },
+      "outgoing_us": {
+        "median": 1.4068365478515623,
+        "process_range": [
+          1.4032038574218748,
+          1.4300167236328125
+        ]
+      },
+      "consume_us": {
+        "median": 16.251306884765626,
+        "process_range": [
+          16.172431152343748,
+          17.597201538085937
+        ]
+      },
+      "state_pack_decay_us": {
+        "median": 8.218415893554688,
+        "process_range": [
+          8.190101684570312,
+          9.0432841796875
+        ]
+      },
+      "state_share": {
+        "median": 0.5057001022477705,
+        "process_range": [
+          0.5050773504838206,
+          0.5126730498697665
+        ]
+      },
+      "first_consume_us": {
+        "median": 15.67479638671875,
+        "process_range": [
+          15.5986201171875,
+          17.2515009765625
+        ]
+      },
+      "first_state_pack_us": {
+        "median": 6.2052324218749995,
+        "process_range": [
+          6.172533691406249,
+          7.3446376953125
+        ]
+      },
+      "inner_consume_us": {
+        "median": 16.443477050781247,
+        "process_range": [
+          16.363701497395834,
+          17.712435058593748
+        ]
+      },
+      "inner_state_pack_us": {
+        "median": 7.354159505208333,
+        "process_range": [
+          7.350285644531249,
+          8.143732259114582
+        ]
+      }
+    },
+    "C32W8M1": {
+      "state_pack_us": {
+        "median": 7.508084106445311,
+        "process_range": [
+          6.708927124023438,
+          7.595987304687499
+        ]
+      },
+      "incoming_us": {
+        "median": 2.2315137939453122,
+        "process_range": [
+          2.130179809570312,
+          2.313997314453125
+        ]
+      },
+      "solve_us": {
+        "median": 1.9851450195312497,
+        "process_range": [
+          1.7432508544921874,
+          2.0526715087890626
+        ]
+      },
+      "delta_pack_us": {
+        "median": 0.21296655273437498,
+        "process_range": [
+          0.2128623046875,
+          0.21419091796875
+        ]
+      },
+      "readout_us": {
+        "median": 0.83038671875,
+        "process_range": [
+          0.8182215576171874,
+          0.8618989257812499
+        ]
+      },
+      "output_write_us": {
+        "median": 0.6844761962890624,
+        "process_range": [
+          0.6049746093749999,
+          0.6972193603515624
+        ]
+      },
+      "delta_transpose_us": {
+        "median": 1.020724365234375,
+        "process_range": [
+          0.8823406982421875,
+          1.0383260498046876
+        ]
+      },
+      "state_decay_us": {
+        "median": 1.08940380859375,
+        "process_range": [
+          1.0810314941406252,
+          1.2068697509765625
+        ]
+      },
+      "outgoing_us": {
+        "median": 1.4823509521484375,
+        "process_range": [
+          1.4658688964843751,
+          1.5217750244140622
+        ]
+      },
+      "consume_us": {
+        "median": 17.169428588867184,
+        "process_range": [
+          15.810621337890627,
+          17.225119018554686
+        ]
+      },
+      "state_pack_decay_us": {
+        "median": 8.597487915039062,
+        "process_range": [
+          7.80180322265625,
+          8.802857055664063
+        ]
+      },
+      "state_share": {
+        "median": 0.4991227801782304,
+        "process_range": [
+          0.48823062733667455,
+          0.5145688860586692
+        ]
+      },
+      "first_consume_us": {
+        "median": 17.09237890625,
+        "process_range": [
+          15.420896484375,
+          17.35190625
+        ]
+      },
+      "first_state_pack_us": {
+        "median": 6.7786240234375,
+        "process_range": [
+          5.7039609375,
+          6.8400166015625
+        ]
+      },
+      "inner_consume_us": {
+        "median": 17.18043568638393,
+        "process_range": [
+          15.866296316964284,
+          17.207006556919644
+        ]
+      },
+      "inner_state_pack_us": {
+        "median": 7.603522321428572,
+        "process_range": [
+          6.852493722098214,
+          7.712753487723214
+        ]
+      }
+    },
+    "C32W1M2": {
+      "state_pack_us": {
+        "median": 1.5319532470703123,
+        "process_range": [
+          1.5257404785156248,
+          1.546658935546875
+        ]
+      },
+      "incoming_us": {
+        "median": 2.5931754150390622,
+        "process_range": [
+          2.219574584960937,
+          2.6991033935546875
+        ]
+      },
+      "solve_us": {
+        "median": 1.8310800781249998,
+        "process_range": [
+          1.8205701904296874,
+          1.8839742431640625
+        ]
+      },
+      "delta_pack_us": {
+        "median": 0.21516015625,
+        "process_range": [
+          0.2112950439453125,
+          0.21632641601562497
+        ]
+      },
+      "readout_us": {
+        "median": 0.8588343505859375,
+        "process_range": [
+          0.8206008300781249,
+          0.8665855712890624
+        ]
+      },
+      "output_write_us": {
+        "median": 0.6892304687499999,
+        "process_range": [
+          0.687849365234375,
+          0.7139755859374999
+        ]
+      },
+      "delta_transpose_us": {
+        "median": 0.9717812499999999,
+        "process_range": [
+          0.9653582763671875,
+          0.9824721679687499
+        ]
+      },
+      "state_decay_us": {
+        "median": 1.4071785888671875,
+        "process_range": [
+          1.1269611816406249,
+          1.4308155517578123
+        ]
+      },
+      "outgoing_us": {
+        "median": 1.703220458984375,
+        "process_range": [
+          1.57256201171875,
+          1.7106929931640624
+        ]
+      },
+      "consume_us": {
+        "median": 11.78444592285156,
+        "process_range": [
+          11.276020019531249,
+          11.819697509765625
+        ]
+      },
+      "state_pack_decay_us": {
+        "median": 2.9348162841796874,
+        "process_range": [
+          2.6528116455078123,
+          2.954921142578125
+        ]
+      },
+      "state_share": {
+        "median": 0.2507299328350813,
+        "process_range": [
+          0.22736702133663358,
+          0.2608365877101419
+        ]
+      },
+      "first_consume_us": {
+        "median": 11.78444592285156,
+        "process_range": [
+          11.276020019531249,
+          11.819697509765625
+        ]
+      },
+      "first_state_pack_us": {
+        "median": 1.5319532470703123,
+        "process_range": [
+          1.5257404785156248,
+          1.546658935546875
+        ]
+      }
+    },
+    "C32W4M2": {
+      "state_pack_us": {
+        "median": 1.5445428466796873,
+        "process_range": [
+          1.5428088378906248,
+          1.5554733886718748
+        ]
+      },
+      "incoming_us": {
+        "median": 1.96223583984375,
+        "process_range": [
+          1.9544558105468748,
+          2.0658114013671875
+        ]
+      },
+      "solve_us": {
+        "median": 1.85663232421875,
+        "process_range": [
+          1.5893679199218749,
+          1.8974608154296873
+        ]
+      },
+      "delta_pack_us": {
+        "median": 0.21331091308593747,
+        "process_range": [
+          0.212468505859375,
+          0.2146795654296875
+        ]
+      },
+      "readout_us": {
+        "median": 0.8771258544921875,
+        "process_range": [
+          0.8151121826171874,
+          0.87979443359375
+        ]
+      },
+      "output_write_us": {
+        "median": 0.6736309814453125,
+        "process_range": [
+          0.5673116455078124,
+          0.6798724365234374
+        ]
+      },
+      "delta_transpose_us": {
+        "median": 0.91858740234375,
+        "process_range": [
+          0.803791748046875,
+          0.9827370605468749
+        ]
+      },
+      "state_decay_us": {
+        "median": 1.0071341552734374,
+        "process_range": [
+          0.8983302001953124,
+          1.17030517578125
+        ]
+      },
+      "outgoing_us": {
+        "median": 1.6506118164062498,
+        "process_range": [
+          1.5062117919921874,
+          1.6804598388671874
+        ]
+      },
+      "consume_us": {
+        "median": 10.68546142578125,
+        "process_range": [
+          10.06747802734375,
+          11.188265380859374
+        ]
+      },
+      "state_pack_decay_us": {
+        "median": 2.5499429931640627,
+        "process_range": [
+          2.4430443115234377,
+          2.7180720214843745
+        ]
+      },
+      "state_share": {
+        "median": 0.24629802798803818,
+        "process_range": [
+          0.227143185238523,
+          0.25329768876460257
+        ]
+      },
+      "first_consume_us": {
+        "median": 12.07555712890625,
+        "process_range": [
+          11.243368164062499,
+          12.72041845703125
+        ]
+      },
+      "first_state_pack_us": {
+        "median": 1.53634033203125,
+        "process_range": [
+          1.5214873046875,
+          1.5447749023437498
+        ]
+      },
+      "inner_consume_us": {
+        "median": 10.222096191406248,
+        "process_range": [
+          9.675514648437499,
+          10.677547688802083
+        ]
+      },
+      "inner_state_pack_us": {
+        "median": 1.549916015625,
+        "process_range": [
+          1.5440463867187497,
+          1.5566593424479165
+        ]
+      }
+    },
+    "C32W8M2": {
+      "state_pack_us": {
+        "median": 1.5511746826171875,
+        "process_range": [
+          1.54252587890625,
+          1.5519302978515626
+        ]
+      },
+      "incoming_us": {
+        "median": 1.9663955078125,
+        "process_range": [
+          1.9195474853515624,
+          1.9753321533203123
+        ]
+      },
+      "solve_us": {
+        "median": 1.705561767578125,
+        "process_range": [
+          1.667595458984375,
+          1.8532047119140624
+        ]
+      },
+      "delta_pack_us": {
+        "median": 0.21309997558593752,
+        "process_range": [
+          0.2129521484375,
+          0.214939697265625
+        ]
+      },
+      "readout_us": {
+        "median": 0.8367225341796876,
+        "process_range": [
+          0.819175048828125,
+          0.8612623291015624
+        ]
+      },
+      "output_write_us": {
+        "median": 0.5530250244140624,
+        "process_range": [
+          0.54554833984375,
+          0.6097908935546874
+        ]
+      },
+      "delta_transpose_us": {
+        "median": 0.8227358398437499,
+        "process_range": [
+          0.8213524169921875,
+          0.921242919921875
+        ]
+      },
+      "state_decay_us": {
+        "median": 0.9770543212890624,
+        "process_range": [
+          0.87936962890625,
+          0.9794117431640623
+        ]
+      },
+      "outgoing_us": {
+        "median": 1.6611719970703125,
+        "process_range": [
+          1.6013499755859373,
+          1.6842608642578125
+        ]
+      },
+      "consume_us": {
+        "median": 10.35165625,
+        "process_range": [
+          10.165856079101562,
+          10.577843627929687
+        ]
+      },
+      "state_pack_decay_us": {
+        "median": 2.5407513427734374,
+        "process_range": [
+          2.417367309570312,
+          2.5520437011718746
+        ]
+      },
+      "state_share": {
+        "median": 0.24656123636019145,
+        "process_range": [
+          0.23023682844195204,
+          0.25154893086673114
+        ]
+      },
+      "first_consume_us": {
+        "median": 12.366327148437499,
+        "process_range": [
+          11.9561923828125,
+          12.4641787109375
+        ]
+      },
+      "first_state_pack_us": {
+        "median": 1.5549072265625,
+        "process_range": [
+          1.52680078125,
+          1.5669287109374999
+        ]
+      },
+      "inner_consume_us": {
+        "median": 10.063846121651785,
+        "process_range": [
+          9.884604910714286,
+          10.312147879464284
+        ]
+      },
+      "inner_state_pack_us": {
+        "median": 1.5489914899553572,
+        "process_range": [
+          1.5403193359375,
+          1.5568542131696428
+        ]
+      }
+    },
+    "C64W1M0": {
+      "state_pack_us": {
+        "median": 2.023964599609375,
+        "process_range": [
+          1.9585224609375,
+          2.03497412109375
+        ]
+      },
+      "incoming_us": {
+        "median": 3.661544677734375,
+        "process_range": [
+          3.616059326171875,
+          3.7085908203124998
+        ]
+      },
+      "solve_us": {
+        "median": 4.961206298828125,
+        "process_range": [
+          4.660635986328124,
+          4.9675791015624995
+        ]
+      },
+      "delta_pack_us": {
+        "median": 0.40573242187499997,
+        "process_range": [
+          0.4057138671875,
+          0.4072822265625
+        ]
+      },
+      "readout_us": {
+        "median": 1.79402978515625,
+        "process_range": [
+          1.6337861328124998,
+          1.8094040527343749
+        ]
+      },
+      "output_write_us": {
+        "median": 1.7956218261718748,
+        "process_range": [
+          1.66278515625,
+          1.8793566894531248
+        ]
+      },
+      "delta_transpose_us": {
+        "median": 1.37396630859375,
+        "process_range": [
+          1.294457763671875,
+          1.4225715332031248
+        ]
+      },
+      "state_decay_us": {
+        "median": 1.066160888671875,
+        "process_range": [
+          0.99940380859375,
+          1.08335888671875
+        ]
+      },
+      "outgoing_us": {
+        "median": 2.039045654296875,
+        "process_range": [
+          1.9769758300781248,
+          2.046474853515625
+        ]
+      },
+      "consume_us": {
+        "median": 18.932650634765626,
+        "process_range": [
+          18.29170922851562,
+          19.416390380859376
+        ]
+      },
+      "state_pack_decay_us": {
+        "median": 3.101135009765625,
+        "process_range": [
+          2.955422607421875,
+          3.1073234863281245
+        ]
+      },
+      "state_share": {
+        "median": 0.16173556325340321,
+        "process_range": [
+          0.16034216212150557,
+          0.16211378700896922
+        ]
+      },
+      "first_consume_us": {
+        "median": 18.932650634765622,
+        "process_range": [
+          18.291709228515625,
+          19.416390380859376
+        ]
+      },
+      "first_state_pack_us": {
+        "median": 2.023964599609375,
+        "process_range": [
+          1.9585224609375,
+          2.03497412109375
+        ]
+      }
+    },
+    "C64W4M0": {
+      "state_pack_us": {
+        "median": 1.837256103515625,
+        "process_range": [
+          1.8242944335937499,
+          1.8885422363281248
+        ]
+      },
+      "incoming_us": {
+        "median": 3.204987060546875,
+        "process_range": [
+          3.201361328125,
+          3.20702490234375
+        ]
+      },
+      "solve_us": {
+        "median": 5.0935078125,
+        "process_range": [
+          4.9300561523437505,
+          5.36139892578125
+        ]
+      },
+      "delta_pack_us": {
+        "median": 0.431202392578125,
+        "process_range": [
+          0.43016064453124997,
+          0.434044677734375
+        ]
+      },
+      "readout_us": {
+        "median": 2.1883959960937496,
+        "process_range": [
+          2.0958657226562503,
+          2.33503515625
+        ]
+      },
+      "output_write_us": {
+        "median": 1.4459174804687498,
+        "process_range": [
+          1.3672509765625,
+          1.551558349609375
+        ]
+      },
+      "delta_transpose_us": {
+        "median": 1.2482922363281248,
+        "process_range": [
+          1.2014121093749999,
+          1.3077253417968748
+        ]
+      },
+      "state_decay_us": {
+        "median": 0.931784912109375,
+        "process_range": [
+          0.921770263671875,
+          0.94893359375
+        ]
+      },
+      "outgoing_us": {
+        "median": 2.17662353515625,
+        "process_range": [
+          2.1347465820312497,
+          2.192652587890625
+        ]
+      },
+      "consume_us": {
+        "median": 18.5539775390625,
+        "process_range": [
+          18.138844970703126,
+          18.9760234375
+        ]
+      },
+      "state_pack_decay_us": {
+        "median": 2.7690410156249996,
+        "process_range": [
+          2.745908447265625,
+          2.87521484375
+        ]
+      },
+      "state_share": {
+        "median": 0.14915996119611274,
+        "process_range": [
+          0.14853973234255163,
+          0.14980599645071518
+        ]
+      },
+      "first_consume_us": {
+        "median": 20.9214658203125,
+        "process_range": [
+          20.3239833984375,
+          21.4605009765625
+        ]
+      },
+      "first_state_pack_us": {
+        "median": 2.53181640625,
+        "process_range": [
+          2.4220039062499996,
+          2.667900390625
+        ]
+      },
+      "inner_consume_us": {
+        "median": 17.764814778645835,
+        "process_range": [
+          17.4116484375,
+          18.1478642578125
+        ]
+      },
+      "inner_state_pack_us": {
+        "median": 1.624849609375,
+        "process_range": [
+          1.6057360026041665,
+          1.6287561848958334
+        ]
+      }
+    },
+    "C64W8M0": {
+      "state_pack_us": {
+        "median": 1.7631872558593749,
+        "process_range": [
+          1.7351130371093748,
+          1.76786865234375
+        ]
+      },
+      "incoming_us": {
+        "median": 3.1252990722656246,
+        "process_range": [
+          3.0931950683593747,
+          3.1540275878906248
+        ]
+      },
+      "solve_us": {
+        "median": 4.827203125,
+        "process_range": [
+          4.760669433593749,
+          5.373913574218749
+        ]
+      },
+      "delta_pack_us": {
+        "median": 0.41760791015625,
+        "process_range": [
+          0.417523193359375,
+          0.41835742187499997
+        ]
+      },
+      "readout_us": {
+        "median": 2.106698974609375,
+        "process_range": [
+          2.069904052734375,
+          2.278422119140625
+        ]
+      },
+      "output_write_us": {
+        "median": 1.2572468261718748,
+        "process_range": [
+          1.23096240234375,
+          1.4203918457031248
+        ]
+      },
+      "delta_transpose_us": {
+        "median": 1.132378173828125,
+        "process_range": [
+          1.1114599609374998,
+          1.227791748046875
+        ]
+      },
+      "state_decay_us": {
+        "median": 0.9261750488281251,
+        "process_range": [
+          0.92489990234375,
+          1.0064907226562498
+        ]
+      },
+      "outgoing_us": {
+        "median": 2.2356816406249997,
+        "process_range": [
+          2.1947172851562504,
+          2.2446416015625
+        ]
+      },
+      "consume_us": {
+        "median": 17.647682128906247,
+        "process_range": [
+          17.631103759765622,
+          18.909915039062497
+        ]
+      },
+      "state_pack_decay_us": {
+        "median": 2.6958471679687497,
+        "process_range": [
+          2.6570639648437497,
+          2.774359375
+        ]
+      },
+      "state_share": {
+        "median": 0.1499320731272194,
+        "process_range": [
+          0.14767779121806096,
+          0.1510698600181288
+        ]
+      },
+      "first_consume_us": {
+        "median": 21.333873046875,
+        "process_range": [
+          21.009912109375,
+          22.908777343749996
+        ]
+      },
+      "first_state_pack_us": {
+        "median": 2.8320019531249994,
+        "process_range": [
+          2.7635136718749997,
+          3.2187343750000004
+        ]
+      },
+      "inner_consume_us": {
+        "median": 17.148416852678572,
+        "process_range": [
+          17.121083426339286,
+          18.338648995535713
+        ]
+      },
+      "inner_state_pack_us": {
+        "median": 1.5833710937499998,
+        "process_range": [
+          1.5730622209821428,
+          1.5997388392857141
+        ]
+      }
+    },
+    "C64W1M1": {
+      "state_pack_us": {
+        "median": 5.993430908203125,
+        "process_range": [
+          5.86519091796875,
+          6.4211748046874995
+        ]
+      },
+      "incoming_us": {
+        "median": 3.890799560546875,
+        "process_range": [
+          3.8064030761718746,
+          3.9722756347656247
+        ]
+      },
+      "solve_us": {
+        "median": 4.5397783203125,
+        "process_range": [
+          4.405674072265624,
+          4.933131591796874
+        ]
+      },
+      "delta_pack_us": {
+        "median": 0.405064697265625,
+        "process_range": [
+          0.4046435546875,
+          0.410308837890625
+        ]
+      },
+      "readout_us": {
+        "median": 1.591978271484375,
+        "process_range": [
+          1.577215087890625,
+          1.60234521484375
+        ]
+      },
+      "output_write_us": {
+        "median": 1.67141064453125,
+        "process_range": [
+          1.624283203125,
+          1.83443115234375
+        ]
+      },
+      "delta_transpose_us": {
+        "median": 1.35087841796875,
+        "process_range": [
+          1.34225341796875,
+          1.45316162109375
+        ]
+      },
+      "state_decay_us": {
+        "median": 0.9734160156249998,
+        "process_range": [
+          0.952414306640625,
+          1.05048681640625
+        ]
+      },
+      "outgoing_us": {
+        "median": 1.9274882812499998,
+        "process_range": [
+          1.898833984375,
+          1.937605224609375
+        ]
+      },
+      "consume_us": {
+        "median": 22.34232080078125,
+        "process_range": [
+          22.025162353515626,
+          23.39697265625
+        ]
+      },
+      "state_pack_decay_us": {
+        "median": 6.9668469238281245,
+        "process_range": [
+          6.817605224609375,
+          7.47166162109375
+        ]
+      },
+      "state_share": {
+        "median": 0.31182855950317945,
+        "process_range": [
+          0.3095321419656254,
+          0.3193219260186847
+        ]
+      },
+      "first_consume_us": {
+        "median": 22.342320800781252,
+        "process_range": [
+          22.025162353515626,
+          23.39697265625
+        ]
+      },
+      "first_state_pack_us": {
+        "median": 5.993430908203125,
+        "process_range": [
+          5.86519091796875,
+          6.4211748046874995
+        ]
+      }
+    },
+    "C64W4M1": {
+      "state_pack_us": {
+        "median": 6.7171728515625,
+        "process_range": [
+          6.661905761718749,
+          8.2155126953125
+        ]
+      },
+      "incoming_us": {
+        "median": 3.709764892578125,
+        "process_range": [
+          3.564228515625,
+          3.722691650390625
+        ]
+      },
+      "solve_us": {
+        "median": 4.27566650390625,
+        "process_range": [
+          4.271897705078125,
+          5.42468994140625
+        ]
+      },
+      "delta_pack_us": {
+        "median": 0.40752783203125,
+        "process_range": [
+          0.40474072265625,
+          0.4119111328125
+        ]
+      },
+      "readout_us": {
+        "median": 1.60827001953125,
+        "process_range": [
+          1.575709716796875,
+          1.6559619140625
+        ]
+      },
+      "output_write_us": {
+        "median": 1.4166853027343749,
+        "process_range": [
+          1.3954865722656251,
+          1.9540424804687497
+        ]
+      },
+      "delta_transpose_us": {
+        "median": 1.200319091796875,
+        "process_range": [
+          1.177340576171875,
+          1.514694091796875
+        ]
+      },
+      "state_decay_us": {
+        "median": 0.941197998046875,
+        "process_range": [
+          0.932681396484375,
+          1.2138532714843748
+        ]
+      },
+      "outgoing_us": {
+        "median": 1.965874755859375,
+        "process_range": [
+          1.937321044921875,
+          2.049420166015625
+        ]
+      },
+      "consume_us": {
+        "median": 22.291620849609373,
+        "process_range": [
+          22.064785888671874,
+          26.014479492187498
+        ]
+      },
+      "state_pack_decay_us": {
+        "median": 7.6583708496093745,
+        "process_range": [
+          7.594587158203124,
+          9.429365966796874
+        ]
+      },
+      "state_share": {
+        "median": 0.34416453447014517,
+        "process_range": [
+          0.3435328141436486,
+          0.3622079424217536
+        ]
+      },
+      "first_consume_us": {
+        "median": 21.8918212890625,
+        "process_range": [
+          21.757794921874996,
+          25.3821123046875
+        ]
+      },
+      "first_state_pack_us": {
+        "median": 5.6243623046875,
+        "process_range": [
+          5.5876982421875,
+          6.59026953125
+        ]
+      },
+      "inner_consume_us": {
+        "median": 22.424887369791662,
+        "process_range": [
+          22.1822724609375,
+          26.2252685546875
+        ]
+      },
+      "inner_state_pack_us": {
+        "median": 7.081443033854167,
+        "process_range": [
+          7.019974934895833,
+          8.757260416666666
+        ]
+      }
+    },
+    "C64W8M1": {
+      "state_pack_us": {
+        "median": 7.54773828125,
+        "process_range": [
+          6.8060231933593744,
+          7.594269775390625
+        ]
+      },
+      "incoming_us": {
+        "median": 3.817392578125,
+        "process_range": [
+          3.7608615722656253,
+          3.850119873046875
+        ]
+      },
+      "solve_us": {
+        "median": 4.902805908203124,
+        "process_range": [
+          4.414340087890626,
+          4.96141796875
+        ]
+      },
+      "delta_pack_us": {
+        "median": 0.40633642578124995,
+        "process_range": [
+          0.40340161132812496,
+          0.40691650390625
+        ]
+      },
+      "readout_us": {
+        "median": 1.647992919921875,
+        "process_range": [
+          1.6152424316406249,
+          1.663320068359375
+        ]
+      },
+      "output_write_us": {
+        "median": 1.72351318359375,
+        "process_range": [
+          1.4739626464843751,
+          1.73784814453125
+        ]
+      },
+      "delta_transpose_us": {
+        "median": 1.3888964843749998,
+        "process_range": [
+          1.237743896484375,
+          1.395559814453125
+        ]
+      },
+      "state_decay_us": {
+        "median": 1.0705302734375,
+        "process_range": [
+          0.9744631347656248,
+          1.115343017578125
+        ]
+      },
+      "outgoing_us": {
+        "median": 2.053890380859375,
+        "process_range": [
+          2.0471520996093746,
+          2.07918408203125
+        ]
+      },
+      "consume_us": {
+        "median": 24.619093017578123,
+        "process_range": [
+          22.7581015625,
+          24.634775390625002
+        ]
+      },
+      "state_pack_decay_us": {
+        "median": 8.625717041015625,
+        "process_range": [
+          7.780486328124999,
+          8.70961279296875
+        ]
+      },
+      "state_share": {
+        "median": 0.3471501414821534,
+        "process_range": [
+          0.34190372608090003,
+          0.3535388437655178
+        ]
+      },
+      "first_consume_us": {
+        "median": 24.60685546875,
+        "process_range": [
+          22.9546171875,
+          25.060859374999996
+        ]
+      },
+      "first_state_pack_us": {
+        "median": 6.01788671875,
+        "process_range": [
+          5.6902890625,
+          6.1788671875
+        ]
+      },
+      "inner_consume_us": {
+        "median": 24.555161830357143,
+        "process_range": [
+          22.730027901785714,
+          24.57390625
+        ]
+      },
+      "inner_state_pack_us": {
+        "median": 7.7451908482142855,
+        "process_range": [
+          6.965413783482142,
+          7.796470145089286
+        ]
+      }
+    },
+    "C64W1M2": {
+      "state_pack_us": {
+        "median": 1.5593166503906248,
+        "process_range": [
+          1.54527685546875,
+          1.559880615234375
+        ]
+      },
+      "incoming_us": {
+        "median": 3.73478466796875,
+        "process_range": [
+          3.7198342285156247,
+          3.9067980957031248
+        ]
+      },
+      "solve_us": {
+        "median": 4.873362060546874,
+        "process_range": [
+          4.58363818359375,
+          5.497180908203125
+        ]
+      },
+      "delta_pack_us": {
+        "median": 0.40430224609375,
+        "process_range": [
+          0.403966552734375,
+          0.41412841796875
+        ]
+      },
+      "readout_us": {
+        "median": 1.693084716796875,
+        "process_range": [
+          1.611497802734375,
+          1.7966301269531249
+        ]
+      },
+      "output_write_us": {
+        "median": 1.8419965820312498,
+        "process_range": [
+          1.47771435546875,
+          2.027317626953125
+        ]
+      },
+      "delta_transpose_us": {
+        "median": 1.40529296875,
+        "process_range": [
+          1.21722705078125,
+          1.4814479980468749
+        ]
+      },
+      "state_decay_us": {
+        "median": 1.0462314453125,
+        "process_range": [
+          0.9704575195312499,
+          1.15985302734375
+        ]
+      },
+      "outgoing_us": {
+        "median": 2.007162109375,
+        "process_range": [
+          1.9403305664062498,
+          2.064483642578125
+        ]
+      },
+      "consume_us": {
+        "median": 18.523081787109376,
+        "process_range": [
+          18.040834228515624,
+          19.78924560546875
+        ]
+      },
+      "state_pack_decay_us": {
+        "median": 2.612312744140625,
+        "process_range": [
+          2.5297741699218745,
+          2.7084199218749996
+        ]
+      },
+      "state_share": {
+        "median": 0.14227822617170477,
+        "process_range": [
+          0.13711491003015064,
+          0.1426113066252473
+        ]
+      },
+      "first_consume_us": {
+        "median": 18.523081787109376,
+        "process_range": [
+          18.040834228515624,
+          19.78924560546875
+        ]
+      },
+      "first_state_pack_us": {
+        "median": 1.5593166503906248,
+        "process_range": [
+          1.54527685546875,
+          1.559880615234375
+        ]
+      }
+    },
+    "C64W4M2": {
+      "state_pack_us": {
+        "median": 1.576656982421875,
+        "process_range": [
+          1.571342041015625,
+          1.5780363769531247
+        ]
+      },
+      "incoming_us": {
+        "median": 3.3389931640625,
+        "process_range": [
+          3.303960205078125,
+          3.35564501953125
+        ]
+      },
+      "solve_us": {
+        "median": 5.122166259765625,
+        "process_range": [
+          4.8335893554687495,
+          5.39276025390625
+        ]
+      },
+      "delta_pack_us": {
+        "median": 0.419518310546875,
+        "process_range": [
+          0.41919384765625,
+          0.41969824218749996
+        ]
+      },
+      "readout_us": {
+        "median": 2.14261669921875,
+        "process_range": [
+          2.013566162109375,
+          2.29718115234375
+        ]
+      },
+      "output_write_us": {
+        "median": 1.450536376953125,
+        "process_range": [
+          1.32557421875,
+          1.55963330078125
+        ]
+      },
+      "delta_transpose_us": {
+        "median": 1.2468842773437498,
+        "process_range": [
+          1.180712158203125,
+          1.303900390625
+        ]
+      },
+      "state_decay_us": {
+        "median": 0.9307255859374999,
+        "process_range": [
+          0.910957763671875,
+          0.9566010742187501
+        ]
+      },
+      "outgoing_us": {
+        "median": 2.16896630859375,
+        "process_range": [
+          2.161389892578125,
+          2.191896240234375
+        ]
+      },
+      "consume_us": {
+        "median": 18.320212158203123,
+        "process_range": [
+          17.899027099609377,
+          19.086685302734374
+        ]
+      },
+      "state_pack_decay_us": {
+        "median": 2.502067626953125,
+        "process_range": [
+          2.4889941406249996,
+          2.539728515625
+        ]
+      },
+      "state_share": {
+        "median": 0.136063333720557,
+        "process_range": [
+          0.13306992144175972,
+          0.1387987638499327
+        ]
+      },
+      "first_consume_us": {
+        "median": 19.800193359375,
+        "process_range": [
+          19.3953515625,
+          20.964517578124997
+        ]
+      },
+      "first_state_pack_us": {
+        "median": 1.5728330078125001,
+        "process_range": [
+          1.5628525390624999,
+          1.6209287109375
+        ]
+      },
+      "inner_consume_us": {
+        "median": 17.827409830729167,
+        "process_range": [
+          17.3696298828125,
+          18.4607412109375
+        ]
+      },
+      "inner_state_pack_us": {
+        "median": 1.5720185546874998,
+        "process_range": [
+          1.5628951822916668,
+          1.5830641276041666
+        ]
+      }
+    },
+    "C64W8M2": {
+      "state_pack_us": {
+        "median": 1.5591806640625,
+        "process_range": [
+          1.550800537109375,
+          1.573153076171875
+        ]
+      },
+      "incoming_us": {
+        "median": 3.308654052734375,
+        "process_range": [
+          3.1882160644531248,
+          3.309009033203125
+        ]
+      },
+      "solve_us": {
+        "median": 5.28609716796875,
+        "process_range": [
+          4.95198876953125,
+          5.316403076171875
+        ]
+      },
+      "delta_pack_us": {
+        "median": 0.410656494140625,
+        "process_range": [
+          0.40790283203125,
+          0.41689306640625
+        ]
+      },
+      "readout_us": {
+        "median": 2.129865478515625,
+        "process_range": [
+          2.0232998046874995,
+          2.130958740234375
+        ]
+      },
+      "output_write_us": {
+        "median": 1.357866455078125,
+        "process_range": [
+          1.2715793457031248,
+          1.4377670898437498
+        ]
+      },
+      "delta_transpose_us": {
+        "median": 1.184408935546875,
+        "process_range": [
+          1.138972412109375,
+          1.2410131835937501
+        ]
+      },
+      "state_decay_us": {
+        "median": 0.97000830078125,
+        "process_range": [
+          0.9159189453125,
+          1.021112060546875
+        ]
+      },
+      "outgoing_us": {
+        "median": 2.26220068359375,
+        "process_range": [
+          2.1340144042968747,
+          2.272357421875
+        ]
+      },
+      "consume_us": {
+        "median": 18.30319482421875,
+        "process_range": [
+          18.018546386718747,
+          18.393986572265625
+        ]
+      },
+      "state_pack_decay_us": {
+        "median": 2.52165283203125,
+        "process_range": [
+          2.489072021484375,
+          2.5780556640625
+        ]
+      },
+      "state_share": {
+        "median": 0.13877319722670067,
+        "process_range": [
+          0.1367713476453333,
+          0.1399214439707017
+        ]
+      },
+      "first_consume_us": {
+        "median": 21.172990234375,
+        "process_range": [
+          20.29985546875,
+          21.350765625
+        ]
+      },
+      "first_state_pack_us": {
+        "median": 1.6399374999999998,
+        "process_range": [
+          1.605427734375,
+          1.659435546875
+        ]
+      },
+      "inner_consume_us": {
+        "median": 17.87827176339286,
+        "process_range": [
+          17.692645089285712,
+          17.996986049107143
+        ]
+      },
+      "inner_state_pack_us": {
+        "median": 1.550086216517857,
+        "process_range": [
+          1.5368116629464286,
+          1.5687692522321428
+        ]
+      }
+    },
+    "C128W1M0": {},
+    "C128W4M0": {},
+    "C128W8M0": {},
+    "C128W1M1": {},
+    "C128W4M1": {},
+    "C128W8M1": {},
+    "C128W1M2": {},
+    "C128W4M2": {},
+    "C128W8M2": {}
+  },
+  "logical_traffic": {
+    "16": {
+      "state_bytes_worker": 32768,
+      "fp32_logical_bytes_chunk_min": 163840,
+      "fp32_and_packed_logical_bytes_chunk_min": 196608,
+      "fp32_logical_MiB_worker_4096": 40.0,
+      "fp32_logical_MiB_all_workers_4096": 2560.0,
+      "prepared_bytes_chunk": 14336,
+      "prep_scratch_bytes": 25600,
+      "row_scratch_bytes": 32768
+    },
+    "32": {
+      "state_bytes_worker": 32768,
+      "fp32_logical_bytes_chunk_min": 163840,
+      "fp32_and_packed_logical_bytes_chunk_min": 196608,
+      "fp32_logical_MiB_worker_4096": 20.0,
+      "fp32_logical_MiB_all_workers_4096": 1280.0,
+      "prepared_bytes_chunk": 31232,
+      "prep_scratch_bytes": 53248,
+      "row_scratch_bytes": 49152
+    },
+    "64": {
+      "state_bytes_worker": 32768,
+      "fp32_logical_bytes_chunk_min": 163840,
+      "fp32_and_packed_logical_bytes_chunk_min": 196608,
+      "fp32_logical_MiB_worker_4096": 10.0,
+      "fp32_logical_MiB_all_workers_4096": 640.0,
+      "prepared_bytes_chunk": 74240,
+      "prep_scratch_bytes": 114688,
+      "row_scratch_bytes": 81920
+    },
+    "128": {
+      "state_bytes_worker": 32768,
+      "fp32_logical_bytes_chunk_min": 163840,
+      "fp32_and_packed_logical_bytes_chunk_min": 196608,
+      "fp32_logical_MiB_worker_4096": 5.0,
+      "fp32_logical_MiB_all_workers_4096": 320.0,
+      "prepared_bytes_chunk": 197120,
+      "prep_scratch_bytes": 262144,
+      "row_scratch_bytes": 147456
+    }
+  },
+  "validation": {
+    "bitwise_checks": 207,
+    "steady_scratch_growths": [
+      {
+        "16": 0,
+        "32": 0,
+        "64": 0,
+        "128": 0
+      },
+      {
+        "16": 0,
+        "32": 0,
+        "64": 0,
+        "128": 0
+      },
+      {
+        "16": 0,
+        "32": 0,
+        "64": 0,
+        "128": 0
+      }
+    ]
+  },
+  "scope": "C/W private blocking phase batching; captured 4096-token core replay, not asynchronous pipeline or full model serving",
+  "limits": [
+    "All twenty main contrasts fail max A/A<=5% gate; no certified serving speedups",
+    "phase sums are worker wall clocks and include observer overhead/preemption",
+    "state_pack includes transpose/BF16 conversion; state_decay includes multiply; neither is pure I/O time",
+    "outgoing GEMM includes state read/write and arithmetic; its entire time cannot be labeled state I/O",
+    "logical bytes are minimum source-level operand passes, not L1/L2/LLC/DRAM counter bytes",
+    "state warm/cold controls also perturb other cache contents; no exact causal gain fraction",
+    "same-C reference and controls bitwise; different C has different BF16 boundaries"
+  ]
+}

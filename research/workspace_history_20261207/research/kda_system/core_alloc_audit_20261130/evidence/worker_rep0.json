@@ -1,0 +1,1951 @@
+{
+  "complete": true,
+  "rep": 0,
+  "cases": [
+    {
+      "length": 326,
+      "output_bytes": 2670592,
+      "checks": {
+        "original_A": {
+          "bitwise_output": true,
+          "bitwise_state": true
+        },
+        "original_B": {
+          "bitwise_output": true,
+          "bitwise_state": true
+        },
+        "worker_reuse": {
+          "bitwise_output": true,
+          "bitwise_state": true
+        }
+      },
+      "trials": [
+        {
+          "order": [
+            "original_B",
+            "worker_reuse",
+            "original_A"
+          ],
+          "ms": {
+            "original_B": 0.921802,
+            "worker_reuse": 1.151152,
+            "original_A": 1.016593
+          },
+          "minor_faults": {
+            "original_B": 0,
+            "worker_reuse": 0,
+            "original_A": 0
+          },
+          "pool_hits": {
+            "original_B": 1,
+            "worker_reuse": 1,
+            "original_A": 1
+          },
+          "pool_misses": {
+            "original_B": 0,
+            "worker_reuse": 0,
+            "original_A": 0
+          }
+        },
+        {
+          "order": [
+            "original_B",
+            "worker_reuse",
+            "original_A"
+          ],
+          "ms": {
+            "original_B": 0.802375,
+            "worker_reuse": 1.066456,
+            "original_A": 0.818366
+          },
+          "minor_faults": {
+            "original_B": 0,
+            "worker_reuse": 0,
+            "original_A": 0
+          },
+          "pool_hits": {
+            "original_B": 1,
+            "worker_reuse": 1,
+            "original_A": 1
+          },
+          "pool_misses": {
+            "original_B": 0,
+            "worker_reuse": 0,
+            "original_A": 0
+          }
+        },
+        {
+          "order": [
+            "original_B",
+            "worker_reuse",
+            "original_A"
+          ],
+          "ms": {
+            "original_B": 0.778592,
+            "worker_reuse": 0.819448,
+            "original_A": 0.771536
+          },
+          "minor_faults": {
+            "original_B": 0,
+            "worker_reuse": 0,
+            "original_A": 0
+          },
+          "pool_hits": {
+            "original_B": 1,
+            "worker_reuse": 1,
+            "original_A": 1
+          },
+          "pool_misses": {
+            "original_B": 0,
+            "worker_reuse": 0,
+            "original_A": 0
+          }
+        },
+        {
+          "order": [
+            "original_B",
+            "worker_reuse",
+            "original_A"
+          ],
+          "ms": {
+            "original_B": 1.27407,
+            "worker_reuse": 0.861483,
+            "original_A": 0.878885
+          },
+          "minor_faults": {
+            "original_B": 0,
+            "worker_reuse": 0,
+            "original_A": 0
+          },
+          "pool_hits": {
+            "original_B": 1,
+            "worker_reuse": 1,
+            "original_A": 1
+          },
+          "pool_misses": {
+            "original_B": 0,
+            "worker_reuse": 0,
+            "original_A": 0
+          }
+        },
+        {
+          "order": [
+            "original_B",
+            "worker_reuse",
+            "original_A"
+          ],
+          "ms": {
+            "original_B": 0.841356,
+            "worker_reuse": 0.852625,
+            "original_A": 0.892279
+          },
+          "minor_faults": {
+            "original_B": 0,
+            "worker_reuse": 0,
+            "original_A": 0
+          },
+          "pool_hits": {
+            "original_B": 1,
+            "worker_reuse": 1,
+            "original_A": 1
+          },
+          "pool_misses": {
+            "original_B": 0,
+            "worker_reuse": 0,
+            "original_A": 0
+          }
+        },
+        {
+          "order": [
+            "worker_reuse",
+            "original_A",
+            "original_B"
+          ],
+          "ms": {
+            "worker_reuse": 0.849519,
+            "original_A": 0.802692,
+            "original_B": 0.808684
+          },
+          "minor_faults": {
+            "worker_reuse": 0,
+            "original_A": 0,
+            "original_B": 0
+          },
+          "pool_hits": {
+            "worker_reuse": 1,
+            "original_A": 1,
+            "original_B": 1
+          },
+          "pool_misses": {
+            "worker_reuse": 0,
+            "original_A": 0,
+            "original_B": 0
+          }
+        },
+        {
+          "order": [
+            "worker_reuse",
+            "original_A",
+            "original_B"
+          ],
+          "ms": {
+            "worker_reuse": 0.849547,
+            "original_A": 0.856931,
+            "original_B": 0.853038
+          },
+          "minor_faults": {
+            "worker_reuse": 0,
+            "original_A": 0,
+            "original_B": 0
+          },
+          "pool_hits": {
+            "worker_reuse": 1,
+            "original_A": 1,
+            "original_B": 1
+          },
+          "pool_misses": {
+            "worker_reuse": 0,
+            "original_A": 0,
+            "original_B": 0
+          }
+        },
+        {
+          "order": [
+            "original_B",
+            "original_A",
+            "worker_reuse"
+          ],
+          "ms": {
+            "original_B": 0.828701,
+            "original_A": 0.821908,
+            "worker_reuse": 0.90781
+          },
+          "minor_faults": {
+            "original_B": 0,
+            "original_A": 0,
+            "worker_reuse": 0
+          },
+          "pool_hits": {
+            "original_B": 1,
+            "original_A": 1,
+            "worker_reuse": 1
+          },
+          "pool_misses": {
+            "original_B": 0,
+            "original_A": 0,
+            "worker_reuse": 0
+          }
+        },
+        {
+          "order": [
+            "worker_reuse",
+            "original_A",
+            "original_B"
+          ],
+          "ms": {
+            "worker_reuse": 0.881204,
+            "original_A": 0.914904,
+            "original_B": 0.847586
+          },
+          "minor_faults": {
+            "worker_reuse": 0,
+            "original_A": 0,
+            "original_B": 0
+          },
+          "pool_hits": {
+            "worker_reuse": 1,
+            "original_A": 1,
+            "original_B": 1
+          },
+          "pool_misses": {
+            "worker_reuse": 0,
+            "original_A": 0,
+            "original_B": 0
+          }
+        },
+        {
+          "order": [
+            "original_A",
+            "original_B",
+            "worker_reuse"
+          ],
+          "ms": {
+            "original_A": 0.851521,
+            "original_B": 0.80932,
+            "worker_reuse": 3.255261
+          },
+          "minor_faults": {
+            "original_A": 0,
+            "original_B": 0,
+            "worker_reuse": 0
+          },
+          "pool_hits": {
+            "original_A": 1,
+            "original_B": 1,
+            "worker_reuse": 1
+          },
+          "pool_misses": {
+            "original_A": 0,
+            "original_B": 0,
+            "worker_reuse": 0
+          }
+        },
+        {
+          "order": [
+            "original_A",
+            "original_B",
+            "worker_reuse"
+          ],
+          "ms": {
+            "original_A": 1.146436,
+            "original_B": 1.041004,
+            "worker_reuse": 0.868912
+          },
+          "minor_faults": {
+            "original_A": 0,
+            "original_B": 0,
+            "worker_reuse": 0
+          },
+          "pool_hits": {
+            "original_A": 1,
+            "original_B": 1,
+            "worker_reuse": 1
+          },
+          "pool_misses": {
+            "original_A": 0,
+            "original_B": 0,
+            "worker_reuse": 0
+          }
+        },
+        {
+          "order": [
+            "original_A",
+            "worker_reuse",
+            "original_B"
+          ],
+          "ms": {
+            "original_A": 0.8969,
+            "worker_reuse": 0.887845,
+            "original_B": 0.831494
+          },
+          "minor_faults": {
+            "original_A": 0,
+            "worker_reuse": 0,
+            "original_B": 0
+          },
+          "pool_hits": {
+            "original_A": 1,
+            "worker_reuse": 1,
+            "original_B": 1
+          },
+          "pool_misses": {
+            "original_A": 0,
+            "worker_reuse": 0,
+            "original_B": 0
+          }
+        },
+        {
+          "order": [
+            "original_B",
+            "original_A",
+            "worker_reuse"
+          ],
+          "ms": {
+            "original_B": 2.104917,
+            "original_A": 0.862157,
+            "worker_reuse": 1.565967
+          },
+          "minor_faults": {
+            "original_B": 0,
+            "original_A": 0,
+            "worker_reuse": 0
+          },
+          "pool_hits": {
+            "original_B": 1,
+            "original_A": 1,
+            "worker_reuse": 1
+          },
+          "pool_misses": {
+            "original_B": 0,
+            "original_A": 0,
+            "worker_reuse": 0
+          }
+        },
+        {
+          "order": [
+            "original_A",
+            "original_B",
+            "worker_reuse"
+          ],
+          "ms": {
+            "original_A": 1.02379,
+            "original_B": 0.840168,
+            "worker_reuse": 0.88816
+          },
+          "minor_faults": {
+            "original_A": 0,
+            "original_B": 0,
+            "worker_reuse": 0
+          },
+          "pool_hits": {
+            "original_A": 1,
+            "original_B": 1,
+            "worker_reuse": 1
+          },
+          "pool_misses": {
+            "original_A": 0,
+            "original_B": 0,
+            "worker_reuse": 0
+          }
+        },
+        {
+          "order": [
+            "original_A",
+            "original_B",
+            "worker_reuse"
+          ],
+          "ms": {
+            "original_A": 0.875335,
+            "original_B": 1.812189,
+            "worker_reuse": 0.901932
+          },
+          "minor_faults": {
+            "original_A": 0,
+            "original_B": 0,
+            "worker_reuse": 0
+          },
+          "pool_hits": {
+            "original_A": 1,
+            "original_B": 1,
+            "worker_reuse": 1
+          },
+          "pool_misses": {
+            "original_A": 0,
+            "original_B": 0,
+            "worker_reuse": 0
+          }
+        },
+        {
+          "order": [
+            "worker_reuse",
+            "original_B",
+            "original_A"
+          ],
+          "ms": {
+            "worker_reuse": 0.970304,
+            "original_B": 0.839728,
+            "original_A": 0.842013
+          },
+          "minor_faults": {
+            "worker_reuse": 0,
+            "original_B": 0,
+            "original_A": 0
+          },
+          "pool_hits": {
+            "worker_reuse": 1,
+            "original_B": 1,
+            "original_A": 1
+          },
+          "pool_misses": {
+            "worker_reuse": 0,
+            "original_B": 0,
+            "original_A": 0
+          }
+        },
+        {
+          "order": [
+            "worker_reuse",
+            "original_A",
+            "original_B"
+          ],
+          "ms": {
+            "worker_reuse": 1.147224,
+            "original_A": 0.851555,
+            "original_B": 0.86845
+          },
+          "minor_faults": {
+            "worker_reuse": 0,
+            "original_A": 0,
+            "original_B": 0
+          },
+          "pool_hits": {
+            "worker_reuse": 1,
+            "original_A": 1,
+            "original_B": 1
+          },
+          "pool_misses": {
+            "worker_reuse": 0,
+            "original_A": 0,
+            "original_B": 0
+          }
+        },
+        {
+          "order": [
+            "worker_reuse",
+            "original_A",
+            "original_B"
+          ],
+          "ms": {
+            "worker_reuse": 0.892055,
+            "original_A": 0.850379,
+            "original_B": 0.823239
+          },
+          "minor_faults": {
+            "worker_reuse": 0,
+            "original_A": 0,
+            "original_B": 0
+          },
+          "pool_hits": {
+            "worker_reuse": 1,
+            "original_A": 1,
+            "original_B": 1
+          },
+          "pool_misses": {
+            "worker_reuse": 0,
+            "original_A": 0,
+            "original_B": 0
+          }
+        },
+        {
+          "order": [
+            "original_A",
+            "worker_reuse",
+            "original_B"
+          ],
+          "ms": {
+            "original_A": 0.830749,
+            "worker_reuse": 4.188801,
+            "original_B": 0.975246
+          },
+          "minor_faults": {
+            "original_A": 0,
+            "worker_reuse": 0,
+            "original_B": 0
+          },
+          "pool_hits": {
+            "original_A": 1,
+            "worker_reuse": 1,
+            "original_B": 1
+          },
+          "pool_misses": {
+            "original_A": 0,
+            "worker_reuse": 0,
+            "original_B": 0
+          }
+        },
+        {
+          "order": [
+            "worker_reuse",
+            "original_B",
+            "original_A"
+          ],
+          "ms": {
+            "worker_reuse": 1.016495,
+            "original_B": 1.017417,
+            "original_A": 0.996857
+          },
+          "minor_faults": {
+            "worker_reuse": 0,
+            "original_B": 0,
+            "original_A": 0
+          },
+          "pool_hits": {
+            "worker_reuse": 1,
+            "original_B": 1,
+            "original_A": 1
+          },
+          "pool_misses": {
+            "worker_reuse": 0,
+            "original_B": 0,
+            "original_A": 0
+          }
+        }
+      ],
+      "median_ms": {
+        "original_A": 0.859544,
+        "original_B": 0.844471,
+        "worker_reuse": 0.8969935
+      },
+      "AA_deviation": 0.017849043957696598,
+      "AA_pass_5pct": true
+    },
+    {
+      "length": 1286,
+      "output_bytes": 10534912,
+      "checks": {
+        "original_A": {
+          "bitwise_output": true,
+          "bitwise_state": true
+        },
+        "original_B": {
+          "bitwise_output": true,
+          "bitwise_state": true
+        },
+        "worker_reuse": {
+          "bitwise_output": true,
+          "bitwise_state": true
+        }
+      },
+      "trials": [
+        {
+          "order": [
+            "worker_reuse",
+            "original_A",
+            "original_B"
+          ],
+          "ms": {
+            "worker_reuse": 2.466637,
+            "original_A": 2.406129,
+            "original_B": 2.166088
+          },
+          "minor_faults": {
+            "worker_reuse": 0,
+            "original_A": 0,
+            "original_B": 0
+          },
+          "pool_hits": {
+            "worker_reuse": 1,
+            "original_A": 1,
+            "original_B": 1
+          },
+          "pool_misses": {
+            "worker_reuse": 0,
+            "original_A": 0,
+            "original_B": 0
+          }
+        },
+        {
+          "order": [
+            "worker_reuse",
+            "original_B",
+            "original_A"
+          ],
+          "ms": {
+            "worker_reuse": 2.494936,
+            "original_B": 2.41873,
+            "original_A": 2.525066
+          },
+          "minor_faults": {
+            "worker_reuse": 0,
+            "original_B": 0,
+            "original_A": 0
+          },
+          "pool_hits": {
+            "worker_reuse": 1,
+            "original_B": 1,
+            "original_A": 1
+          },
+          "pool_misses": {
+            "worker_reuse": 0,
+            "original_B": 0,
+            "original_A": 0
+          }
+        },
+        {
+          "order": [
+            "original_A",
+            "original_B",
+            "worker_reuse"
+          ],
+          "ms": {
+            "original_A": 2.424376,
+            "original_B": 2.353614,
+            "worker_reuse": 2.295225
+          },
+          "minor_faults": {
+            "original_A": 0,
+            "original_B": 0,
+            "worker_reuse": 0
+          },
+          "pool_hits": {
+            "original_A": 1,
+            "original_B": 1,
+            "worker_reuse": 1
+          },
+          "pool_misses": {
+            "original_A": 0,
+            "original_B": 0,
+            "worker_reuse": 0
+          }
+        },
+        {
+          "order": [
+            "original_A",
+            "original_B",
+            "worker_reuse"
+          ],
+          "ms": {
+            "original_A": 2.275576,
+            "original_B": 2.229055,
+            "worker_reuse": 2.369595
+          },
+          "minor_faults": {
+            "original_A": 0,
+            "original_B": 0,
+            "worker_reuse": 0
+          },
+          "pool_hits": {
+            "original_A": 1,
+            "original_B": 1,
+            "worker_reuse": 1
+          },
+          "pool_misses": {
+            "original_A": 0,
+            "original_B": 0,
+            "worker_reuse": 0
+          }
+        },
+        {
+          "order": [
+            "original_B",
+            "worker_reuse",
+            "original_A"
+          ],
+          "ms": {
+            "original_B": 2.288565,
+            "worker_reuse": 2.300239,
+            "original_A": 2.252445
+          },
+          "minor_faults": {
+            "original_B": 0,
+            "worker_reuse": 0,
+            "original_A": 0
+          },
+          "pool_hits": {
+            "original_B": 1,
+            "worker_reuse": 1,
+            "original_A": 1
+          },
+          "pool_misses": {
+            "original_B": 0,
+            "worker_reuse": 0,
+            "original_A": 0
+          }
+        },
+        {
+          "order": [
+            "original_B",
+            "original_A",
+            "worker_reuse"
+          ],
+          "ms": {
+            "original_B": 2.121683,
+            "original_A": 2.206426,
+            "worker_reuse": 2.359163
+          },
+          "minor_faults": {
+            "original_B": 0,
+            "original_A": 0,
+            "worker_reuse": 0
+          },
+          "pool_hits": {
+            "original_B": 1,
+            "original_A": 1,
+            "worker_reuse": 1
+          },
+          "pool_misses": {
+            "original_B": 0,
+            "original_A": 0,
+            "worker_reuse": 0
+          }
+        },
+        {
+          "order": [
+            "original_A",
+            "original_B",
+            "worker_reuse"
+          ],
+          "ms": {
+            "original_A": 2.527782,
+            "original_B": 2.338785,
+            "worker_reuse": 2.397409
+          },
+          "minor_faults": {
+            "original_A": 0,
+            "original_B": 0,
+            "worker_reuse": 0
+          },
+          "pool_hits": {
+            "original_A": 1,
+            "original_B": 1,
+            "worker_reuse": 1
+          },
+          "pool_misses": {
+            "original_A": 0,
+            "original_B": 0,
+            "worker_reuse": 0
+          }
+        },
+        {
+          "order": [
+            "original_A",
+            "original_B",
+            "worker_reuse"
+          ],
+          "ms": {
+            "original_A": 2.472918,
+            "original_B": 2.341038,
+            "worker_reuse": 2.294477
+          },
+          "minor_faults": {
+            "original_A": 0,
+            "original_B": 0,
+            "worker_reuse": 0
+          },
+          "pool_hits": {
+            "original_A": 1,
+            "original_B": 1,
+            "worker_reuse": 1
+          },
+          "pool_misses": {
+            "original_A": 0,
+            "original_B": 0,
+            "worker_reuse": 0
+          }
+        },
+        {
+          "order": [
+            "worker_reuse",
+            "original_A",
+            "original_B"
+          ],
+          "ms": {
+            "worker_reuse": 2.725414,
+            "original_A": 2.727008,
+            "original_B": 2.688068
+          },
+          "minor_faults": {
+            "worker_reuse": 0,
+            "original_A": 0,
+            "original_B": 0
+          },
+          "pool_hits": {
+            "worker_reuse": 1,
+            "original_A": 1,
+            "original_B": 1
+          },
+          "pool_misses": {
+            "worker_reuse": 0,
+            "original_A": 0,
+            "original_B": 0
+          }
+        },
+        {
+          "order": [
+            "original_B",
+            "original_A",
+            "worker_reuse"
+          ],
+          "ms": {
+            "original_B": 2.665712,
+            "original_A": 2.362805,
+            "worker_reuse": 2.385527
+          },
+          "minor_faults": {
+            "original_B": 0,
+            "original_A": 0,
+            "worker_reuse": 0
+          },
+          "pool_hits": {
+            "original_B": 1,
+            "original_A": 1,
+            "worker_reuse": 1
+          },
+          "pool_misses": {
+            "original_B": 0,
+            "original_A": 0,
+            "worker_reuse": 0
+          }
+        },
+        {
+          "order": [
+            "original_A",
+            "original_B",
+            "worker_reuse"
+          ],
+          "ms": {
+            "original_A": 2.268525,
+            "original_B": 2.225679,
+            "worker_reuse": 2.327417
+          },
+          "minor_faults": {
+            "original_A": 0,
+            "original_B": 0,
+            "worker_reuse": 0
+          },
+          "pool_hits": {
+            "original_A": 1,
+            "original_B": 1,
+            "worker_reuse": 1
+          },
+          "pool_misses": {
+            "original_A": 0,
+            "original_B": 0,
+            "worker_reuse": 0
+          }
+        },
+        {
+          "order": [
+            "worker_reuse",
+            "original_A",
+            "original_B"
+          ],
+          "ms": {
+            "worker_reuse": 2.423064,
+            "original_A": 2.222164,
+            "original_B": 2.188899
+          },
+          "minor_faults": {
+            "worker_reuse": 0,
+            "original_A": 0,
+            "original_B": 0
+          },
+          "pool_hits": {
+            "worker_reuse": 1,
+            "original_A": 1,
+            "original_B": 1
+          },
+          "pool_misses": {
+            "worker_reuse": 0,
+            "original_A": 0,
+            "original_B": 0
+          }
+        },
+        {
+          "order": [
+            "worker_reuse",
+            "original_B",
+            "original_A"
+          ],
+          "ms": {
+            "worker_reuse": 2.223941,
+            "original_B": 2.298483,
+            "original_A": 2.222773
+          },
+          "minor_faults": {
+            "worker_reuse": 0,
+            "original_B": 0,
+            "original_A": 0
+          },
+          "pool_hits": {
+            "worker_reuse": 1,
+            "original_B": 1,
+            "original_A": 1
+          },
+          "pool_misses": {
+            "worker_reuse": 0,
+            "original_B": 0,
+            "original_A": 0
+          }
+        },
+        {
+          "order": [
+            "original_B",
+            "worker_reuse",
+            "original_A"
+          ],
+          "ms": {
+            "original_B": 2.16675,
+            "worker_reuse": 2.225194,
+            "original_A": 2.469466
+          },
+          "minor_faults": {
+            "original_B": 0,
+            "worker_reuse": 0,
+            "original_A": 0
+          },
+          "pool_hits": {
+            "original_B": 1,
+            "worker_reuse": 1,
+            "original_A": 1
+          },
+          "pool_misses": {
+            "original_B": 0,
+            "worker_reuse": 0,
+            "original_A": 0
+          }
+        },
+        {
+          "order": [
+            "original_A",
+            "original_B",
+            "worker_reuse"
+          ],
+          "ms": {
+            "original_A": 2.45632,
+            "original_B": 2.452612,
+            "worker_reuse": 2.231164
+          },
+          "minor_faults": {
+            "original_A": 0,
+            "original_B": 0,
+            "worker_reuse": 0
+          },
+          "pool_hits": {
+            "original_A": 1,
+            "original_B": 1,
+            "worker_reuse": 1
+          },
+          "pool_misses": {
+            "original_A": 0,
+            "original_B": 0,
+            "worker_reuse": 0
+          }
+        },
+        {
+          "order": [
+            "original_B",
+            "original_A",
+            "worker_reuse"
+          ],
+          "ms": {
+            "original_B": 2.465187,
+            "original_A": 2.321447,
+            "worker_reuse": 2.338394
+          },
+          "minor_faults": {
+            "original_B": 0,
+            "original_A": 0,
+            "worker_reuse": 0
+          },
+          "pool_hits": {
+            "original_B": 1,
+            "original_A": 1,
+            "worker_reuse": 1
+          },
+          "pool_misses": {
+            "original_B": 0,
+            "original_A": 0,
+            "worker_reuse": 0
+          }
+        },
+        {
+          "order": [
+            "worker_reuse",
+            "original_A",
+            "original_B"
+          ],
+          "ms": {
+            "worker_reuse": 2.254542,
+            "original_A": 2.234049,
+            "original_B": 2.526556
+          },
+          "minor_faults": {
+            "worker_reuse": 0,
+            "original_A": 0,
+            "original_B": 0
+          },
+          "pool_hits": {
+            "worker_reuse": 1,
+            "original_A": 1,
+            "original_B": 1
+          },
+          "pool_misses": {
+            "worker_reuse": 0,
+            "original_A": 0,
+            "original_B": 0
+          }
+        },
+        {
+          "order": [
+            "original_A",
+            "worker_reuse",
+            "original_B"
+          ],
+          "ms": {
+            "original_A": 2.497166,
+            "worker_reuse": 2.478864,
+            "original_B": 2.148027
+          },
+          "minor_faults": {
+            "original_A": 0,
+            "worker_reuse": 0,
+            "original_B": 0
+          },
+          "pool_hits": {
+            "original_A": 1,
+            "worker_reuse": 1,
+            "original_B": 1
+          },
+          "pool_misses": {
+            "original_A": 0,
+            "worker_reuse": 0,
+            "original_B": 0
+          }
+        },
+        {
+          "order": [
+            "original_B",
+            "original_A",
+            "worker_reuse"
+          ],
+          "ms": {
+            "original_B": 2.149098,
+            "original_A": 2.16371,
+            "worker_reuse": 2.344032
+          },
+          "minor_faults": {
+            "original_B": 0,
+            "original_A": 0,
+            "worker_reuse": 0
+          },
+          "pool_hits": {
+            "original_B": 1,
+            "original_A": 1,
+            "worker_reuse": 1
+          },
+          "pool_misses": {
+            "original_B": 0,
+            "original_A": 0,
+            "worker_reuse": 0
+          }
+        },
+        {
+          "order": [
+            "worker_reuse",
+            "original_A",
+            "original_B"
+          ],
+          "ms": {
+            "worker_reuse": 2.484141,
+            "original_A": 2.286744,
+            "original_B": 2.21897
+          },
+          "minor_faults": {
+            "worker_reuse": 0,
+            "original_A": 0,
+            "original_B": 0
+          },
+          "pool_hits": {
+            "worker_reuse": 1,
+            "original_A": 1,
+            "original_B": 1
+          },
+          "pool_misses": {
+            "worker_reuse": 0,
+            "original_A": 0,
+            "original_B": 0
+          }
+        }
+      ],
+      "median_ms": {
+        "original_A": 2.342126,
+        "original_B": 2.293524,
+        "worker_reuse": 2.3515975
+      },
+      "AA_deviation": 0.021190970750687432,
+      "AA_pass_5pct": true
+    },
+    {
+      "length": 6843,
+      "output_bytes": 56057856,
+      "checks": {
+        "original_A": {
+          "bitwise_output": true,
+          "bitwise_state": true
+        },
+        "original_B": {
+          "bitwise_output": true,
+          "bitwise_state": true
+        },
+        "worker_reuse": {
+          "bitwise_output": true,
+          "bitwise_state": true
+        }
+      },
+      "trials": [
+        {
+          "order": [
+            "original_A",
+            "worker_reuse",
+            "original_B"
+          ],
+          "ms": {
+            "original_A": 10.130397,
+            "worker_reuse": 10.350832,
+            "original_B": 9.715259
+          },
+          "minor_faults": {
+            "original_A": 0,
+            "worker_reuse": 0,
+            "original_B": 0
+          },
+          "pool_hits": {
+            "original_A": 1,
+            "worker_reuse": 1,
+            "original_B": 1
+          },
+          "pool_misses": {
+            "original_A": 0,
+            "worker_reuse": 0,
+            "original_B": 0
+          }
+        },
+        {
+          "order": [
+            "worker_reuse",
+            "original_B",
+            "original_A"
+          ],
+          "ms": {
+            "worker_reuse": 10.287644,
+            "original_B": 11.136392,
+            "original_A": 9.773487
+          },
+          "minor_faults": {
+            "worker_reuse": 0,
+            "original_B": 0,
+            "original_A": 0
+          },
+          "pool_hits": {
+            "worker_reuse": 1,
+            "original_B": 1,
+            "original_A": 1
+          },
+          "pool_misses": {
+            "worker_reuse": 0,
+            "original_B": 0,
+            "original_A": 0
+          }
+        },
+        {
+          "order": [
+            "worker_reuse",
+            "original_B",
+            "original_A"
+          ],
+          "ms": {
+            "worker_reuse": 10.564994,
+            "original_B": 9.842276,
+            "original_A": 11.207992
+          },
+          "minor_faults": {
+            "worker_reuse": 0,
+            "original_B": 0,
+            "original_A": 0
+          },
+          "pool_hits": {
+            "worker_reuse": 1,
+            "original_B": 1,
+            "original_A": 1
+          },
+          "pool_misses": {
+            "worker_reuse": 0,
+            "original_B": 0,
+            "original_A": 0
+          }
+        },
+        {
+          "order": [
+            "original_B",
+            "worker_reuse",
+            "original_A"
+          ],
+          "ms": {
+            "original_B": 10.271876,
+            "worker_reuse": 10.480101,
+            "original_A": 10.256044
+          },
+          "minor_faults": {
+            "original_B": 0,
+            "worker_reuse": 0,
+            "original_A": 0
+          },
+          "pool_hits": {
+            "original_B": 1,
+            "worker_reuse": 1,
+            "original_A": 1
+          },
+          "pool_misses": {
+            "original_B": 0,
+            "worker_reuse": 0,
+            "original_A": 0
+          }
+        },
+        {
+          "order": [
+            "original_B",
+            "original_A",
+            "worker_reuse"
+          ],
+          "ms": {
+            "original_B": 10.099269,
+            "original_A": 9.860788,
+            "worker_reuse": 10.28237
+          },
+          "minor_faults": {
+            "original_B": 0,
+            "original_A": 0,
+            "worker_reuse": 0
+          },
+          "pool_hits": {
+            "original_B": 1,
+            "original_A": 1,
+            "worker_reuse": 1
+          },
+          "pool_misses": {
+            "original_B": 0,
+            "original_A": 0,
+            "worker_reuse": 0
+          }
+        },
+        {
+          "order": [
+            "worker_reuse",
+            "original_B",
+            "original_A"
+          ],
+          "ms": {
+            "worker_reuse": 10.474635,
+            "original_B": 10.235473,
+            "original_A": 9.767261
+          },
+          "minor_faults": {
+            "worker_reuse": 0,
+            "original_B": 0,
+            "original_A": 0
+          },
+          "pool_hits": {
+            "worker_reuse": 1,
+            "original_B": 1,
+            "original_A": 1
+          },
+          "pool_misses": {
+            "worker_reuse": 0,
+            "original_B": 0,
+            "original_A": 0
+          }
+        },
+        {
+          "order": [
+            "original_B",
+            "worker_reuse",
+            "original_A"
+          ],
+          "ms": {
+            "original_B": 10.202739,
+            "worker_reuse": 10.568135,
+            "original_A": 9.916378
+          },
+          "minor_faults": {
+            "original_B": 0,
+            "worker_reuse": 0,
+            "original_A": 0
+          },
+          "pool_hits": {
+            "original_B": 1,
+            "worker_reuse": 1,
+            "original_A": 1
+          },
+          "pool_misses": {
+            "original_B": 0,
+            "worker_reuse": 0,
+            "original_A": 0
+          }
+        },
+        {
+          "order": [
+            "worker_reuse",
+            "original_A",
+            "original_B"
+          ],
+          "ms": {
+            "worker_reuse": 10.800087,
+            "original_A": 9.743334,
+            "original_B": 10.250204
+          },
+          "minor_faults": {
+            "worker_reuse": 0,
+            "original_A": 0,
+            "original_B": 0
+          },
+          "pool_hits": {
+            "worker_reuse": 1,
+            "original_A": 1,
+            "original_B": 1
+          },
+          "pool_misses": {
+            "worker_reuse": 0,
+            "original_A": 0,
+            "original_B": 0
+          }
+        },
+        {
+          "order": [
+            "original_B",
+            "original_A",
+            "worker_reuse"
+          ],
+          "ms": {
+            "original_B": 10.225017,
+            "original_A": 9.784255,
+            "worker_reuse": 10.580634
+          },
+          "minor_faults": {
+            "original_B": 0,
+            "original_A": 0,
+            "worker_reuse": 0
+          },
+          "pool_hits": {
+            "original_B": 1,
+            "original_A": 1,
+            "worker_reuse": 1
+          },
+          "pool_misses": {
+            "original_B": 0,
+            "original_A": 0,
+            "worker_reuse": 0
+          }
+        },
+        {
+          "order": [
+            "original_A",
+            "worker_reuse",
+            "original_B"
+          ],
+          "ms": {
+            "original_A": 10.043213,
+            "worker_reuse": 11.067124,
+            "original_B": 10.364174
+          },
+          "minor_faults": {
+            "original_A": 0,
+            "worker_reuse": 0,
+            "original_B": 0
+          },
+          "pool_hits": {
+            "original_A": 1,
+            "worker_reuse": 1,
+            "original_B": 1
+          },
+          "pool_misses": {
+            "original_A": 0,
+            "worker_reuse": 0,
+            "original_B": 0
+          }
+        },
+        {
+          "order": [
+            "original_A",
+            "original_B",
+            "worker_reuse"
+          ],
+          "ms": {
+            "original_A": 10.065314,
+            "original_B": 9.69176,
+            "worker_reuse": 10.071737
+          },
+          "minor_faults": {
+            "original_A": 0,
+            "original_B": 0,
+            "worker_reuse": 0
+          },
+          "pool_hits": {
+            "original_A": 1,
+            "original_B": 1,
+            "worker_reuse": 1
+          },
+          "pool_misses": {
+            "original_A": 0,
+            "original_B": 0,
+            "worker_reuse": 0
+          }
+        },
+        {
+          "order": [
+            "original_A",
+            "original_B",
+            "worker_reuse"
+          ],
+          "ms": {
+            "original_A": 9.784039,
+            "original_B": 10.159521,
+            "worker_reuse": 10.233689
+          },
+          "minor_faults": {
+            "original_A": 0,
+            "original_B": 0,
+            "worker_reuse": 0
+          },
+          "pool_hits": {
+            "original_A": 1,
+            "original_B": 1,
+            "worker_reuse": 1
+          },
+          "pool_misses": {
+            "original_A": 0,
+            "original_B": 0,
+            "worker_reuse": 0
+          }
+        },
+        {
+          "order": [
+            "worker_reuse",
+            "original_A",
+            "original_B"
+          ],
+          "ms": {
+            "worker_reuse": 10.202241,
+            "original_A": 9.754731,
+            "original_B": 10.236699
+          },
+          "minor_faults": {
+            "worker_reuse": 0,
+            "original_A": 0,
+            "original_B": 0
+          },
+          "pool_hits": {
+            "worker_reuse": 1,
+            "original_A": 1,
+            "original_B": 1
+          },
+          "pool_misses": {
+            "worker_reuse": 0,
+            "original_A": 0,
+            "original_B": 0
+          }
+        },
+        {
+          "order": [
+            "original_B",
+            "original_A",
+            "worker_reuse"
+          ],
+          "ms": {
+            "original_B": 10.522836,
+            "original_A": 10.526474,
+            "worker_reuse": 11.648286
+          },
+          "minor_faults": {
+            "original_B": 0,
+            "original_A": 0,
+            "worker_reuse": 0
+          },
+          "pool_hits": {
+            "original_B": 1,
+            "original_A": 1,
+            "worker_reuse": 1
+          },
+          "pool_misses": {
+            "original_B": 0,
+            "original_A": 0,
+            "worker_reuse": 0
+          }
+        },
+        {
+          "order": [
+            "original_B",
+            "worker_reuse",
+            "original_A"
+          ],
+          "ms": {
+            "original_B": 10.006771,
+            "worker_reuse": 10.427332,
+            "original_A": 9.968045
+          },
+          "minor_faults": {
+            "original_B": 0,
+            "worker_reuse": 0,
+            "original_A": 0
+          },
+          "pool_hits": {
+            "original_B": 1,
+            "worker_reuse": 1,
+            "original_A": 1
+          },
+          "pool_misses": {
+            "original_B": 0,
+            "worker_reuse": 0,
+            "original_A": 0
+          }
+        },
+        {
+          "order": [
+            "worker_reuse",
+            "original_B",
+            "original_A"
+          ],
+          "ms": {
+            "worker_reuse": 10.381407,
+            "original_B": 10.539586,
+            "original_A": 10.754159
+          },
+          "minor_faults": {
+            "worker_reuse": 0,
+            "original_B": 0,
+            "original_A": 0
+          },
+          "pool_hits": {
+            "worker_reuse": 1,
+            "original_B": 1,
+            "original_A": 1
+          },
+          "pool_misses": {
+            "worker_reuse": 0,
+            "original_B": 0,
+            "original_A": 0
+          }
+        },
+        {
+          "order": [
+            "worker_reuse",
+            "original_B",
+            "original_A"
+          ],
+          "ms": {
+            "worker_reuse": 10.240933,
+            "original_B": 10.140081,
+            "original_A": 9.616345
+          },
+          "minor_faults": {
+            "worker_reuse": 0,
+            "original_B": 0,
+            "original_A": 0
+          },
+          "pool_hits": {
+            "worker_reuse": 1,
+            "original_B": 1,
+            "original_A": 1
+          },
+          "pool_misses": {
+            "worker_reuse": 0,
+            "original_B": 0,
+            "original_A": 0
+          }
+        },
+        {
+          "order": [
+            "worker_reuse",
+            "original_A",
+            "original_B"
+          ],
+          "ms": {
+            "worker_reuse": 10.447853,
+            "original_A": 10.402059,
+            "original_B": 9.843509
+          },
+          "minor_faults": {
+            "worker_reuse": 0,
+            "original_A": 0,
+            "original_B": 0
+          },
+          "pool_hits": {
+            "worker_reuse": 1,
+            "original_A": 1,
+            "original_B": 1
+          },
+          "pool_misses": {
+            "worker_reuse": 0,
+            "original_A": 0,
+            "original_B": 0
+          }
+        },
+        {
+          "order": [
+            "original_A",
+            "worker_reuse",
+            "original_B"
+          ],
+          "ms": {
+            "original_A": 10.371594,
+            "worker_reuse": 10.593836,
+            "original_B": 10.074659
+          },
+          "minor_faults": {
+            "original_A": 0,
+            "worker_reuse": 0,
+            "original_B": 0
+          },
+          "pool_hits": {
+            "original_A": 1,
+            "worker_reuse": 1,
+            "original_B": 1
+          },
+          "pool_misses": {
+            "original_A": 0,
+            "worker_reuse": 0,
+            "original_B": 0
+          }
+        },
+        {
+          "order": [
+            "original_A",
+            "original_B",
+            "worker_reuse"
+          ],
+          "ms": {
+            "original_A": 9.792306,
+            "original_B": 10.341883,
+            "worker_reuse": 10.817551
+          },
+          "minor_faults": {
+            "original_A": 0,
+            "original_B": 0,
+            "worker_reuse": 0
+          },
+          "pool_hits": {
+            "original_A": 1,
+            "original_B": 1,
+            "worker_reuse": 1
+          },
+          "pool_misses": {
+            "original_A": 0,
+            "original_B": 0,
+            "worker_reuse": 0
+          }
+        }
+      ],
+      "median_ms": {
+        "original_A": 9.942211499999999,
+        "original_B": 10.213878,
+        "worker_reuse": 10.461244
+      },
+      "AA_deviation": 0.027324554501782616,
+      "AA_pass_5pct": true
+    }
+  ],
+  "affinity": {
+    "requested_order": [
+      8,
+      48,
+      88,
+      9,
+      49,
+      89,
+      10,
+      50,
+      90,
+      11,
+      51,
+      91,
+      12,
+      52,
+      92,
+      13,
+      53,
+      93,
+      14,
+      54,
+      94,
+      15,
+      55,
+      95,
+      16,
+      56,
+      96,
+      17,
+      57,
+      97,
+      18,
+      58,
+      98,
+      19,
+      59,
+      99,
+      20,
+      60,
+      100,
+      21,
+      61,
+      101,
+      22,
+      62,
+      102,
+      23,
+      63,
+      103,
+      24,
+      64,
+      104,
+      25,
+      65,
+      105,
+      26,
+      66,
+      106,
+      27,
+      67,
+      107,
+      28,
+      68,
+      108,
+      29
+    ],
+    "worker_cpus": [
+      8,
+      48,
+      88,
+      9,
+      49,
+      89,
+      10,
+      50,
+      90,
+      11,
+      51,
+      91,
+      12,
+      52,
+      92,
+      13,
+      53,
+      93,
+      14,
+      54,
+      94,
+      15,
+      55,
+      95,
+      16,
+      56,
+      96,
+      17,
+      57,
+      97,
+      18,
+      58,
+      98,
+      19,
+      59,
+      99,
+      20,
+      60,
+      100,
+      21,
+      61,
+      101,
+      22,
+      62,
+      102,
+      23,
+      63,
+      103,
+      24,
+      64,
+      104,
+      25,
+      65,
+      105,
+      26,
+      66,
+      106,
+      27,
+      67,
+      107,
+      28,
+      68,
+      108,
+      29
+    ],
+    "worker_affinity_counts": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "domain_counts": [
+      22,
+      21,
+      21
+    ],
+    "physical_domain_basis": "User supplied 0-39/40-79/80-119; one logical OS NUMA node",
+    "omp_proc_bind": "true",
+    "omp_places": "{8},{48},{88},{9},{49},{89},{10},{50},{90},{11},{51},{91},{12},{52},{92},{13},{53},{93},{14},{54},{94},{15},{55},{95},{16},{56},{96},{17},{57},{97},{18},{58},{98},{19},{59},{99},{20},{60},{100},{21},{61},{101},{22},{62},{102},{23},{63},{103},{24},{64},{104},{25},{65},{105},{26},{66},{106},{27},{67},{107},{28},{68},{108},{29}",
+    "omp_wait_policy": "PASSIVE"
+  },
+  "pool_stats": {
+    "enabled": false,
+    "cached_bytes": 69263360,
+    "peak_cached_bytes": 69263360,
+    "live_bytes": 0,
+    "peak_live_bytes": 56057856,
+    "hits": 216,
+    "misses": 0,
+    "reserved_blocks": 3,
+    "total_upstream_bytes": 69263360,
+    "max_cached_bytes": 2147483648,
+    "min_bytes": 1048576,
+    "classes": 3,
+    "requests_by_size": {
+      "2670592": 72,
+      "10534912": 72,
+      "56057856": 72
+    },
+    "misses_by_size": {},
+    "peak_live_by_capacity": {
+      "2670592": 1,
+      "10534912": 1,
+      "56057856": 1
+    }
+  },
+  "trace_sha256": "4f7173a9c05aaf3a9b628816da8ecc20502eeff62f47b80fb9d7d9f76c6fe01d",
+  "source_sha256": {
+    "original": "7e243d25cc2ba55673c8f7e4ddcc0d04fb75ee56b3c7cb172c24fbf7069fe07e",
+    "worker_reuse": "41647a8e0c0c2ef9b5774a1fb127f230c38c23cd05b9966e2651f2969dddde87"
+  },
+  "binary_sha256": {
+    "original": "e2e8ee20ca64c0fc09f5bd1015ecaaf4ec628524fbf61529f513427e4cc31bee",
+    "worker_reuse": "101166e442644fb67f19182842527930328be80c545f74b9954ecbfd9012dcd7",
+    "pool": "d50da959b6e6c2804419b205f472d2c5b35dfa5b3b558c08fd6d0dd4d8f498b2"
+  }
+}

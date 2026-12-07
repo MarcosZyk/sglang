@@ -1,0 +1,55 @@
+{
+  "complete": true,
+  "commit": "297e54fd105e974cdf401e5b4d20253a22c16f90",
+  "sources": [
+    {
+      "path": "python/sglang/kernels/ops/attention/fla/kda.py",
+      "commit": "297e54fd105e974cdf401e5b4d20253a22c16f90",
+      "url": "https://api.github.com/repos/sgl-project/sglang/git/blobs/d4ec1ee88c09c21b7a631f7e5215365ed5ec9649",
+      "sha256": "83fcb9362f153c6e14b1ef15948a63dba6283ff4ef3134bf92fa56b532926ef8",
+      "git_blob_sha": "d4ec1ee88c09c21b7a631f7e5215365ed5ec9649"
+    },
+    {
+      "path": "python/sglang/kernels/ops/attention/fla/chunk_intra.py",
+      "commit": "297e54fd105e974cdf401e5b4d20253a22c16f90",
+      "url": "https://api.github.com/repos/sgl-project/sglang/git/blobs/908384d9d9df9802ee1c44c85e3d783068c2479e",
+      "sha256": "137c173d4aabe90d089c25bb51e670ee3cb372d5101ea1e597dc4468ffcbec4e",
+      "git_blob_sha": "908384d9d9df9802ee1c44c85e3d783068c2479e"
+    },
+    {
+      "path": "python/sglang/kernels/ops/attention/fla/chunk_intra_token_parallel.py",
+      "commit": "297e54fd105e974cdf401e5b4d20253a22c16f90",
+      "url": "https://api.github.com/repos/sgl-project/sglang/git/blobs/feea3c53f3b16c175e5ded449b6ac5c8d80003ca",
+      "sha256": "34fef08db9bb937a1c81b235690c7a628546403cc5ac876554095dd7181e96a5",
+      "git_blob_sha": "feea3c53f3b16c175e5ded449b6ac5c8d80003ca"
+    },
+    {
+      "path": "python/sglang/kernels/ops/attention/fla/chunk_delta_h.py",
+      "commit": "297e54fd105e974cdf401e5b4d20253a22c16f90",
+      "url": "https://api.github.com/repos/sgl-project/sglang/git/blobs/b782e82778a451f82989c08e9bce2323f664219d",
+      "sha256": "e37fa6885dd50e945fb470ef3b858573f812c2d7590ed8decc627f15f4bea1c2",
+      "git_blob_sha": "b782e82778a451f82989c08e9bce2323f664219d"
+    },
+    {
+      "path": "python/sglang/kernels/ops/attention/fla/fused_recurrent.py",
+      "commit": "297e54fd105e974cdf401e5b4d20253a22c16f90",
+      "url": "https://api.github.com/repos/sgl-project/sglang/git/blobs/44d575fd44a8eb2aea31c1c375d49e66765abdf2",
+      "sha256": "d322d80e6e639fc002c3f3dc4f5eafc5a49c9d4d1ee20470e432ccb6b85b245c",
+      "git_blob_sha": "44d575fd44a8eb2aea31c1c375d49e66765abdf2"
+    },
+    {
+      "path": "python/sglang/kernels/ops/attention/fla/l2norm.py",
+      "commit": "297e54fd105e974cdf401e5b4d20253a22c16f90",
+      "url": "https://api.github.com/repos/sgl-project/sglang/git/blobs/30b445d3c134568adc9eca44c139ad109c17117a",
+      "sha256": "2add22daf3aff7b6a87b6fe6c8105bb9a4718f4e6cc2cf6f241e9ae69c59b5e6",
+      "git_blob_sha": "30b445d3c134568adc9eca44c139ad109c17117a"
+    },
+    {
+      "path": "python/sglang/kernels/ops/attention/fla/cumsum.py",
+      "commit": "297e54fd105e974cdf401e5b4d20253a22c16f90",
+      "url": "https://api.github.com/repos/sgl-project/sglang/git/blobs/b31331c72421dcde51880190a20dae1c59af0c4e",
+      "sha256": "d9b413e672d445f36b7ef60087e0a93f83748eeb7c49f7f06c78127c8f8fed45",
+      "git_blob_sha": "b31331c72421dcde51880190a20dae1c59af0c4e"
+    }
+  ]
+}

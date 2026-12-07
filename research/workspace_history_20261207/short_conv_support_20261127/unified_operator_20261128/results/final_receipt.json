@@ -1,0 +1,111 @@
+{
+  "complete": true,
+  "scope": "A3B ordinary BF16 prefill/decode; correctness smoke only",
+  "model_revision": "e1df551a447157d4658b573f9a695d57658590e9",
+  "image_digest": "sha256:803a155b27835721da96406a79bd12be027adb72eefacf7e2262a21239504503",
+  "builds": {
+    "baseline_v1": {
+      "complete": true,
+      "source": "research/kda_system/short_conv_support_20261127/unified_operator_20261128/kda_unified.cpp",
+      "source_sha256": "f302444bf3b34b7fc27053dc7847cadfb1e79cc1750a345dd63444a461c5dc45",
+      "binary": ".cache/torch_extensions/kda_unified_cpu_20261128/kda_unified_cpu_20261128.so",
+      "binary_sha256": "dfcb7fa5ff93952a5d8a008fa1e033b3d45d5c501d3076206d29d945c2cdef62",
+      "flags": [
+        "-O3",
+        "-march=native",
+        "-DCPU_CAPABILITY_AVX512",
+        "-fopenmp"
+      ]
+    },
+    "unified_v2": {
+      "complete": true,
+      "source": "research/kda_system/short_conv_support_20261127/unified_operator_20261128/kda_unified_v2.cpp",
+      "source_sha256": "90f198f39325e1071b2cec04f6a845e5c60ea2db0dd06c62db0f556364337914",
+      "binary": ".cache/torch_extensions/kda_unified_cpu_v2_20261128/kda_unified_cpu_v2_20261128.so",
+      "binary_sha256": "4b54e2a3da5a99cdfdac7be3d3260d289d09dd53388fe02d5aec3ff3633f4c45",
+      "flags": [
+        "-O3",
+        "-march=native",
+        "-DCPU_CAPABILITY_AVX512",
+        "-fopenmp"
+      ]
+    }
+  },
+  "unit_validation": {
+    "cases": 16,
+    "variants": [
+      0,
+      1
+    ],
+    "bitwise_output_and_states": true,
+    "unprofiled_checks": 2
+  },
+  "serving": {
+    "shadow_v1": {
+      "forwards": 17,
+      "operator_calls": 340,
+      "bitwise_shadow_checks": 340,
+      "prefill_forwards": 4,
+      "decode_forwards": 13
+    },
+    "normal_v1": {
+      "forwards": 17,
+      "operator_calls": 340,
+      "bitwise_shadow_checks": 0,
+      "prefill_forwards": 4,
+      "decode_forwards": 13
+    },
+    "shadow_optimized_v2": {
+      "forwards": 17,
+      "operator_calls": 340,
+      "bitwise_shadow_checks": 340,
+      "prefill_forwards": 4,
+      "decode_forwards": 13
+    },
+    "normal_optimized_v2": {
+      "forwards": 17,
+      "operator_calls": 340,
+      "bitwise_shadow_checks": 0,
+      "prefill_forwards": 4,
+      "decode_forwards": 13
+    }
+  },
+  "generation_ids_equal_across_all_four_runs": true,
+  "output_ids": [
+    [
+      [
+        1008,
+        11751,
+        13660,
+        25170
+      ]
+    ],
+    [
+      [
+        1008,
+        11751,
+        13660,
+        25170
+      ],
+      [
+        1008,
+        11751,
+        13660,
+        25170
+      ],
+      [
+        1008,
+        11751,
+        13660,
+        25170
+      ],
+      [
+        1008,
+        11751,
+        13660,
+        25170
+      ]
+    ]
+  ],
+  "warning": "Smoke timings include instrumentation and/or shadow execution; no performance claim."
+}

@@ -1,0 +1,92 @@
+{
+  "scope": "official A3B layer-1 expert weights, direct fused_experts_cpu only; captured serving activations/routing if capture supplied, otherwise synthetic",
+  "capture_path": "research/kda_system/a3b_int8_20261129/results/actual_moe_input_1024.pt",
+  "model_path": "/workspace/models/Kimi-Linear-48B-A3B-Instruct",
+  "weight_shard": "model-00001-of-00020.safetensors",
+  "configuration": {
+    "M": 1024,
+    "K": 2304,
+    "N": 1024,
+    "E": 256,
+    "topk": 8,
+    "cores": 64,
+    "warmups": 3,
+    "reps": 12,
+    "weight_quant": "signed INT8 symmetric per output channel, max-abs/127",
+    "activation_quant": "kernel dynamic INT8 per token",
+    "is_vnni": true,
+    "routing": "captured"
+  },
+  "preparation_s": {
+    "load_and_quantize": 3.1007604841142893,
+    "pack": 0.5450230948626995
+  },
+  "weight_storage_bytes": {
+    "bf16": 3623878656,
+    "int8": 1811939328
+  },
+  "routing": {
+    "active_experts": 207,
+    "min_tokens_per_expert": 0,
+    "median_tokens_per_expert": 13.0,
+    "max_tokens_per_expert": 263
+  },
+  "output_error": {
+    "max_abs": 0.0032958984375,
+    "mean_abs": 0.000133305715280585,
+    "rms_relative": 0.030709467828273773,
+    "reference_abs_mean": 0.0044802213087677956,
+    "candidate_finite": true
+  },
+  "samples_ms": {
+    "bf16": [
+      21.07419,
+      19.573131,
+      19.228726,
+      20.228412,
+      19.313122,
+      19.676677,
+      19.905932,
+      19.531026,
+      24.586707,
+      20.067589,
+      19.395575,
+      19.357143
+    ],
+    "int8": [
+      17.463688,
+      17.352751,
+      17.202194,
+      17.253385,
+      17.520944,
+      17.39171,
+      17.275958,
+      17.131007,
+      17.909997,
+      17.418547,
+      17.455601,
+      17.194843
+    ],
+    "bf16_aa": [
+      20.716731,
+      20.213274,
+      19.541656,
+      19.478408,
+      19.917788,
+      19.498706,
+      19.835298,
+      19.621319,
+      19.576568,
+      19.382928,
+      19.620225,
+      19.366133
+    ]
+  },
+  "median_ms": {
+    "bf16": 19.624904,
+    "int8": 17.3722305,
+    "bf16_aa": 19.5983965
+  },
+  "speedup_bf16_over_int8": 1.129670942369778,
+  "bf16_aa_ratio": 1.0013525341218605
+}

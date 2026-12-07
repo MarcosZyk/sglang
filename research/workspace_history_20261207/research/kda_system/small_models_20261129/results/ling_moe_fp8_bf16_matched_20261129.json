@@ -1,0 +1,55 @@
+{
+  "scope": "synthetic values, Ling layer-1 exact MoE dimensions, balanced top-8 routing",
+  "configuration": {
+    "M": 1024,
+    "K": 1536,
+    "N": 512,
+    "E": 128,
+    "topk": 8,
+    "cores": 64,
+    "warmups": 3,
+    "reps": 10,
+    "weights_packed_before_timing": true,
+    "is_vnni": true
+  },
+  "cpu_bf16_and_fp8_paths": "sgl_kernel.fused_experts_cpu, BF16=0, FP8_W8A16=2",
+  "weight_bytes": {
+    "bf16": 603979776,
+    "fp8": 301989888
+  },
+  "output_diff": {
+    "max_abs": 0.0,
+    "mean_abs": 0.0
+  },
+  "samples_ms": {
+    "fp8": [
+      31.599914,
+      26.854757,
+      25.907642,
+      26.195346,
+      26.577731,
+      25.266131,
+      25.737004,
+      32.193354,
+      30.345933,
+      29.362706
+    ],
+    "bf16": [
+      15.73102,
+      16.907111,
+      15.262231,
+      16.650582,
+      15.250162,
+      15.163363,
+      14.363166,
+      15.837539,
+      16.475314,
+      17.566726
+    ]
+  },
+  "median_ms": {
+    "fp8": 26.716244,
+    "bf16": 15.7842795
+  },
+  "bf16_over_fp8": 0.5908120729845109
+}

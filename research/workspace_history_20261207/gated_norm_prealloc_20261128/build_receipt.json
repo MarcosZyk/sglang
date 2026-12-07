@@ -1,0 +1,13 @@
+{
+  "complete": true,
+  "source": "research/kda_system/gated_norm_prealloc_20261128/kda_unified_v3.cpp",
+  "source_sha256": "735ab8eb435ca9aa971e66eb1bbe2e9105753cd54931d7b0bf1d1d5d4bac6f5d",
+  "binary": ".cache/torch_extensions/kda_unified_cpu_v3_20261128/kda_unified_cpu_v3_20261128.so",
+  "binary_sha256": "9e1f1803792e72399595252dec1c186f9e3d3945793b4231719bb970e797b3e5",
+  "flags": [
+    "-O3",
+    "-march=native",
+    "-DCPU_CAPABILITY_AVX512",
+    "-fopenmp"
+  ]
+}

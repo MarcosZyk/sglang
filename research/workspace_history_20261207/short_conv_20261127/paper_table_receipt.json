@@ -1,0 +1,20 @@
+{
+  "complete": true,
+  "utc": "2026-11-27T02:18:36.283212+00:00",
+  "campaign": "reports/kda_system/short_conv_20261127/a3b_factorial_v1",
+  "campaign_seven_metrics_sha256": "55b36551f0213aa913e48d482814115171b396762c16938d5038b712bba2cf90",
+  "render_source_sha256": "0adb36a393ac0c53981396344e88a2cc19db040907ef657661f5241bc9a2c320",
+  "k3_summary_sha256": "3835569268c9d4435184e5799c0b1501e4c1c3485bcf7c2d1cc9d3d3156d8c32",
+  "main_table": "paper/generated/short_conv_20261127_main.tex",
+  "appendix_tables": "paper/generated/short_conv_20261127_appendix.tex",
+  "macros": "paper/generated/short_conv_20261127_macros.tex",
+  "matched_counts": {
+    "core_only": 18,
+    "conv_only": 17,
+    "both": 18
+  },
+  "geometry_mismatch_cells": 1,
+  "baseline_geometry_mismatch_cells": 0,
+  "profile_prefill_conv_gm": 4.867033015208832,
+  "profile_decode_conv_gm": 1.8217722758857913
+}

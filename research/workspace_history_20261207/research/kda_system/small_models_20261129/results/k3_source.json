@@ -1,0 +1,108 @@
+{
+  "complete": true,
+  "repo": "inference-optimization/Kimi-K3-4.6B-A4.5B-small",
+  "revision": "879ad7d27ce7085280b283e44d2aafde9097d28c",
+  "metadata_endpoint": "https://hf-mirror.com",
+  "output": "/workspace/models/Kimi-K3-4.6B-A4.5B-small",
+  "files": {
+    ".gitattributes": {
+      "size": 1519,
+      "sha256": "11ad7efa24975ee4b0c3c3a38ed18737f0658a5f75a0a96787b576a78a023361",
+      "reused": true
+    },
+    "README.md": {
+      "size": 6664,
+      "sha256": "44c32be80578ad40afa2f1116021f6c2c7f65a6c1b7fb7a1e65766cd7b2bed1f",
+      "reused": true
+    },
+    "added_tokens.json": {
+      "size": 200,
+      "sha256": "27373c2f39a52c87e674caf7e9604ec6756c68c5f8d5f140657299048b6ab8ba",
+      "reused": true
+    },
+    "config.json": {
+      "size": 4574,
+      "sha256": "b2374152a4d0c4e89a3e277bafa62fddebea98225fc9fb9ca89f37a7bc6f1d99",
+      "reused": true
+    },
+    "configuration_kimi_k3.py": {
+      "size": 11215,
+      "sha256": "9529e2928b81296729031d88319e760407c57864a48258718fe6e298de8fb538",
+      "reused": true
+    },
+    "encoding_k3.py": {
+      "size": 22846,
+      "sha256": "cfd5085fb299e4fa7d21983353e3a551af89d00eb0763c601c01cf85f0a62fb4",
+      "reused": true
+    },
+    "generation_config.json": {
+      "size": 252,
+      "sha256": "c53fe98f420b2cae7bd1a1ecc8ff39c209e7e60dc4fe4def9e07304c22076eb2",
+      "reused": true
+    },
+    "kimi_k3_processor.py": {
+      "size": 7609,
+      "sha256": "d4c3493a4abdacfec4a83fc9c41ee84526536a579f5e5cb294ded23c23c92ee2",
+      "reused": true
+    },
+    "kimi_k3_vision_processing.py": {
+      "size": 6743,
+      "sha256": "3f6f49b0b3f2a2060e07b0a29cbe3f799d2a0b6c7a0e00ca187a39e59d45051c",
+      "reused": true
+    },
+    "media_utils.py": {
+      "size": 13593,
+      "sha256": "2570264e126eb70b0e2fce9de6013ca367ae9cff38981f9b62a40b92af7bd1a5",
+      "reused": true
+    },
+    "modeling_kimi_k3.py": {
+      "size": 52542,
+      "sha256": "21e4409ef2c7fbbcab2d53243ffc372591d1535d2078c5f985b564b8e879e47c",
+      "reused": true
+    },
+    "modeling_kimi_k3_linear.py": {
+      "size": 56184,
+      "sha256": "fc691d24e0a2fba6bbed2d40f707cd304e79a9d6d72580696bc4a3ce056dc918",
+      "reused": true
+    },
+    "modeling_kimi_linear.py": {
+      "size": 39,
+      "sha256": "aff251472b914906c8ed7ac65784bc7f6995f59c659492a86c1870ea774babb5",
+      "reused": true
+    },
+    "preprocessor_config.json": {
+      "size": 1011,
+      "sha256": "4be333605990c53a816e586dee9d5dd545afb7a59947c17f8f7ef26b4782668e",
+      "reused": true
+    },
+    "processor_config.json": {
+      "size": 1282,
+      "sha256": "406c7836c0facdd1a2b6fd9e2fd22a98ca4e60077ec1b4699bd6bde9f233795d",
+      "reused": true
+    },
+    "tiktoken.model": {
+      "size": 2795286,
+      "sha256": "b6c497a7469b33ced9c38afb1ad6e47f03f5e5dc05f15930799210ec050c5103",
+      "reused": true
+    },
+    "tokenization_kimi.py": {
+      "size": 15807,
+      "sha256": "30491a8c2e279db9447bcb00ce1140769f4ab8f43f30e8186e269e95d8357e95",
+      "reused": true
+    },
+    "tokenizer_config.json": {
+      "size": 5060,
+      "sha256": "82728c29f60014de56fe3daa6bb4e8b8ad878c7f9350442fe44cccf70f626697",
+      "reused": true
+    },
+    "model.safetensors": {
+      "size": 9220040580,
+      "sha256": "cbac40d87b2a685cd4d5b5bca020632a0f0907f56c6f6a25c0b84ca6a3674816",
+      "reused": true
+    }
+  },
+  "weights_receipt": null,
+  "weight_bytes": 9220040580,
+  "completed_utc": "2026-11-29T08:15:03.906573+00:00",
+  "script_sha256": "4faae35a367fb539227f92aee896981007eaa0f051ed7cd623c7c7544aaf3a75"
+}

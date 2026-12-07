@@ -1,0 +1,83 @@
+{
+  "complete": true,
+  "utc": "2026-11-27T06:36:25.253698+00:00",
+  "render_source_sha256": "6f6c543c99dd3c8a7bcca74921edb7fc6368f248b801b54ec28c480deb03fba5",
+  "serving_analysis_sha256": "cb26fcbaf2a85ce4d519aae614f07a43072fb1f15f7869ad291d8fbfde22b4af",
+  "k3_analysis_sha256": "ebf4dd106aaf3f32cae8a63955fc2e96647662a6a217b97344aa2a6840904b20",
+  "paper_sources": {
+    "main.tex": "54c31f2d12480c8f60e64d2e2d472bd374c8b5ffb92bad2806ae00d5fd9d106f",
+    "abstract.source.tex": "df031828393a8f69296ab9d76048ee0047fcac4cdd6e489c547c0f6e2dc7b6f7",
+    "common_conv_20261127.source.tex": "770b8b54aa3903709beca6f91a5a43e77009c2c931f0ea766b041fa65c51dd1f",
+    "common_conv_20261127_appendix.source.tex": "24ae98f74f006624489e64cf90a9387f921e13b87a75bf534705c248690acbd5"
+  },
+  "generated": [
+    "paper/generated/common_conv_20261127_macros.tex",
+    "paper/generated/common_conv_20261127_k3.tex",
+    "paper/generated/common_conv_20261127_a3b.tex",
+    "paper/generated/common_conv_20261127_appendix.tex"
+  ],
+  "serving_complete_cases": [
+    "S_B1",
+    "M_B1",
+    "L_B1",
+    "M_B4_equal",
+    "M_B4_ragged"
+  ],
+  "serving_primary_cells": 15,
+  "serving_validated_cells": 16,
+  "serving_total_cells": 18,
+  "serving_baseline_output_matches": {
+    "identical": 57,
+    "total": 57
+  },
+  "serving_campaign_status_complete": true,
+  "serving_campaign_terminal_error": null,
+  "serving_shape_warmups": {
+    "count": 54,
+    "output_tokens": 8
+  },
+  "serving_aa_sensitivity": {
+    "prefill-kernel": {
+      "threshold_pct": 5,
+      "qualifying_cells": 6,
+      "total_cells": 15,
+      "paired_gm": 2.08985383667882
+    },
+    "prefill-KDA-layer": {
+      "threshold_pct": 5,
+      "qualifying_cells": 11,
+      "total_cells": 15,
+      "paired_gm": 1.0214973453951848
+    },
+    "e2e-prefill": {
+      "threshold_pct": 5,
+      "qualifying_cells": 12,
+      "total_cells": 15,
+      "paired_gm": 1.0373699760750215
+    },
+    "decode-kernel": {
+      "threshold_pct": 5,
+      "qualifying_cells": 12,
+      "total_cells": 15,
+      "paired_gm": 1.1526147730921033
+    },
+    "decode-KDA-layer": {
+      "threshold_pct": 5,
+      "qualifying_cells": 14,
+      "total_cells": 15,
+      "paired_gm": 1.0372504981471442
+    },
+    "e2e-decode": {
+      "threshold_pct": 5,
+      "qualifying_cells": 12,
+      "total_cells": 15,
+      "paired_gm": 1.0265933381729393
+    },
+    "e2e-total": {
+      "threshold_pct": 5,
+      "qualifying_cells": 15,
+      "total_cells": 15,
+      "paired_gm": 1.034823287771954
+    }
+  }
+}

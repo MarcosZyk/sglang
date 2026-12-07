@@ -1,0 +1,37 @@
+{
+  "complete": true,
+  "utc": "2026-11-27T06:37:44.224119+00:00",
+  "scope": "Superseded short-convolution paper report moved to engineering history",
+  "files": [
+    {
+      "original": "short_conv_20261127.source.tex",
+      "archived": "research/kda_system/short_conv_20261127/archive_paper_report_20261127/short_conv_20261127.source.tex",
+      "sha256": "d2df328e807159b2f0b5380221847d2460538f79ea0eba06180a6a842c2a8564"
+    },
+    {
+      "original": "generated/short_conv_20261127_appendix.tex",
+      "archived": "research/kda_system/short_conv_20261127/archive_paper_report_20261127/generated/short_conv_20261127_appendix.tex",
+      "sha256": "2137cc5b1f4a732228055b7f47f666e0d3b3d3077c0f54ab03ed28cb9e415ec9"
+    },
+    {
+      "original": "generated/short_conv_20261127_macros.tex",
+      "archived": "research/kda_system/short_conv_20261127/archive_paper_report_20261127/generated/short_conv_20261127_macros.tex",
+      "sha256": "ed6caa75595abe1995cb46a61dedcc14a46948454236952ddd08b0c11f364a05"
+    },
+    {
+      "original": "generated/short_conv_20261127_main.tex",
+      "archived": "research/kda_system/short_conv_20261127/archive_paper_report_20261127/generated/short_conv_20261127_main.tex",
+      "sha256": "b3e2bfba700f2ce055c8ce217454ed96d118702d7d5ff913b38a848cef6e97c2"
+    },
+    {
+      "original": "main.pre_common_conv_20261127.tex",
+      "archived": "research/kda_system/short_conv_20261127/archive_paper_report_20261127/main.pre_common_conv_20261127.tex",
+      "sha256": "698de589960c8facee9abc06053cd50bcbc828666a76605aaa97c8110deca778"
+    },
+    {
+      "original": "main.pre_common_conv_20261127.pdf",
+      "archived": "research/kda_system/short_conv_20261127/archive_paper_report_20261127/main.pre_common_conv_20261127.pdf",
+      "sha256": "1ba81f1b4f4bcb8259cea42fd696ff6915bdfd757e47e344d0db5665f9eb1aeb"
+    }
+  ]
+}

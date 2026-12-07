@@ -1,0 +1,65 @@
+{
+  "complete": true,
+  "utc": "2026-11-27T07:00:24.253404+00:00",
+  "source_campaign": "reports/kda_system/short_conv_support_20261127/a3b_common_conv_warm_v4",
+  "source_plan_sha256": "ce7a15514f9e7e34543675c89da6dd8497d05d02282def8e4656f01bb970386b",
+  "source_manifest_sha256": "92170e7e1bfd9b29a295fb8edf76166190155b47097caee6ae93bacec8a93d0f",
+  "source_payload_sha256": "f554658b889dafeee885ddfd799bdc6f7828be25f54c2d9dcd5996b12b06f6d2",
+  "runner_sha256": "366e1451be6e88a6c0a9f6a68138e693ee015ed4c6d62f509d31b97954d85c30",
+  "runtime_sha256": "6df30ee9e13fdb17b953bdf13e9464e847ed38f80c15879bca1f5fcc78e24d6c",
+  "plugin_sha256": {
+    "direct_short_conv_runtime.py": "27ed70bd3061fc41b9219b3b3bec64b34cfaa4bc45540bd6d7d872b357646878",
+    "fp32_conv.py": "dd97b844071d00f094bed97b7d429d86cb6442a88d0c99e876d66557e2546e14",
+    "full_revalidation_runtime.py": "6df30ee9e13fdb17b953bdf13e9464e847ed38f80c15879bca1f5fcc78e24d6c",
+    "kda_runtime.py": "42fe3aae73b131f76d6fc29b87175e40e9dc184047e1c6fa616d13236acbd937",
+    "resident_bridge_v3.py": "dc2ef6591fe40d374cfdf41c9c21242db0542df2ff286000753e850cbb270499",
+    "sitecustomize.py": "6a29845bee9cca8708a82e87b80f5f3d9e041905a73eb9860bd6b77af72529ef"
+  },
+  "selection": {
+    "case": {
+      "case_id": "M_B4_equal",
+      "factor": "batch_size",
+      "requests": [
+        "M_B4_equal_source48437",
+        "M_B4_equal_source39616",
+        "M_B4_equal_source74297",
+        "M_B4_equal_source64400"
+      ],
+      "lengths": [
+        1286,
+        1286,
+        1286,
+        1286
+      ],
+      "batch_size": 4,
+      "total_input_tokens": 5144,
+      "max_over_min": 1.0,
+      "source_request_ids": [
+        48437,
+        39616,
+        74297,
+        64400
+      ]
+    },
+    "layer": 1,
+    "repetitions": 3,
+    "order": [
+      [
+        "reference_A",
+        "core_only",
+        "reference_B"
+      ],
+      [
+        "reference_B",
+        "core_only",
+        "reference_A"
+      ],
+      [
+        "reference_A",
+        "core_only",
+        "reference_B"
+      ]
+    ]
+  },
+  "note": "One-server diagnostic timing. Do not substitute for the unprofiled campaign."
+}

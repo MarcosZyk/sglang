@@ -1,0 +1,6 @@
+{
+  "utc": "2026-12-03T03:01:11Z",
+  "removed": "deepspeed_allreduce_buffer_1458538_0.0.0.0_27344_0",
+  "bytes": 270532628,
+  "scope": "Closed communication buffer of the successful final model load; all measurements already complete."
+}

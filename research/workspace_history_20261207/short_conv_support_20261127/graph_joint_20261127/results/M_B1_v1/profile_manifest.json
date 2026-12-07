@@ -1,0 +1,62 @@
+{
+  "complete": true,
+  "utc": "2026-11-28T01:42:50.937386+00:00",
+  "source_campaign": "reports/kda_system/short_conv_support_20261127/a3b_common_conv_warm_v4",
+  "source_plan_sha256": "ce7a15514f9e7e34543675c89da6dd8497d05d02282def8e4656f01bb970386b",
+  "source_manifest_sha256": "92170e7e1bfd9b29a295fb8edf76166190155b47097caee6ae93bacec8a93d0f",
+  "source_payload_sha256": "f554658b889dafeee885ddfd799bdc6f7828be25f54c2d9dcd5996b12b06f6d2",
+  "runner_sha256": "88abb4303a7f51c3a71ab145581a24ae66c1bf560e7be24f1ddce3d48eb341f6",
+  "runtime_sha256": "c4e01644e32654852cd1c64f778f48440e97976bf491ec5848275e19e9a273f1",
+  "plugin_sha256": {
+    "direct_short_conv_runtime.py": "27ed70bd3061fc41b9219b3b3bec64b34cfaa4bc45540bd6d7d872b357646878",
+    "fp32_conv.py": "dd97b844071d00f094bed97b7d429d86cb6442a88d0c99e876d66557e2546e14",
+    "full_revalidation_runtime.py": "c4e01644e32654852cd1c64f778f48440e97976bf491ec5848275e19e9a273f1",
+    "kda_runtime.py": "42fe3aae73b131f76d6fc29b87175e40e9dc184047e1c6fa616d13236acbd937",
+    "resident_bridge_v3.py": "dc2ef6591fe40d374cfdf41c9c21242db0542df2ff286000753e850cbb270499",
+    "sitecustomize.py": "6a29845bee9cca8708a82e87b80f5f3d9e041905a73eb9860bd6b77af72529ef"
+  },
+  "selection": {
+    "case": {
+      "case_id": "M_B1",
+      "factor": "input_length",
+      "requests": [
+        "M_B1_source42290"
+      ],
+      "lengths": [
+        1286
+      ],
+      "batch_size": 1,
+      "total_input_tokens": 1286,
+      "max_over_min": 1.0,
+      "source_request_ids": [
+        42290
+      ]
+    },
+    "layer": 1,
+    "repetitions": 3,
+    "order": [
+      [
+        "reference_A",
+        "gate_only",
+        "core_only",
+        "joint",
+        "reference_B"
+      ],
+      [
+        "reference_B",
+        "joint",
+        "core_only",
+        "gate_only",
+        "reference_A"
+      ],
+      [
+        "reference_A",
+        "core_only",
+        "joint",
+        "gate_only",
+        "reference_B"
+      ]
+    ]
+  },
+  "note": "One-server five-arm diagnostic timing. Do not substitute for the unprofiled campaign."
+}

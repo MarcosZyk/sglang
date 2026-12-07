@@ -1,0 +1,1283 @@
+{
+  "complete": true,
+  "started_utc": "2026-11-29T11:19:23.138128+00:00",
+  "model_revision": "e1df551a447157d4658b573f9a695d57658590e9",
+  "image_digest": "sha256:803a155b27835721da96406a79bd12be027adb72eefacf7e2262a21239504503",
+  "source_request": "L_B1_source59002",
+  "source_dataset_revision": "d70c8b2d5bc45f4b60a146fbc43dc5523f871c8b",
+  "lengths": [
+    1024,
+    2048,
+    4096
+  ],
+  "loads": 2,
+  "reps": 2,
+  "layer_id": 1,
+  "cores": 64,
+  "batch_size": 1,
+  "output_tokens": 1,
+  "quantization": "BF16 UNQUANT, current MoE reusable workspace B",
+  "activation_allocator": "bounded CPU pool, default glibc malloc settings",
+  "pool_binary_sha256": "d50da959b6e6c2804419b205f472d2c5b35dfa5b3b558c08fd6d0dd4d8f498b2",
+  "source_sha256": {
+    "research/kda_system/allocator_reuse_20261129/run_pool_sweep.py": "ccdc64c78c233adbe39202aab1dcfde61f3ba5b91d5189c218d7412d315212ec",
+    "research/kda_system/allocator_reuse_20261129/cpu_pool.cpp": "c5d2a618b9f1435ad57e904364fed51eee8d4530deddd43eaaa1bd1169cb6741",
+    "research/kda_system/allocator_reuse_20261129/plan.json": "33d5128a610f90e33bc6a2411d000c4c13e78ded7a531ad812b0cdf290beb089",
+    "research/kda_system/allocator_reuse_20261129/pool_plugin/pool_runtime.py": "087d623ff6bdc27ef6f77756bd0b4e82cca527cacf991a7420e5cf2bf7a99d2e",
+    "research/kda_system/a3b_length_sweep_20261129/scale_audit_plugin/profile_runtime.py": "74390a6902ef882285bf953c63933efffbf6beb1f649c11747ddf6bb9ed95747",
+    "research/kda_system/a3b_length_sweep_20261129/scale_audit_plugin/sitecustomize.py": "154e9e6a49ce1298f4611c55a1bbc50f371df6e32539a938b8959e25b50de023",
+    "research/kda_system/moe_workspace_20261129/runtime.py": "997b843168844eea3003d20e54a8bc84d2367a88038f01279b3cf5bb75685dc8",
+    "research/kda_system/moe_workspace_20261129/plugin/sitecustomize.py": "97196d65d450848372f9062e7a4f5c72b6c1d28c7931c9e326b95bc9b4253201",
+    "research/kda_system/moe_workspace_20261129/plugin/profile_runtime.py": "684b061b22bc668988ea950b9f353af6217c3e8c957f15206c5ed102a3e53293",
+    "research/kda_system/allocator_reuse_20261129/pool_plugin/sitecustomize.py": "2a71fd02e108bc911114d02f8986e04c5b779fb7c3642b1dd803ddf7986340d9",
+    "research/kda_system/allocator_reuse_20261129/pool_plugin/profile_runtime.py": "729205410daa010e6f2bb7fdfdfe40127ca983e690542bb4409189f69d150b94",
+    "research/kda_system/gpu_graph_cpu_baseline_20261128/unified_runtime_baseline.py": "770768f942c04d6d5bae785c5d8241ea4d8039590719a8ac11649bfccd780b39",
+    "research/kda_system/gpu_graph_cpu_baseline_20261128/profile_plugin/profile_runtime.py": "acb205f95241a4e9b85447f5ff5a06b31c6e61d508494eb499f8ea2180d0ece0",
+    "research/kda_system/gpu_graph_cpu_baseline_20261128/kda_gpu_graph_baseline.cpp": "0a9fd981361857ae5959fc307f6744fd1d3cd8410d3c1b4ffd2ce9dd53bb22ef"
+  },
+  "moe_binary_sha256": "902583d30cac639fd6a6c3f5fe8141b58028e90a42ed907b85ed0e2c95fc3b55",
+  "moe_source_sha256": "d28fb3d7200bae181e18e1e3f7492d614aefd9103da2ef3254d84fe335414031",
+  "kda_receipt": {
+    "complete": true,
+    "source": "research/kda_system/gpu_graph_cpu_baseline_20261128/kda_gpu_graph_baseline.cpp",
+    "source_sha256": "0a9fd981361857ae5959fc307f6744fd1d3cd8410d3c1b4ffd2ce9dd53bb22ef",
+    "binary": ".cache/torch_extensions/kda_gpu_graph_baseline_20261128/kda_gpu_graph_baseline_20261128.so",
+    "binary_sha256": "9d456b2f5c474d2cd87c98796571a0802717b8686dead5e57566bebc5ed96c30",
+    "gpu_flow_port_sha256": "ebf196a798a209f595c90fcf8fb9bfa380408c1e8d407ea3eb71f19be574af67",
+    "chunk": 64,
+    "port_op": "kda_gpu_port_v5::core",
+    "flags": [
+      "-O3",
+      "-march=native",
+      "-DCPU_CAPABILITY_AVX512",
+      "-fopenmp"
+    ]
+  },
+  "conv_receipt": {
+    "complete": true,
+    "source": "research/kda_system/gate_prealloc_20261128/direct_short_conv_fused_v2.cpp",
+    "source_sha256": "c468e5ce5c9ab03d493405f5bc2cb7611fdeaefecb54f10beb15bb81cebac8d6",
+    "binary": ".cache/torch_extensions/kda_short_conv_fused_v2_20261128/kda_short_conv_fused_v2_20261128.so",
+    "binary_sha256": "d74456353f145933eaf19befff6df5d41b5fc10141892e8d8cc6e40546a6694a",
+    "cflags": [
+      "-O3",
+      "-march=native",
+      "-DCPU_CAPABILITY_AVX512",
+      "-fopenmp"
+    ]
+  },
+  "runs": [
+    {
+      "load": 0,
+      "complete": true,
+      "rows": [
+        {
+          "load": 0,
+          "phase": "measurement",
+          "rep": 0,
+          "length": 1024,
+          "slot": "A1",
+          "variant": "B",
+          "request_id": "a3b_len_0_measurement_0_1024_A1",
+          "output_ids": [
+            11
+          ],
+          "ttft_ms": 470.237029,
+          "e2e_ms": 470.317672
+        },
+        {
+          "load": 0,
+          "phase": "measurement",
+          "rep": 0,
+          "length": 1024,
+          "slot": "A2",
+          "variant": "B",
+          "request_id": "a3b_len_0_measurement_0_1024_A2",
+          "output_ids": [
+            11
+          ],
+          "ttft_ms": 471.341069,
+          "e2e_ms": 471.429486
+        },
+        {
+          "load": 0,
+          "phase": "measurement",
+          "rep": 0,
+          "length": 2048,
+          "slot": "A1",
+          "variant": "B",
+          "request_id": "a3b_len_0_measurement_0_2048_A1",
+          "output_ids": [
+            59800
+          ],
+          "ttft_ms": 756.115163,
+          "e2e_ms": 756.172727
+        },
+        {
+          "load": 0,
+          "phase": "measurement",
+          "rep": 0,
+          "length": 2048,
+          "slot": "A2",
+          "variant": "B",
+          "request_id": "a3b_len_0_measurement_0_2048_A2",
+          "output_ids": [
+            59800
+          ],
+          "ttft_ms": 734.570307,
+          "e2e_ms": 734.665768
+        },
+        {
+          "load": 0,
+          "phase": "measurement",
+          "rep": 0,
+          "length": 4096,
+          "slot": "A1",
+          "variant": "B",
+          "request_id": "a3b_len_0_measurement_0_4096_A1",
+          "output_ids": [
+            13
+          ],
+          "ttft_ms": 1293.623025,
+          "e2e_ms": 1293.721721
+        },
+        {
+          "load": 0,
+          "phase": "measurement",
+          "rep": 0,
+          "length": 4096,
+          "slot": "A2",
+          "variant": "B",
+          "request_id": "a3b_len_0_measurement_0_4096_A2",
+          "output_ids": [
+            13
+          ],
+          "ttft_ms": 1287.101742,
+          "e2e_ms": 1287.193664
+        },
+        {
+          "load": 0,
+          "phase": "measurement",
+          "rep": 1,
+          "length": 4096,
+          "slot": "A1",
+          "variant": "B",
+          "request_id": "a3b_len_0_measurement_1_4096_A1",
+          "output_ids": [
+            13
+          ],
+          "ttft_ms": 1247.981698,
+          "e2e_ms": 1248.06792
+        },
+        {
+          "load": 0,
+          "phase": "measurement",
+          "rep": 1,
+          "length": 4096,
+          "slot": "A2",
+          "variant": "B",
+          "request_id": "a3b_len_0_measurement_1_4096_A2",
+          "output_ids": [
+            13
+          ],
+          "ttft_ms": 1320.46683,
+          "e2e_ms": 1320.560491
+        },
+        {
+          "load": 0,
+          "phase": "measurement",
+          "rep": 1,
+          "length": 2048,
+          "slot": "A1",
+          "variant": "B",
+          "request_id": "a3b_len_0_measurement_1_2048_A1",
+          "output_ids": [
+            59800
+          ],
+          "ttft_ms": 730.041907,
+          "e2e_ms": 730.138521
+        },
+        {
+          "load": 0,
+          "phase": "measurement",
+          "rep": 1,
+          "length": 2048,
+          "slot": "A2",
+          "variant": "B",
+          "request_id": "a3b_len_0_measurement_1_2048_A2",
+          "output_ids": [
+            59800
+          ],
+          "ttft_ms": 758.116334,
+          "e2e_ms": 758.171006
+        },
+        {
+          "load": 0,
+          "phase": "measurement",
+          "rep": 1,
+          "length": 1024,
+          "slot": "A1",
+          "variant": "B",
+          "request_id": "a3b_len_0_measurement_1_1024_A1",
+          "output_ids": [
+            11
+          ],
+          "ttft_ms": 459.789857,
+          "e2e_ms": 459.845801
+        },
+        {
+          "load": 0,
+          "phase": "measurement",
+          "rep": 1,
+          "length": 1024,
+          "slot": "A2",
+          "variant": "B",
+          "request_id": "a3b_len_0_measurement_1_1024_A2",
+          "output_ids": [
+            11
+          ],
+          "ttft_ms": 465.482239,
+          "e2e_ms": 465.538597
+        }
+      ],
+      "warmups": [
+        {
+          "load": 0,
+          "phase": "warmup",
+          "rep": 0,
+          "length": 1024,
+          "slot": "warmup",
+          "variant": "B",
+          "request_id": "a3b_len_0_warmup_0_1024_warmup",
+          "output_ids": [
+            11
+          ],
+          "ttft_ms": 922.18444,
+          "e2e_ms": 922.277645
+        },
+        {
+          "load": 0,
+          "phase": "warmup",
+          "rep": 0,
+          "length": 2048,
+          "slot": "warmup",
+          "variant": "B",
+          "request_id": "a3b_len_0_warmup_0_2048_warmup",
+          "output_ids": [
+            59800
+          ],
+          "ttft_ms": 875.457258,
+          "e2e_ms": 875.517482
+        },
+        {
+          "load": 0,
+          "phase": "warmup",
+          "rep": 0,
+          "length": 4096,
+          "slot": "warmup",
+          "variant": "B",
+          "request_id": "a3b_len_0_warmup_0_4096_warmup",
+          "output_ids": [
+            13
+          ],
+          "ttft_ms": 1562.858987,
+          "e2e_ms": 1562.953757
+        },
+        {
+          "load": 0,
+          "phase": "warmup",
+          "rep": 1,
+          "length": 4096,
+          "slot": "warmup",
+          "variant": "B",
+          "request_id": "a3b_len_0_warmup_1_4096_warmup",
+          "output_ids": [
+            13
+          ],
+          "ttft_ms": 1320.48646,
+          "e2e_ms": 1320.583836
+        },
+        {
+          "load": 0,
+          "phase": "warmup",
+          "rep": 1,
+          "length": 2048,
+          "slot": "warmup",
+          "variant": "B",
+          "request_id": "a3b_len_0_warmup_1_2048_warmup",
+          "output_ids": [
+            59800
+          ],
+          "ttft_ms": 784.374543,
+          "e2e_ms": 784.471111
+        },
+        {
+          "load": 0,
+          "phase": "warmup",
+          "rep": 1,
+          "length": 1024,
+          "slot": "warmup",
+          "variant": "B",
+          "request_id": "a3b_len_0_warmup_1_1024_warmup",
+          "output_ids": [
+            11
+          ],
+          "ttft_ms": 465.387237,
+          "e2e_ms": 465.472517
+        }
+      ],
+      "allocator_mode": "bounded_pool",
+      "plan": "33d5128a610f90e33bc6a2411d000c4c13e78ded7a531ad812b0cdf290beb089",
+      "server_pid": 38759,
+      "ready_utc": "2026-11-29T11:21:00.550857+00:00",
+      "pool_records": 12,
+      "workspace_ptrs": [
+        397463168,
+        140015299485760
+      ],
+      "measured_trace_records": 12
+    },
+    {
+      "load": 1,
+      "complete": true,
+      "rows": [
+        {
+          "load": 1,
+          "phase": "measurement",
+          "rep": 0,
+          "length": 4096,
+          "slot": "A1",
+          "variant": "B",
+          "request_id": "a3b_len_1_measurement_0_4096_A1",
+          "output_ids": [
+            13
+          ],
+          "ttft_ms": 1275.885506,
+          "e2e_ms": 1275.971825
+        },
+        {
+          "load": 1,
+          "phase": "measurement",
+          "rep": 0,
+          "length": 4096,
+          "slot": "A2",
+          "variant": "B",
+          "request_id": "a3b_len_1_measurement_0_4096_A2",
+          "output_ids": [
+            13
+          ],
+          "ttft_ms": 1273.146315,
+          "e2e_ms": 1273.200119
+        },
+        {
+          "load": 1,
+          "phase": "measurement",
+          "rep": 0,
+          "length": 2048,
+          "slot": "A1",
+          "variant": "B",
+          "request_id": "a3b_len_1_measurement_0_2048_A1",
+          "output_ids": [
+            59800
+          ],
+          "ttft_ms": 741.052862,
+          "e2e_ms": 741.107569
+        },
+        {
+          "load": 1,
+          "phase": "measurement",
+          "rep": 0,
+          "length": 2048,
+          "slot": "A2",
+          "variant": "B",
+          "request_id": "a3b_len_1_measurement_0_2048_A2",
+          "output_ids": [
+            59800
+          ],
+          "ttft_ms": 744.604482,
+          "e2e_ms": 744.697597
+        },
+        {
+          "load": 1,
+          "phase": "measurement",
+          "rep": 0,
+          "length": 1024,
+          "slot": "A1",
+          "variant": "B",
+          "request_id": "a3b_len_1_measurement_0_1024_A1",
+          "output_ids": [
+            11
+          ],
+          "ttft_ms": 474.270927,
+          "e2e_ms": 474.36498
+        },
+        {
+          "load": 1,
+          "phase": "measurement",
+          "rep": 0,
+          "length": 1024,
+          "slot": "A2",
+          "variant": "B",
+          "request_id": "a3b_len_1_measurement_0_1024_A2",
+          "output_ids": [
+            11
+          ],
+          "ttft_ms": 466.820987,
+          "e2e_ms": 466.912225
+        },
+        {
+          "load": 1,
+          "phase": "measurement",
+          "rep": 1,
+          "length": 1024,
+          "slot": "A1",
+          "variant": "B",
+          "request_id": "a3b_len_1_measurement_1_1024_A1",
+          "output_ids": [
+            11
+          ],
+          "ttft_ms": 462.988025,
+          "e2e_ms": 463.082654
+        },
+        {
+          "load": 1,
+          "phase": "measurement",
+          "rep": 1,
+          "length": 1024,
+          "slot": "A2",
+          "variant": "B",
+          "request_id": "a3b_len_1_measurement_1_1024_A2",
+          "output_ids": [
+            11
+          ],
+          "ttft_ms": 473.370713,
+          "e2e_ms": 473.487758
+        },
+        {
+          "load": 1,
+          "phase": "measurement",
+          "rep": 1,
+          "length": 2048,
+          "slot": "A1",
+          "variant": "B",
+          "request_id": "a3b_len_1_measurement_1_2048_A1",
+          "output_ids": [
+            59800
+          ],
+          "ttft_ms": 747.628609,
+          "e2e_ms": 747.684391
+        },
+        {
+          "load": 1,
+          "phase": "measurement",
+          "rep": 1,
+          "length": 2048,
+          "slot": "A2",
+          "variant": "B",
+          "request_id": "a3b_len_1_measurement_1_2048_A2",
+          "output_ids": [
+            59800
+          ],
+          "ttft_ms": 754.981139,
+          "e2e_ms": 755.081165
+        },
+        {
+          "load": 1,
+          "phase": "measurement",
+          "rep": 1,
+          "length": 4096,
+          "slot": "A1",
+          "variant": "B",
+          "request_id": "a3b_len_1_measurement_1_4096_A1",
+          "output_ids": [
+            13
+          ],
+          "ttft_ms": 1287.053743,
+          "e2e_ms": 1287.153519
+        },
+        {
+          "load": 1,
+          "phase": "measurement",
+          "rep": 1,
+          "length": 4096,
+          "slot": "A2",
+          "variant": "B",
+          "request_id": "a3b_len_1_measurement_1_4096_A2",
+          "output_ids": [
+            13
+          ],
+          "ttft_ms": 1323.632698,
+          "e2e_ms": 1323.729492
+        }
+      ],
+      "warmups": [
+        {
+          "load": 1,
+          "phase": "warmup",
+          "rep": 0,
+          "length": 1024,
+          "slot": "warmup",
+          "variant": "B",
+          "request_id": "a3b_len_1_warmup_0_1024_warmup",
+          "output_ids": [
+            11
+          ],
+          "ttft_ms": 901.686327,
+          "e2e_ms": 901.782615
+        },
+        {
+          "load": 1,
+          "phase": "warmup",
+          "rep": 0,
+          "length": 2048,
+          "slot": "warmup",
+          "variant": "B",
+          "request_id": "a3b_len_1_warmup_0_2048_warmup",
+          "output_ids": [
+            59800
+          ],
+          "ttft_ms": 874.112026,
+          "e2e_ms": 874.228001
+        },
+        {
+          "load": 1,
+          "phase": "warmup",
+          "rep": 0,
+          "length": 4096,
+          "slot": "warmup",
+          "variant": "B",
+          "request_id": "a3b_len_1_warmup_0_4096_warmup",
+          "output_ids": [
+            13
+          ],
+          "ttft_ms": 1466.046374,
+          "e2e_ms": 1466.110488
+        },
+        {
+          "load": 1,
+          "phase": "warmup",
+          "rep": 1,
+          "length": 4096,
+          "slot": "warmup",
+          "variant": "B",
+          "request_id": "a3b_len_1_warmup_1_4096_warmup",
+          "output_ids": [
+            13
+          ],
+          "ttft_ms": 1257.775515,
+          "e2e_ms": 1257.869901
+        },
+        {
+          "load": 1,
+          "phase": "warmup",
+          "rep": 1,
+          "length": 2048,
+          "slot": "warmup",
+          "variant": "B",
+          "request_id": "a3b_len_1_warmup_1_2048_warmup",
+          "output_ids": [
+            59800
+          ],
+          "ttft_ms": 732.128411,
+          "e2e_ms": 732.218835
+        },
+        {
+          "load": 1,
+          "phase": "warmup",
+          "rep": 1,
+          "length": 1024,
+          "slot": "warmup",
+          "variant": "B",
+          "request_id": "a3b_len_1_warmup_1_1024_warmup",
+          "output_ids": [
+            11
+          ],
+          "ttft_ms": 472.60865,
+          "e2e_ms": 472.716306
+        }
+      ],
+      "allocator_mode": "bounded_pool",
+      "plan": "33d5128a610f90e33bc6a2411d000c4c13e78ded7a531ad812b0cdf290beb089",
+      "server_pid": 38956,
+      "ready_utc": "2026-11-29T11:23:07.254450+00:00",
+      "pool_records": 12,
+      "workspace_ptrs": [
+        397495360,
+        140105656328256
+      ],
+      "measured_trace_records": 12
+    }
+  ],
+  "rows": [
+    {
+      "load": 0,
+      "phase": "measurement",
+      "rep": 0,
+      "length": 1024,
+      "slot": "A1",
+      "variant": "B",
+      "request_id": "a3b_len_0_measurement_0_1024_A1",
+      "output_ids": [
+        11
+      ],
+      "ttft_ms": 470.237029,
+      "e2e_ms": 470.317672
+    },
+    {
+      "load": 0,
+      "phase": "measurement",
+      "rep": 0,
+      "length": 1024,
+      "slot": "A2",
+      "variant": "B",
+      "request_id": "a3b_len_0_measurement_0_1024_A2",
+      "output_ids": [
+        11
+      ],
+      "ttft_ms": 471.341069,
+      "e2e_ms": 471.429486
+    },
+    {
+      "load": 0,
+      "phase": "measurement",
+      "rep": 0,
+      "length": 2048,
+      "slot": "A1",
+      "variant": "B",
+      "request_id": "a3b_len_0_measurement_0_2048_A1",
+      "output_ids": [
+        59800
+      ],
+      "ttft_ms": 756.115163,
+      "e2e_ms": 756.172727
+    },
+    {
+      "load": 0,
+      "phase": "measurement",
+      "rep": 0,
+      "length": 2048,
+      "slot": "A2",
+      "variant": "B",
+      "request_id": "a3b_len_0_measurement_0_2048_A2",
+      "output_ids": [
+        59800
+      ],
+      "ttft_ms": 734.570307,
+      "e2e_ms": 734.665768
+    },
+    {
+      "load": 0,
+      "phase": "measurement",
+      "rep": 0,
+      "length": 4096,
+      "slot": "A1",
+      "variant": "B",
+      "request_id": "a3b_len_0_measurement_0_4096_A1",
+      "output_ids": [
+        13
+      ],
+      "ttft_ms": 1293.623025,
+      "e2e_ms": 1293.721721
+    },
+    {
+      "load": 0,
+      "phase": "measurement",
+      "rep": 0,
+      "length": 4096,
+      "slot": "A2",
+      "variant": "B",
+      "request_id": "a3b_len_0_measurement_0_4096_A2",
+      "output_ids": [
+        13
+      ],
+      "ttft_ms": 1287.101742,
+      "e2e_ms": 1287.193664
+    },
+    {
+      "load": 0,
+      "phase": "measurement",
+      "rep": 1,
+      "length": 4096,
+      "slot": "A1",
+      "variant": "B",
+      "request_id": "a3b_len_0_measurement_1_4096_A1",
+      "output_ids": [
+        13
+      ],
+      "ttft_ms": 1247.981698,
+      "e2e_ms": 1248.06792
+    },
+    {
+      "load": 0,
+      "phase": "measurement",
+      "rep": 1,
+      "length": 4096,
+      "slot": "A2",
+      "variant": "B",
+      "request_id": "a3b_len_0_measurement_1_4096_A2",
+      "output_ids": [
+        13
+      ],
+      "ttft_ms": 1320.46683,
+      "e2e_ms": 1320.560491
+    },
+    {
+      "load": 0,
+      "phase": "measurement",
+      "rep": 1,
+      "length": 2048,
+      "slot": "A1",
+      "variant": "B",
+      "request_id": "a3b_len_0_measurement_1_2048_A1",
+      "output_ids": [
+        59800
+      ],
+      "ttft_ms": 730.041907,
+      "e2e_ms": 730.138521
+    },
+    {
+      "load": 0,
+      "phase": "measurement",
+      "rep": 1,
+      "length": 2048,
+      "slot": "A2",
+      "variant": "B",
+      "request_id": "a3b_len_0_measurement_1_2048_A2",
+      "output_ids": [
+        59800
+      ],
+      "ttft_ms": 758.116334,
+      "e2e_ms": 758.171006
+    },
+    {
+      "load": 0,
+      "phase": "measurement",
+      "rep": 1,
+      "length": 1024,
+      "slot": "A1",
+      "variant": "B",
+      "request_id": "a3b_len_0_measurement_1_1024_A1",
+      "output_ids": [
+        11
+      ],
+      "ttft_ms": 459.789857,
+      "e2e_ms": 459.845801
+    },
+    {
+      "load": 0,
+      "phase": "measurement",
+      "rep": 1,
+      "length": 1024,
+      "slot": "A2",
+      "variant": "B",
+      "request_id": "a3b_len_0_measurement_1_1024_A2",
+      "output_ids": [
+        11
+      ],
+      "ttft_ms": 465.482239,
+      "e2e_ms": 465.538597
+    },
+    {
+      "load": 1,
+      "phase": "measurement",
+      "rep": 0,
+      "length": 4096,
+      "slot": "A1",
+      "variant": "B",
+      "request_id": "a3b_len_1_measurement_0_4096_A1",
+      "output_ids": [
+        13
+      ],
+      "ttft_ms": 1275.885506,
+      "e2e_ms": 1275.971825
+    },
+    {
+      "load": 1,
+      "phase": "measurement",
+      "rep": 0,
+      "length": 4096,
+      "slot": "A2",
+      "variant": "B",
+      "request_id": "a3b_len_1_measurement_0_4096_A2",
+      "output_ids": [
+        13
+      ],
+      "ttft_ms": 1273.146315,
+      "e2e_ms": 1273.200119
+    },
+    {
+      "load": 1,
+      "phase": "measurement",
+      "rep": 0,
+      "length": 2048,
+      "slot": "A1",
+      "variant": "B",
+      "request_id": "a3b_len_1_measurement_0_2048_A1",
+      "output_ids": [
+        59800
+      ],
+      "ttft_ms": 741.052862,
+      "e2e_ms": 741.107569
+    },
+    {
+      "load": 1,
+      "phase": "measurement",
+      "rep": 0,
+      "length": 2048,
+      "slot": "A2",
+      "variant": "B",
+      "request_id": "a3b_len_1_measurement_0_2048_A2",
+      "output_ids": [
+        59800
+      ],
+      "ttft_ms": 744.604482,
+      "e2e_ms": 744.697597
+    },
+    {
+      "load": 1,
+      "phase": "measurement",
+      "rep": 0,
+      "length": 1024,
+      "slot": "A1",
+      "variant": "B",
+      "request_id": "a3b_len_1_measurement_0_1024_A1",
+      "output_ids": [
+        11
+      ],
+      "ttft_ms": 474.270927,
+      "e2e_ms": 474.36498
+    },
+    {
+      "load": 1,
+      "phase": "measurement",
+      "rep": 0,
+      "length": 1024,
+      "slot": "A2",
+      "variant": "B",
+      "request_id": "a3b_len_1_measurement_0_1024_A2",
+      "output_ids": [
+        11
+      ],
+      "ttft_ms": 466.820987,
+      "e2e_ms": 466.912225
+    },
+    {
+      "load": 1,
+      "phase": "measurement",
+      "rep": 1,
+      "length": 1024,
+      "slot": "A1",
+      "variant": "B",
+      "request_id": "a3b_len_1_measurement_1_1024_A1",
+      "output_ids": [
+        11
+      ],
+      "ttft_ms": 462.988025,
+      "e2e_ms": 463.082654
+    },
+    {
+      "load": 1,
+      "phase": "measurement",
+      "rep": 1,
+      "length": 1024,
+      "slot": "A2",
+      "variant": "B",
+      "request_id": "a3b_len_1_measurement_1_1024_A2",
+      "output_ids": [
+        11
+      ],
+      "ttft_ms": 473.370713,
+      "e2e_ms": 473.487758
+    },
+    {
+      "load": 1,
+      "phase": "measurement",
+      "rep": 1,
+      "length": 2048,
+      "slot": "A1",
+      "variant": "B",
+      "request_id": "a3b_len_1_measurement_1_2048_A1",
+      "output_ids": [
+        59800
+      ],
+      "ttft_ms": 747.628609,
+      "e2e_ms": 747.684391
+    },
+    {
+      "load": 1,
+      "phase": "measurement",
+      "rep": 1,
+      "length": 2048,
+      "slot": "A2",
+      "variant": "B",
+      "request_id": "a3b_len_1_measurement_1_2048_A2",
+      "output_ids": [
+        59800
+      ],
+      "ttft_ms": 754.981139,
+      "e2e_ms": 755.081165
+    },
+    {
+      "load": 1,
+      "phase": "measurement",
+      "rep": 1,
+      "length": 4096,
+      "slot": "A1",
+      "variant": "B",
+      "request_id": "a3b_len_1_measurement_1_4096_A1",
+      "output_ids": [
+        13
+      ],
+      "ttft_ms": 1287.053743,
+      "e2e_ms": 1287.153519
+    },
+    {
+      "load": 1,
+      "phase": "measurement",
+      "rep": 1,
+      "length": 4096,
+      "slot": "A2",
+      "variant": "B",
+      "request_id": "a3b_len_1_measurement_1_4096_A2",
+      "output_ids": [
+        13
+      ],
+      "ttft_ms": 1323.632698,
+      "e2e_ms": 1323.729492
+    }
+  ],
+  "launch_affinity": {
+    "requested_order": [
+      8,
+      48,
+      88,
+      9,
+      49,
+      89,
+      10,
+      50,
+      90,
+      11,
+      51,
+      91,
+      12,
+      52,
+      92,
+      13,
+      53,
+      93,
+      14,
+      54,
+      94,
+      15,
+      55,
+      95,
+      16,
+      56,
+      96,
+      17,
+      57,
+      97,
+      18,
+      58,
+      98,
+      19,
+      59,
+      99,
+      20,
+      60,
+      100,
+      21,
+      61,
+      101,
+      22,
+      62,
+      102,
+      23,
+      63,
+      103,
+      24,
+      64,
+      104,
+      25,
+      65,
+      105,
+      26,
+      66,
+      106,
+      27,
+      67,
+      107,
+      28,
+      68,
+      108,
+      29
+    ],
+    "worker_cpus": [
+      8,
+      48,
+      88,
+      9,
+      49,
+      89,
+      10,
+      50,
+      90,
+      11,
+      51,
+      91,
+      12,
+      52,
+      92,
+      13,
+      53,
+      93,
+      14,
+      54,
+      94,
+      15,
+      55,
+      95,
+      16,
+      56,
+      96,
+      17,
+      57,
+      97,
+      18,
+      58,
+      98,
+      19,
+      59,
+      99,
+      20,
+      60,
+      100,
+      21,
+      61,
+      101,
+      22,
+      62,
+      102,
+      23,
+      63,
+      103,
+      24,
+      64,
+      104,
+      25,
+      65,
+      105,
+      26,
+      66,
+      106,
+      27,
+      67,
+      107,
+      28,
+      68,
+      108,
+      29
+    ],
+    "worker_affinity_counts": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "domain_counts": [
+      22,
+      21,
+      21
+    ],
+    "physical_domain_basis": "User supplied 0-39/40-79/80-119; one logical OS NUMA node",
+    "omp_proc_bind": "true",
+    "omp_places": "{8},{48},{88},{9},{49},{89},{10},{50},{90},{11},{51},{91},{12},{52},{92},{13},{53},{93},{14},{54},{94},{15},{55},{95},{16},{56},{96},{17},{57},{97},{18},{58},{98},{19},{59},{99},{20},{60},{100},{21},{61},{101},{22},{62},{102},{23},{63},{103},{24},{64},{104},{25},{65},{105},{26},{66},{106},{27},{67},{107},{28},{68},{108},{29}",
+    "omp_wait_policy": "PASSIVE"
+  },
+  "command": [
+    "/opt/.venv/bin/python",
+    "-m",
+    "sglang.launch_server",
+    "--model-path",
+    "/workspace/models/Kimi-Linear-48B-A3B-Instruct",
+    "--served-model-name",
+    "kimi-linear-48b-a3b",
+    "--device",
+    "cpu",
+    "--attention-backend",
+    "intel_amx",
+    "--dtype",
+    "bfloat16",
+    "--tp",
+    "1",
+    "--random-seed",
+    "20261108",
+    "--disable-overlap-schedule",
+    "--cuda-graph-backend-decode",
+    "disabled",
+    "--cuda-graph-backend-prefill",
+    "disabled",
+    "--disable-radix-cache",
+    "--mamba-radix-cache-strategy",
+    "no_buffer",
+    "--context-length",
+    "262144",
+    "--chunked-prefill-size",
+    "4096",
+    "--max-prefill-tokens",
+    "4096",
+    "--max-total-tokens",
+    "266240",
+    "--max-running-requests",
+    "8",
+    "--mem-fraction-static",
+    "0.85",
+    "--watchdog-timeout",
+    "1800",
+    "--trust-remote-code",
+    "--host",
+    "0.0.0.0",
+    "--port",
+    "30000"
+  ],
+  "affinity_cpus": [
+    8,
+    48,
+    88,
+    9,
+    49,
+    89,
+    10,
+    50,
+    90,
+    11,
+    51,
+    91,
+    12,
+    52,
+    92,
+    13,
+    53,
+    93,
+    14,
+    54,
+    94,
+    15,
+    55,
+    95,
+    16,
+    56,
+    96,
+    17,
+    57,
+    97,
+    18,
+    58,
+    98,
+    19,
+    59,
+    99,
+    20,
+    60,
+    100,
+    21,
+    61,
+    101,
+    22,
+    62,
+    102,
+    23,
+    63,
+    103,
+    24,
+    64,
+    104,
+    25,
+    65,
+    105,
+    26,
+    66,
+    106,
+    27,
+    67,
+    107,
+    28,
+    68,
+    108,
+    29
+  ],
+  "active": null,
+  "outputs_by_length": {
+    "1024": [
+      11
+    ],
+    "2048": [
+      59800
+    ],
+    "4096": [
+      13
+    ]
+  },
+  "finished_utc": "2026-11-29T11:23:38.242374+00:00"
+}

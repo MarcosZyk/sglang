@@ -1,0 +1,906 @@
+{
+  "complete": true,
+  "started_utc": "2026-11-29T08:31:47.676489+00:00",
+  "model": "/workspace/research/kda_system/small_models_20261129/k3_layer0_model",
+  "affinity": {
+    "requested_order": [
+      8,
+      48,
+      88,
+      9,
+      49,
+      89,
+      10,
+      50,
+      90,
+      11,
+      51,
+      91,
+      12,
+      52,
+      92,
+      13,
+      53,
+      93,
+      14,
+      54,
+      94,
+      15,
+      55,
+      95,
+      16,
+      56,
+      96,
+      17,
+      57,
+      97,
+      18,
+      58,
+      98,
+      19,
+      59,
+      99,
+      20,
+      60,
+      100,
+      21,
+      61,
+      101,
+      22,
+      62,
+      102,
+      23,
+      63,
+      103,
+      24,
+      64,
+      104,
+      25,
+      65,
+      105,
+      26,
+      66,
+      106,
+      27,
+      67,
+      107,
+      28,
+      68,
+      108,
+      29
+    ],
+    "worker_cpus": [
+      8,
+      48,
+      88,
+      9,
+      49,
+      89,
+      10,
+      50,
+      90,
+      11,
+      51,
+      91,
+      12,
+      52,
+      92,
+      13,
+      53,
+      93,
+      14,
+      54,
+      94,
+      15,
+      55,
+      95,
+      16,
+      56,
+      96,
+      17,
+      57,
+      97,
+      18,
+      58,
+      98,
+      19,
+      59,
+      99,
+      20,
+      60,
+      100,
+      21,
+      61,
+      101,
+      22,
+      62,
+      102,
+      23,
+      63,
+      103,
+      24,
+      64,
+      104,
+      25,
+      65,
+      105,
+      26,
+      66,
+      106,
+      27,
+      67,
+      107,
+      28,
+      68,
+      108,
+      29
+    ],
+    "worker_affinity_counts": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "domain_counts": [
+      22,
+      21,
+      21
+    ],
+    "physical_domain_basis": "User supplied 0-39/40-79/80-119; one logical OS NUMA node",
+    "omp_proc_bind": "true",
+    "omp_places": "{8},{48},{88},{9},{49},{89},{10},{50},{90},{11},{51},{91},{12},{52},{92},{13},{53},{93},{14},{54},{94},{15},{55},{95},{16},{56},{96},{17},{57},{97},{18},{58},{98},{19},{59},{99},{20},{60},{100},{21},{61},{101},{22},{62},{102},{23},{63},{103},{24},{64},{104},{25},{65},{105},{26},{66},{106},{27},{67},{107},{28},{68},{108},{29}",
+    "omp_wait_policy": "PASSIVE"
+  },
+  "trained_layer_weights": true,
+  "input_tokens": 1024,
+  "warmups_requested": 2,
+  "repetitions_requested": 6,
+  "warmup_rows": [
+    {
+      "phase": "warmup",
+      "rep": 0,
+      "elapsed_ms": 1680.585785,
+      "output_ids": [
+        5208
+      ],
+      "layer_trace": {
+        "layer_id": 0,
+        "layer_class": "KimiK3DecoderLayer",
+        "layer_ms": 1387.593083,
+        "attention": {
+          "attention_projection_ms": 223.563037,
+          "operator_ms": 408.784419,
+          "operator_phases_ms": [
+            0.028799057006835938,
+            20.936927795410156,
+            46.910804748535156,
+            233.8843002319336,
+            98.36218070983887
+          ],
+          "output_projection_ms": 20.977563,
+          "mode": "EXTEND",
+          "mixed_shape": [
+            1024,
+            36864
+          ],
+          "core_shape": [
+            1024,
+            12288
+          ],
+          "qkvg_amx": true,
+          "output_proj_amx": true
+        },
+        "mlp_class": "KimiK3MLP",
+        "mlp_gate_up_amx": true,
+        "mlp_down_amx": true,
+        "activation": "SituAndMul",
+        "attn_residuals": true,
+        "output_shape": [
+          1024,
+          7168
+        ],
+        "gate_up_method": "UnquantizedLinearMethod",
+        "down_method": "UnquantizedLinearMethod",
+        "stage_ms": {
+          "attention_prepare": 21.106959,
+          "input_norm": 10.216824,
+          "attention": 667.026065,
+          "attention_finish": 0.060466,
+          "ffn_prepare": 128.696261,
+          "post_norm": 8.415711,
+          "mlp": 569.498143,
+          "mlp_gate_up": 88.546331,
+          "mlp_activation": 404.079898,
+          "mlp_down": 63.698741,
+          "ffn_finish": 0.081643
+        }
+      }
+    },
+    {
+      "phase": "warmup",
+      "rep": 1,
+      "elapsed_ms": 1310.643643,
+      "output_ids": [
+        5208
+      ],
+      "layer_trace": {
+        "layer_id": 0,
+        "layer_class": "KimiK3DecoderLayer",
+        "layer_ms": 1098.166306,
+        "attention": {
+          "attention_projection_ms": 119.958344,
+          "operator_ms": 279.729049,
+          "operator_phases_ms": [
+            0.03219032287597656,
+            24.88886833190918,
+            50.02505874633789,
+            92.75014114379883,
+            105.38760185241699
+          ],
+          "output_projection_ms": 16.94613,
+          "mode": "EXTEND",
+          "mixed_shape": [
+            1024,
+            36864
+          ],
+          "core_shape": [
+            1024,
+            12288
+          ],
+          "qkvg_amx": true,
+          "output_proj_amx": true
+        },
+        "mlp_class": "KimiK3MLP",
+        "mlp_gate_up_amx": true,
+        "mlp_down_amx": true,
+        "activation": "SituAndMul",
+        "attn_residuals": true,
+        "output_shape": [
+          1024,
+          7168
+        ],
+        "gate_up_method": "UnquantizedLinearMethod",
+        "down_method": "UnquantizedLinearMethod",
+        "stage_ms": {
+          "attention_prepare": 15.525892,
+          "input_norm": 6.744868,
+          "attention": 427.412948,
+          "attention_finish": 0.056658,
+          "ffn_prepare": 121.196853,
+          "post_norm": 8.620493,
+          "mlp": 533.717244,
+          "mlp_gate_up": 79.551987,
+          "mlp_activation": 389.20208,
+          "mlp_down": 48.245161,
+          "ffn_finish": 0.084972
+        }
+      }
+    }
+  ],
+  "measurement_rows": [
+    {
+      "phase": "measurement",
+      "rep": 0,
+      "elapsed_ms": 1323.060114,
+      "output_ids": [
+        5208
+      ],
+      "layer_trace": {
+        "layer_id": 0,
+        "layer_class": "KimiK3DecoderLayer",
+        "layer_ms": 1101.652865,
+        "attention": {
+          "attention_projection_ms": 141.112302,
+          "operator_ms": 277.767989,
+          "operator_phases_ms": [
+            0.024805068969726562,
+            16.181678771972656,
+            55.62701606750488,
+            94.44118118286133,
+            96.43155860900879
+          ],
+          "output_projection_ms": 20.436322,
+          "mode": "EXTEND",
+          "mixed_shape": [
+            1024,
+            36864
+          ],
+          "core_shape": [
+            1024,
+            12288
+          ],
+          "qkvg_amx": true,
+          "output_proj_amx": true
+        },
+        "mlp_class": "KimiK3MLP",
+        "mlp_gate_up_amx": true,
+        "mlp_down_amx": true,
+        "activation": "SituAndMul",
+        "attn_residuals": true,
+        "output_shape": [
+          1024,
+          7168
+        ],
+        "gate_up_method": "UnquantizedLinearMethod",
+        "down_method": "UnquantizedLinearMethod",
+        "stage_ms": {
+          "attention_prepare": 16.976135,
+          "input_norm": 8.481289,
+          "attention": 446.177583,
+          "attention_finish": 0.045615,
+          "ffn_prepare": 122.971325,
+          "post_norm": 5.669641,
+          "mlp": 515.257174,
+          "mlp_gate_up": 90.071281,
+          "mlp_activation": 362.647861,
+          "mlp_down": 49.349649,
+          "ffn_finish": 0.081663
+        }
+      }
+    },
+    {
+      "phase": "measurement",
+      "rep": 1,
+      "elapsed_ms": 1297.658434,
+      "output_ids": [
+        5208
+      ],
+      "layer_trace": {
+        "layer_id": 0,
+        "layer_class": "KimiK3DecoderLayer",
+        "layer_ms": 1103.26528,
+        "attention": {
+          "attention_projection_ms": 143.199298,
+          "operator_ms": 276.542995,
+          "operator_phases_ms": [
+            0.022472381591796875,
+            22.16409683227539,
+            56.63503837585449,
+            94.36059761047363,
+            96.65358352661133
+          ],
+          "output_projection_ms": 16.385038,
+          "mode": "EXTEND",
+          "mixed_shape": [
+            1024,
+            36864
+          ],
+          "core_shape": [
+            1024,
+            12288
+          ],
+          "qkvg_amx": true,
+          "output_proj_amx": true
+        },
+        "mlp_class": "KimiK3MLP",
+        "mlp_gate_up_amx": true,
+        "mlp_down_amx": true,
+        "activation": "SituAndMul",
+        "attn_residuals": true,
+        "output_shape": [
+          1024,
+          7168
+        ],
+        "gate_up_method": "UnquantizedLinearMethod",
+        "down_method": "UnquantizedLinearMethod",
+        "stage_ms": {
+          "attention_prepare": 18.240855,
+          "input_norm": 9.535354,
+          "attention": 447.132649,
+          "attention_finish": 0.048926,
+          "ffn_prepare": 103.897778,
+          "post_norm": 4.483771,
+          "mlp": 533.705677,
+          "mlp_gate_up": 88.471276,
+          "mlp_activation": 383.691059,
+          "mlp_down": 48.427715,
+          "ffn_finish": 0.084647
+        }
+      }
+    },
+    {
+      "phase": "measurement",
+      "rep": 2,
+      "elapsed_ms": 1187.999671,
+      "output_ids": [
+        5208
+      ],
+      "layer_trace": {
+        "layer_id": 0,
+        "layer_class": "KimiK3DecoderLayer",
+        "layer_ms": 1002.728126,
+        "attention": {
+          "attention_projection_ms": 112.559486,
+          "operator_ms": 261.729941,
+          "operator_phases_ms": [
+            0.01915740966796875,
+            21.152124404907227,
+            53.78878211975098,
+            88.86688804626465,
+            92.83033180236816
+          ],
+          "output_projection_ms": 17.330067,
+          "mode": "EXTEND",
+          "mixed_shape": [
+            1024,
+            36864
+          ],
+          "core_shape": [
+            1024,
+            12288
+          ],
+          "qkvg_amx": true,
+          "output_proj_amx": true
+        },
+        "mlp_class": "KimiK3MLP",
+        "mlp_gate_up_amx": true,
+        "mlp_down_amx": true,
+        "activation": "SituAndMul",
+        "attn_residuals": true,
+        "output_shape": [
+          1024,
+          7168
+        ],
+        "gate_up_method": "UnquantizedLinearMethod",
+        "down_method": "UnquantizedLinearMethod",
+        "stage_ms": {
+          "attention_prepare": 14.041106,
+          "input_norm": 5.553965,
+          "attention": 398.191572,
+          "attention_finish": 0.053299,
+          "ffn_prepare": 111.54672,
+          "post_norm": 5.574415,
+          "mlp": 478.672199,
+          "mlp_gate_up": 86.529211,
+          "mlp_activation": 327.344848,
+          "mlp_down": 48.023685,
+          "ffn_finish": 0.084477
+        }
+      }
+    },
+    {
+      "phase": "measurement",
+      "rep": 3,
+      "elapsed_ms": 1165.387825,
+      "output_ids": [
+        5208
+      ],
+      "layer_trace": {
+        "layer_id": 0,
+        "layer_class": "KimiK3DecoderLayer",
+        "layer_ms": 984.002882,
+        "attention": {
+          "attention_projection_ms": 130.948068,
+          "operator_ms": 230.91412,
+          "operator_phases_ms": [
+            0.018672943115234375,
+            16.392812728881836,
+            41.983924865722656,
+            83.87034225463867,
+            83.03949165344238
+          ],
+          "output_projection_ms": 17.056571,
+          "mode": "EXTEND",
+          "mixed_shape": [
+            1024,
+            36864
+          ],
+          "core_shape": [
+            1024,
+            12288
+          ],
+          "qkvg_amx": true,
+          "output_proj_amx": true
+        },
+        "mlp_class": "KimiK3MLP",
+        "mlp_gate_up_amx": true,
+        "mlp_down_amx": true,
+        "activation": "SituAndMul",
+        "attn_residuals": true,
+        "output_shape": [
+          1024,
+          7168
+        ],
+        "gate_up_method": "UnquantizedLinearMethod",
+        "down_method": "UnquantizedLinearMethod",
+        "stage_ms": {
+          "attention_prepare": 14.729536,
+          "input_norm": 6.345418,
+          "attention": 390.737123,
+          "attention_finish": 0.057121,
+          "ffn_prepare": 109.767681,
+          "post_norm": 5.792723,
+          "mlp": 468.489252,
+          "mlp_gate_up": 76.35323,
+          "mlp_activation": 331.270617,
+          "mlp_down": 44.127972,
+          "ffn_finish": 0.087753
+        }
+      }
+    },
+    {
+      "phase": "measurement",
+      "rep": 4,
+      "elapsed_ms": 1203.202509,
+      "output_ids": [
+        5208
+      ],
+      "layer_trace": {
+        "layer_id": 0,
+        "layer_class": "KimiK3DecoderLayer",
+        "layer_ms": 977.459029,
+        "attention": {
+          "attention_projection_ms": 84.628664,
+          "operator_ms": 250.514239,
+          "operator_phases_ms": [
+            0.0172119140625,
+            13.002401351928711,
+            55.440690994262695,
+            86.26840400695801,
+            88.72607231140137
+          ],
+          "output_projection_ms": 17.032333,
+          "mode": "EXTEND",
+          "mixed_shape": [
+            1024,
+            36864
+          ],
+          "core_shape": [
+            1024,
+            12288
+          ],
+          "qkvg_amx": true,
+          "output_proj_amx": true
+        },
+        "mlp_class": "KimiK3MLP",
+        "mlp_gate_up_amx": true,
+        "mlp_down_amx": true,
+        "activation": "SituAndMul",
+        "attn_residuals": true,
+        "output_shape": [
+          1024,
+          7168
+        ],
+        "gate_up_method": "UnquantizedLinearMethod",
+        "down_method": "UnquantizedLinearMethod",
+        "stage_ms": {
+          "attention_prepare": 14.032573,
+          "input_norm": 5.653682,
+          "attention": 362.661363,
+          "attention_finish": 0.045649,
+          "ffn_prepare": 102.023075,
+          "post_norm": 4.312201,
+          "mlp": 498.488206,
+          "mlp_gate_up": 81.142444,
+          "mlp_activation": 355.11665,
+          "mlp_down": 44.859681,
+          "ffn_finish": 0.083444
+        }
+      }
+    },
+    {
+      "phase": "measurement",
+      "rep": 5,
+      "elapsed_ms": 1319.184731,
+      "output_ids": [
+        5208
+      ],
+      "layer_trace": {
+        "layer_id": 0,
+        "layer_class": "KimiK3DecoderLayer",
+        "layer_ms": 1108.497861,
+        "attention": {
+          "attention_projection_ms": 163.209104,
+          "operator_ms": 260.428095,
+          "operator_phases_ms": [
+            0.026063919067382812,
+            14.335420608520508,
+            55.92074775695801,
+            84.3173885345459,
+            99.07340812683105
+          ],
+          "output_projection_ms": 17.112405,
+          "mode": "EXTEND",
+          "mixed_shape": [
+            1024,
+            36864
+          ],
+          "core_shape": [
+            1024,
+            12288
+          ],
+          "qkvg_amx": true,
+          "output_proj_amx": true
+        },
+        "mlp_class": "KimiK3MLP",
+        "mlp_gate_up_amx": true,
+        "mlp_down_amx": true,
+        "activation": "SituAndMul",
+        "attn_residuals": true,
+        "output_shape": [
+          1024,
+          7168
+        ],
+        "gate_up_method": "UnquantizedLinearMethod",
+        "down_method": "UnquantizedLinearMethod",
+        "stage_ms": {
+          "attention_prepare": 20.900224,
+          "input_norm": 10.11032,
+          "attention": 451.6523,
+          "attention_finish": 0.053904,
+          "ffn_prepare": 124.836412,
+          "post_norm": 5.779815,
+          "mlp": 510.828625,
+          "mlp_gate_up": 91.762128,
+          "mlp_activation": 357.531411,
+          "mlp_down": 48.458932,
+          "ffn_finish": 0.080072
+        }
+      }
+    }
+  ],
+  "stage_profile": true,
+  "profile_custom_ops": false,
+  "source_revision": "879ad7d27ce7085280b283e44d2aafde9097d28c",
+  "source_weight_sha256": "cbac40d87b2a685cd4d5b5bca020632a0f0907f56c6f6a25c0b84ca6a3674816",
+  "command": [
+    "/opt/.venv/bin/python",
+    "-m",
+    "sglang.launch_server",
+    "--model-path",
+    "/workspace/research/kda_system/small_models_20261129/k3_layer0_model",
+    "--served-model-name",
+    "k3-small-layer0-truncated",
+    "--device",
+    "cpu",
+    "--attention-backend",
+    "intel_amx",
+    "--dtype",
+    "bfloat16",
+    "--tp",
+    "1",
+    "--load-format",
+    "dummy",
+    "--random-seed",
+    "20261108",
+    "--cuda-graph-backend-decode",
+    "disabled",
+    "--cuda-graph-backend-prefill",
+    "disabled",
+    "--disable-overlap-schedule",
+    "--disable-radix-cache",
+    "--mamba-radix-cache-strategy",
+    "no_buffer",
+    "--context-length",
+    "2048",
+    "--chunked-prefill-size",
+    "2048",
+    "--max-prefill-tokens",
+    "2048",
+    "--max-total-tokens",
+    "4096",
+    "--max-running-requests",
+    "2",
+    "--mem-fraction-static",
+    "0.8",
+    "--watchdog-timeout",
+    "1800",
+    "--trust-remote-code",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "30001"
+  ],
+  "server_pid": 29215,
+  "model_info": {
+    "model_path": "/workspace/research/kda_system/small_models_20261129/k3_layer0_model",
+    "served_model_name": "k3-small-layer0-truncated",
+    "tokenizer_path": "/workspace/research/kda_system/small_models_20261129/k3_layer0_model",
+    "is_generation": true,
+    "preferred_sampling_params": null,
+    "weight_version": "default",
+    "load_format": "dummy",
+    "reasoning_parser": null,
+    "tool_call_parser": null,
+    "disaggregation_mode": "null",
+    "has_image_understanding": false,
+    "has_audio_understanding": false,
+    "model_type": "kimi_linear",
+    "architectures": [
+      "KimiK3LinearForCausalLM"
+    ],
+    "embedding": {
+      "family": "none",
+      "task": "none",
+      "execution": "none",
+      "attention": "none",
+      "pooling": "model_defined",
+      "normalize": false,
+      "postprocessor": "none",
+      "tokenizer_special_tokens": "model_default",
+      "supports_dimensions": false,
+      "supports_token_embeddings": false,
+      "supports_multimodal": false,
+      "requires_embedding_flag": false,
+      "auto_enable_embedding": false,
+      "bcg_eligibility": "disabled",
+      "safe_disable_kv_cache": false,
+      "safe_disable_radix_cache": false,
+      "safe_disable_chunked_prefill": false,
+      "enabled": false,
+      "matryoshka_dimensions": [],
+      "bcg": {
+        "prefill_backend": "disabled",
+        "enabled": false,
+        "capture_token_budget": 2048,
+        "capture_batch_sizes": [
+          4,
+          8,
+          12,
+          16,
+          20,
+          24,
+          28,
+          32,
+          48,
+          64,
+          80,
+          96,
+          112,
+          128,
+          144,
+          160,
+          176,
+          192,
+          208,
+          224,
+          240,
+          256,
+          288,
+          320,
+          352,
+          384,
+          416,
+          448,
+          480,
+          512,
+          576,
+          640,
+          704,
+          768,
+          832,
+          896,
+          960,
+          1024,
+          1280,
+          1536,
+          1792,
+          2048
+        ]
+      },
+      "cache": {
+        "kv_cache_disabled": false,
+        "radix_cache_disabled": true,
+        "chunked_prefill_disabled": false
+      }
+    }
+  },
+  "finished_utc": "2026-11-29T08:33:05.197866+00:00",
+  "trace_count": 16,
+  "selected_trace": {
+    "layer_id": 0,
+    "layer_class": "KimiK3DecoderLayer",
+    "layer_ms": 1108.497861,
+    "attention": {
+      "attention_projection_ms": 163.209104,
+      "operator_ms": 260.428095,
+      "operator_phases_ms": [
+        0.026063919067382812,
+        14.335420608520508,
+        55.92074775695801,
+        84.3173885345459,
+        99.07340812683105
+      ],
+      "output_projection_ms": 17.112405,
+      "mode": "EXTEND",
+      "mixed_shape": [
+        1024,
+        36864
+      ],
+      "core_shape": [
+        1024,
+        12288
+      ],
+      "qkvg_amx": true,
+      "output_proj_amx": true
+    },
+    "mlp_class": "KimiK3MLP",
+    "mlp_gate_up_amx": true,
+    "mlp_down_amx": true,
+    "activation": "SituAndMul",
+    "attn_residuals": true,
+    "output_shape": [
+      1024,
+      7168
+    ],
+    "gate_up_method": "UnquantizedLinearMethod",
+    "down_method": "UnquantizedLinearMethod",
+    "stage_ms": {
+      "attention_prepare": 20.900224,
+      "input_norm": 10.11032,
+      "attention": 451.6523,
+      "attention_finish": 0.053904,
+      "ffn_prepare": 124.836412,
+      "post_norm": 5.779815,
+      "mlp": 510.828625,
+      "mlp_gate_up": 91.762128,
+      "mlp_activation": 357.531411,
+      "mlp_down": 48.458932,
+      "ffn_finish": 0.080072
+    }
+  },
+  "output_ids": [
+    5208
+  ],
+  "outputs_stable_across_repetitions": true
+}

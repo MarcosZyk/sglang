@@ -1,0 +1,16 @@
+{
+  "complete": true,
+  "source": "research/kda_system/gpu_graph_cpu_baseline_20261128/kda_gpu_graph_baseline.cpp",
+  "source_sha256": "0a9fd981361857ae5959fc307f6744fd1d3cd8410d3c1b4ffd2ce9dd53bb22ef",
+  "binary": ".cache/torch_extensions/kda_gpu_graph_baseline_20261128/kda_gpu_graph_baseline_20261128.so",
+  "binary_sha256": "9d456b2f5c474d2cd87c98796571a0802717b8686dead5e57566bebc5ed96c30",
+  "gpu_flow_port_sha256": "ebf196a798a209f595c90fcf8fb9bfa380408c1e8d407ea3eb71f19be574af67",
+  "chunk": 64,
+  "port_op": "kda_gpu_port_v5::core",
+  "flags": [
+    "-O3",
+    "-march=native",
+    "-DCPU_CAPABILITY_AVX512",
+    "-fopenmp"
+  ]
+}

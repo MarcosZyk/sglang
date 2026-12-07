@@ -1,0 +1,18 @@
+{
+  "bytes": 64487424,
+  "size_mib": 61.5,
+  "release_ms": [
+    4.900233,
+    4.482651,
+    4.259548,
+    3.976966,
+    3.755553,
+    3.828157,
+    3.813153,
+    3.816198,
+    3.836101,
+    3.736825
+  ],
+  "median_last_8_ms": 3.8221775,
+  "note": "Separate touched-buffer allocation and release probe in the same Docker; not a serving A/B result."
+}

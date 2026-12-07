@@ -1,0 +1,30 @@
+{
+  "complete": true,
+  "utc": "2026-11-11T03:32:36.947703+00:00",
+  "frozen_plan_and_sources_unchanged": true,
+  "checks": {
+    "independent_core": 27,
+    "stock_primitives": 34,
+    "shared_adapter": 20,
+    "real_SGLang_frontend": 22
+  },
+  "shared_frontend_math_and_gate_preparation_AST_identical": true,
+  "frontend_repair": "extend returns (output, None); core library and timed boundary unchanged",
+  "benchmark": {
+    "geometry_cells": 20,
+    "fresh_processes": 15,
+    "accepted_controls": 14,
+    "all_five_main_prefill_controls_passed": true,
+    "main_prefill_C64_geomean_speedup": 2.047661726924956
+  },
+  "scope": "CPU-port provenance, numerical/API correctness and result integrity; rejected A/A cells remain unaccepted",
+  "hashes": {
+    "research/kda_system/gpu_naive_port_v5_20261111/kda_gpu_port_v5.cpp": "ebf196a798a209f595c90fcf8fb9bfa380408c1e8d407ea3eb71f19be574af67",
+    "research/kda_system/gpu_naive_port_v5_20261111/sglang_runtime_v2.py": "18d51d1ce443affff91a95d3099a727cd7c1ad7a962780742fef2d625a2db0fd",
+    "research/kda_system/gpu_naive_port_v5_20261111/final_audit.py": "2afad9d52be3d2861415e82d32cc1ff6400b9a35151fa77bfa965d9f53568efe",
+    "reports/kda_system/gpu_naive_port_v5_20261111/benchmark/plan.json": "c972b7fafccb4a2a345173fdadf30cca56cb9c8b9fc03ed77d330cd8ce949008",
+    "reports/kda_system/gpu_naive_port_v5_20261111/benchmark/analysis.json": "614227ed889acb2bdb2d5f53654869e5ced61d09210bbf381457a39b769dd5a6",
+    "reports/kda_system/gpu_naive_port_v5_20261111/SGLANG_FRONTEND_VALIDATION.json": "3bde606315317b62de0c71ffa83c2f7d775b45f6d0b5338402faace72ea7ebc9",
+    "reports/kda_system/gpu_naive_port_v5_20261111/benchmark/PLOT_RECEIPT.json": "919c52c01e51d9e4653d52e0d8d82d998ba2c756308d4ca801cc3fb6a91a56b7"
+  }
+}

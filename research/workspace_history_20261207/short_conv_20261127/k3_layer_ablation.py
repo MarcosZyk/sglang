@@ -1,0 +1,113 @@
+"""Paired trained Kimi-K3 dense layer0 convolution ablation, Docker only."""
+from pathlib import Path
+import argparse, datetime, hashlib, json, random, statistics, sys, time
+assert Path("/.dockerenv").exists()
+ROOT=Path("/workspace");SYS=ROOT/"research/kda_system";sys.path.insert(0,str(SYS))
+from balanced_affinity import configure,verify
+parser=argparse.ArgumentParser();parser.add_argument("--rep",type=int,required=True);parser.add_argument("--smoke",action="store_true");parser.add_argument("--out",default="k3_layer")
+args=parser.parse_args()
+cpus=configure(64)
+import torch
+torch.set_num_threads(64);torch.set_num_interop_threads(1);torch.set_grad_enabled(False)
+affinity=verify(64,cpus)
+from complete_layer_impl import DenseLayer,weights,error,H,D,REPORT
+receipt=json.loads((ROOT/".cache/torch_extensions/kda_short_conv_20261127/receipt.json").read_text())
+binary=ROOT/receipt["binary"]
+assert hashlib.sha256(binary.read_bytes()).hexdigest()==receipt["binary_sha256"]
+torch.ops.load_library(str(binary))
+final_binary=ROOT/".cache/torch_extensions/kda_cache_20261111/kda_cache.so"
+assert hashlib.sha256(final_binary.read_bytes()).hexdigest()=="e2e8ee20ca64c0fc09f5bd1015ecaaf4ec628524fbf61529f513427e4cc31bee"
+torch.ops.load_library(str(final_binary))
+validation=json.loads((REPORT/"complete_layer/validation.json").read_text())
+assert validation["complete"]
+W=int(json.loads((REPORT/"assets/config.json").read_text())["text_config"]["linear_attn_config"]["short_conv_kernel_size"])
+assert W==4
+class ConvLayer(DenseLayer):
+ def __init__(self,w):
+  super().__init__(w);self.variant="reference";self.conv_ns=0
+  self.packed={key:self.w["self_attn."+key+"_conv1d.weight"].float().reshape(H*D,W).T.contiguous() for key in ("q","k","v")}
+  self.empty_bias=torch.empty(0,dtype=torch.float32)
+ def conv(self,x,key,cu,cache):
+  t0=time.perf_counter_ns()
+  if self.variant=="reference":result=super().conv(x,key,cu,cache)
+  else:
+   batch=cu.numel()-1;channels=x.shape[1]
+   assert channels==H*D and x.dtype==torch.bfloat16
+   states=torch.zeros(batch,channels,W-1,dtype=torch.float32) if cache is None else cache.clone()
+   initial=torch.full((batch,),cache is not None,dtype=torch.bool)
+   indices=torch.arange(batch,dtype=torch.int32)
+   starts=cu.to(torch.int32).contiguous()
+   grain=max(1,x.shape[0]//64)
+   out=torch.ops.kda_short_conv.prefill(x.T,self.packed[key],self.empty_bias,states,initial,indices,starts,grain)
+   result=(out.T.reshape(-1,H,D),states)
+  self.conv_ns+=time.perf_counter_ns()-t0
+  return result
+model=ConvLayer(weights())
+outdir=REPORT/"short_conv_20261127"/args.out;outdir.mkdir(parents=True,exist_ok=True)
+output=outdir/(f"smoke_r{args.rep}.json" if args.smoke else f"worker_r{args.rep}.json")
+assert not output.exists()
+rows=[]
+result=dict(complete=False,rep=args.rep,model="moonshotai/Kimi-K3",revision="f831ab66814297da540d832a5235f8e904f29d06",
+            layer=0,width=W,channels_per_qkv=H*D,three_separate_conv_calls=True,
+            affinity=affinity,conv_source_sha256=receipt["source_sha256"],conv_binary_sha256=receipt["binary_sha256"],
+            core_binary_sha256=hashlib.sha256(final_binary.read_bytes()).hexdigest(),
+            source_sha256=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),rows=rows)
+def save():
+ tmp=output.with_suffix(".tmp");tmp.write_text(json.dumps(result,indent=2)+"\n");tmp.replace(output)
+save()
+rng=random.Random(20261127+args.rep)
+records=validation["rows"][:1] if args.smoke else validation["rows"]
+for rec in records:
+ source=ROOT/rec["path"];assert hashlib.sha256(source.read_bytes()).hexdigest()==rec["sha256"]
+ x=torch.load(source,weights_only=True)
+ batch=len(x["indices"]);pool=torch.zeros(batch+1,H,D,D);initial=x["initial_state"]
+ is_decode=rec["name"]=="replayed_decode_b4"
+ positive=[n for n in rec["lengths"] if n>0]
+ balanced=bool(not is_decode and batch*H>64 and max(positive)>=2*min(positive))
+ core_op=torch.ops.kda_cache.balanced if balanced else torch.ops.kda_cache.reference
+ def execute(variant):
+  model.variant=variant;model.conv_ns=0;pool[:batch].copy_(initial);pool[batch:].zero_()
+  t0=time.perf_counter_ns()
+  (q,k,v,g,beta,gate),conv=model.prepare(x["hidden"],x["cu"],x["initial_conv"])
+  t1=time.perf_counter_ns()
+  y,state=core_op(q,k,v,g,beta,pool,x["indices"],x["cu"],32,2 if is_decode else 7,447)
+  t2=time.perf_counter_ns()
+  layer_out,block=model.finish(x["hidden"],y,gate)
+  t3=time.perf_counter_ns()
+  assert state.data_ptr()==pool.data_ptr()
+  return layer_out,block,dict(layer_ms=(t3-t0)/1e6,conv_ms=model.conv_ns/1e6,
+           prepare_ms=(t1-t0)/1e6,core_ms=(t2-t1)/1e6,finish_ms=(t3-t2)/1e6)
+ checks={}
+ for variant in ("reference","direct"):
+  with torch.inference_mode():layer_out,block,_=execute(variant)
+  ck={"output":error(layer_out,x["output"]),"state":error(pool[:batch],x["state"]),
+      "block":error(block,x["block"]),"untouched":bool(pool[batch:].count_nonzero()==0)}
+  assert ck["untouched"] and all(z["finite"] and z["normalized_rms"]<.02 for z in ck.values() if isinstance(z,dict)),(rec["name"],variant,ck)
+  checks[variant]=ck
+ for variant in ("reference","direct"):
+  with torch.inference_mode():execute(variant)
+ arms=("reference_A","reference_B","direct_A","direct_B")
+ observations={a:[] for a in arms}
+ windows=1 if args.smoke else 5;trials=1 if args.smoke else 2
+ for window in range(windows):
+  local={a:[] for a in arms}
+  for trial in range(trials):
+   order=list(arms);rng.shuffle(order)
+   for arm in order:
+    with torch.inference_mode():_,_,metrics=execute("reference" if arm.startswith("reference") else "direct")
+    local[arm].append(metrics)
+  for arm in arms:observations[arm].append({k:statistics.median(v[k] for v in local[arm]) for k in local[arm][0]})
+ medians={arm:{key:statistics.median(z[key] for z in observations[arm]) for key in observations[arm][0]} for arm in arms}
+ ratios={metric:statistics.mean(medians[a][metric] for a in ("reference_A","reference_B"))/
+                statistics.mean(medians[a][metric] for a in ("direct_A","direct_B"))
+         for metric in ("layer_ms","conv_ms","prepare_ms","core_ms","finish_ms")}
+ aa={variant:max(medians[variant+"_A"]["layer_ms"]/medians[variant+"_B"]["layer_ms"],
+                 medians[variant+"_B"]["layer_ms"]/medians[variant+"_A"]["layer_ms"])-1
+     for variant in ("reference","direct")}
+ rows.append(dict(case=rec["name"],lengths=rec["lengths"],batch=batch,checks=checks,
+                  medians=medians,ratios=ratios,aa_deviation=aa,observations=observations,
+                  balanced_core=balanced))
+ save()
+ print("K3_CONV",args.rep,rec["name"],"conv",round(ratios["conv_ms"],3),
+       "layer",round(ratios["layer_ms"],3),"AA",aa,flush=True)
+result["complete"]=True;result["finished_utc"]=datetime.datetime.now(datetime.timezone.utc).isoformat();save()

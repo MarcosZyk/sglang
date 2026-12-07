@@ -1,0 +1,72 @@
+{
+  "complete": true,
+  "utc": "2026-11-28T01:50:13.253028+00:00",
+  "source_campaign": "reports/kda_system/short_conv_support_20261127/a3b_common_conv_warm_v4",
+  "source_manifest_sha256": "92170e7e1bfd9b29a295fb8edf76166190155b47097caee6ae93bacec8a93d0f",
+  "source_plan_sha256": "ce7a15514f9e7e34543675c89da6dd8497d05d02282def8e4656f01bb970386b",
+  "source_payload_sha256": "f554658b889dafeee885ddfd799bdc6f7828be25f54c2d9dcd5996b12b06f6d2",
+  "payload_sha256": "f554658b889dafeee885ddfd799bdc6f7828be25f54c2d9dcd5996b12b06f6d2",
+  "plan_sha256": "d49af34a0b1b4d10242eefb8b1684cbc83504fcdddfaabcf6c4bf9c5ea988ea0",
+  "code_sha256": {
+    "prepare_joint_campaign_v1.py": "4b2ff89ffc8c2be32fba26878486084682ad8377cd3106065e0ec058d73e8741",
+    "run_joint_campaign_v1.py": "8fa965625f9b0939a0422d3ade3e67e25625b032e9c24089908ebf0df6807964",
+    "graph_joint_serving_runtime_v1.py": "b3a606142175213ca79d03ac34ca5d6cd66f569d5424527f3e2192605fc0c1eb",
+    "analyze_joint_campaign_v1.py": "9fad43bcc455ee5d0161a9b4b3a737c8e2dc10a2d9ea5bb44297f196e451db17"
+  },
+  "plugin_sha256": {
+    "direct_short_conv_runtime.py": "27ed70bd3061fc41b9219b3b3bec64b34cfaa4bc45540bd6d7d872b357646878",
+    "fp32_conv.py": "dd97b844071d00f094bed97b7d429d86cb6442a88d0c99e876d66557e2546e14",
+    "full_revalidation_runtime.py": "b3a606142175213ca79d03ac34ca5d6cd66f569d5424527f3e2192605fc0c1eb",
+    "kda_runtime.py": "42fe3aae73b131f76d6fc29b87175e40e9dc184047e1c6fa616d13236acbd937",
+    "resident_bridge_v3.py": "dc2ef6591fe40d374cfdf41c9c21242db0542df2ff286000753e850cbb270499",
+    "sitecustomize.py": "6a29845bee9cca8708a82e87b80f5f3d9e041905a73eb9860bd6b77af72529ef"
+  },
+  "conv_binaries": {
+    "kda_short_conv_20261127": {
+      "complete": true,
+      "source": "research/kda_system/short_conv_20261127/direct_short_conv.cpp",
+      "source_sha256": "0b5e3afb3dad0180651b83c7d761f5e7cb9a66f939dcc9cac5e729a3a3fcc91e",
+      "binary": ".cache/torch_extensions/kda_short_conv_20261127/kda_short_conv_20261127.so",
+      "binary_sha256": "d8d229df9f850b94041efe06dca4b96428da434ec2e2b7d213dcfddb16a16cac",
+      "cflags": [
+        "-O3",
+        "-march=native",
+        "-fopenmp"
+      ]
+    },
+    "kda_short_conv_support_v4_20261127": {
+      "complete": true,
+      "source": "research/kda_system/short_conv_support_20261127/direct_short_conv_support_v4.cpp",
+      "source_sha256": "1a0f9af7e4b6764140e4c0f23b6d0a5d642cc29d3f7f82c57cb9614c7235e69b",
+      "binary": ".cache/torch_extensions/kda_short_conv_support_v4_20261127/kda_short_conv_support_v4_20261127.so",
+      "binary_sha256": "ff2f7b2fddff115c52769e3bf72950c29446c594f6a4e96178a5c385ba7e0a28",
+      "cflags": [
+        "-O3",
+        "-march=native",
+        "-fopenmp"
+      ]
+    },
+    "kda_short_conv_interleaved_v5_20261127": {
+      "complete": true,
+      "source": "research/kda_system/short_conv_support_20261127/direct_short_conv_interleaved_v5.cpp",
+      "source_sha256": "5de7117aa88d3b5a11f506fb5bd8f63074cdb156682509b9ead8a30831f00d2e",
+      "binary": ".cache/torch_extensions/kda_short_conv_interleaved_v5_20261127/kda_short_conv_interleaved_v5_20261127.so",
+      "binary_sha256": "1fa98d198d350bc24c9588f84f4bbfa8e1d4500c781cbb483266a63d038bc938",
+      "cflags": [
+        "-O3",
+        "-march=native",
+        "-fopenmp"
+      ]
+    }
+  },
+  "model_revision": "e1df551a447157d4658b573f9a695d57658590e9",
+  "sglang_source_sha256": {
+    "__init__.py": "0c6bd1b5bc75da013d49d26f7799ca36d682779293405dce1adc193b97a0e6bd",
+    "srt/models/kimi_linear.py": "f5e2532aaf3a4ff504fa896e9801f84f5be2deb755821e97bf3b33cdd522b029",
+    "srt/layers/attention/intel_amx_backend.py": "eeaa4b6833659eb5f01cc00875c92a970bc570ecbc45e9290eacb7dd8a148efd",
+    "srt/managers/scheduler.py": "ab23556739fc4a1a089da5d33f8cb925c14b7c68ae564294b5ed13d96b427c36",
+    "srt/entrypoints/http_server.py": "a89d20bb2fa8a86c511ab4d9d054f74d707423ab220f733ff25e62fcc0e49979",
+    "srt/managers/tokenizer_manager.py": "c4300627da6161c7ec52998a4bf7ae13d19acf7bf3d075ed9de991097a73f355"
+  },
+  "scope": "Two existing A3B workloads, three independent model loads, 30 main cohorts, seven metrics. Common shape-aware gate policy and common short convolution."
+}

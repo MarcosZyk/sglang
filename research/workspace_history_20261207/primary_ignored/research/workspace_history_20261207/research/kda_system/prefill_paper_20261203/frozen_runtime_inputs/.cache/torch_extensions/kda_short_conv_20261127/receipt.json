@@ -1,0 +1,12 @@
+{
+  "complete": true,
+  "source": "research/kda_system/short_conv_20261127/direct_short_conv.cpp",
+  "source_sha256": "0b5e3afb3dad0180651b83c7d761f5e7cb9a66f939dcc9cac5e729a3a3fcc91e",
+  "binary": ".cache/torch_extensions/kda_short_conv_20261127/kda_short_conv_20261127.so",
+  "binary_sha256": "d8d229df9f850b94041efe06dca4b96428da434ec2e2b7d213dcfddb16a16cac",
+  "cflags": [
+    "-O3",
+    "-march=native",
+    "-fopenmp"
+  ]
+}

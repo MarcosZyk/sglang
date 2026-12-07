@@ -1,0 +1,10 @@
+{
+  "case_id": "L_B1",
+  "source_request": "L_B1_source59002",
+  "length": 4096,
+  "load": 1,
+  "phase": "measurement",
+  "rep": 1,
+  "slot": "A2",
+  "variant": "B"
+}

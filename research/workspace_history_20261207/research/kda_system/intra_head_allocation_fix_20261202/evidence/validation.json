@@ -1,0 +1,5420 @@
+{
+  "complete": true,
+  "core_comparisons": 240,
+  "core_rows": [
+    {
+      "case": 0,
+      "tokens": 1,
+      "heads": 2,
+      "lengths": [
+        1
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 1,
+      "W": 1,
+      "scope": 0,
+      "mode": 1,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 0,
+      "tokens": 1,
+      "heads": 2,
+      "lengths": [
+        1
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 1,
+      "W": 1,
+      "scope": 0,
+      "mode": 1,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 0,
+      "tokens": 1,
+      "heads": 2,
+      "lengths": [
+        1
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 1,
+      "scope": 0,
+      "mode": 1,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 0,
+      "tokens": 1,
+      "heads": 2,
+      "lengths": [
+        1
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 1,
+      "scope": 0,
+      "mode": 1,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 0,
+      "tokens": 1,
+      "heads": 2,
+      "lengths": [
+        1
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 8,
+      "scope": 0,
+      "mode": 2,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 0,
+      "tokens": 1,
+      "heads": 2,
+      "lengths": [
+        1
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 8,
+      "scope": 0,
+      "mode": 2,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 0,
+      "tokens": 1,
+      "heads": 2,
+      "lengths": [
+        1
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 4,
+      "W": 8,
+      "scope": 0,
+      "mode": 2,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 0,
+      "tokens": 1,
+      "heads": 2,
+      "lengths": [
+        1
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 4,
+      "W": 8,
+      "scope": 0,
+      "mode": 2,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 0,
+      "tokens": 1,
+      "heads": 2,
+      "lengths": [
+        1
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 1,
+      "scope": 0,
+      "mode": 0,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 0,
+      "tokens": 1,
+      "heads": 2,
+      "lengths": [
+        1
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 1,
+      "scope": 0,
+      "mode": 0,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 0,
+      "tokens": 1,
+      "heads": 2,
+      "lengths": [
+        1
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 8,
+      "scope": 0,
+      "mode": 0,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 0,
+      "tokens": 1,
+      "heads": 2,
+      "lengths": [
+        1
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 8,
+      "scope": 0,
+      "mode": 0,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 0,
+      "tokens": 1,
+      "heads": 2,
+      "lengths": [
+        1
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 4,
+      "W": 8,
+      "scope": 0,
+      "mode": 0,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 0,
+      "tokens": 1,
+      "heads": 2,
+      "lengths": [
+        1
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 4,
+      "W": 8,
+      "scope": 0,
+      "mode": 0,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 0,
+      "tokens": 1,
+      "heads": 2,
+      "lengths": [
+        1
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 8,
+      "scope": 1,
+      "mode": 0,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 0,
+      "tokens": 1,
+      "heads": 2,
+      "lengths": [
+        1
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 8,
+      "scope": 1,
+      "mode": 0,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 1,
+      "tokens": 16,
+      "heads": 2,
+      "lengths": [
+        16
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 1,
+      "W": 1,
+      "scope": 0,
+      "mode": 1,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 1,
+      "tokens": 16,
+      "heads": 2,
+      "lengths": [
+        16
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 1,
+      "W": 1,
+      "scope": 0,
+      "mode": 1,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 1,
+      "tokens": 16,
+      "heads": 2,
+      "lengths": [
+        16
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 1,
+      "scope": 0,
+      "mode": 1,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 1,
+      "tokens": 16,
+      "heads": 2,
+      "lengths": [
+        16
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 1,
+      "scope": 0,
+      "mode": 1,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 1,
+      "tokens": 16,
+      "heads": 2,
+      "lengths": [
+        16
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 8,
+      "scope": 0,
+      "mode": 2,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 1,
+      "tokens": 16,
+      "heads": 2,
+      "lengths": [
+        16
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 8,
+      "scope": 0,
+      "mode": 2,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 1,
+      "tokens": 16,
+      "heads": 2,
+      "lengths": [
+        16
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 4,
+      "W": 8,
+      "scope": 0,
+      "mode": 2,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 1,
+      "tokens": 16,
+      "heads": 2,
+      "lengths": [
+        16
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 4,
+      "W": 8,
+      "scope": 0,
+      "mode": 2,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 1,
+      "tokens": 16,
+      "heads": 2,
+      "lengths": [
+        16
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 1,
+      "scope": 0,
+      "mode": 0,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 1,
+      "tokens": 16,
+      "heads": 2,
+      "lengths": [
+        16
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 1,
+      "scope": 0,
+      "mode": 0,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 1,
+      "tokens": 16,
+      "heads": 2,
+      "lengths": [
+        16
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 8,
+      "scope": 0,
+      "mode": 0,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 1,
+      "tokens": 16,
+      "heads": 2,
+      "lengths": [
+        16
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 8,
+      "scope": 0,
+      "mode": 0,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 1,
+      "tokens": 16,
+      "heads": 2,
+      "lengths": [
+        16
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 4,
+      "W": 8,
+      "scope": 0,
+      "mode": 0,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 1,
+      "tokens": 16,
+      "heads": 2,
+      "lengths": [
+        16
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 4,
+      "W": 8,
+      "scope": 0,
+      "mode": 0,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 1,
+      "tokens": 16,
+      "heads": 2,
+      "lengths": [
+        16
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 8,
+      "scope": 1,
+      "mode": 0,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 1,
+      "tokens": 16,
+      "heads": 2,
+      "lengths": [
+        16
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 8,
+      "scope": 1,
+      "mode": 0,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 2,
+      "tokens": 17,
+      "heads": 2,
+      "lengths": [
+        17
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 1,
+      "W": 1,
+      "scope": 0,
+      "mode": 1,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 2,
+      "tokens": 17,
+      "heads": 2,
+      "lengths": [
+        17
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 1,
+      "W": 1,
+      "scope": 0,
+      "mode": 1,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 2,
+      "tokens": 17,
+      "heads": 2,
+      "lengths": [
+        17
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 1,
+      "scope": 0,
+      "mode": 1,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 2,
+      "tokens": 17,
+      "heads": 2,
+      "lengths": [
+        17
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 1,
+      "scope": 0,
+      "mode": 1,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 2,
+      "tokens": 17,
+      "heads": 2,
+      "lengths": [
+        17
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 8,
+      "scope": 0,
+      "mode": 2,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 2,
+      "tokens": 17,
+      "heads": 2,
+      "lengths": [
+        17
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 8,
+      "scope": 0,
+      "mode": 2,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 2,
+      "tokens": 17,
+      "heads": 2,
+      "lengths": [
+        17
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 4,
+      "W": 8,
+      "scope": 0,
+      "mode": 2,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 2,
+      "tokens": 17,
+      "heads": 2,
+      "lengths": [
+        17
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 4,
+      "W": 8,
+      "scope": 0,
+      "mode": 2,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 2,
+      "tokens": 17,
+      "heads": 2,
+      "lengths": [
+        17
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 1,
+      "scope": 0,
+      "mode": 0,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 2,
+      "tokens": 17,
+      "heads": 2,
+      "lengths": [
+        17
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 1,
+      "scope": 0,
+      "mode": 0,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 2,
+      "tokens": 17,
+      "heads": 2,
+      "lengths": [
+        17
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 8,
+      "scope": 0,
+      "mode": 0,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 2,
+      "tokens": 17,
+      "heads": 2,
+      "lengths": [
+        17
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 8,
+      "scope": 0,
+      "mode": 0,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 2,
+      "tokens": 17,
+      "heads": 2,
+      "lengths": [
+        17
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 4,
+      "W": 8,
+      "scope": 0,
+      "mode": 0,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 2,
+      "tokens": 17,
+      "heads": 2,
+      "lengths": [
+        17
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 4,
+      "W": 8,
+      "scope": 0,
+      "mode": 0,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 2,
+      "tokens": 17,
+      "heads": 2,
+      "lengths": [
+        17
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 8,
+      "scope": 1,
+      "mode": 0,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 2,
+      "tokens": 17,
+      "heads": 2,
+      "lengths": [
+        17
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 8,
+      "scope": 1,
+      "mode": 0,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 3,
+      "tokens": 31,
+      "heads": 2,
+      "lengths": [
+        31
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 1,
+      "W": 1,
+      "scope": 0,
+      "mode": 1,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 3,
+      "tokens": 31,
+      "heads": 2,
+      "lengths": [
+        31
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 1,
+      "W": 1,
+      "scope": 0,
+      "mode": 1,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 3,
+      "tokens": 31,
+      "heads": 2,
+      "lengths": [
+        31
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 1,
+      "scope": 0,
+      "mode": 1,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 3,
+      "tokens": 31,
+      "heads": 2,
+      "lengths": [
+        31
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 1,
+      "scope": 0,
+      "mode": 1,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 3,
+      "tokens": 31,
+      "heads": 2,
+      "lengths": [
+        31
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 8,
+      "scope": 0,
+      "mode": 2,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 3,
+      "tokens": 31,
+      "heads": 2,
+      "lengths": [
+        31
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 8,
+      "scope": 0,
+      "mode": 2,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 3,
+      "tokens": 31,
+      "heads": 2,
+      "lengths": [
+        31
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 4,
+      "W": 8,
+      "scope": 0,
+      "mode": 2,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 3,
+      "tokens": 31,
+      "heads": 2,
+      "lengths": [
+        31
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 4,
+      "W": 8,
+      "scope": 0,
+      "mode": 2,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 3,
+      "tokens": 31,
+      "heads": 2,
+      "lengths": [
+        31
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 1,
+      "scope": 0,
+      "mode": 0,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 3,
+      "tokens": 31,
+      "heads": 2,
+      "lengths": [
+        31
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 1,
+      "scope": 0,
+      "mode": 0,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 3,
+      "tokens": 31,
+      "heads": 2,
+      "lengths": [
+        31
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 8,
+      "scope": 0,
+      "mode": 0,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 3,
+      "tokens": 31,
+      "heads": 2,
+      "lengths": [
+        31
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 8,
+      "scope": 0,
+      "mode": 0,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 3,
+      "tokens": 31,
+      "heads": 2,
+      "lengths": [
+        31
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 4,
+      "W": 8,
+      "scope": 0,
+      "mode": 0,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 3,
+      "tokens": 31,
+      "heads": 2,
+      "lengths": [
+        31
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 4,
+      "W": 8,
+      "scope": 0,
+      "mode": 0,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 3,
+      "tokens": 31,
+      "heads": 2,
+      "lengths": [
+        31
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 8,
+      "scope": 1,
+      "mode": 0,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 3,
+      "tokens": 31,
+      "heads": 2,
+      "lengths": [
+        31
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 8,
+      "scope": 1,
+      "mode": 0,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 4,
+      "tokens": 32,
+      "heads": 2,
+      "lengths": [
+        32
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 1,
+      "W": 1,
+      "scope": 0,
+      "mode": 1,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 4,
+      "tokens": 32,
+      "heads": 2,
+      "lengths": [
+        32
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 1,
+      "W": 1,
+      "scope": 0,
+      "mode": 1,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 4,
+      "tokens": 32,
+      "heads": 2,
+      "lengths": [
+        32
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 1,
+      "scope": 0,
+      "mode": 1,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 4,
+      "tokens": 32,
+      "heads": 2,
+      "lengths": [
+        32
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 1,
+      "scope": 0,
+      "mode": 1,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 4,
+      "tokens": 32,
+      "heads": 2,
+      "lengths": [
+        32
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 8,
+      "scope": 0,
+      "mode": 2,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 4,
+      "tokens": 32,
+      "heads": 2,
+      "lengths": [
+        32
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 8,
+      "scope": 0,
+      "mode": 2,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 4,
+      "tokens": 32,
+      "heads": 2,
+      "lengths": [
+        32
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 4,
+      "W": 8,
+      "scope": 0,
+      "mode": 2,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 4,
+      "tokens": 32,
+      "heads": 2,
+      "lengths": [
+        32
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 4,
+      "W": 8,
+      "scope": 0,
+      "mode": 2,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 4,
+      "tokens": 32,
+      "heads": 2,
+      "lengths": [
+        32
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 1,
+      "scope": 0,
+      "mode": 0,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 4,
+      "tokens": 32,
+      "heads": 2,
+      "lengths": [
+        32
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 1,
+      "scope": 0,
+      "mode": 0,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 4,
+      "tokens": 32,
+      "heads": 2,
+      "lengths": [
+        32
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 8,
+      "scope": 0,
+      "mode": 0,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 4,
+      "tokens": 32,
+      "heads": 2,
+      "lengths": [
+        32
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 8,
+      "scope": 0,
+      "mode": 0,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 4,
+      "tokens": 32,
+      "heads": 2,
+      "lengths": [
+        32
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 4,
+      "W": 8,
+      "scope": 0,
+      "mode": 0,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 4,
+      "tokens": 32,
+      "heads": 2,
+      "lengths": [
+        32
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 4,
+      "W": 8,
+      "scope": 0,
+      "mode": 0,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 4,
+      "tokens": 32,
+      "heads": 2,
+      "lengths": [
+        32
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 8,
+      "scope": 1,
+      "mode": 0,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 4,
+      "tokens": 32,
+      "heads": 2,
+      "lengths": [
+        32
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 8,
+      "scope": 1,
+      "mode": 0,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 5,
+      "tokens": 33,
+      "heads": 2,
+      "lengths": [
+        33
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 1,
+      "W": 1,
+      "scope": 0,
+      "mode": 1,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 5,
+      "tokens": 33,
+      "heads": 2,
+      "lengths": [
+        33
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 1,
+      "W": 1,
+      "scope": 0,
+      "mode": 1,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 5,
+      "tokens": 33,
+      "heads": 2,
+      "lengths": [
+        33
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 1,
+      "scope": 0,
+      "mode": 1,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 5,
+      "tokens": 33,
+      "heads": 2,
+      "lengths": [
+        33
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 1,
+      "scope": 0,
+      "mode": 1,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 5,
+      "tokens": 33,
+      "heads": 2,
+      "lengths": [
+        33
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 8,
+      "scope": 0,
+      "mode": 2,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 5,
+      "tokens": 33,
+      "heads": 2,
+      "lengths": [
+        33
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 8,
+      "scope": 0,
+      "mode": 2,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 5,
+      "tokens": 33,
+      "heads": 2,
+      "lengths": [
+        33
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 4,
+      "W": 8,
+      "scope": 0,
+      "mode": 2,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 5,
+      "tokens": 33,
+      "heads": 2,
+      "lengths": [
+        33
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 4,
+      "W": 8,
+      "scope": 0,
+      "mode": 2,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 5,
+      "tokens": 33,
+      "heads": 2,
+      "lengths": [
+        33
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 1,
+      "scope": 0,
+      "mode": 0,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 5,
+      "tokens": 33,
+      "heads": 2,
+      "lengths": [
+        33
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 1,
+      "scope": 0,
+      "mode": 0,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 5,
+      "tokens": 33,
+      "heads": 2,
+      "lengths": [
+        33
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 8,
+      "scope": 0,
+      "mode": 0,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 5,
+      "tokens": 33,
+      "heads": 2,
+      "lengths": [
+        33
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 8,
+      "scope": 0,
+      "mode": 0,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 5,
+      "tokens": 33,
+      "heads": 2,
+      "lengths": [
+        33
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 4,
+      "W": 8,
+      "scope": 0,
+      "mode": 0,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 5,
+      "tokens": 33,
+      "heads": 2,
+      "lengths": [
+        33
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 4,
+      "W": 8,
+      "scope": 0,
+      "mode": 0,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 5,
+      "tokens": 33,
+      "heads": 2,
+      "lengths": [
+        33
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 8,
+      "scope": 1,
+      "mode": 0,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 5,
+      "tokens": 33,
+      "heads": 2,
+      "lengths": [
+        33
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 8,
+      "scope": 1,
+      "mode": 0,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 6,
+      "tokens": 127,
+      "heads": 2,
+      "lengths": [
+        127
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 1,
+      "W": 1,
+      "scope": 0,
+      "mode": 1,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 6,
+      "tokens": 127,
+      "heads": 2,
+      "lengths": [
+        127
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 1,
+      "W": 1,
+      "scope": 0,
+      "mode": 1,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 6,
+      "tokens": 127,
+      "heads": 2,
+      "lengths": [
+        127
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 1,
+      "scope": 0,
+      "mode": 1,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 6,
+      "tokens": 127,
+      "heads": 2,
+      "lengths": [
+        127
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 1,
+      "scope": 0,
+      "mode": 1,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 6,
+      "tokens": 127,
+      "heads": 2,
+      "lengths": [
+        127
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 8,
+      "scope": 0,
+      "mode": 2,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 6,
+      "tokens": 127,
+      "heads": 2,
+      "lengths": [
+        127
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 8,
+      "scope": 0,
+      "mode": 2,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 6,
+      "tokens": 127,
+      "heads": 2,
+      "lengths": [
+        127
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 4,
+      "W": 8,
+      "scope": 0,
+      "mode": 2,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 6,
+      "tokens": 127,
+      "heads": 2,
+      "lengths": [
+        127
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 4,
+      "W": 8,
+      "scope": 0,
+      "mode": 2,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 6,
+      "tokens": 127,
+      "heads": 2,
+      "lengths": [
+        127
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 1,
+      "scope": 0,
+      "mode": 0,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 6,
+      "tokens": 127,
+      "heads": 2,
+      "lengths": [
+        127
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 1,
+      "scope": 0,
+      "mode": 0,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 6,
+      "tokens": 127,
+      "heads": 2,
+      "lengths": [
+        127
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 8,
+      "scope": 0,
+      "mode": 0,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 6,
+      "tokens": 127,
+      "heads": 2,
+      "lengths": [
+        127
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 8,
+      "scope": 0,
+      "mode": 0,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 6,
+      "tokens": 127,
+      "heads": 2,
+      "lengths": [
+        127
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 4,
+      "W": 8,
+      "scope": 0,
+      "mode": 0,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 6,
+      "tokens": 127,
+      "heads": 2,
+      "lengths": [
+        127
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 4,
+      "W": 8,
+      "scope": 0,
+      "mode": 0,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 6,
+      "tokens": 127,
+      "heads": 2,
+      "lengths": [
+        127
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 8,
+      "scope": 1,
+      "mode": 0,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 6,
+      "tokens": 127,
+      "heads": 2,
+      "lengths": [
+        127
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 8,
+      "scope": 1,
+      "mode": 0,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 7,
+      "tokens": 256,
+      "heads": 2,
+      "lengths": [
+        256
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 1,
+      "W": 1,
+      "scope": 0,
+      "mode": 1,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 7,
+      "tokens": 256,
+      "heads": 2,
+      "lengths": [
+        256
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 1,
+      "W": 1,
+      "scope": 0,
+      "mode": 1,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 7,
+      "tokens": 256,
+      "heads": 2,
+      "lengths": [
+        256
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 1,
+      "scope": 0,
+      "mode": 1,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 7,
+      "tokens": 256,
+      "heads": 2,
+      "lengths": [
+        256
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 1,
+      "scope": 0,
+      "mode": 1,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 7,
+      "tokens": 256,
+      "heads": 2,
+      "lengths": [
+        256
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 8,
+      "scope": 0,
+      "mode": 2,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 7,
+      "tokens": 256,
+      "heads": 2,
+      "lengths": [
+        256
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 8,
+      "scope": 0,
+      "mode": 2,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 7,
+      "tokens": 256,
+      "heads": 2,
+      "lengths": [
+        256
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 4,
+      "W": 8,
+      "scope": 0,
+      "mode": 2,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 7,
+      "tokens": 256,
+      "heads": 2,
+      "lengths": [
+        256
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 4,
+      "W": 8,
+      "scope": 0,
+      "mode": 2,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 7,
+      "tokens": 256,
+      "heads": 2,
+      "lengths": [
+        256
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 1,
+      "scope": 0,
+      "mode": 0,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 7,
+      "tokens": 256,
+      "heads": 2,
+      "lengths": [
+        256
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 1,
+      "scope": 0,
+      "mode": 0,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 7,
+      "tokens": 256,
+      "heads": 2,
+      "lengths": [
+        256
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 8,
+      "scope": 0,
+      "mode": 0,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 7,
+      "tokens": 256,
+      "heads": 2,
+      "lengths": [
+        256
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 8,
+      "scope": 0,
+      "mode": 0,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 7,
+      "tokens": 256,
+      "heads": 2,
+      "lengths": [
+        256
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 4,
+      "W": 8,
+      "scope": 0,
+      "mode": 0,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 7,
+      "tokens": 256,
+      "heads": 2,
+      "lengths": [
+        256
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 4,
+      "W": 8,
+      "scope": 0,
+      "mode": 0,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 7,
+      "tokens": 256,
+      "heads": 2,
+      "lengths": [
+        256
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 8,
+      "scope": 1,
+      "mode": 0,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 7,
+      "tokens": 256,
+      "heads": 2,
+      "lengths": [
+        256
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 8,
+      "scope": 1,
+      "mode": 0,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 8,
+      "tokens": 257,
+      "heads": 2,
+      "lengths": [
+        257
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 1,
+      "W": 1,
+      "scope": 0,
+      "mode": 1,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 8,
+      "tokens": 257,
+      "heads": 2,
+      "lengths": [
+        257
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 1,
+      "W": 1,
+      "scope": 0,
+      "mode": 1,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 8,
+      "tokens": 257,
+      "heads": 2,
+      "lengths": [
+        257
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 1,
+      "scope": 0,
+      "mode": 1,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 8,
+      "tokens": 257,
+      "heads": 2,
+      "lengths": [
+        257
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 1,
+      "scope": 0,
+      "mode": 1,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 8,
+      "tokens": 257,
+      "heads": 2,
+      "lengths": [
+        257
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 8,
+      "scope": 0,
+      "mode": 2,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 8,
+      "tokens": 257,
+      "heads": 2,
+      "lengths": [
+        257
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 8,
+      "scope": 0,
+      "mode": 2,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 8,
+      "tokens": 257,
+      "heads": 2,
+      "lengths": [
+        257
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 4,
+      "W": 8,
+      "scope": 0,
+      "mode": 2,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 8,
+      "tokens": 257,
+      "heads": 2,
+      "lengths": [
+        257
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 4,
+      "W": 8,
+      "scope": 0,
+      "mode": 2,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 8,
+      "tokens": 257,
+      "heads": 2,
+      "lengths": [
+        257
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 1,
+      "scope": 0,
+      "mode": 0,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 8,
+      "tokens": 257,
+      "heads": 2,
+      "lengths": [
+        257
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 1,
+      "scope": 0,
+      "mode": 0,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 8,
+      "tokens": 257,
+      "heads": 2,
+      "lengths": [
+        257
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 8,
+      "scope": 0,
+      "mode": 0,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 8,
+      "tokens": 257,
+      "heads": 2,
+      "lengths": [
+        257
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 8,
+      "scope": 0,
+      "mode": 0,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 8,
+      "tokens": 257,
+      "heads": 2,
+      "lengths": [
+        257
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 4,
+      "W": 8,
+      "scope": 0,
+      "mode": 0,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 8,
+      "tokens": 257,
+      "heads": 2,
+      "lengths": [
+        257
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 4,
+      "W": 8,
+      "scope": 0,
+      "mode": 0,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 8,
+      "tokens": 257,
+      "heads": 2,
+      "lengths": [
+        257
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 8,
+      "scope": 1,
+      "mode": 0,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 8,
+      "tokens": 257,
+      "heads": 2,
+      "lengths": [
+        257
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 8,
+      "scope": 1,
+      "mode": 0,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 9,
+      "tokens": 511,
+      "heads": 2,
+      "lengths": [
+        511
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 1,
+      "W": 1,
+      "scope": 0,
+      "mode": 1,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 9,
+      "tokens": 511,
+      "heads": 2,
+      "lengths": [
+        511
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 1,
+      "W": 1,
+      "scope": 0,
+      "mode": 1,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 9,
+      "tokens": 511,
+      "heads": 2,
+      "lengths": [
+        511
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 1,
+      "scope": 0,
+      "mode": 1,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 9,
+      "tokens": 511,
+      "heads": 2,
+      "lengths": [
+        511
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 1,
+      "scope": 0,
+      "mode": 1,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 9,
+      "tokens": 511,
+      "heads": 2,
+      "lengths": [
+        511
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 8,
+      "scope": 0,
+      "mode": 2,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 9,
+      "tokens": 511,
+      "heads": 2,
+      "lengths": [
+        511
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 8,
+      "scope": 0,
+      "mode": 2,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 9,
+      "tokens": 511,
+      "heads": 2,
+      "lengths": [
+        511
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 4,
+      "W": 8,
+      "scope": 0,
+      "mode": 2,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 9,
+      "tokens": 511,
+      "heads": 2,
+      "lengths": [
+        511
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 4,
+      "W": 8,
+      "scope": 0,
+      "mode": 2,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 9,
+      "tokens": 511,
+      "heads": 2,
+      "lengths": [
+        511
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 1,
+      "scope": 0,
+      "mode": 0,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 9,
+      "tokens": 511,
+      "heads": 2,
+      "lengths": [
+        511
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 1,
+      "scope": 0,
+      "mode": 0,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 9,
+      "tokens": 511,
+      "heads": 2,
+      "lengths": [
+        511
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 8,
+      "scope": 0,
+      "mode": 0,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 9,
+      "tokens": 511,
+      "heads": 2,
+      "lengths": [
+        511
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 8,
+      "scope": 0,
+      "mode": 0,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 9,
+      "tokens": 511,
+      "heads": 2,
+      "lengths": [
+        511
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 4,
+      "W": 8,
+      "scope": 0,
+      "mode": 0,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 9,
+      "tokens": 511,
+      "heads": 2,
+      "lengths": [
+        511
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 4,
+      "W": 8,
+      "scope": 0,
+      "mode": 0,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 9,
+      "tokens": 511,
+      "heads": 2,
+      "lengths": [
+        511
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 8,
+      "scope": 1,
+      "mode": 0,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 9,
+      "tokens": 511,
+      "heads": 2,
+      "lengths": [
+        511
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 8,
+      "scope": 1,
+      "mode": 0,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 10,
+      "tokens": 1025,
+      "heads": 2,
+      "lengths": [
+        1025
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 1,
+      "W": 1,
+      "scope": 0,
+      "mode": 1,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 10,
+      "tokens": 1025,
+      "heads": 2,
+      "lengths": [
+        1025
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 1,
+      "W": 1,
+      "scope": 0,
+      "mode": 1,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 10,
+      "tokens": 1025,
+      "heads": 2,
+      "lengths": [
+        1025
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 1,
+      "scope": 0,
+      "mode": 1,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 10,
+      "tokens": 1025,
+      "heads": 2,
+      "lengths": [
+        1025
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 1,
+      "scope": 0,
+      "mode": 1,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 10,
+      "tokens": 1025,
+      "heads": 2,
+      "lengths": [
+        1025
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 8,
+      "scope": 0,
+      "mode": 2,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 10,
+      "tokens": 1025,
+      "heads": 2,
+      "lengths": [
+        1025
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 8,
+      "scope": 0,
+      "mode": 2,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 10,
+      "tokens": 1025,
+      "heads": 2,
+      "lengths": [
+        1025
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 4,
+      "W": 8,
+      "scope": 0,
+      "mode": 2,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 10,
+      "tokens": 1025,
+      "heads": 2,
+      "lengths": [
+        1025
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 4,
+      "W": 8,
+      "scope": 0,
+      "mode": 2,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 10,
+      "tokens": 1025,
+      "heads": 2,
+      "lengths": [
+        1025
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 1,
+      "scope": 0,
+      "mode": 0,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 10,
+      "tokens": 1025,
+      "heads": 2,
+      "lengths": [
+        1025
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 1,
+      "scope": 0,
+      "mode": 0,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 10,
+      "tokens": 1025,
+      "heads": 2,
+      "lengths": [
+        1025
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 8,
+      "scope": 0,
+      "mode": 0,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 10,
+      "tokens": 1025,
+      "heads": 2,
+      "lengths": [
+        1025
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 8,
+      "scope": 0,
+      "mode": 0,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 10,
+      "tokens": 1025,
+      "heads": 2,
+      "lengths": [
+        1025
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 4,
+      "W": 8,
+      "scope": 0,
+      "mode": 0,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 10,
+      "tokens": 1025,
+      "heads": 2,
+      "lengths": [
+        1025
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 4,
+      "W": 8,
+      "scope": 0,
+      "mode": 0,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 10,
+      "tokens": 1025,
+      "heads": 2,
+      "lengths": [
+        1025
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 8,
+      "scope": 1,
+      "mode": 0,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 10,
+      "tokens": 1025,
+      "heads": 2,
+      "lengths": [
+        1025
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 8,
+      "scope": 1,
+      "mode": 0,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 11,
+      "tokens": 4096,
+      "heads": 2,
+      "lengths": [
+        4096
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 1,
+      "W": 1,
+      "scope": 0,
+      "mode": 1,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 11,
+      "tokens": 4096,
+      "heads": 2,
+      "lengths": [
+        4096
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 1,
+      "W": 1,
+      "scope": 0,
+      "mode": 1,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 11,
+      "tokens": 4096,
+      "heads": 2,
+      "lengths": [
+        4096
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 1,
+      "scope": 0,
+      "mode": 1,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 11,
+      "tokens": 4096,
+      "heads": 2,
+      "lengths": [
+        4096
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 1,
+      "scope": 0,
+      "mode": 1,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 11,
+      "tokens": 4096,
+      "heads": 2,
+      "lengths": [
+        4096
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 8,
+      "scope": 0,
+      "mode": 2,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 11,
+      "tokens": 4096,
+      "heads": 2,
+      "lengths": [
+        4096
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 8,
+      "scope": 0,
+      "mode": 2,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 11,
+      "tokens": 4096,
+      "heads": 2,
+      "lengths": [
+        4096
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 4,
+      "W": 8,
+      "scope": 0,
+      "mode": 2,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 11,
+      "tokens": 4096,
+      "heads": 2,
+      "lengths": [
+        4096
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 4,
+      "W": 8,
+      "scope": 0,
+      "mode": 2,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 11,
+      "tokens": 4096,
+      "heads": 2,
+      "lengths": [
+        4096
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 1,
+      "scope": 0,
+      "mode": 0,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 11,
+      "tokens": 4096,
+      "heads": 2,
+      "lengths": [
+        4096
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 1,
+      "scope": 0,
+      "mode": 0,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 11,
+      "tokens": 4096,
+      "heads": 2,
+      "lengths": [
+        4096
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 8,
+      "scope": 0,
+      "mode": 0,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 11,
+      "tokens": 4096,
+      "heads": 2,
+      "lengths": [
+        4096
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 8,
+      "scope": 0,
+      "mode": 0,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 11,
+      "tokens": 4096,
+      "heads": 2,
+      "lengths": [
+        4096
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 4,
+      "W": 8,
+      "scope": 0,
+      "mode": 0,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 11,
+      "tokens": 4096,
+      "heads": 2,
+      "lengths": [
+        4096
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 4,
+      "W": 8,
+      "scope": 0,
+      "mode": 0,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 11,
+      "tokens": 4096,
+      "heads": 2,
+      "lengths": [
+        4096
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 8,
+      "scope": 1,
+      "mode": 0,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 11,
+      "tokens": 4096,
+      "heads": 2,
+      "lengths": [
+        4096
+      ],
+      "slots": [
+        0
+      ],
+      "pv": 2,
+      "W": 8,
+      "scope": 1,
+      "mode": 0,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 12,
+      "tokens": 290,
+      "heads": 4,
+      "lengths": [
+        33,
+        257
+      ],
+      "slots": [
+        0,
+        1
+      ],
+      "pv": 1,
+      "W": 1,
+      "scope": 0,
+      "mode": 1,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 12,
+      "tokens": 290,
+      "heads": 4,
+      "lengths": [
+        33,
+        257
+      ],
+      "slots": [
+        0,
+        1
+      ],
+      "pv": 1,
+      "W": 1,
+      "scope": 0,
+      "mode": 1,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 12,
+      "tokens": 290,
+      "heads": 4,
+      "lengths": [
+        33,
+        257
+      ],
+      "slots": [
+        0,
+        1
+      ],
+      "pv": 2,
+      "W": 1,
+      "scope": 0,
+      "mode": 1,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 12,
+      "tokens": 290,
+      "heads": 4,
+      "lengths": [
+        33,
+        257
+      ],
+      "slots": [
+        0,
+        1
+      ],
+      "pv": 2,
+      "W": 1,
+      "scope": 0,
+      "mode": 1,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 12,
+      "tokens": 290,
+      "heads": 4,
+      "lengths": [
+        33,
+        257
+      ],
+      "slots": [
+        0,
+        1
+      ],
+      "pv": 2,
+      "W": 8,
+      "scope": 0,
+      "mode": 2,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 12,
+      "tokens": 290,
+      "heads": 4,
+      "lengths": [
+        33,
+        257
+      ],
+      "slots": [
+        0,
+        1
+      ],
+      "pv": 2,
+      "W": 8,
+      "scope": 0,
+      "mode": 2,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 12,
+      "tokens": 290,
+      "heads": 4,
+      "lengths": [
+        33,
+        257
+      ],
+      "slots": [
+        0,
+        1
+      ],
+      "pv": 4,
+      "W": 8,
+      "scope": 0,
+      "mode": 2,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 12,
+      "tokens": 290,
+      "heads": 4,
+      "lengths": [
+        33,
+        257
+      ],
+      "slots": [
+        0,
+        1
+      ],
+      "pv": 4,
+      "W": 8,
+      "scope": 0,
+      "mode": 2,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 12,
+      "tokens": 290,
+      "heads": 4,
+      "lengths": [
+        33,
+        257
+      ],
+      "slots": [
+        0,
+        1
+      ],
+      "pv": 2,
+      "W": 1,
+      "scope": 0,
+      "mode": 0,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 12,
+      "tokens": 290,
+      "heads": 4,
+      "lengths": [
+        33,
+        257
+      ],
+      "slots": [
+        0,
+        1
+      ],
+      "pv": 2,
+      "W": 1,
+      "scope": 0,
+      "mode": 0,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 12,
+      "tokens": 290,
+      "heads": 4,
+      "lengths": [
+        33,
+        257
+      ],
+      "slots": [
+        0,
+        1
+      ],
+      "pv": 2,
+      "W": 8,
+      "scope": 0,
+      "mode": 0,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 12,
+      "tokens": 290,
+      "heads": 4,
+      "lengths": [
+        33,
+        257
+      ],
+      "slots": [
+        0,
+        1
+      ],
+      "pv": 2,
+      "W": 8,
+      "scope": 0,
+      "mode": 0,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 12,
+      "tokens": 290,
+      "heads": 4,
+      "lengths": [
+        33,
+        257
+      ],
+      "slots": [
+        0,
+        1
+      ],
+      "pv": 4,
+      "W": 8,
+      "scope": 0,
+      "mode": 0,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 12,
+      "tokens": 290,
+      "heads": 4,
+      "lengths": [
+        33,
+        257
+      ],
+      "slots": [
+        0,
+        1
+      ],
+      "pv": 4,
+      "W": 8,
+      "scope": 0,
+      "mode": 0,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 12,
+      "tokens": 290,
+      "heads": 4,
+      "lengths": [
+        33,
+        257
+      ],
+      "slots": [
+        0,
+        1
+      ],
+      "pv": 2,
+      "W": 8,
+      "scope": 1,
+      "mode": 0,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 12,
+      "tokens": 290,
+      "heads": 4,
+      "lengths": [
+        33,
+        257
+      ],
+      "slots": [
+        0,
+        1
+      ],
+      "pv": 2,
+      "W": 8,
+      "scope": 1,
+      "mode": 0,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 13,
+      "tokens": 355,
+      "heads": 4,
+      "lengths": [
+        0,
+        33,
+        257,
+        65
+      ],
+      "slots": [
+        0,
+        1,
+        -1,
+        2
+      ],
+      "pv": 1,
+      "W": 1,
+      "scope": 0,
+      "mode": 1,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 13,
+      "tokens": 355,
+      "heads": 4,
+      "lengths": [
+        0,
+        33,
+        257,
+        65
+      ],
+      "slots": [
+        0,
+        1,
+        -1,
+        2
+      ],
+      "pv": 1,
+      "W": 1,
+      "scope": 0,
+      "mode": 1,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 13,
+      "tokens": 355,
+      "heads": 4,
+      "lengths": [
+        0,
+        33,
+        257,
+        65
+      ],
+      "slots": [
+        0,
+        1,
+        -1,
+        2
+      ],
+      "pv": 2,
+      "W": 1,
+      "scope": 0,
+      "mode": 1,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 13,
+      "tokens": 355,
+      "heads": 4,
+      "lengths": [
+        0,
+        33,
+        257,
+        65
+      ],
+      "slots": [
+        0,
+        1,
+        -1,
+        2
+      ],
+      "pv": 2,
+      "W": 1,
+      "scope": 0,
+      "mode": 1,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 13,
+      "tokens": 355,
+      "heads": 4,
+      "lengths": [
+        0,
+        33,
+        257,
+        65
+      ],
+      "slots": [
+        0,
+        1,
+        -1,
+        2
+      ],
+      "pv": 2,
+      "W": 8,
+      "scope": 0,
+      "mode": 2,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 13,
+      "tokens": 355,
+      "heads": 4,
+      "lengths": [
+        0,
+        33,
+        257,
+        65
+      ],
+      "slots": [
+        0,
+        1,
+        -1,
+        2
+      ],
+      "pv": 2,
+      "W": 8,
+      "scope": 0,
+      "mode": 2,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 13,
+      "tokens": 355,
+      "heads": 4,
+      "lengths": [
+        0,
+        33,
+        257,
+        65
+      ],
+      "slots": [
+        0,
+        1,
+        -1,
+        2
+      ],
+      "pv": 4,
+      "W": 8,
+      "scope": 0,
+      "mode": 2,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 13,
+      "tokens": 355,
+      "heads": 4,
+      "lengths": [
+        0,
+        33,
+        257,
+        65
+      ],
+      "slots": [
+        0,
+        1,
+        -1,
+        2
+      ],
+      "pv": 4,
+      "W": 8,
+      "scope": 0,
+      "mode": 2,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 13,
+      "tokens": 355,
+      "heads": 4,
+      "lengths": [
+        0,
+        33,
+        257,
+        65
+      ],
+      "slots": [
+        0,
+        1,
+        -1,
+        2
+      ],
+      "pv": 2,
+      "W": 1,
+      "scope": 0,
+      "mode": 0,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 13,
+      "tokens": 355,
+      "heads": 4,
+      "lengths": [
+        0,
+        33,
+        257,
+        65
+      ],
+      "slots": [
+        0,
+        1,
+        -1,
+        2
+      ],
+      "pv": 2,
+      "W": 1,
+      "scope": 0,
+      "mode": 0,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 13,
+      "tokens": 355,
+      "heads": 4,
+      "lengths": [
+        0,
+        33,
+        257,
+        65
+      ],
+      "slots": [
+        0,
+        1,
+        -1,
+        2
+      ],
+      "pv": 2,
+      "W": 8,
+      "scope": 0,
+      "mode": 0,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 13,
+      "tokens": 355,
+      "heads": 4,
+      "lengths": [
+        0,
+        33,
+        257,
+        65
+      ],
+      "slots": [
+        0,
+        1,
+        -1,
+        2
+      ],
+      "pv": 2,
+      "W": 8,
+      "scope": 0,
+      "mode": 0,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 13,
+      "tokens": 355,
+      "heads": 4,
+      "lengths": [
+        0,
+        33,
+        257,
+        65
+      ],
+      "slots": [
+        0,
+        1,
+        -1,
+        2
+      ],
+      "pv": 4,
+      "W": 8,
+      "scope": 0,
+      "mode": 0,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 13,
+      "tokens": 355,
+      "heads": 4,
+      "lengths": [
+        0,
+        33,
+        257,
+        65
+      ],
+      "slots": [
+        0,
+        1,
+        -1,
+        2
+      ],
+      "pv": 4,
+      "W": 8,
+      "scope": 0,
+      "mode": 0,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 13,
+      "tokens": 355,
+      "heads": 4,
+      "lengths": [
+        0,
+        33,
+        257,
+        65
+      ],
+      "slots": [
+        0,
+        1,
+        -1,
+        2
+      ],
+      "pv": 2,
+      "W": 8,
+      "scope": 1,
+      "mode": 0,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 13,
+      "tokens": 355,
+      "heads": 4,
+      "lengths": [
+        0,
+        33,
+        257,
+        65
+      ],
+      "slots": [
+        0,
+        1,
+        -1,
+        2
+      ],
+      "pv": 2,
+      "W": 8,
+      "scope": 1,
+      "mode": 0,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 14,
+      "tokens": 0,
+      "heads": 2,
+      "lengths": [
+        0,
+        0
+      ],
+      "slots": [
+        -1,
+        0
+      ],
+      "pv": 1,
+      "W": 1,
+      "scope": 0,
+      "mode": 1,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 14,
+      "tokens": 0,
+      "heads": 2,
+      "lengths": [
+        0,
+        0
+      ],
+      "slots": [
+        -1,
+        0
+      ],
+      "pv": 1,
+      "W": 1,
+      "scope": 0,
+      "mode": 1,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 14,
+      "tokens": 0,
+      "heads": 2,
+      "lengths": [
+        0,
+        0
+      ],
+      "slots": [
+        -1,
+        0
+      ],
+      "pv": 2,
+      "W": 1,
+      "scope": 0,
+      "mode": 1,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 14,
+      "tokens": 0,
+      "heads": 2,
+      "lengths": [
+        0,
+        0
+      ],
+      "slots": [
+        -1,
+        0
+      ],
+      "pv": 2,
+      "W": 1,
+      "scope": 0,
+      "mode": 1,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 14,
+      "tokens": 0,
+      "heads": 2,
+      "lengths": [
+        0,
+        0
+      ],
+      "slots": [
+        -1,
+        0
+      ],
+      "pv": 2,
+      "W": 8,
+      "scope": 0,
+      "mode": 2,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 14,
+      "tokens": 0,
+      "heads": 2,
+      "lengths": [
+        0,
+        0
+      ],
+      "slots": [
+        -1,
+        0
+      ],
+      "pv": 2,
+      "W": 8,
+      "scope": 0,
+      "mode": 2,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 14,
+      "tokens": 0,
+      "heads": 2,
+      "lengths": [
+        0,
+        0
+      ],
+      "slots": [
+        -1,
+        0
+      ],
+      "pv": 4,
+      "W": 8,
+      "scope": 0,
+      "mode": 2,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 14,
+      "tokens": 0,
+      "heads": 2,
+      "lengths": [
+        0,
+        0
+      ],
+      "slots": [
+        -1,
+        0
+      ],
+      "pv": 4,
+      "W": 8,
+      "scope": 0,
+      "mode": 2,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 14,
+      "tokens": 0,
+      "heads": 2,
+      "lengths": [
+        0,
+        0
+      ],
+      "slots": [
+        -1,
+        0
+      ],
+      "pv": 2,
+      "W": 1,
+      "scope": 0,
+      "mode": 0,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 14,
+      "tokens": 0,
+      "heads": 2,
+      "lengths": [
+        0,
+        0
+      ],
+      "slots": [
+        -1,
+        0
+      ],
+      "pv": 2,
+      "W": 1,
+      "scope": 0,
+      "mode": 0,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 14,
+      "tokens": 0,
+      "heads": 2,
+      "lengths": [
+        0,
+        0
+      ],
+      "slots": [
+        -1,
+        0
+      ],
+      "pv": 2,
+      "W": 8,
+      "scope": 0,
+      "mode": 0,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 14,
+      "tokens": 0,
+      "heads": 2,
+      "lengths": [
+        0,
+        0
+      ],
+      "slots": [
+        -1,
+        0
+      ],
+      "pv": 2,
+      "W": 8,
+      "scope": 0,
+      "mode": 0,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 14,
+      "tokens": 0,
+      "heads": 2,
+      "lengths": [
+        0,
+        0
+      ],
+      "slots": [
+        -1,
+        0
+      ],
+      "pv": 4,
+      "W": 8,
+      "scope": 0,
+      "mode": 0,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 14,
+      "tokens": 0,
+      "heads": 2,
+      "lengths": [
+        0,
+        0
+      ],
+      "slots": [
+        -1,
+        0
+      ],
+      "pv": 4,
+      "W": 8,
+      "scope": 0,
+      "mode": 0,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 14,
+      "tokens": 0,
+      "heads": 2,
+      "lengths": [
+        0,
+        0
+      ],
+      "slots": [
+        -1,
+        0
+      ],
+      "pv": 2,
+      "W": 8,
+      "scope": 1,
+      "mode": 0,
+      "step": 0,
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "case": 14,
+      "tokens": 0,
+      "heads": 2,
+      "lengths": [
+        0,
+        0
+      ],
+      "slots": [
+        -1,
+        0
+      ],
+      "pv": 2,
+      "W": 8,
+      "scope": 1,
+      "mode": 0,
+      "step": 1,
+      "output_bitwise": true,
+      "state_bitwise": true
+    }
+  ],
+  "graph_comparisons": 84,
+  "graph_rows": [
+    {
+      "tokens": 16,
+      "heads": 2,
+      "decode": false,
+      "safe": false,
+      "graph": "kda_graph_head_reuse",
+      "variant": 2,
+      "output_bitwise": true,
+      "conv_state_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "tokens": 16,
+      "heads": 2,
+      "decode": false,
+      "safe": false,
+      "graph": "kda_graph_head_reuse",
+      "variant": 3,
+      "output_bitwise": true,
+      "conv_state_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "tokens": 16,
+      "heads": 2,
+      "decode": false,
+      "safe": false,
+      "graph": "kda_graph_head_reuse",
+      "variant": 4,
+      "output_bitwise": true,
+      "conv_state_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "tokens": 16,
+      "heads": 2,
+      "decode": false,
+      "safe": false,
+      "graph": "kda_graph_head_reuse",
+      "variant": 5,
+      "output_bitwise": true,
+      "conv_state_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "tokens": 16,
+      "heads": 2,
+      "decode": false,
+      "safe": false,
+      "graph": "kda_graph_head_reuse",
+      "variant": 6,
+      "output_bitwise": true,
+      "conv_state_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "tokens": 16,
+      "heads": 2,
+      "decode": false,
+      "safe": false,
+      "graph": "kda_graph_head_reuse",
+      "variant": 7,
+      "output_bitwise": true,
+      "conv_state_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "tokens": 16,
+      "heads": 2,
+      "decode": false,
+      "safe": false,
+      "graph": "kda_graph_head_reuse",
+      "variant": 8,
+      "output_bitwise": true,
+      "conv_state_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "tokens": 16,
+      "heads": 2,
+      "decode": false,
+      "safe": false,
+      "graph": "kda_graph_head_reuse_profile",
+      "variant": 2,
+      "output_bitwise": true,
+      "conv_state_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "tokens": 16,
+      "heads": 2,
+      "decode": false,
+      "safe": false,
+      "graph": "kda_graph_head_reuse_profile",
+      "variant": 3,
+      "output_bitwise": true,
+      "conv_state_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "tokens": 16,
+      "heads": 2,
+      "decode": false,
+      "safe": false,
+      "graph": "kda_graph_head_reuse_profile",
+      "variant": 4,
+      "output_bitwise": true,
+      "conv_state_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "tokens": 16,
+      "heads": 2,
+      "decode": false,
+      "safe": false,
+      "graph": "kda_graph_head_reuse_profile",
+      "variant": 5,
+      "output_bitwise": true,
+      "conv_state_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "tokens": 16,
+      "heads": 2,
+      "decode": false,
+      "safe": false,
+      "graph": "kda_graph_head_reuse_profile",
+      "variant": 6,
+      "output_bitwise": true,
+      "conv_state_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "tokens": 16,
+      "heads": 2,
+      "decode": false,
+      "safe": false,
+      "graph": "kda_graph_head_reuse_profile",
+      "variant": 7,
+      "output_bitwise": true,
+      "conv_state_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "tokens": 16,
+      "heads": 2,
+      "decode": false,
+      "safe": false,
+      "graph": "kda_graph_head_reuse_profile",
+      "variant": 8,
+      "output_bitwise": true,
+      "conv_state_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "tokens": 33,
+      "heads": 2,
+      "decode": false,
+      "safe": false,
+      "graph": "kda_graph_head_reuse",
+      "variant": 2,
+      "output_bitwise": true,
+      "conv_state_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "tokens": 33,
+      "heads": 2,
+      "decode": false,
+      "safe": false,
+      "graph": "kda_graph_head_reuse",
+      "variant": 3,
+      "output_bitwise": true,
+      "conv_state_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "tokens": 33,
+      "heads": 2,
+      "decode": false,
+      "safe": false,
+      "graph": "kda_graph_head_reuse",
+      "variant": 4,
+      "output_bitwise": true,
+      "conv_state_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "tokens": 33,
+      "heads": 2,
+      "decode": false,
+      "safe": false,
+      "graph": "kda_graph_head_reuse",
+      "variant": 5,
+      "output_bitwise": true,
+      "conv_state_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "tokens": 33,
+      "heads": 2,
+      "decode": false,
+      "safe": false,
+      "graph": "kda_graph_head_reuse",
+      "variant": 6,
+      "output_bitwise": true,
+      "conv_state_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "tokens": 33,
+      "heads": 2,
+      "decode": false,
+      "safe": false,
+      "graph": "kda_graph_head_reuse",
+      "variant": 7,
+      "output_bitwise": true,
+      "conv_state_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "tokens": 33,
+      "heads": 2,
+      "decode": false,
+      "safe": false,
+      "graph": "kda_graph_head_reuse",
+      "variant": 8,
+      "output_bitwise": true,
+      "conv_state_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "tokens": 33,
+      "heads": 2,
+      "decode": false,
+      "safe": false,
+      "graph": "kda_graph_head_reuse_profile",
+      "variant": 2,
+      "output_bitwise": true,
+      "conv_state_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "tokens": 33,
+      "heads": 2,
+      "decode": false,
+      "safe": false,
+      "graph": "kda_graph_head_reuse_profile",
+      "variant": 3,
+      "output_bitwise": true,
+      "conv_state_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "tokens": 33,
+      "heads": 2,
+      "decode": false,
+      "safe": false,
+      "graph": "kda_graph_head_reuse_profile",
+      "variant": 4,
+      "output_bitwise": true,
+      "conv_state_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "tokens": 33,
+      "heads": 2,
+      "decode": false,
+      "safe": false,
+      "graph": "kda_graph_head_reuse_profile",
+      "variant": 5,
+      "output_bitwise": true,
+      "conv_state_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "tokens": 33,
+      "heads": 2,
+      "decode": false,
+      "safe": false,
+      "graph": "kda_graph_head_reuse_profile",
+      "variant": 6,
+      "output_bitwise": true,
+      "conv_state_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "tokens": 33,
+      "heads": 2,
+      "decode": false,
+      "safe": false,
+      "graph": "kda_graph_head_reuse_profile",
+      "variant": 7,
+      "output_bitwise": true,
+      "conv_state_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "tokens": 33,
+      "heads": 2,
+      "decode": false,
+      "safe": false,
+      "graph": "kda_graph_head_reuse_profile",
+      "variant": 8,
+      "output_bitwise": true,
+      "conv_state_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "tokens": 257,
+      "heads": 2,
+      "decode": false,
+      "safe": true,
+      "graph": "kda_graph_head_reuse",
+      "variant": 2,
+      "output_bitwise": true,
+      "conv_state_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "tokens": 257,
+      "heads": 2,
+      "decode": false,
+      "safe": true,
+      "graph": "kda_graph_head_reuse",
+      "variant": 3,
+      "output_bitwise": true,
+      "conv_state_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "tokens": 257,
+      "heads": 2,
+      "decode": false,
+      "safe": true,
+      "graph": "kda_graph_head_reuse",
+      "variant": 4,
+      "output_bitwise": true,
+      "conv_state_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "tokens": 257,
+      "heads": 2,
+      "decode": false,
+      "safe": true,
+      "graph": "kda_graph_head_reuse",
+      "variant": 5,
+      "output_bitwise": true,
+      "conv_state_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "tokens": 257,
+      "heads": 2,
+      "decode": false,
+      "safe": true,
+      "graph": "kda_graph_head_reuse",
+      "variant": 6,
+      "output_bitwise": true,
+      "conv_state_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "tokens": 257,
+      "heads": 2,
+      "decode": false,
+      "safe": true,
+      "graph": "kda_graph_head_reuse",
+      "variant": 7,
+      "output_bitwise": true,
+      "conv_state_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "tokens": 257,
+      "heads": 2,
+      "decode": false,
+      "safe": true,
+      "graph": "kda_graph_head_reuse",
+      "variant": 8,
+      "output_bitwise": true,
+      "conv_state_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "tokens": 257,
+      "heads": 2,
+      "decode": false,
+      "safe": true,
+      "graph": "kda_graph_head_reuse_profile",
+      "variant": 2,
+      "output_bitwise": true,
+      "conv_state_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "tokens": 257,
+      "heads": 2,
+      "decode": false,
+      "safe": true,
+      "graph": "kda_graph_head_reuse_profile",
+      "variant": 3,
+      "output_bitwise": true,
+      "conv_state_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "tokens": 257,
+      "heads": 2,
+      "decode": false,
+      "safe": true,
+      "graph": "kda_graph_head_reuse_profile",
+      "variant": 4,
+      "output_bitwise": true,
+      "conv_state_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "tokens": 257,
+      "heads": 2,
+      "decode": false,
+      "safe": true,
+      "graph": "kda_graph_head_reuse_profile",
+      "variant": 5,
+      "output_bitwise": true,
+      "conv_state_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "tokens": 257,
+      "heads": 2,
+      "decode": false,
+      "safe": true,
+      "graph": "kda_graph_head_reuse_profile",
+      "variant": 6,
+      "output_bitwise": true,
+      "conv_state_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "tokens": 257,
+      "heads": 2,
+      "decode": false,
+      "safe": true,
+      "graph": "kda_graph_head_reuse_profile",
+      "variant": 7,
+      "output_bitwise": true,
+      "conv_state_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "tokens": 257,
+      "heads": 2,
+      "decode": false,
+      "safe": true,
+      "graph": "kda_graph_head_reuse_profile",
+      "variant": 8,
+      "output_bitwise": true,
+      "conv_state_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "tokens": 1024,
+      "heads": 32,
+      "decode": false,
+      "safe": false,
+      "graph": "kda_graph_head_reuse",
+      "variant": 2,
+      "output_bitwise": true,
+      "conv_state_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "tokens": 1024,
+      "heads": 32,
+      "decode": false,
+      "safe": false,
+      "graph": "kda_graph_head_reuse",
+      "variant": 3,
+      "output_bitwise": true,
+      "conv_state_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "tokens": 1024,
+      "heads": 32,
+      "decode": false,
+      "safe": false,
+      "graph": "kda_graph_head_reuse",
+      "variant": 4,
+      "output_bitwise": true,
+      "conv_state_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "tokens": 1024,
+      "heads": 32,
+      "decode": false,
+      "safe": false,
+      "graph": "kda_graph_head_reuse",
+      "variant": 5,
+      "output_bitwise": true,
+      "conv_state_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "tokens": 1024,
+      "heads": 32,
+      "decode": false,
+      "safe": false,
+      "graph": "kda_graph_head_reuse",
+      "variant": 6,
+      "output_bitwise": true,
+      "conv_state_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "tokens": 1024,
+      "heads": 32,
+      "decode": false,
+      "safe": false,
+      "graph": "kda_graph_head_reuse",
+      "variant": 7,
+      "output_bitwise": true,
+      "conv_state_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "tokens": 1024,
+      "heads": 32,
+      "decode": false,
+      "safe": false,
+      "graph": "kda_graph_head_reuse",
+      "variant": 8,
+      "output_bitwise": true,
+      "conv_state_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "tokens": 1024,
+      "heads": 32,
+      "decode": false,
+      "safe": false,
+      "graph": "kda_graph_head_reuse_profile",
+      "variant": 2,
+      "output_bitwise": true,
+      "conv_state_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "tokens": 1024,
+      "heads": 32,
+      "decode": false,
+      "safe": false,
+      "graph": "kda_graph_head_reuse_profile",
+      "variant": 3,
+      "output_bitwise": true,
+      "conv_state_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "tokens": 1024,
+      "heads": 32,
+      "decode": false,
+      "safe": false,
+      "graph": "kda_graph_head_reuse_profile",
+      "variant": 4,
+      "output_bitwise": true,
+      "conv_state_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "tokens": 1024,
+      "heads": 32,
+      "decode": false,
+      "safe": false,
+      "graph": "kda_graph_head_reuse_profile",
+      "variant": 5,
+      "output_bitwise": true,
+      "conv_state_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "tokens": 1024,
+      "heads": 32,
+      "decode": false,
+      "safe": false,
+      "graph": "kda_graph_head_reuse_profile",
+      "variant": 6,
+      "output_bitwise": true,
+      "conv_state_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "tokens": 1024,
+      "heads": 32,
+      "decode": false,
+      "safe": false,
+      "graph": "kda_graph_head_reuse_profile",
+      "variant": 7,
+      "output_bitwise": true,
+      "conv_state_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "tokens": 1024,
+      "heads": 32,
+      "decode": false,
+      "safe": false,
+      "graph": "kda_graph_head_reuse_profile",
+      "variant": 8,
+      "output_bitwise": true,
+      "conv_state_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "tokens": 8192,
+      "heads": 32,
+      "decode": false,
+      "safe": false,
+      "graph": "kda_graph_head_reuse",
+      "variant": 2,
+      "output_bitwise": true,
+      "conv_state_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "tokens": 8192,
+      "heads": 32,
+      "decode": false,
+      "safe": false,
+      "graph": "kda_graph_head_reuse",
+      "variant": 3,
+      "output_bitwise": true,
+      "conv_state_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "tokens": 8192,
+      "heads": 32,
+      "decode": false,
+      "safe": false,
+      "graph": "kda_graph_head_reuse",
+      "variant": 4,
+      "output_bitwise": true,
+      "conv_state_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "tokens": 8192,
+      "heads": 32,
+      "decode": false,
+      "safe": false,
+      "graph": "kda_graph_head_reuse",
+      "variant": 5,
+      "output_bitwise": true,
+      "conv_state_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "tokens": 8192,
+      "heads": 32,
+      "decode": false,
+      "safe": false,
+      "graph": "kda_graph_head_reuse",
+      "variant": 6,
+      "output_bitwise": true,
+      "conv_state_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "tokens": 8192,
+      "heads": 32,
+      "decode": false,
+      "safe": false,
+      "graph": "kda_graph_head_reuse",
+      "variant": 7,
+      "output_bitwise": true,
+      "conv_state_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "tokens": 8192,
+      "heads": 32,
+      "decode": false,
+      "safe": false,
+      "graph": "kda_graph_head_reuse",
+      "variant": 8,
+      "output_bitwise": true,
+      "conv_state_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "tokens": 8192,
+      "heads": 32,
+      "decode": false,
+      "safe": false,
+      "graph": "kda_graph_head_reuse_profile",
+      "variant": 2,
+      "output_bitwise": true,
+      "conv_state_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "tokens": 8192,
+      "heads": 32,
+      "decode": false,
+      "safe": false,
+      "graph": "kda_graph_head_reuse_profile",
+      "variant": 3,
+      "output_bitwise": true,
+      "conv_state_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "tokens": 8192,
+      "heads": 32,
+      "decode": false,
+      "safe": false,
+      "graph": "kda_graph_head_reuse_profile",
+      "variant": 4,
+      "output_bitwise": true,
+      "conv_state_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "tokens": 8192,
+      "heads": 32,
+      "decode": false,
+      "safe": false,
+      "graph": "kda_graph_head_reuse_profile",
+      "variant": 5,
+      "output_bitwise": true,
+      "conv_state_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "tokens": 8192,
+      "heads": 32,
+      "decode": false,
+      "safe": false,
+      "graph": "kda_graph_head_reuse_profile",
+      "variant": 6,
+      "output_bitwise": true,
+      "conv_state_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "tokens": 8192,
+      "heads": 32,
+      "decode": false,
+      "safe": false,
+      "graph": "kda_graph_head_reuse_profile",
+      "variant": 7,
+      "output_bitwise": true,
+      "conv_state_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "tokens": 8192,
+      "heads": 32,
+      "decode": false,
+      "safe": false,
+      "graph": "kda_graph_head_reuse_profile",
+      "variant": 8,
+      "output_bitwise": true,
+      "conv_state_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "tokens": 1,
+      "heads": 32,
+      "decode": true,
+      "safe": false,
+      "graph": "kda_graph_head_reuse",
+      "variant": 2,
+      "output_bitwise": true,
+      "conv_state_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "tokens": 1,
+      "heads": 32,
+      "decode": true,
+      "safe": false,
+      "graph": "kda_graph_head_reuse",
+      "variant": 3,
+      "output_bitwise": true,
+      "conv_state_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "tokens": 1,
+      "heads": 32,
+      "decode": true,
+      "safe": false,
+      "graph": "kda_graph_head_reuse",
+      "variant": 4,
+      "output_bitwise": true,
+      "conv_state_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "tokens": 1,
+      "heads": 32,
+      "decode": true,
+      "safe": false,
+      "graph": "kda_graph_head_reuse",
+      "variant": 5,
+      "output_bitwise": true,
+      "conv_state_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "tokens": 1,
+      "heads": 32,
+      "decode": true,
+      "safe": false,
+      "graph": "kda_graph_head_reuse",
+      "variant": 6,
+      "output_bitwise": true,
+      "conv_state_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "tokens": 1,
+      "heads": 32,
+      "decode": true,
+      "safe": false,
+      "graph": "kda_graph_head_reuse",
+      "variant": 7,
+      "output_bitwise": true,
+      "conv_state_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "tokens": 1,
+      "heads": 32,
+      "decode": true,
+      "safe": false,
+      "graph": "kda_graph_head_reuse",
+      "variant": 8,
+      "output_bitwise": true,
+      "conv_state_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "tokens": 1,
+      "heads": 32,
+      "decode": true,
+      "safe": false,
+      "graph": "kda_graph_head_reuse_profile",
+      "variant": 2,
+      "output_bitwise": true,
+      "conv_state_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "tokens": 1,
+      "heads": 32,
+      "decode": true,
+      "safe": false,
+      "graph": "kda_graph_head_reuse_profile",
+      "variant": 3,
+      "output_bitwise": true,
+      "conv_state_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "tokens": 1,
+      "heads": 32,
+      "decode": true,
+      "safe": false,
+      "graph": "kda_graph_head_reuse_profile",
+      "variant": 4,
+      "output_bitwise": true,
+      "conv_state_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "tokens": 1,
+      "heads": 32,
+      "decode": true,
+      "safe": false,
+      "graph": "kda_graph_head_reuse_profile",
+      "variant": 5,
+      "output_bitwise": true,
+      "conv_state_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "tokens": 1,
+      "heads": 32,
+      "decode": true,
+      "safe": false,
+      "graph": "kda_graph_head_reuse_profile",
+      "variant": 6,
+      "output_bitwise": true,
+      "conv_state_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "tokens": 1,
+      "heads": 32,
+      "decode": true,
+      "safe": false,
+      "graph": "kda_graph_head_reuse_profile",
+      "variant": 7,
+      "output_bitwise": true,
+      "conv_state_bitwise": true,
+      "state_bitwise": true
+    },
+    {
+      "tokens": 1,
+      "heads": 32,
+      "decode": true,
+      "safe": false,
+      "graph": "kda_graph_head_reuse_profile",
+      "variant": 8,
+      "output_bitwise": true,
+      "conv_state_bitwise": true,
+      "state_bitwise": true
+    }
+  ],
+  "growth": {
+    "before": 1547,
+    "after": 1547,
+    "steady_calls": 24,
+    "new_growths": 0
+  },
+  "runner_sha256": "94121dfe5025a79fe2405c19fa7c02628d3a8a3a71e1ce7b8330f3cb48267cdb"
+}

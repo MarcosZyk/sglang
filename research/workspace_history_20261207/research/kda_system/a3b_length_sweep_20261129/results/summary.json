@@ -1,0 +1,5506 @@
+{
+  "scope": "A3B KDA layer 1, current BF16 GPU-flow CPU baseline + reusable MoE workspace B, 64 cores",
+  "run_dir": "reports/kda_system/a3b_length_sweep_20261129/length_sweep_20261129T101443Z",
+  "model_revision": "e1df551a447157d4658b573f9a695d57658590e9",
+  "image_digest": "sha256:803a155b27835721da96406a79bd12be027adb72eefacf7e2262a21239504503",
+  "source_request": "L_B1_source59002",
+  "lengths": [
+    128,
+    256,
+    512,
+    1024,
+    2048,
+    4096
+  ],
+  "loads": 2,
+  "reps": 4,
+  "phase_contract": "prefill-kernel=recurrence; prefill-KDA-layer=layer_total",
+  "summary": {
+    "128": {
+      "n": 16,
+      "stage_median_ms": {
+        "input_projection": 0.6255485000000001,
+        "kda_operator": 1.6523255,
+        "output_projection": 0.239618,
+        "moe_routed": 8.373786500000001,
+        "moe_other": 0.5651655,
+        "layer_other": 0.4197735000000007,
+        "short_conv": 0.3246498107910156,
+        "gate_beta": 0.1865692138671875,
+        "recurrence": 0.7905035018920898,
+        "gated_norm": 0.30776023864746094,
+        "operator_residual": 0.03827042913818357,
+        "moe_shared": 0.28715999999999997,
+        "moe_router_topk": 0.1312805,
+        "moe_dispatch_other": 0.13663549999999994,
+        "attention_total": 2.7493350000000003,
+        "moe_total": 8.9256455,
+        "layer_total": 11.9397155
+      },
+      "group_share_mean_pct": {
+        "input_projection": 5.293037074513022,
+        "kda_operator": 14.303854471640344,
+        "output_projection": 2.094171518417559,
+        "moe_routed": 70.11064575474623,
+        "moe_other": 4.7173095587970115,
+        "layer_other": 3.480981621885838
+      },
+      "detail_share_mean_pct": {
+        "short_conv": 2.9780376482359214,
+        "gate_beta": 1.6057045495127265,
+        "recurrence": 6.7675250827019795,
+        "gated_norm": 2.625401837821267,
+        "operator_residual": 0.32718535336844995,
+        "moe_shared": 2.4740055278894424,
+        "moe_router_topk": 1.1050160829922022,
+        "moe_dispatch_other": 1.1382879479153674
+      },
+      "e2e_typical_request": {
+        "request_ids": [
+          "a3b_len_1_measurement_2_128_A2",
+          "a3b_len_0_measurement_3_128_A1"
+        ],
+        "ttft_ms": 266.533923,
+        "total_ms": 266.6145465
+      },
+      "aa_median_abs_relative_pct": {
+        "layer_relative_pct": 3.2216852454812512,
+        "recurrence_relative_pct": 9.51147407217578,
+        "moe_relative_pct": 3.7125982901220853
+      },
+      "aa_pairs": [
+        {
+          "load": 0,
+          "rep": 0,
+          "layer_relative_pct": 3.51159709021748,
+          "recurrence_relative_pct": 35.19148182900013,
+          "moe_relative_pct": 4.934150034384597
+        },
+        {
+          "load": 0,
+          "rep": 1,
+          "layer_relative_pct": 0.12778083785193367,
+          "recurrence_relative_pct": 9.172443799127567,
+          "moe_relative_pct": 1.4799497840732516
+        },
+        {
+          "load": 0,
+          "rep": 2,
+          "layer_relative_pct": 3.3832341224264795,
+          "recurrence_relative_pct": 1.767328698352803,
+          "moe_relative_pct": 4.673431576390934
+        },
+        {
+          "load": 0,
+          "rep": 3,
+          "layer_relative_pct": 1.832086314804849,
+          "recurrence_relative_pct": 9.859760526462821,
+          "moe_relative_pct": 1.3280694959764996
+        },
+        {
+          "load": 1,
+          "rep": 0,
+          "layer_relative_pct": 4.376432611873176,
+          "recurrence_relative_pct": 9.850504345223994,
+          "moe_relative_pct": 3.649052996002131
+        },
+        {
+          "load": 1,
+          "rep": 1,
+          "layer_relative_pct": 5.364101860208038,
+          "recurrence_relative_pct": 10.737645008339737,
+          "moe_relative_pct": 3.7761435842420394
+        },
+        {
+          "load": 1,
+          "rep": 2,
+          "layer_relative_pct": 1.8153786275847363,
+          "recurrence_relative_pct": 3.2596272698501796,
+          "moe_relative_pct": 2.3725440977553913
+        },
+        {
+          "load": 1,
+          "rep": 3,
+          "layer_relative_pct": 3.0601363685360234,
+          "recurrence_relative_pct": 2.0929136673112234,
+          "moe_relative_pct": 4.534037730227353
+        }
+      ],
+      "output_ids": [
+        316
+      ]
+    },
+    "256": {
+      "n": 16,
+      "stage_median_ms": {
+        "input_projection": 1.219258,
+        "kda_operator": 2.1352745,
+        "output_projection": 0.314934,
+        "moe_routed": 5.886018,
+        "moe_other": 0.6456415,
+        "layer_other": 0.38404349999999887,
+        "short_conv": 0.4604768753051758,
+        "gate_beta": 0.19364261627197266,
+        "recurrence": 1.0811767578125,
+        "gated_norm": 0.34006786346435547,
+        "operator_residual": 0.039453667297363326,
+        "moe_shared": 0.3613055,
+        "moe_router_topk": 0.14237650000000002,
+        "moe_dispatch_other": 0.1298385000000001,
+        "attention_total": 3.7800325,
+        "moe_total": 6.539822,
+        "layer_total": 10.552267
+      },
+      "group_share_mean_pct": {
+        "input_projection": 11.26477063710254,
+        "kda_operator": 20.218493587915354,
+        "output_projection": 3.1440221699172684,
+        "moe_routed": 55.61944248718911,
+        "moe_other": 6.1342482590250835,
+        "layer_other": 3.6190228588506472
+      },
+      "detail_share_mean_pct": {
+        "short_conv": 4.592934471027049,
+        "gate_beta": 1.859427942582475,
+        "recurrence": 10.307160876547563,
+        "gated_norm": 3.0832522886391374,
+        "operator_residual": 0.3757180091191303,
+        "moe_shared": 3.543564682433841,
+        "moe_router_topk": 1.326144662315557,
+        "moe_dispatch_other": 1.264538914275685
+      },
+      "e2e_typical_request": {
+        "request_ids": [
+          "a3b_len_0_measurement_3_256_A2",
+          "a3b_len_1_measurement_2_256_A1"
+        ],
+        "ttft_ms": 240.975538,
+        "total_ms": 241.0405285
+      },
+      "aa_median_abs_relative_pct": {
+        "layer_relative_pct": 4.612347870487126,
+        "recurrence_relative_pct": 3.824373694129035,
+        "moe_relative_pct": 3.0524117069076118
+      },
+      "aa_pairs": [
+        {
+          "load": 0,
+          "rep": 0,
+          "layer_relative_pct": 1.6680182129804049,
+          "recurrence_relative_pct": 4.963040741641043,
+          "moe_relative_pct": 5.917301414248796
+        },
+        {
+          "load": 0,
+          "rep": 1,
+          "layer_relative_pct": 3.356744698378157,
+          "recurrence_relative_pct": 11.307001526789966,
+          "moe_relative_pct": 1.8220009697120874
+        },
+        {
+          "load": 0,
+          "rep": 2,
+          "layer_relative_pct": 6.470025045929415,
+          "recurrence_relative_pct": 5.9537675759100255,
+          "moe_relative_pct": 4.005251217523857
+        },
+        {
+          "load": 0,
+          "rep": 3,
+          "layer_relative_pct": 7.460468999587803,
+          "recurrence_relative_pct": 0.5411010631845449,
+          "moe_relative_pct": 3.8329837974901846
+        },
+        {
+          "load": 1,
+          "rep": 0,
+          "layer_relative_pct": 8.737723400964907,
+          "recurrence_relative_pct": 9.341771590631966,
+          "moe_relative_pct": 4.519699266733377
+        },
+        {
+          "load": 1,
+          "rep": 1,
+          "layer_relative_pct": 0.4362044387497215,
+          "recurrence_relative_pct": 1.0343842557094103,
+          "moe_relative_pct": 1.5607683192302353
+        },
+        {
+          "load": 1,
+          "rep": 2,
+          "layer_relative_pct": 5.8679510425960935,
+          "recurrence_relative_pct": 1.3441423728323492,
+          "moe_relative_pct": 2.2718396163250394
+        },
+        {
+          "load": 1,
+          "rep": 3,
+          "layer_relative_pct": 1.3236018033248547,
+          "recurrence_relative_pct": 2.685706646617027,
+          "moe_relative_pct": 2.249598516838195
+        }
+      ],
+      "output_ids": [
+        18762
+      ]
+    },
+    "512": {
+      "n": 16,
+      "stage_median_ms": {
+        "input_projection": 1.855493,
+        "kda_operator": 3.4135865,
+        "output_projection": 0.5036959999999999,
+        "moe_routed": 6.558631999999999,
+        "moe_other": 0.8487329999999997,
+        "layer_other": 0.3845150000000004,
+        "short_conv": 0.5889005661010742,
+        "gate_beta": 0.23198699951171875,
+        "recurrence": 2.1307249069213867,
+        "gated_norm": 0.4110250473022461,
+        "operator_residual": 0.03791118304443364,
+        "moe_shared": 0.532823,
+        "moe_router_topk": 0.163412,
+        "moe_dispatch_other": 0.18753649999999997,
+        "attention_total": 5.9773565,
+        "moe_total": 7.444535,
+        "layer_total": 13.545040499999999
+      },
+      "group_share_mean_pct": {
+        "input_projection": 13.024023356118429,
+        "kda_operator": 25.13032970047892,
+        "output_projection": 3.6433116728084554,
+        "moe_routed": 48.95883257548974,
+        "moe_other": 6.394324510596448,
+        "layer_other": 2.849178184508014
+      },
+      "detail_share_mean_pct": {
+        "short_conv": 4.41258226691707,
+        "gate_beta": 1.7039320422242674,
+        "recurrence": 15.695507520256113,
+        "gated_norm": 3.0361370919210287,
+        "operator_residual": 0.28217077916044186,
+        "moe_shared": 3.797878883854879,
+        "moe_router_topk": 1.2216827116202402,
+        "moe_dispatch_other": 1.3747629151213292
+      },
+      "e2e_typical_request": {
+        "request_ids": [
+          "a3b_len_0_measurement_1_512_A1",
+          "a3b_len_0_measurement_0_512_A1"
+        ],
+        "ttft_ms": 329.617373,
+        "total_ms": 329.6989295
+      },
+      "aa_median_abs_relative_pct": {
+        "layer_relative_pct": 4.195526219992922,
+        "recurrence_relative_pct": 2.9576099022062516,
+        "moe_relative_pct": 2.1287532989844276
+      },
+      "aa_pairs": [
+        {
+          "load": 0,
+          "rep": 0,
+          "layer_relative_pct": 1.7852878841068902,
+          "recurrence_relative_pct": 3.087573773760322,
+          "moe_relative_pct": 2.8884932153353424
+        },
+        {
+          "load": 0,
+          "rep": 1,
+          "layer_relative_pct": 5.970289335153759,
+          "recurrence_relative_pct": 8.50580563981271,
+          "moe_relative_pct": 8.936908461423513
+        },
+        {
+          "load": 0,
+          "rep": 2,
+          "layer_relative_pct": 3.6588576435325413,
+          "recurrence_relative_pct": 1.2743317550573297,
+          "moe_relative_pct": 1.369013382633513
+        },
+        {
+          "load": 0,
+          "rep": 3,
+          "layer_relative_pct": 6.646231980673932,
+          "recurrence_relative_pct": 2.418876625109953,
+          "moe_relative_pct": 6.401898609335661
+        },
+        {
+          "load": 1,
+          "rep": 0,
+          "layer_relative_pct": 0.8651222294058702,
+          "recurrence_relative_pct": 2.827646030652181,
+          "moe_relative_pct": 0.17602908794390346
+        },
+        {
+          "load": 1,
+          "rep": 1,
+          "layer_relative_pct": 14.54264242802127,
+          "recurrence_relative_pct": 34.46954751832516,
+          "moe_relative_pct": 4.356941506675955
+        },
+        {
+          "load": 1,
+          "rep": 2,
+          "layer_relative_pct": 1.0603437026479212,
+          "recurrence_relative_pct": 2.6732030175588837,
+          "moe_relative_pct": 0.9641463583650322
+        },
+        {
+          "load": 1,
+          "rep": 3,
+          "layer_relative_pct": 4.732194796453302,
+          "recurrence_relative_pct": 8.039260508043547,
+          "moe_relative_pct": 0.6283870515087375
+        }
+      ],
+      "output_ids": [
+        17703
+      ]
+    },
+    "1024": {
+      "n": 16,
+      "stage_median_ms": {
+        "input_projection": 2.248677,
+        "kda_operator": 5.5708275,
+        "output_projection": 0.9402865,
+        "moe_routed": 8.4833845,
+        "moe_other": 1.192677999999999,
+        "layer_other": 0.44663499999999967,
+        "short_conv": 0.8836555480957031,
+        "gate_beta": 0.34102535247802734,
+        "recurrence": 3.6153573989868164,
+        "gated_norm": 0.6726131439208984,
+        "operator_residual": 0.04343004901123049,
+        "moe_shared": 0.671618,
+        "moe_router_topk": 0.213488,
+        "moe_dispatch_other": 0.2850619999999996,
+        "attention_total": 9.006754,
+        "moe_total": 9.657072,
+        "layer_total": 19.098798000000002
+      },
+      "group_share_mean_pct": {
+        "input_projection": 12.171103330484138,
+        "kda_operator": 29.556505189181586,
+        "output_projection": 4.93809377567223,
+        "moe_routed": 44.744347756612164,
+        "moe_other": 6.225267291592955,
+        "layer_other": 2.3646826564569228
+      },
+      "detail_share_mean_pct": {
+        "short_conv": 4.840953208042332,
+        "gate_beta": 1.785873329601427,
+        "recurrence": 19.13472884627615,
+        "gated_norm": 3.5453137171824336,
+        "operator_residual": 0.2496360880792434,
+        "moe_shared": 3.6309198182895237,
+        "moe_router_topk": 1.1714058092188016,
+        "moe_dispatch_other": 1.4229416640846297
+      },
+      "e2e_typical_request": {
+        "request_ids": [
+          "a3b_len_1_measurement_1_1024_A2",
+          "a3b_len_1_measurement_2_1024_A1"
+        ],
+        "ttft_ms": 476.6852665,
+        "total_ms": 476.7593695
+      },
+      "aa_median_abs_relative_pct": {
+        "layer_relative_pct": 2.255179947533885,
+        "recurrence_relative_pct": 4.260698270424765,
+        "moe_relative_pct": 2.0816587048662925
+      },
+      "aa_pairs": [
+        {
+          "load": 0,
+          "rep": 0,
+          "layer_relative_pct": 2.9515509868585745,
+          "recurrence_relative_pct": 3.3302919708029197,
+          "moe_relative_pct": 3.0943150197049625
+        },
+        {
+          "load": 0,
+          "rep": 1,
+          "layer_relative_pct": 5.016716967621472,
+          "recurrence_relative_pct": 11.023419509196122,
+          "moe_relative_pct": 4.8578101213456115
+        },
+        {
+          "load": 0,
+          "rep": 2,
+          "layer_relative_pct": 2.3693632067617227,
+          "recurrence_relative_pct": 5.19110457004661,
+          "moe_relative_pct": 0.9887009435294601
+        },
+        {
+          "load": 0,
+          "rep": 3,
+          "layer_relative_pct": 0.3612478222500255,
+          "recurrence_relative_pct": 5.548558066146507,
+          "moe_relative_pct": 1.0690023900276224
+        },
+        {
+          "load": 1,
+          "rep": 0,
+          "layer_relative_pct": 4.2157023786724785,
+          "recurrence_relative_pct": 0.7841706073406365,
+          "moe_relative_pct": 9.754733263904916
+        },
+        {
+          "load": 1,
+          "rep": 1,
+          "layer_relative_pct": 2.1409966883060476,
+          "recurrence_relative_pct": 9.324110611517778,
+          "moe_relative_pct": 3.276907654703144
+        },
+        {
+          "load": 1,
+          "rep": 2,
+          "layer_relative_pct": 0.0015109008912231835,
+          "recurrence_relative_pct": 2.5282757957709245,
+          "moe_relative_pct": 0.8171814613329602
+        },
+        {
+          "load": 1,
+          "rep": 3,
+          "layer_relative_pct": 0.23813336817547776,
+          "recurrence_relative_pct": 0.6503865603559853,
+          "moe_relative_pct": 0.9032444246173292
+        }
+      ],
+      "output_ids": [
+        11
+      ]
+    },
+    "2048": {
+      "n": 16,
+      "stage_median_ms": {
+        "input_projection": 20.468311,
+        "kda_operator": 15.077260500000001,
+        "output_projection": 2.2130215,
+        "moe_routed": 13.1619215,
+        "moe_other": 1.927372,
+        "layer_other": 4.291829999999997,
+        "short_conv": 4.554469108581543,
+        "gate_beta": 0.5659923553466797,
+        "recurrence": 6.4875383377075195,
+        "gated_norm": 0.7472333908081055,
+        "operator_residual": 2.63289258996582,
+        "moe_shared": 1.2757174999999998,
+        "moe_router_topk": 0.314153,
+        "moe_dispatch_other": 0.31737550000000014,
+        "attention_total": 41.100773000000004,
+        "moe_total": 15.036016,
+        "layer_total": 56.3132375
+      },
+      "group_share_mean_pct": {
+        "input_projection": 33.692992275218295,
+        "kda_operator": 27.389916035002436,
+        "output_projection": 3.9605183128455113,
+        "moe_routed": 23.728022260556223,
+        "moe_other": 3.4546250086225663,
+        "layer_other": 7.773926107754966
+      },
+      "detail_share_mean_pct": {
+        "short_conv": 8.082539792457878,
+        "gate_beta": 1.0400652752581983,
+        "recurrence": 12.118777117576991,
+        "gated_norm": 1.3406347400571579,
+        "operator_residual": 4.807899109652212,
+        "moe_shared": 2.3085074626152364,
+        "moe_router_topk": 0.5776476553482266,
+        "moe_dispatch_other": 0.568469890659103
+      },
+      "e2e_typical_request": {
+        "request_ids": [
+          "a3b_len_0_measurement_2_2048_A1",
+          "a3b_len_1_measurement_3_2048_A1"
+        ],
+        "ttft_ms": 1505.9697575,
+        "total_ms": 1506.0663605
+      },
+      "aa_median_abs_relative_pct": {
+        "layer_relative_pct": 3.867477158210842,
+        "recurrence_relative_pct": 1.9488239379274614,
+        "moe_relative_pct": 2.4459357747483654
+      },
+      "aa_pairs": [
+        {
+          "load": 0,
+          "rep": 0,
+          "layer_relative_pct": 4.716482643618968,
+          "recurrence_relative_pct": 0.5237605230891456,
+          "moe_relative_pct": 1.0423615670208342
+        },
+        {
+          "load": 0,
+          "rep": 1,
+          "layer_relative_pct": 3.4027714986878532,
+          "recurrence_relative_pct": 2.537598157048376,
+          "moe_relative_pct": 0.3004389506096666
+        },
+        {
+          "load": 0,
+          "rep": 2,
+          "layer_relative_pct": 4.617415044264773,
+          "recurrence_relative_pct": 23.077792911426677,
+          "moe_relative_pct": 2.1264084150093385
+        },
+        {
+          "load": 0,
+          "rep": 3,
+          "layer_relative_pct": 4.581833132735959,
+          "recurrence_relative_pct": 2.2329170294057925,
+          "moe_relative_pct": 5.334741585844208
+        },
+        {
+          "load": 1,
+          "rep": 0,
+          "layer_relative_pct": 2.4661740649061903,
+          "recurrence_relative_pct": 1.6647308464491302,
+          "moe_relative_pct": 3.891363223645076
+        },
+        {
+          "load": 1,
+          "rep": 1,
+          "layer_relative_pct": 4.075506851888298,
+          "recurrence_relative_pct": 0.47070348403292006,
+          "moe_relative_pct": 2.765463134487392
+        },
+        {
+          "load": 1,
+          "rep": 2,
+          "layer_relative_pct": 3.659447464533385,
+          "recurrence_relative_pct": 16.10027236636894,
+          "moe_relative_pct": 1.7572528462957742
+        },
+        {
+          "load": 1,
+          "rep": 3,
+          "layer_relative_pct": 1.69325848393458,
+          "recurrence_relative_pct": 0.2199255373019592,
+          "moe_relative_pct": 2.829251428787267
+        }
+      ],
+      "output_ids": [
+        59800
+      ]
+    },
+    "4096": {
+      "n": 16,
+      "stage_median_ms": {
+        "input_projection": 47.496373500000004,
+        "kda_operator": 37.8426135,
+        "output_projection": 2.794214,
+        "moe_routed": 19.877804,
+        "moe_other": 5.2592870000000005,
+        "layer_other": 12.514741999999998,
+        "short_conv": 9.319075584411621,
+        "gate_beta": 1.4001293182373047,
+        "recurrence": 15.365426063537598,
+        "gated_norm": 4.343857765197754,
+        "operator_residual": 7.353837797790529,
+        "moe_shared": 3.0599745,
+        "moe_router_topk": 0.4488665,
+        "moe_dispatch_other": 1.721047500000002,
+        "attention_total": 100.140943,
+        "moe_total": 25.31943,
+        "layer_total": 127.998893
+      },
+      "group_share_mean_pct": {
+        "input_projection": 37.183362414951574,
+        "kda_operator": 29.709108638611145,
+        "output_projection": 2.1868688791769224,
+        "moe_routed": 15.713239894771071,
+        "moe_other": 5.223844173276887,
+        "layer_other": 9.9835759992124
+      },
+      "detail_share_mean_pct": {
+        "short_conv": 7.252514111113042,
+        "gate_beta": 1.0827721921257836,
+        "recurrence": 12.123138273967829,
+        "gated_norm": 3.527668556412834,
+        "operator_residual": 5.723015504991656,
+        "moe_shared": 3.492903234395916,
+        "moe_router_topk": 0.3651358417899713,
+        "moe_dispatch_other": 1.365805097090999
+      },
+      "e2e_typical_request": {
+        "request_ids": [
+          "a3b_len_1_measurement_1_4096_A2",
+          "a3b_len_0_measurement_1_4096_A1"
+        ],
+        "ttft_ms": 3740.5492665,
+        "total_ms": 3740.6415915
+      },
+      "aa_median_abs_relative_pct": {
+        "layer_relative_pct": 1.409197433380371,
+        "recurrence_relative_pct": 2.774494318687191,
+        "moe_relative_pct": 2.905510056960746
+      },
+      "aa_pairs": [
+        {
+          "load": 0,
+          "rep": 0,
+          "layer_relative_pct": 2.028080411360261,
+          "recurrence_relative_pct": 1.0956270717068506,
+          "moe_relative_pct": 3.6968992032117702
+        },
+        {
+          "load": 0,
+          "rep": 1,
+          "layer_relative_pct": 1.0611128824383933,
+          "recurrence_relative_pct": 1.4606719220758446,
+          "moe_relative_pct": 0.6961483623910476
+        },
+        {
+          "load": 0,
+          "rep": 2,
+          "layer_relative_pct": 1.3008036475813303,
+          "recurrence_relative_pct": 3.075895533971065,
+          "moe_relative_pct": 0.18746378416682916
+        },
+        {
+          "load": 0,
+          "rep": 3,
+          "layer_relative_pct": 0.3676415184044644,
+          "recurrence_relative_pct": 2.4730931034033174,
+          "moe_relative_pct": 2.114120910709722
+        },
+        {
+          "load": 1,
+          "rep": 0,
+          "layer_relative_pct": 2.7014605389816224,
+          "recurrence_relative_pct": 6.881619432196456,
+          "moe_relative_pct": 19.367354176717388
+        },
+        {
+          "load": 1,
+          "rep": 1,
+          "layer_relative_pct": 1.5175912191794116,
+          "recurrence_relative_pct": 10.992135308196755,
+          "moe_relative_pct": 19.795168306405145
+        },
+        {
+          "load": 1,
+          "rep": 2,
+          "layer_relative_pct": 3.4194686938845296,
+          "recurrence_relative_pct": 1.1413772802552522,
+          "moe_relative_pct": 2.0742459124577657
+        },
+        {
+          "load": 1,
+          "rep": 3,
+          "layer_relative_pct": 0.3115606837273737,
+          "recurrence_relative_pct": 3.7317331403428695,
+          "moe_relative_pct": 16.870456141695346
+        }
+      ],
+      "output_ids": [
+        13
+      ]
+    }
+  },
+  "samples": [
+    {
+      "load": 0,
+      "rep": 0,
+      "length": 128,
+      "slot": "A1",
+      "request_id": "a3b_len_0_measurement_0_128_A1",
+      "output_ids": [
+        316
+      ],
+      "ttft_ms": 266.07253,
+      "e2e_ms": 266.150596,
+      "stage_ms": {
+        "input_projection": 0.559314,
+        "kda_operator": 1.572087,
+        "output_projection": 0.210333,
+        "moe_routed": 8.387442,
+        "moe_other": 0.5027290000000004,
+        "layer_other": 0.4328829999999986,
+        "short_conv": 0.30340576171875,
+        "gate_beta": 0.17693519592285156,
+        "recurrence": 0.7680282592773438,
+        "gated_norm": 0.2867450714111328,
+        "operator_residual": 0.03697271166992189,
+        "moe_shared": 0.231037,
+        "moe_router_topk": 0.122474,
+        "moe_dispatch_other": 0.14921800000000043,
+        "attention_total": 2.55895,
+        "moe_total": 8.890171,
+        "layer_total": 11.664788
+      },
+      "group_share_pct": {
+        "input_projection": 4.794892114627372,
+        "kda_operator": 13.477201643098871,
+        "output_projection": 1.803144643520311,
+        "moe_routed": 71.903938588511,
+        "moe_other": 4.309799715176997,
+        "layer_other": 3.7110232950654445
+      },
+      "detail_share_pct": {
+        "short_conv": 2.6010396564322473,
+        "gate_beta": 1.516831646857633,
+        "recurrence": 6.584159603049312,
+        "gated_norm": 2.4582107399734383,
+        "operator_residual": 0.31695999678624154,
+        "moe_shared": 1.9806360818559239,
+        "moe_router_topk": 1.0499462141960916,
+        "moe_dispatch_other": 1.2792174191249805
+      },
+      "operator_phase_sum_ms": 1.5436267852783203
+    },
+    {
+      "load": 0,
+      "rep": 0,
+      "length": 128,
+      "slot": "A2",
+      "request_id": "a3b_len_0_measurement_0_128_A2",
+      "output_ids": [
+        316
+      ],
+      "ttft_ms": 268.388028,
+      "e2e_ms": 268.470627,
+      "stage_ms": {
+        "input_projection": 0.596746,
+        "kda_operator": 2.426555,
+        "output_projection": 0.239229,
+        "moe_routed": 7.924922,
+        "moe_other": 0.5371560000000004,
+        "layer_other": 0.35712099999999936,
+        "short_conv": 0.5746402740478516,
+        "gate_beta": 0.2615795135498047,
+        "recurrence": 1.0960216522216797,
+        "gated_norm": 0.4611549377441406,
+        "operator_residual": 0.033158622436523455,
+        "moe_shared": 0.286853,
+        "moe_router_topk": 0.128882,
+        "moe_dispatch_other": 0.12142100000000039,
+        "attention_total": 3.408761,
+        "moe_total": 8.462078,
+        "layer_total": 12.081729
+      },
+      "group_share_pct": {
+        "input_projection": 4.939243381472966,
+        "kda_operator": 20.084501150456198,
+        "output_projection": 1.9800891081069607,
+        "moe_routed": 65.59427048893416,
+        "moe_other": 4.446019274228055,
+        "layer_other": 2.9558765968016614
+      },
+      "detail_share_pct": {
+        "short_conv": 4.756275149424819,
+        "gate_beta": 2.1650834375593484,
+        "recurrence": 9.071728493675696,
+        "gated_norm": 3.8169614443772133,
+        "operator_residual": 0.2744526254191222,
+        "moe_shared": 2.374271099773882,
+        "moe_router_topk": 1.066751290316146,
+        "moe_dispatch_other": 1.0049968841380268
+      },
+      "operator_phase_sum_ms": 2.401243209838867
+    },
+    {
+      "load": 0,
+      "rep": 0,
+      "length": 256,
+      "slot": "A1",
+      "request_id": "a3b_len_0_measurement_0_256_A1",
+      "output_ids": [
+        18762
+      ],
+      "ttft_ms": 238.416187,
+      "e2e_ms": 238.4823,
+      "stage_ms": {
+        "input_projection": 0.928682,
+        "kda_operator": 2.157175,
+        "output_projection": 0.330647,
+        "moe_routed": 6.085164,
+        "moe_other": 0.6586059999999998,
+        "layer_other": 0.39217999999999886,
+        "short_conv": 0.4503345489501953,
+        "gate_beta": 0.19301795959472656,
+        "recurrence": 1.1133403778076172,
+        "gated_norm": 0.35936737060546875,
+        "operator_residual": 0.04111474304199225,
+        "moe_shared": 0.375676,
+        "moe_router_topk": 0.153145,
+        "moe_dispatch_other": 0.1297849999999998,
+        "attention_total": 3.586267,
+        "moe_total": 6.74377,
+        "layer_total": 10.552454
+      },
+      "group_share_pct": {
+        "input_projection": 8.800625901804453,
+        "kda_operator": 20.442401359911166,
+        "output_projection": 3.1333659450209406,
+        "moe_routed": 57.66586615776767,
+        "moe_other": 6.241259142186262,
+        "layer_other": 3.716481493309508
+      },
+      "detail_share_pct": {
+        "short_conv": 4.267581255982687,
+        "gate_beta": 1.8291286519204593,
+        "recurrence": 10.550535238605326,
+        "gated_norm": 3.4055336380094032,
+        "operator_residual": 0.3896225753932901,
+        "moe_shared": 3.5600818539460115,
+        "moe_router_topk": 1.4512737984927488,
+        "moe_dispatch_other": 1.2299034897475014
+      },
+      "operator_phase_sum_ms": 2.124898910522461
+    },
+    {
+      "load": 0,
+      "rep": 0,
+      "length": 256,
+      "slot": "A2",
+      "request_id": "a3b_len_0_measurement_0_256_A2",
+      "output_ids": [
+        18762
+      ],
+      "ttft_ms": 236.668382,
+      "e2e_ms": 236.756988,
+      "stage_ms": {
+        "input_projection": 0.99719,
+        "kda_operator": 2.322294,
+        "output_projection": 0.305099,
+        "moe_routed": 5.749123,
+        "moe_other": 0.6070650000000004,
+        "layer_other": 0.3971220000000004,
+        "short_conv": 0.6068286895751953,
+        "gate_beta": 0.18219375610351562,
+        "recurrence": 1.1700019836425781,
+        "gated_norm": 0.31745338439941406,
+        "operator_residual": 0.04581618627929673,
+        "moe_shared": 0.341574,
+        "moe_router_topk": 0.135599,
+        "moe_dispatch_other": 0.12989200000000042,
+        "attention_total": 3.793783,
+        "moe_total": 6.356188,
+        "layer_total": 10.377893
+      },
+      "group_share_pct": {
+        "input_projection": 9.608790531950946,
+        "kda_operator": 22.37731685998304,
+        "output_projection": 2.939893483195481,
+        "moe_routed": 55.39778642928772,
+        "moe_other": 5.849597794080171,
+        "layer_other": 3.82661490150265
+      },
+      "detail_share_pct": {
+        "short_conv": 5.847320738180624,
+        "gate_beta": 1.7555948601851612,
+        "recurrence": 11.273983877484362,
+        "gated_norm": 3.058938692077612,
+        "operator_residual": 0.4414786920552826,
+        "moe_shared": 3.2913617436602975,
+        "moe_router_topk": 1.3066139726050365,
+        "moe_dispatch_other": 1.251622077814836
+      },
+      "operator_phase_sum_ms": 2.286924362182617
+    },
+    {
+      "load": 0,
+      "rep": 0,
+      "length": 512,
+      "slot": "A1",
+      "request_id": "a3b_len_0_measurement_0_512_A1",
+      "output_ids": [
+        17703
+      ],
+      "ttft_ms": 329.616467,
+      "e2e_ms": 329.706584,
+      "stage_ms": {
+        "input_projection": 1.496303,
+        "kda_operator": 3.510586,
+        "output_projection": 0.448593,
+        "moe_routed": 6.715516,
+        "moe_other": 0.9688730000000003,
+        "layer_other": 0.3927909999999999,
+        "short_conv": 0.5764217376708984,
+        "gate_beta": 0.24597740173339844,
+        "recurrence": 2.2051010131835938,
+        "gated_norm": 0.44397926330566406,
+        "operator_residual": 0.0391065841064453,
+        "moe_shared": 0.549921,
+        "moe_router_topk": 0.168373,
+        "moe_dispatch_other": 0.25057900000000033,
+        "attention_total": 5.616575,
+        "moe_total": 7.684389,
+        "layer_total": 13.532662
+      },
+      "group_share_pct": {
+        "input_projection": 11.056974599675954,
+        "kda_operator": 25.94157749598712,
+        "output_projection": 3.31489103917618,
+        "moe_routed": 49.624501077467244,
+        "moe_other": 7.159515252800966,
+        "layer_other": 2.902540534892543
+      },
+      "detail_share_pct": {
+        "short_conv": 4.259485219322691,
+        "gate_beta": 1.817657174422877,
+        "recurrence": 16.29465816247826,
+        "gated_norm": 3.2807976974941373,
+        "operator_residual": 0.2889792422691507,
+        "moe_shared": 4.063657246445674,
+        "moe_router_topk": 1.2441971875156566,
+        "moe_dispatch_other": 1.8516608188396364
+      },
+      "operator_phase_sum_ms": 3.480123519897461
+    },
+    {
+      "load": 0,
+      "rep": 0,
+      "length": 512,
+      "slot": "A2",
+      "request_id": "a3b_len_0_measurement_0_512_A2",
+      "output_ids": [
+        17703
+      ],
+      "ttft_ms": 329.144305,
+      "e2e_ms": 329.228381,
+      "stage_ms": {
+        "input_projection": 1.886937,
+        "kda_operator": 3.489783,
+        "output_projection": 0.564986,
+        "moe_routed": 6.525929,
+        "moe_other": 0.9396570000000004,
+        "layer_other": 0.3691430000000002,
+        "short_conv": 0.6752891540527344,
+        "gate_beta": 0.23442649841308594,
+        "recurrence": 2.138051986694336,
+        "gated_norm": 0.40487098693847656,
+        "operator_residual": 0.03714437390136727,
+        "moe_shared": 0.536021,
+        "moe_router_topk": 0.162264,
+        "moe_dispatch_other": 0.24137200000000045,
+        "attention_total": 6.099048,
+        "moe_total": 7.465586,
+        "layer_total": 13.776435
+      },
+      "group_share_pct": {
+        "input_projection": 13.696845374002784,
+        "kda_operator": 25.33153896490638,
+        "output_projection": 4.101104531034335,
+        "moe_routed": 47.370230397051195,
+        "moe_other": 6.820755877699858,
+        "layer_other": 2.6795248553054565
+      },
+      "detail_share_pct": {
+        "short_conv": 4.901769972077206,
+        "gate_beta": 1.7016484918854984,
+        "recurrence": 15.519631796573904,
+        "gated_norm": 2.9388661648567034,
+        "operator_residual": 0.26962253951306897,
+        "moe_shared": 3.8908542013953538,
+        "moe_router_topk": 1.1778373722955178,
+        "moe_dispatch_other": 1.7520643040089867
+      },
+      "operator_phase_sum_ms": 3.4612350463867188
+    },
+    {
+      "load": 0,
+      "rep": 0,
+      "length": 1024,
+      "slot": "A1",
+      "request_id": "a3b_len_0_measurement_0_1024_A1",
+      "output_ids": [
+        11
+      ],
+      "ttft_ms": 473.287116,
+      "e2e_ms": 473.341247,
+      "stage_ms": {
+        "input_projection": 2.071654,
+        "kda_operator": 5.59493,
+        "output_projection": 0.985338,
+        "moe_routed": 8.469567,
+        "moe_other": 1.2929980000000008,
+        "layer_other": 0.442044000000001,
+        "short_conv": 0.8667755126953125,
+        "gate_beta": 0.32874298095703125,
+        "recurrence": 3.6809558868408203,
+        "gated_norm": 0.6769561767578125,
+        "operator_residual": 0.041499442749023174,
+        "moe_shared": 0.717213,
+        "moe_router_topk": 0.210658,
+        "moe_dispatch_other": 0.36512700000000076,
+        "attention_total": 8.821764,
+        "moe_total": 9.762565,
+        "layer_total": 18.856531
+      },
+      "group_share_pct": {
+        "input_projection": 10.986400414795277,
+        "kda_operator": 29.671046068866,
+        "output_projection": 5.22544682264198,
+        "moe_routed": 44.915827837050195,
+        "moe_other": 6.857030065604329,
+        "layer_other": 2.344248791042218
+      },
+      "detail_share_pct": {
+        "short_conv": 4.596685958277864,
+        "gate_beta": 1.7433905576642452,
+        "recurrence": 19.520854004592998,
+        "gated_norm": 3.5900356049467024,
+        "operator_residual": 0.22007994338419495,
+        "moe_shared": 3.8035256856099355,
+        "moe_router_topk": 1.117162006097516,
+        "moe_dispatch_other": 1.9363423738968784
+      },
+      "operator_phase_sum_ms": 5.562335968017578
+    },
+    {
+      "load": 0,
+      "rep": 0,
+      "length": 1024,
+      "slot": "A2",
+      "request_id": "a3b_len_0_measurement_0_1024_A2",
+      "output_ids": [
+        11
+      ],
+      "ttft_ms": 481.429896,
+      "e2e_ms": 481.526985,
+      "stage_ms": {
+        "input_projection": 2.005092,
+        "kda_operator": 5.511962,
+        "output_projection": 0.909362,
+        "moe_routed": 8.235529,
+        "moe_other": 1.2295540000000003,
+        "layer_other": 0.41656599999999777,
+        "short_conv": 0.9093036651611328,
+        "gate_beta": 0.32175445556640625,
+        "recurrence": 3.5603771209716797,
+        "gated_norm": 0.6784000396728516,
+        "operator_residual": 0.04212671862792927,
+        "moe_shared": 0.66007,
+        "moe_router_topk": 0.201052,
+        "moe_dispatch_other": 0.3684320000000002,
+        "attention_total": 8.595695,
+        "moe_total": 9.465083,
+        "layer_total": 18.308065
+      },
+      "group_share_pct": {
+        "input_projection": 10.951960242658085,
+        "kda_operator": 30.10674257492531,
+        "output_projection": 4.967002247370217,
+        "moe_routed": 44.9830662060682,
+        "moe_other": 6.7159145436724215,
+        "layer_other": 2.2753141853057537
+      },
+      "detail_share_pct": {
+        "short_conv": 4.966683618182112,
+        "gate_beta": 1.7574465437303521,
+        "recurrence": 19.44704216951207,
+        "gated_norm": 3.7054710023852966,
+        "operator_residual": 0.23009924111548258,
+        "moe_shared": 3.605350975103049,
+        "moe_router_topk": 1.0981608378602545,
+        "moe_dispatch_other": 2.012402730709118
+      },
+      "operator_phase_sum_ms": 5.480123519897461
+    },
+    {
+      "load": 0,
+      "rep": 0,
+      "length": 2048,
+      "slot": "A1",
+      "request_id": "a3b_len_0_measurement_0_2048_A1",
+      "output_ids": [
+        59800
+      ],
+      "ttft_ms": 1330.248633,
+      "e2e_ms": 1330.337818,
+      "stage_ms": {
+        "input_projection": 14.252407,
+        "kda_operator": 15.065668,
+        "output_projection": 2.102608,
+        "moe_routed": 13.09904,
+        "moe_other": 1.7025360000000003,
+        "layer_other": 3.4577290000000005,
+        "short_conv": 4.443275451660156,
+        "gate_beta": 0.5646095275878906,
+        "recurrence": 6.665227890014648,
+        "gated_norm": 0.6158313751220703,
+        "operator_residual": 2.776723755615235,
+        "moe_shared": 1.15337,
+        "moe_router_topk": 0.289727,
+        "moe_dispatch_other": 0.25943900000000025,
+        "attention_total": 34.485926,
+        "moe_total": 14.801576,
+        "layer_total": 49.679988
+      },
+      "group_share_pct": {
+        "input_projection": 28.688426816850278,
+        "kda_operator": 30.32542600453124,
+        "output_projection": 4.232303759815722,
+        "moe_routed": 26.366834066062978,
+        "moe_other": 3.4270056586970195,
+        "layer_other": 6.960003694042761
+      },
+      "detail_share_pct": {
+        "short_conv": 8.943793327124308,
+        "gate_beta": 1.1364928823813134,
+        "recurrence": 13.416323470155927,
+        "gated_norm": 1.2395964651240865,
+        "operator_residual": 5.589219859745607,
+        "moe_shared": 2.3215987894361008,
+        "moe_router_topk": 0.5831865337809663,
+        "moe_dispatch_other": 0.5222203354799527
+      },
+      "operator_phase_sum_ms": 12.303943634033203
+    },
+    {
+      "load": 0,
+      "rep": 0,
+      "length": 2048,
+      "slot": "A2",
+      "request_id": "a3b_len_0_measurement_0_2048_A2",
+      "output_ids": [
+        59800
+      ],
+      "ttft_ms": 1321.602114,
+      "e2e_ms": 1321.694298,
+      "stage_ms": {
+        "input_projection": 12.530282,
+        "kda_operator": 14.433314,
+        "output_projection": 2.238485,
+        "moe_routed": 12.814429,
+        "moe_other": 1.8336609999999993,
+        "layer_other": 3.5406530000000025,
+        "short_conv": 3.9298954010009766,
+        "gate_beta": 0.5277347564697266,
+        "recurrence": 6.630409240722656,
+        "gated_norm": 0.6294002532958984,
+        "operator_residual": 2.7158743485107415,
+        "moe_shared": 1.238745,
+        "moe_router_topk": 0.321803,
+        "moe_dispatch_other": 0.27311299999999933,
+        "attention_total": 32.374395,
+        "moe_total": 14.64809,
+        "layer_total": 47.390824
+      },
+      "group_share_pct": {
+        "input_projection": 26.440312580342557,
+        "kda_operator": 30.455925391801582,
+        "output_projection": 4.723456591512314,
+        "moe_routed": 27.039894896109,
+        "moe_other": 3.8692321534649814,
+        "layer_other": 7.471178386769561
+      },
+      "detail_share_pct": {
+        "short_conv": 8.292523888170791,
+        "gate_beta": 1.1135800391859119,
+        "recurrence": 13.990913601170252,
+        "gated_norm": 1.3281057389841933,
+        "operator_residual": 5.730802124290435,
+        "moe_shared": 2.613892090164965,
+        "moe_router_topk": 0.6790407358183939,
+        "moe_dispatch_other": 0.5762993274816225
+      },
+      "operator_phase_sum_ms": 11.729528427124023
+    },
+    {
+      "load": 0,
+      "rep": 0,
+      "length": 4096,
+      "slot": "A1",
+      "request_id": "a3b_len_0_measurement_0_4096_A1",
+      "output_ids": [
+        13
+      ],
+      "ttft_ms": 3846.849093,
+      "e2e_ms": 3846.943407,
+      "stage_ms": {
+        "input_projection": 46.117744,
+        "kda_operator": 34.387129,
+        "output_projection": 2.63679,
+        "moe_routed": 19.938434,
+        "moe_other": 4.484591999999999,
+        "layer_other": 13.412708999999992,
+        "short_conv": 8.6256103515625,
+        "gate_beta": 1.2424335479736328,
+        "recurrence": 14.276260375976562,
+        "gated_norm": 4.234560012817383,
+        "operator_residual": 6.0082647116699235,
+        "moe_shared": 2.279415,
+        "moe_router_topk": 0.515596,
+        "moe_dispatch_other": 1.6895809999999991,
+        "attention_total": 95.83819,
+        "moe_total": 24.423026,
+        "layer_total": 120.977398
+      },
+      "group_share_pct": {
+        "input_projection": 38.12095875958582,
+        "kda_operator": 28.42442437057541,
+        "output_projection": 2.1795724189736667,
+        "moe_routed": 16.481123192945514,
+        "moe_other": 3.706966817057844,
+        "layer_other": 11.08695444086175
+      },
+      "detail_share_pct": {
+        "short_conv": 7.129935421129244,
+        "gate_beta": 1.0269964212436054,
+        "recurrence": 11.800766599374672,
+        "gated_norm": 3.5002902052971767,
+        "operator_residual": 4.966435723530708,
+        "moe_shared": 1.8841659993381574,
+        "moe_router_topk": 0.42619200654323885,
+        "moe_dispatch_other": 1.3966088111764474
+      },
+      "operator_phase_sum_ms": 28.3942928314209
+    },
+    {
+      "load": 0,
+      "rep": 0,
+      "length": 4096,
+      "slot": "A2",
+      "request_id": "a3b_len_0_measurement_0_4096_A2",
+      "output_ids": [
+        13
+      ],
+      "ttft_ms": 3811.161191,
+      "e2e_ms": 3811.252636,
+      "stage_ms": {
+        "input_projection": 45.155744,
+        "kda_operator": 35.130986,
+        "output_projection": 2.593359,
+        "moe_routed": 19.702336,
+        "moe_other": 3.834182000000002,
+        "layer_other": 12.131901999999997,
+        "short_conv": 8.918493270874023,
+        "gate_beta": 1.432037353515625,
+        "recurrence": 14.433536529541016,
+        "gated_norm": 4.452972412109375,
+        "operator_residual": 5.893946433959961,
+        "moe_shared": 1.716824,
+        "moe_router_topk": 0.410434,
+        "moe_dispatch_other": 1.706924000000002,
+        "attention_total": 94.425662,
+        "moe_total": 23.536518,
+        "layer_total": 118.548509
+      },
+      "group_share_pct": {
+        "input_projection": 38.090520396169644,
+        "kda_operator": 29.634270642745918,
+        "output_projection": 2.1875930974382816,
+        "moe_routed": 16.619640488266285,
+        "moe_other": 3.234272646988755,
+        "layer_other": 10.233702728391124
+      },
+      "detail_share_pct": {
+        "short_conv": 7.52307502313169,
+        "gate_beta": 1.207975845158563,
+        "recurrence": 12.175215573180271,
+        "gated_norm": 3.7562449748814433,
+        "operator_residual": 4.971759226393949,
+        "moe_shared": 1.4482037897245927,
+        "moe_router_topk": 0.3462160793603908,
+        "moe_dispatch_other": 1.4398527779037713
+      },
+      "operator_phase_sum_ms": 29.25246810913086
+    },
+    {
+      "load": 0,
+      "rep": 1,
+      "length": 4096,
+      "slot": "A1",
+      "request_id": "a3b_len_0_measurement_1_4096_A1",
+      "output_ids": [
+        13
+      ],
+      "ttft_ms": 3789.090358,
+      "e2e_ms": 3789.180159,
+      "stage_ms": {
+        "input_projection": 43.139992,
+        "kda_operator": 35.874079,
+        "output_projection": 2.815132,
+        "moe_routed": 19.526171,
+        "moe_other": 3.965914999999999,
+        "layer_other": 12.475405999999992,
+        "short_conv": 9.412544250488281,
+        "gate_beta": 1.5860843658447266,
+        "recurrence": 14.196979522705078,
+        "gated_norm": 4.190374374389648,
+        "operator_residual": 6.4880964865722675,
+        "moe_shared": 1.852871,
+        "moe_router_topk": 0.418229,
+        "moe_dispatch_other": 1.694814999999999,
+        "attention_total": 93.725289,
+        "moe_total": 23.492086,
+        "layer_total": 117.796695
+      },
+      "group_share_pct": {
+        "input_projection": 36.62241287839188,
+        "kda_operator": 30.454232183678837,
+        "output_projection": 2.3898225667536765,
+        "moe_routed": 16.57616200522434,
+        "moe_other": 3.366745561070282,
+        "layer_other": 10.59062480488098
+      },
+      "detail_share_pct": {
+        "short_conv": 7.990499436752688,
+        "gate_beta": 1.3464591394900567,
+        "recurrence": 12.052103433551405,
+        "gated_norm": 3.557293669732965,
+        "operator_residual": 5.507876504151723,
+        "moe_shared": 1.5729397161779453,
+        "moe_router_topk": 0.3550430680589129,
+        "moe_dispatch_other": 1.438762776833424
+      },
+      "operator_phase_sum_ms": 29.401697158813477
+    },
+    {
+      "load": 0,
+      "rep": 1,
+      "length": 4096,
+      "slot": "A2",
+      "request_id": "a3b_len_0_measurement_1_4096_A2",
+      "output_ids": [
+        13
+      ],
+      "ttft_ms": 3795.836471,
+      "e2e_ms": 3795.920625,
+      "stage_ms": {
+        "input_projection": 45.464949,
+        "kda_operator": 34.419971,
+        "output_projection": 2.83224,
+        "moe_routed": 19.770608,
+        "moe_other": 3.8855889999999995,
+        "layer_other": 12.679961000000006,
+        "short_conv": 8.550102233886719,
+        "gate_beta": 1.4687385559082031,
+        "recurrence": 13.991111755371094,
+        "gated_norm": 4.200593948364258,
+        "operator_residual": 6.209424506469723,
+        "moe_shared": 1.753958,
+        "moe_router_topk": 0.429836,
+        "moe_dispatch_other": 1.7017949999999997,
+        "attention_total": 94.809976,
+        "moe_total": 23.656197,
+        "layer_total": 119.053318
+      },
+      "group_share_pct": {
+        "input_projection": 38.188729019715346,
+        "kda_operator": 28.911391616989622,
+        "output_projection": 2.378967715960676,
+        "moe_routed": 16.60651574616341,
+        "moe_other": 3.2637385209205165,
+        "layer_other": 10.650657380250424
+      },
+      "detail_share_pct": {
+        "short_conv": 7.181742077853485,
+        "gate_beta": 1.2336813291572462,
+        "recurrence": 11.751971293543532,
+        "gated_norm": 3.5283300112343423,
+        "operator_residual": 5.215666905201015,
+        "moe_shared": 1.4732541935538495,
+        "moe_router_topk": 0.3610449563446858,
+        "moe_dispatch_other": 1.4294393710219815
+      },
+      "operator_phase_sum_ms": 28.226747512817383
+    },
+    {
+      "load": 0,
+      "rep": 1,
+      "length": 2048,
+      "slot": "A1",
+      "request_id": "a3b_len_0_measurement_1_2048_A1",
+      "output_ids": [
+        59800
+      ],
+      "ttft_ms": 1346.662424,
+      "e2e_ms": 1346.742642,
+      "stage_ms": {
+        "input_projection": 12.784435,
+        "kda_operator": 14.843669,
+        "output_projection": 2.122374,
+        "moe_routed": 13.235342,
+        "moe_other": 1.9225820000000002,
+        "layer_other": 3.605525000000002,
+        "short_conv": 4.267827987670898,
+        "gate_beta": 0.5593032836914062,
+        "recurrence": 6.490543365478516,
+        "gated_norm": 0.7435970306396484,
+        "operator_residual": 2.7823973325195315,
+        "moe_shared": 1.31513,
+        "moe_router_topk": 0.328087,
+        "moe_dispatch_other": 0.2793650000000003,
+        "attention_total": 32.932374,
+        "moe_total": 15.157924,
+        "layer_total": 48.513927
+      },
+      "group_share_pct": {
+        "input_projection": 26.352092668152792,
+        "kda_operator": 30.596717103523694,
+        "output_projection": 4.374772629723419,
+        "moe_routed": 27.28153093028317,
+        "moe_other": 3.9629486188574266,
+        "layer_other": 7.431938049459491
+      },
+      "detail_share_pct": {
+        "short_conv": 8.797119201813736,
+        "gate_beta": 1.1528715943597108,
+        "recurrence": 13.378721878108351,
+        "gated_norm": 1.5327496177327562,
+        "operator_residual": 5.735254811509139,
+        "moe_shared": 2.710829820063834,
+        "moe_router_topk": 0.6762738460648631,
+        "moe_dispatch_other": 0.5758449527287294
+      },
+      "operator_phase_sum_ms": 12.075698852539062
+    },
+    {
+      "load": 0,
+      "rep": 1,
+      "length": 2048,
+      "slot": "A2",
+      "request_id": "a3b_len_0_measurement_1_2048_A2",
+      "output_ids": [
+        59800
+      ],
+      "ttft_ms": 1349.458415,
+      "e2e_ms": 1349.544504,
+      "stage_ms": {
+        "input_projection": 14.391723,
+        "kda_operator": 14.82976,
+        "output_projection": 2.118526,
+        "moe_routed": 13.25751,
+        "moe_other": 1.8549419999999994,
+        "layer_other": 3.740857,
+        "short_conv": 4.433692932128906,
+        "gate_beta": 0.5589275360107422,
+        "recurrence": 6.6573638916015625,
+        "gated_norm": 0.6138839721679688,
+        "operator_residual": 2.5658916680908206,
+        "moe_shared": 1.283786,
+        "moe_router_topk": 0.303934,
+        "moe_dispatch_other": 0.26722199999999935,
+        "attention_total": 34.616049,
+        "moe_total": 15.112452,
+        "layer_total": 50.193318
+      },
+      "group_share_pct": {
+        "input_projection": 28.672587454768383,
+        "kda_operator": 29.54528728306027,
+        "output_projection": 4.2207331262699155,
+        "moe_routed": 26.412898226811787,
+        "moe_other": 3.6955954973927,
+        "layer_other": 7.452898411696952
+      },
+      "detail_share_pct": {
+        "short_conv": 8.8332334039541,
+        "gate_beta": 1.113549688049597,
+        "recurrence": 13.263446524100205,
+        "gated_norm": 1.2230392343617704,
+        "operator_residual": 5.112018432594595,
+        "moe_shared": 2.5576830764604965,
+        "moe_router_topk": 0.6055268153422334,
+        "moe_dispatch_other": 0.53238560558997
+      },
+      "operator_phase_sum_ms": 12.279396057128906
+    },
+    {
+      "load": 0,
+      "rep": 1,
+      "length": 1024,
+      "slot": "A1",
+      "request_id": "a3b_len_0_measurement_1_1024_A1",
+      "output_ids": [
+        11
+      ],
+      "ttft_ms": 464.592761,
+      "e2e_ms": 464.674166,
+      "stage_ms": {
+        "input_projection": 1.860405,
+        "kda_operator": 5.821105,
+        "output_projection": 0.937491,
+        "moe_routed": 8.660988,
+        "moe_other": 1.3616229999999998,
+        "layer_other": 0.45250000000000057,
+        "short_conv": 0.8792018890380859,
+        "gate_beta": 0.3433094024658203,
+        "recurrence": 3.8806285858154297,
+        "gated_norm": 0.6716651916503906,
+        "operator_residual": 0.04629993103027363,
+        "moe_shared": 0.652536,
+        "moe_router_topk": 0.338213,
+        "moe_dispatch_other": 0.3708739999999998,
+        "attention_total": 8.795188,
+        "moe_total": 10.022611,
+        "layer_total": 19.094112
+      },
+      "group_share_pct": {
+        "input_projection": 9.743343916700605,
+        "kda_operator": 30.486387636146684,
+        "output_projection": 4.909843411413948,
+        "moe_routed": 45.359469976922725,
+        "moe_other": 7.131114555104736,
+        "layer_other": 2.3698405037113046
+      },
+      "detail_share_pct": {
+        "short_conv": 4.604570712888276,
+        "gate_beta": 1.79798569562083,
+        "recurrence": 20.32369238127141,
+        "gated_norm": 3.517656079792507,
+        "operator_residual": 0.24248276657366225,
+        "moe_shared": 3.417472360065763,
+        "moe_router_topk": 1.771294732114277,
+        "moe_dispatch_other": 1.9423474629246957
+      },
+      "operator_phase_sum_ms": 5.785930633544922
+    },
+    {
+      "load": 0,
+      "rep": 1,
+      "length": 1024,
+      "slot": "A2",
+      "request_id": "a3b_len_0_measurement_1_1024_A2",
+      "output_ids": [
+        11
+      ],
+      "ttft_ms": 463.606124,
+      "e2e_ms": 463.701205,
+      "stage_ms": {
+        "input_projection": 1.950281,
+        "kda_operator": 5.352368,
+        "output_projection": 0.898855,
+        "moe_routed": 8.361877,
+        "moe_other": 1.1853999999999996,
+        "layer_other": 0.4108730000000005,
+        "short_conv": 0.8680877685546875,
+        "gate_beta": 0.3166828155517578,
+        "recurrence": 3.4751968383789062,
+        "gated_norm": 0.6504840850830078,
+        "operator_residual": 0.04191649243164086,
+        "moe_shared": 0.644326,
+        "moe_router_topk": 0.196415,
+        "moe_dispatch_other": 0.3446589999999996,
+        "attention_total": 8.369714,
+        "moe_total": 9.547277,
+        "layer_total": 18.159654
+      },
+      "group_share_pct": {
+        "input_projection": 10.739637440228762,
+        "kda_operator": 29.47395363369809,
+        "output_projection": 4.949736377135819,
+        "moe_routed": 46.04645551066116,
+        "moe_other": 6.52765741021277,
+        "layer_other": 2.262559628063401
+      },
+      "detail_share_pct": {
+        "short_conv": 4.780310068433504,
+        "gate_beta": 1.7438813291913922,
+        "recurrence": 19.136911079797592,
+        "gated_norm": 3.582029068852346,
+        "operator_residual": 0.23082208742325633,
+        "moe_shared": 3.5481182626056635,
+        "moe_router_topk": 1.0816010040719939,
+        "moe_dispatch_other": 1.8979381435351117
+      },
+      "operator_phase_sum_ms": 5.320972442626953
+    },
+    {
+      "load": 0,
+      "rep": 1,
+      "length": 512,
+      "slot": "A1",
+      "request_id": "a3b_len_0_measurement_1_512_A1",
+      "output_ids": [
+        17703
+      ],
+      "ttft_ms": 329.618279,
+      "e2e_ms": 329.691275,
+      "stage_ms": {
+        "input_projection": 1.80355,
+        "kda_operator": 3.644651,
+        "output_projection": 0.503732,
+        "moe_routed": 7.260876,
+        "moe_other": 0.9887680000000003,
+        "layer_other": 0.436198000000001,
+        "short_conv": 0.5875835418701172,
+        "gate_beta": 0.2471942901611328,
+        "recurrence": 2.3514747619628906,
+        "gated_norm": 0.4169025421142578,
+        "operator_residual": 0.04149586389160165,
+        "moe_shared": 0.562098,
+        "moe_router_topk": 0.176389,
+        "moe_dispatch_other": 0.2502810000000003,
+        "attention_total": 6.128935,
+        "moe_total": 8.249644,
+        "layer_total": 14.637775
+      },
+      "group_share_pct": {
+        "input_projection": 12.321203188326095,
+        "kda_operator": 24.898941266688414,
+        "output_projection": 3.441315363844573,
+        "moe_routed": 49.60368635260482,
+        "moe_other": 6.754906398001065,
+        "layer_other": 2.9799474305350437
+      },
+      "detail_share_pct": {
+        "short_conv": 4.014158858638811,
+        "gate_beta": 1.6887422450552276,
+        "recurrence": 16.06442756472818,
+        "gated_norm": 2.848127820753208,
+        "operator_residual": 0.2834847775129871,
+        "moe_shared": 3.8400508273969236,
+        "moe_router_topk": 1.2050260370855543,
+        "moe_dispatch_other": 1.709829533518587
+      },
+      "operator_phase_sum_ms": 3.6134490966796875
+    },
+    {
+      "load": 0,
+      "rep": 1,
+      "length": 512,
+      "slot": "A2",
+      "request_id": "a3b_len_0_measurement_1_512_A2",
+      "output_ids": [
+        17703
+      ],
+      "ttft_ms": 334.646649,
+      "e2e_ms": 334.728119,
+      "stage_ms": {
+        "input_projection": 1.852651,
+        "kda_operator": 3.444713,
+        "output_projection": 0.533305,
+        "moe_routed": 6.543297,
+        "moe_other": 1.0006190000000004,
+        "layer_other": 0.41460399999999975,
+        "short_conv": 0.5960578918457031,
+        "gate_beta": 0.23602294921875,
+        "recurrence": 2.1596221923828125,
+        "gated_norm": 0.41602325439453125,
+        "operator_residual": 0.03698671215820326,
+        "moe_shared": 0.587593,
+        "moe_router_topk": 0.17564,
+        "moe_dispatch_other": 0.23738600000000035,
+        "attention_total": 5.984815,
+        "moe_total": 7.543916,
+        "layer_total": 13.789189
+      },
+      "group_share_pct": {
+        "input_projection": 13.435532720597273,
+        "kda_operator": 24.98125886881382,
+        "output_projection": 3.867558853533736,
+        "moe_routed": 47.45237011400743,
+        "moe_other": 7.2565471399369486,
+        "layer_other": 3.00673230311079
+      },
+      "detail_share_pct": {
+        "short_conv": 4.322646472143526,
+        "gate_beta": 1.711652144435398,
+        "recurrence": 15.661705647683938,
+        "gated_norm": 3.0170248184612687,
+        "operator_residual": 0.26822978608969145,
+        "moe_shared": 4.261258584533143,
+        "moe_router_topk": 1.2737514874877702,
+        "moe_dispatch_other": 1.7215370679160342
+      },
+      "operator_phase_sum_ms": 3.4163436889648438
+    },
+    {
+      "load": 0,
+      "rep": 1,
+      "length": 256,
+      "slot": "A1",
+      "request_id": "a3b_len_0_measurement_1_256_A1",
+      "output_ids": [
+        18762
+      ],
+      "ttft_ms": 244.61437,
+      "e2e_ms": 244.692603,
+      "stage_ms": {
+        "input_projection": 1.311478,
+        "kda_operator": 2.060388,
+        "output_projection": 0.384879,
+        "moe_routed": 5.93318,
+        "moe_other": 0.6685669999999995,
+        "layer_other": 0.3496880000000022,
+        "short_conv": 0.5294094085693359,
+        "gate_beta": 0.2035236358642578,
+        "recurrence": 0.98651123046875,
+        "gated_norm": 0.306793212890625,
+        "operator_residual": 0.03415051220703136,
+        "moe_shared": 0.392366,
+        "moe_router_topk": 0.144423,
+        "moe_dispatch_other": 0.13177799999999948,
+        "attention_total": 3.903126,
+        "moe_total": 6.601747,
+        "layer_total": 10.70818
+      },
+      "group_share_pct": {
+        "input_projection": 12.247440741563926,
+        "kda_operator": 19.241252948680355,
+        "output_projection": 3.5942522445457583,
+        "moe_routed": 55.407921794366544,
+        "moe_other": 6.243516638681825,
+        "layer_other": 3.2656156321616017
+      },
+      "detail_share_pct": {
+        "short_conv": 4.943971884758529,
+        "gate_beta": 1.9006370444301253,
+        "recurrence": 9.212688154931556,
+        "gated_norm": 2.8650360088327336,
+        "operator_residual": 0.3189198557274099,
+        "moe_shared": 3.6641707554411673,
+        "moe_router_topk": 1.3487165886266386,
+        "moe_dispatch_other": 1.230629294614019
+      },
+      "operator_phase_sum_ms": 2.0347900390625
+    },
+    {
+      "load": 0,
+      "rep": 1,
+      "length": 256,
+      "slot": "A2",
+      "request_id": "a3b_len_0_measurement_1_256_A2",
+      "output_ids": [
+        18762
+      ],
+      "ttft_ms": 237.324567,
+      "e2e_ms": 237.40219,
+      "stage_ms": {
+        "input_projection": 1.017698,
+        "kda_operator": 2.143824,
+        "output_projection": 0.320895,
+        "moe_routed": 5.865821,
+        "moe_other": 0.6167279999999993,
+        "layer_other": 0.38970099999999963,
+        "short_conv": 0.4656982421875,
+        "gate_beta": 0.18499755859375,
+        "recurrence": 1.1047401428222656,
+        "gated_norm": 0.3485546112060547,
+        "operator_residual": 0.03983344519042964,
+        "moe_shared": 0.338536,
+        "moe_router_topk": 0.149579,
+        "moe_dispatch_other": 0.12861299999999928,
+        "attention_total": 3.646893,
+        "moe_total": 6.482549,
+        "layer_total": 10.354667
+      },
+      "group_share_pct": {
+        "input_projection": 9.828399117035826,
+        "kda_operator": 20.70393958588915,
+        "output_projection": 3.0990373712645707,
+        "moe_routed": 56.64905496236625,
+        "moe_other": 5.956038953256529,
+        "layer_other": 3.763530010187673
+      },
+      "detail_share_pct": {
+        "short_conv": 4.497471934032259,
+        "gate_beta": 1.7866104104917138,
+        "recurrence": 10.669006959106127,
+        "gated_norm": 3.366159541451741,
+        "operator_residual": 0.3846907408073059,
+        "moe_shared": 3.2694049939027496,
+        "moe_router_topk": 1.444556353188374,
+        "moe_dispatch_other": 1.2420776061654064
+      },
+      "operator_phase_sum_ms": 2.1125335693359375
+    },
+    {
+      "load": 0,
+      "rep": 1,
+      "length": 128,
+      "slot": "A1",
+      "request_id": "a3b_len_0_measurement_1_128_A1",
+      "output_ids": [
+        316
+      ],
+      "ttft_ms": 279.605349,
+      "e2e_ms": 279.689343,
+      "stage_ms": {
+        "input_projection": 0.66243,
+        "kda_operator": 1.733378,
+        "output_projection": 0.277683,
+        "moe_routed": 8.546482,
+        "moe_other": 0.5683120000000006,
+        "layer_other": 0.4185750000000006,
+        "short_conv": 0.4546833038330078,
+        "gate_beta": 0.18252944946289062,
+        "recurrence": 0.7257118225097656,
+        "gated_norm": 0.3262062072753906,
+        "operator_residual": 0.0442472169189454,
+        "moe_shared": 0.283745,
+        "moe_router_topk": 0.135526,
+        "moe_dispatch_other": 0.14904100000000056,
+        "attention_total": 2.856354,
+        "moe_total": 9.114794,
+        "layer_total": 12.20686
+      },
+      "group_share_pct": {
+        "input_projection": 5.426702690126699,
+        "kda_operator": 14.200031785405912,
+        "output_projection": 2.274811048869242,
+        "moe_routed": 70.0137627530749,
+        "moe_other": 4.655677217564555,
+        "layer_other": 3.4290145049586918
+      },
+      "detail_share_pct": {
+        "short_conv": 3.724817879725071,
+        "gate_beta": 1.4953022272958862,
+        "recurrence": 5.945114652824441,
+        "gated_norm": 2.6723187394251315,
+        "operator_residual": 0.3624782861353812,
+        "moe_shared": 2.324471649547877,
+        "moe_router_topk": 1.1102445673989871,
+        "moe_dispatch_other": 1.22096100061769
+      },
+      "operator_phase_sum_ms": 1.7007293701171875
+    },
+    {
+      "load": 0,
+      "rep": 1,
+      "length": 128,
+      "slot": "A2",
+      "request_id": "a3b_len_0_measurement_1_128_A2",
+      "output_ids": [
+        316
+      ],
+      "ttft_ms": 269.066947,
+      "e2e_ms": 269.150734,
+      "stage_ms": {
+        "input_projection": 0.60081,
+        "kda_operator": 1.697804,
+        "output_projection": 0.251826,
+        "moe_routed": 8.688675,
+        "moe_other": 0.5620189999999994,
+        "layer_other": 0.42133400000000165,
+        "short_conv": 0.3343086242675781,
+        "gate_beta": 0.20432662963867188,
+        "recurrence": 0.7954769134521484,
+        "gated_norm": 0.3262958526611328,
+        "operator_residual": 0.03739597998046884,
+        "moe_shared": 0.284001,
+        "moe_router_topk": 0.136058,
+        "moe_dispatch_other": 0.14195999999999936,
+        "attention_total": 2.72474,
+        "moe_total": 9.250694,
+        "layer_total": 12.222468
+      },
+      "group_share_pct": {
+        "input_projection": 4.9156193331821365,
+        "kda_operator": 13.890844304112724,
+        "output_projection": 2.060353113626479,
+        "moe_routed": 71.08772958129242,
+        "moe_other": 4.598244806204438,
+        "layer_other": 3.447208861581815
+      },
+      "detail_share_pct": {
+        "short_conv": 2.7351973780383645,
+        "gate_beta": 1.671729716442472,
+        "recurrence": 6.508316597369275,
+        "gated_norm": 2.6696396559281874,
+        "operator_residual": 0.30596095633442316,
+        "moe_shared": 2.3235978200147467,
+        "moe_router_topk": 1.113179433155399,
+        "moe_dispatch_other": 1.161467553034292
+      },
+      "operator_phase_sum_ms": 1.6692047119140625
+    },
+    {
+      "load": 0,
+      "rep": 2,
+      "length": 128,
+      "slot": "A1",
+      "request_id": "a3b_len_0_measurement_2_128_A1",
+      "output_ids": [
+        316
+      ],
+      "ttft_ms": 265.044695,
+      "e2e_ms": 265.129704,
+      "stage_ms": {
+        "input_projection": 0.539694,
+        "kda_operator": 1.582488,
+        "output_projection": 0.212742,
+        "moe_routed": 7.882861,
+        "moe_other": 0.4976219999999998,
+        "layer_other": 0.3691639999999996,
+        "short_conv": 0.34173011779785156,
+        "gate_beta": 0.16510963439941406,
+        "recurrence": 0.7608280181884766,
+        "gated_norm": 0.27780723571777344,
+        "operator_residual": 0.03701299389648427,
+        "moe_shared": 0.233452,
+        "moe_router_topk": 0.125434,
+        "moe_dispatch_other": 0.1387359999999998,
+        "attention_total": 2.494508,
+        "moe_total": 8.380483,
+        "layer_total": 11.084571
+      },
+      "group_share_pct": {
+        "input_projection": 4.868875845533399,
+        "kda_operator": 14.276492973882343,
+        "output_projection": 1.9192623692879045,
+        "moe_routed": 71.11561647266277,
+        "moe_other": 4.489321237601345,
+        "layer_other": 3.330431101032233
+      },
+      "detail_share_pct": {
+        "short_conv": 3.0829349895259957,
+        "gate_beta": 1.489544650843177,
+        "recurrence": 6.863847217799196,
+        "gated_norm": 2.5062515790441817,
+        "operator_residual": 0.33391453666979326,
+        "moe_shared": 2.1060986482922974,
+        "moe_router_topk": 1.1316089725078218,
+        "moe_dispatch_other": 1.2516136168012257
+      },
+      "operator_phase_sum_ms": 1.55352783203125
+    },
+    {
+      "load": 0,
+      "rep": 2,
+      "length": 128,
+      "slot": "A2",
+      "request_id": "a3b_len_0_measurement_2_128_A2",
+      "output_ids": [
+        316
+      ],
+      "ttft_ms": 265.026356,
+      "e2e_ms": 265.10759,
+      "stage_ms": {
+        "input_projection": 0.552472,
+        "kda_operator": 1.554781,
+        "output_projection": 0.214887,
+        "moe_routed": 8.267298,
+        "moe_other": 0.5142120000000006,
+        "layer_other": 0.3623910000000006,
+        "short_conv": 0.31076812744140625,
+        "gate_beta": 0.173736572265625,
+        "recurrence": 0.7474994659423828,
+        "gated_norm": 0.28820228576660156,
+        "operator_residual": 0.034574548583984344,
+        "moe_shared": 0.232163,
+        "moe_router_topk": 0.123581,
+        "moe_dispatch_other": 0.15846800000000055,
+        "attention_total": 2.478328,
+        "moe_total": 8.78151,
+        "layer_total": 11.466041
+      },
+      "group_share_pct": {
+        "input_projection": 4.818332674721814,
+        "kda_operator": 13.559876508378089,
+        "output_projection": 1.874116794105306,
+        "moe_routed": 72.10246326521944,
+        "moe_other": 4.48465167706971,
+        "layer_other": 3.1605590805056476
+      },
+      "detail_share_pct": {
+        "short_conv": 2.710335044514547,
+        "gate_beta": 1.5152272023589048,
+        "recurrence": 6.519246407215731,
+        "gated_norm": 2.513529175123319,
+        "operator_residual": 0.3015386791655842,
+        "moe_shared": 2.024787806009066,
+        "moe_router_topk": 1.0778000881036445,
+        "moe_dispatch_other": 1.3820637829569993
+      },
+      "operator_phase_sum_ms": 1.5284442901611328
+    },
+    {
+      "load": 0,
+      "rep": 2,
+      "length": 256,
+      "slot": "A1",
+      "request_id": "a3b_len_0_measurement_2_256_A1",
+      "output_ids": [
+        18762
+      ],
+      "ttft_ms": 245.99658,
+      "e2e_ms": 246.079386,
+      "stage_ms": {
+        "input_projection": 0.88309,
+        "kda_operator": 2.109618,
+        "output_projection": 0.326437,
+        "moe_routed": 5.85961,
+        "moe_other": 0.6238859999999997,
+        "layer_other": 0.3825149999999997,
+        "short_conv": 0.44840049743652344,
+        "gate_beta": 0.1946582794189453,
+        "recurrence": 1.0851459503173828,
+        "gated_norm": 0.3453407287597656,
+        "operator_residual": 0.03607254406738303,
+        "moe_shared": 0.359377,
+        "moe_router_topk": 0.1338,
+        "moe_dispatch_other": 0.13070899999999971,
+        "attention_total": 3.482497,
+        "moe_total": 6.483496,
+        "layer_total": 10.185156
+      },
+      "group_share_pct": {
+        "input_projection": 8.670363026349328,
+        "kda_operator": 20.712672442130494,
+        "output_projection": 3.2050270020410094,
+        "moe_routed": 57.530881215761454,
+        "moe_other": 6.12544373399877,
+        "layer_other": 3.755612579718953
+      },
+      "detail_share_pct": {
+        "short_conv": 4.402490226330588,
+        "gate_beta": 1.9111958561944986,
+        "recurrence": 10.654190768579126,
+        "gated_norm": 3.390627779876574,
+        "operator_residual": 0.3541678111497068,
+        "moe_shared": 3.528438837853834,
+        "moe_router_topk": 1.3136764915530013,
+        "moe_dispatch_other": 1.2833284045919349
+      },
+      "operator_phase_sum_ms": 2.081745147705078
+    },
+    {
+      "load": 0,
+      "rep": 2,
+      "length": 256,
+      "slot": "A2",
+      "request_id": "a3b_len_0_measurement_2_256_A2",
+      "output_ids": [
+        18762
+      ],
+      "ttft_ms": 236.82827,
+      "e2e_ms": 236.919055,
+      "stage_ms": {
+        "input_projection": 1.089987,
+        "kda_operator": 2.303607,
+        "output_projection": 0.33988,
+        "moe_routed": 6.085038,
+        "moe_other": 0.6634450000000003,
+        "layer_other": 0.3842119999999989,
+        "short_conv": 0.5529994964599609,
+        "gate_beta": 0.20193862915039062,
+        "recurrence": 1.1517353057861328,
+        "gated_norm": 0.3586101531982422,
+        "operator_residual": 0.0383234154052734,
+        "moe_shared": 0.363234,
+        "moe_router_topk": 0.146056,
+        "moe_dispatch_other": 0.1541550000000003,
+        "attention_total": 3.88976,
+        "moe_total": 6.748483,
+        "layer_total": 10.866169
+      },
+      "group_share_pct": {
+        "input_projection": 10.031014610577104,
+        "kda_operator": 21.199808322509988,
+        "output_projection": 3.1278733102715415,
+        "moe_routed": 55.9998468641524,
+        "moe_other": 6.105601707464704,
+        "layer_other": 3.5358551850242614
+      },
+      "detail_share_pct": {
+        "short_conv": 5.089185493617493,
+        "gate_beta": 1.8584160539964971,
+        "recurrence": 10.599276578397896,
+        "gated_norm": 3.3002445774425397,
+        "operator_residual": 0.35268561905556045,
+        "moe_shared": 3.3427972636906347,
+        "moe_router_topk": 1.3441351777245505,
+        "moe_dispatch_other": 1.4186692660495186
+      },
+      "operator_phase_sum_ms": 2.2731590270996094
+    },
+    {
+      "load": 0,
+      "rep": 2,
+      "length": 512,
+      "slot": "A1",
+      "request_id": "a3b_len_0_measurement_2_512_A1",
+      "output_ids": [
+        17703
+      ],
+      "ttft_ms": 331.26403,
+      "e2e_ms": 331.349589,
+      "stage_ms": {
+        "input_projection": 1.433335,
+        "kda_operator": 3.43938,
+        "output_projection": 0.414792,
+        "moe_routed": 6.552593,
+        "moe_other": 0.8532669999999998,
+        "layer_other": 0.3765179999999999,
+        "short_conv": 0.6560821533203125,
+        "gate_beta": 0.2258930206298828,
+        "recurrence": 2.1038036346435547,
+        "gated_norm": 0.4160327911376953,
+        "operator_residual": 0.03756840026855457,
+        "moe_shared": 0.464373,
+        "moe_router_topk": 0.155116,
+        "moe_dispatch_other": 0.2337779999999998,
+        "attention_total": 5.4427,
+        "moe_total": 7.40586,
+        "layer_total": 13.069885
+      },
+      "group_share_pct": {
+        "input_projection": 10.966699400951118,
+        "kda_operator": 26.315304228002006,
+        "output_projection": 3.1736468989589426,
+        "moe_routed": 50.13504709490558,
+        "moe_other": 6.5284966164583675,
+        "layer_other": 2.8808057607239843
+      },
+      "detail_share_pct": {
+        "short_conv": 5.019800505668662,
+        "gate_beta": 1.7283474233314433,
+        "recurrence": 16.096573417773413,
+        "gated_norm": 3.1831404112407675,
+        "operator_residual": 0.2874424699877204,
+        "moe_shared": 3.5529998925009667,
+        "moe_router_topk": 1.1868199299381748,
+        "moe_dispatch_other": 1.7886767940192265
+      },
+      "operator_phase_sum_ms": 3.409811019897461
+    },
+    {
+      "load": 0,
+      "rep": 2,
+      "length": 512,
+      "slot": "A2",
+      "request_id": "a3b_len_0_measurement_2_512_A2",
+      "output_ids": [
+        17703
+      ],
+      "ttft_ms": 350.354154,
+      "e2e_ms": 350.434062,
+      "stage_ms": {
+        "input_projection": 1.760085,
+        "kda_operator": 3.381084,
+        "output_projection": 0.548123,
+        "moe_routed": 6.564671,
+        "moe_other": 0.9432749999999999,
+        "layer_other": 0.3597670000000006,
+        "short_conv": 0.5821247100830078,
+        "gate_beta": 0.2246856689453125,
+        "recurrence": 2.1307849884033203,
+        "gated_norm": 0.40726280212402344,
+        "operator_residual": 0.036225830444335916,
+        "moe_shared": 0.557327,
+        "moe_router_topk": 0.155546,
+        "moe_dispatch_other": 0.23040199999999986,
+        "attention_total": 5.837421,
+        "moe_total": 7.507946,
+        "layer_total": 13.557005
+      },
+      "group_share_pct": {
+        "input_projection": 12.982845399850481,
+        "kda_operator": 24.939756236720427,
+        "output_projection": 4.043098014642615,
+        "moe_routed": 48.42272316046206,
+        "moe_other": 6.9578420897535995,
+        "layer_other": 2.6537350985708175
+      },
+      "detail_share_pct": {
+        "short_conv": 4.293903484456986,
+        "gate_beta": 1.6573400168054264,
+        "recurrence": 15.71722506854073,
+        "gated_norm": 3.0040765060131163,
+        "operator_residual": 0.26721116090416663,
+        "moe_shared": 4.110989115958871,
+        "moe_router_topk": 1.1473478102279964,
+        "moe_dispatch_other": 1.6995051635667306
+      },
+      "operator_phase_sum_ms": 3.3530502319335938
+    },
+    {
+      "load": 0,
+      "rep": 2,
+      "length": 1024,
+      "slot": "A1",
+      "request_id": "a3b_len_0_measurement_2_1024_A1",
+      "output_ids": [
+        11
+      ],
+      "ttft_ms": 474.681713,
+      "e2e_ms": 474.733835,
+      "stage_ms": {
+        "input_projection": 2.18306,
+        "kda_operator": 5.539935,
+        "output_projection": 1.007714,
+        "moe_routed": 8.345756,
+        "moe_other": 1.3070979999999999,
+        "layer_other": 0.3934179999999987,
+        "short_conv": 0.8685588836669922,
+        "gate_beta": 0.3159370422363281,
+        "recurrence": 3.643159866333008,
+        "gated_norm": 0.6735610961914062,
+        "operator_residual": 0.03871811157226546,
+        "moe_shared": 0.732321,
+        "moe_router_topk": 0.219105,
+        "moe_dispatch_other": 0.3556719999999999,
+        "attention_total": 8.888251,
+        "moe_total": 9.652854,
+        "layer_total": 18.776981
+      },
+      "group_share_pct": {
+        "input_projection": 11.626256638380791,
+        "kda_operator": 29.50386433261023,
+        "output_projection": 5.366751982121087,
+        "moe_routed": 44.446740399854484,
+        "moe_other": 6.9611722992104,
+        "layer_other": 2.0952143478230005
+      },
+      "detail_share_pct": {
+        "short_conv": 4.625657786344846,
+        "gate_beta": 1.6825763536551919,
+        "recurrence": 19.40226635119356,
+        "gated_norm": 3.587163965237043,
+        "operator_residual": 0.20619987617959168,
+        "moe_shared": 3.9000998083770764,
+        "moe_router_topk": 1.1668808739807535,
+        "moe_dispatch_other": 1.89419161685257
+      },
+      "operator_phase_sum_ms": 5.510538101196289
+    },
+    {
+      "load": 0,
+      "rep": 2,
+      "length": 1024,
+      "slot": "A2",
+      "request_id": "a3b_len_0_measurement_2_1024_A2",
+      "output_ids": [
+        11
+      ],
+      "ttft_ms": 466.327355,
+      "e2e_ms": 466.406141,
+      "stage_ms": {
+        "input_projection": 1.917652,
+        "kda_operator": 5.358734,
+        "output_projection": 0.907571,
+        "moe_routed": 8.547825,
+        "moe_other": 1.2009410000000003,
+        "layer_other": 0.40457199999999993,
+        "short_conv": 0.9100513458251953,
+        "gate_beta": 0.3253917694091797,
+        "recurrence": 3.4588241577148438,
+        "gated_norm": 0.6212310791015625,
+        "operator_residual": 0.04323564794921886,
+        "moe_shared": 0.655162,
+        "moe_router_topk": 0.198022,
+        "moe_dispatch_other": 0.3477570000000002,
+        "attention_total": 8.347016,
+        "moe_total": 9.748766,
+        "layer_total": 18.337295
+      },
+      "group_share_pct": {
+        "input_projection": 10.457660194701562,
+        "kda_operator": 29.223143326210327,
+        "output_projection": 4.949317770150941,
+        "moe_routed": 46.61442704608286,
+        "moe_other": 6.549172056183861,
+        "layer_other": 2.206279606670449
+      },
+      "detail_share_pct": {
+        "short_conv": 4.962844006300794,
+        "gate_beta": 1.7744807476194262,
+        "recurrence": 18.862237629458672,
+        "gated_norm": 3.387801085719363,
+        "operator_residual": 0.23577985711207053,
+        "moe_shared": 3.5728388510955402,
+        "moe_router_topk": 1.0798866463128831,
+        "moe_dispatch_other": 1.8964465587754367
+      },
+      "operator_phase_sum_ms": 5.326559066772461
+    },
+    {
+      "load": 0,
+      "rep": 2,
+      "length": 2048,
+      "slot": "A1",
+      "request_id": "a3b_len_0_measurement_2_2048_A1",
+      "output_ids": [
+        59800
+      ],
+      "ttft_ms": 1384.782641,
+      "e2e_ms": 1384.874219,
+      "stage_ms": {
+        "input_projection": 12.713133,
+        "kda_operator": 16.284622,
+        "output_projection": 2.254157,
+        "moe_routed": 13.40399,
+        "moe_other": 1.958848999999999,
+        "layer_other": 3.475694000000006,
+        "short_conv": 3.9955005645751953,
+        "gate_beta": 0.5914325714111328,
+        "recurrence": 8.155780792236328,
+        "gated_norm": 0.7438907623291016,
+        "operator_residual": 2.798017309448241,
+        "moe_shared": 1.33631,
+        "moe_router_topk": 0.344914,
+        "moe_dispatch_other": 0.27762499999999884,
+        "attention_total": 34.358997,
+        "moe_total": 15.362839,
+        "layer_total": 50.090445
+      },
+      "group_share_pct": {
+        "input_projection": 25.380355474981304,
+        "kda_operator": 32.51043587255014,
+        "output_projection": 4.500173635910003,
+        "moe_routed": 26.759574605496116,
+        "moe_other": 3.9106240721159473,
+        "layer_other": 6.9388363389464915
+      },
+      "detail_share_pct": {
+        "short_conv": 7.976572307503347,
+        "gate_beta": 1.1807293215525092,
+        "recurrence": 16.28210887772374,
+        "gated_norm": 1.4850951360665723,
+        "operator_residual": 5.585930229703971,
+        "moe_shared": 2.6677942270227386,
+        "moe_router_topk": 0.6885824232545747,
+        "moe_dispatch_other": 0.5542474218386337
+      },
+      "operator_phase_sum_ms": 13.498931884765625
+    },
+    {
+      "load": 0,
+      "rep": 2,
+      "length": 2048,
+      "slot": "A2",
+      "request_id": "a3b_len_0_measurement_2_2048_A2",
+      "output_ids": [
+        59800
+      ],
+      "ttft_ms": 1331.703551,
+      "e2e_ms": 1331.787597,
+      "stage_ms": {
+        "input_projection": 13.211751,
+        "kda_operator": 14.334425,
+        "output_projection": 2.046766,
+        "moe_routed": 13.209212,
+        "moe_other": 1.830387,
+        "layer_other": 3.1972129999999996,
+        "short_conv": 4.261335372924805,
+        "gate_beta": 0.5343704223632812,
+        "recurrence": 6.468320846557617,
+        "gated_norm": 0.5926151275634766,
+        "operator_residual": 2.47778323059082,
+        "moe_shared": 1.238393,
+        "moe_router_topk": 0.317902,
+        "moe_dispatch_other": 0.2740919999999999,
+        "attention_total": 32.41784,
+        "moe_total": 15.039599,
+        "layer_total": 47.829754
+      },
+      "group_share_pct": {
+        "input_projection": 27.622452333750243,
+        "kda_operator": 29.96968163373786,
+        "output_projection": 4.27927352501123,
+        "moe_routed": 27.61714392258844,
+        "moe_other": 3.826879393943778,
+        "layer_other": 6.68456919096845
+      },
+      "detail_share_pct": {
+        "short_conv": 8.909381747865156,
+        "gate_beta": 1.1172343105993838,
+        "recurrence": 13.523633942498673,
+        "gated_norm": 1.23900935715345,
+        "operator_residual": 5.180422275621196,
+        "moe_shared": 2.5891686584881874,
+        "moe_router_topk": 0.6646532198346661,
+        "moe_dispatch_other": 0.5730575156209248
+      },
+      "operator_phase_sum_ms": 11.870567321777344
+    },
+    {
+      "load": 0,
+      "rep": 2,
+      "length": 4096,
+      "slot": "A1",
+      "request_id": "a3b_len_0_measurement_2_4096_A1",
+      "output_ids": [
+        13
+      ],
+      "ttft_ms": 3799.908004,
+      "e2e_ms": 3800.01231,
+      "stage_ms": {
+        "input_projection": 47.804901,
+        "kda_operator": 35.757298,
+        "output_projection": 2.761489,
+        "moe_routed": 19.515151,
+        "moe_other": 3.8599710000000016,
+        "layer_other": 11.866325,
+        "short_conv": 9.478742599487305,
+        "gate_beta": 1.4770355224609375,
+        "recurrence": 14.368337631225586,
+        "gated_norm": 4.218332290649414,
+        "operator_residual": 6.2148499561767565,
+        "moe_shared": 1.742925,
+        "moe_router_topk": 0.41307,
+        "moe_dispatch_other": 1.7039760000000015,
+        "attention_total": 97.607809,
+        "moe_total": 23.375122,
+        "layer_total": 121.565135
+      },
+      "group_share_pct": {
+        "input_projection": 39.32451603002786,
+        "kda_operator": 29.414106273151425,
+        "output_projection": 2.2716126626273234,
+        "moe_routed": 16.053246681295587,
+        "moe_other": 3.1752286541696364,
+        "layer_other": 9.761289698728175
+      },
+      "detail_share_pct": {
+        "short_conv": 7.797254204083519,
+        "gate_beta": 1.215015738238548,
+        "recurrence": 11.819455990589397,
+        "gated_norm": 3.4700181846130587,
+        "operator_residual": 5.112362155626904,
+        "moe_shared": 1.4337375597041044,
+        "moe_router_topk": 0.33979314875107897,
+        "moe_dispatch_other": 1.401697945714453
+      },
+      "operator_phase_sum_ms": 29.559917449951172
+    },
+    {
+      "load": 0,
+      "rep": 2,
+      "length": 4096,
+      "slot": "A2",
+      "request_id": "a3b_len_0_measurement_2_4096_A2",
+      "output_ids": [
+        13
+      ],
+      "ttft_ms": 3862.975491,
+      "e2e_ms": 3863.071068,
+      "stage_ms": {
+        "input_projection": 47.187846,
+        "kda_operator": 36.504739,
+        "output_projection": 2.926522,
+        "moe_routed": 19.471777,
+        "moe_other": 3.9472060000000013,
+        "layer_other": 13.118720999999997,
+        "short_conv": 9.540142059326172,
+        "gate_beta": 1.4144859313964844,
+        "recurrence": 14.817195892333984,
+        "gated_norm": 4.291646957397461,
+        "operator_residual": 6.441268159545899,
+        "moe_shared": 1.87404,
+        "moe_router_topk": 0.404964,
+        "moe_dispatch_other": 1.6682020000000013,
+        "attention_total": 99.142581,
+        "moe_total": 23.418983,
+        "layer_total": 123.156811
+      },
+      "group_share_pct": {
+        "input_projection": 38.31525485017633,
+        "kda_operator": 29.64086086964366,
+        "output_projection": 2.376256722009471,
+        "moe_routed": 15.810556348361438,
+        "moe_other": 3.2050245276325002,
+        "layer_other": 10.652046682176593
+      },
+      "detail_share_pct": {
+        "short_conv": 7.746337357928318,
+        "gate_beta": 1.148524324323796,
+        "recurrence": 12.031162362862728,
+        "gated_norm": 3.4847012703158255,
+        "operator_residual": 5.2301355542129935,
+        "moe_shared": 1.5216698003003666,
+        "moe_router_topk": 0.32881981655078746,
+        "moe_dispatch_other": 1.3545349107813462
+      },
+      "operator_phase_sum_ms": 30.082775115966797
+    },
+    {
+      "load": 0,
+      "rep": 3,
+      "length": 4096,
+      "slot": "A1",
+      "request_id": "a3b_len_0_measurement_3_4096_A1",
+      "output_ids": [
+        13
+      ],
+      "ttft_ms": 3791.200566,
+      "e2e_ms": 3791.296381,
+      "stage_ms": {
+        "input_projection": 47.081126,
+        "kda_operator": 34.293501,
+        "output_projection": 2.672643,
+        "moe_routed": 19.817174,
+        "moe_other": 3.775950999999999,
+        "layer_other": 12.554078000000004,
+        "short_conv": 8.73492431640625,
+        "gate_beta": 1.3240852355957031,
+        "recurrence": 13.870466232299805,
+        "gated_norm": 4.247188568115234,
+        "operator_residual": 6.116836647583007,
+        "moe_shared": 1.690823,
+        "moe_router_topk": 0.415819,
+        "moe_dispatch_other": 1.6693089999999993,
+        "attention_total": 96.006804,
+        "moe_total": 23.593125,
+        "layer_total": 120.194473
+      },
+      "group_share_pct": {
+        "input_projection": 39.17079115609584,
+        "kda_operator": 28.53167882353459,
+        "output_projection": 2.2235989170650132,
+        "moe_routed": 16.487591738099304,
+        "moe_other": 3.141534636122577,
+        "layer_other": 10.44480472908268
+      },
+      "detail_share_pct": {
+        "short_conv": 7.267326107753931,
+        "gate_beta": 1.101619069951497,
+        "recurrence": 11.540020007658592,
+        "gated_norm": 3.533597229645688,
+        "operator_residual": 5.08911640852488,
+        "moe_shared": 1.4067393930834073,
+        "moe_router_topk": 0.3459551754929696,
+        "moe_dispatch_other": 1.3888400675462
+      },
+      "operator_phase_sum_ms": 28.191814422607422
+    },
+    {
+      "load": 0,
+      "rep": 3,
+      "length": 4096,
+      "slot": "A2",
+      "request_id": "a3b_len_0_measurement_3_4096_A2",
+      "output_ids": [
+        13
+      ],
+      "ttft_ms": 3821.695345,
+      "e2e_ms": 3821.782247,
+      "stage_ms": {
+        "input_projection": 44.749689,
+        "kda_operator": 34.511135,
+        "output_projection": 2.920816,
+        "moe_routed": 20.01859,
+        "moe_other": 4.078651000000001,
+        "layer_other": 13.474518000000007,
+        "short_conv": 8.575298309326172,
+        "gate_beta": 1.2921218872070312,
+        "recurrence": 14.217790603637695,
+        "gated_norm": 4.163684844970703,
+        "operator_residual": 6.262239354858401,
+        "moe_shared": 1.984215,
+        "moe_router_topk": 0.433144,
+        "moe_dispatch_other": 1.6612920000000009,
+        "attention_total": 94.969962,
+        "moe_total": 24.097241,
+        "layer_total": 119.753399
+      },
+      "group_share_pct": {
+        "input_projection": 37.36819946129462,
+        "kda_operator": 28.818501427253857,
+        "output_projection": 2.4390255511661927,
+        "moe_routed": 16.716510902542314,
+        "moe_other": 3.4058749347064468,
+        "layer_other": 11.251887723036576
+      },
+      "detail_share_pct": {
+        "short_conv": 7.1607974228156746,
+        "gate_beta": 1.0789855636640688,
+        "recurrence": 11.872557040019963,
+        "gated_norm": 3.4768823931007615,
+        "operator_residual": 5.229279007653387,
+        "moe_shared": 1.6569174792274581,
+        "moe_router_topk": 0.36169662290754684,
+        "moe_dispatch_other": 1.387260832571442
+      },
+      "operator_phase_sum_ms": 28.265233993530273
+    },
+    {
+      "load": 0,
+      "rep": 3,
+      "length": 2048,
+      "slot": "A1",
+      "request_id": "a3b_len_0_measurement_3_2048_A1",
+      "output_ids": [
+        59800
+      ],
+      "ttft_ms": 1345.888948,
+      "e2e_ms": 1345.977549,
+      "stage_ms": {
+        "input_projection": 13.489337,
+        "kda_operator": 14.265719,
+        "output_projection": 2.317235,
+        "moe_routed": 13.227014,
+        "moe_other": 1.987584,
+        "layer_other": 3.704271999999998,
+        "short_conv": 3.861166000366211,
+        "gate_beta": 0.5256633758544922,
+        "recurrence": 6.464683532714844,
+        "gated_norm": 0.6421928405761719,
+        "operator_residual": 2.772013250488282,
+        "moe_shared": 1.365013,
+        "moe_router_topk": 0.344772,
+        "moe_dispatch_other": 0.27779899999999996,
+        "attention_total": 33.326899,
+        "moe_total": 15.214598,
+        "layer_total": 48.991161
+      },
+      "group_share_pct": {
+        "input_projection": 27.534226020893854,
+        "kda_operator": 29.118964949616117,
+        "output_projection": 4.729904237215362,
+        "moe_routed": 26.998776371109066,
+        "moe_other": 4.057025715312197,
+        "layer_other": 7.561102705853405
+      },
+      "detail_share_pct": {
+        "short_conv": 7.881352312443076,
+        "gate_beta": 1.0729759514262016,
+        "recurrence": 13.195612026248662,
+        "gated_norm": 1.310834092248134,
+        "operator_residual": 5.658190567250044,
+        "moe_shared": 2.7862434205223265,
+        "moe_router_topk": 0.703743273199833,
+        "moe_dispatch_other": 0.5670390215900374
+      },
+      "operator_phase_sum_ms": 11.509679794311523
+    },
+    {
+      "load": 0,
+      "rep": 3,
+      "length": 2048,
+      "slot": "A2",
+      "request_id": "a3b_len_0_measurement_3_2048_A2",
+      "output_ids": [
+        59800
+      ],
+      "ttft_ms": 1365.333026,
+      "e2e_ms": 1365.427897,
+      "stage_ms": {
+        "input_projection": 16.72637,
+        "kda_operator": 14.727529,
+        "output_projection": 1.972031,
+        "moe_routed": 12.702151,
+        "moe_other": 1.721874999999999,
+        "layer_other": 3.4385279999999927,
+        "short_conv": 4.31535530090332,
+        "gate_beta": 0.5673751831054688,
+        "recurrence": 6.610664367675781,
+        "gated_norm": 0.6424083709716797,
+        "operator_residual": 2.5917257773437505,
+        "moe_shared": 1.149605,
+        "moe_router_topk": 0.308329,
+        "moe_dispatch_other": 0.2639409999999989,
+        "attention_total": 36.41791,
+        "moe_total": 14.424026,
+        "layer_total": 51.288484
+      },
+      "group_share_pct": {
+        "input_projection": 32.61233067446486,
+        "kda_operator": 28.715079587846663,
+        "output_projection": 3.8449781436316193,
+        "moe_routed": 24.766087841473343,
+        "moe_other": 3.357235125140371,
+        "layer_other": 6.7042886274431375
+      },
+      "detail_share_pct": {
+        "short_conv": 8.413887415551843,
+        "gate_beta": 1.1062428421660286,
+        "recurrence": 12.889178724166971,
+        "gated_norm": 1.25253920738168,
+        "operator_residual": 5.053231398580139,
+        "moe_shared": 2.2414485871721226,
+        "moe_router_topk": 0.6011661409216151,
+        "moe_dispatch_other": 0.5146203970466332
+      },
+      "operator_phase_sum_ms": 12.149444580078125
+    },
+    {
+      "load": 0,
+      "rep": 3,
+      "length": 1024,
+      "slot": "A1",
+      "request_id": "a3b_len_0_measurement_3_1024_A1",
+      "output_ids": [
+        11
+      ],
+      "ttft_ms": 472.438463,
+      "e2e_ms": 472.523904,
+      "stage_ms": {
+        "input_projection": 2.071383,
+        "kda_operator": 5.722107,
+        "output_projection": 0.872422,
+        "moe_routed": 8.475345,
+        "moe_other": 1.1999559999999985,
+        "layer_other": 0.4468230000000002,
+        "short_conv": 0.8728084564208984,
+        "gate_beta": 0.3510475158691406,
+        "recurrence": 3.802875518798828,
+        "gated_norm": 0.6485729217529297,
+        "operator_residual": 0.0468025871582034,
+        "moe_shared": 0.6328,
+        "moe_router_topk": 0.214976,
+        "moe_dispatch_other": 0.35217999999999844,
+        "attention_total": 8.84985,
+        "moe_total": 9.675301,
+        "layer_total": 18.788036
+      },
+      "group_share_pct": {
+        "input_projection": 11.025010810070834,
+        "kda_operator": 30.456121118780054,
+        "output_projection": 4.643497596023342,
+        "moe_routed": 45.11032978646624,
+        "moe_other": 6.386809137474499,
+        "layer_other": 2.378231551185021
+      },
+      "detail_share_pct": {
+        "short_conv": 4.645554524277569,
+        "gate_beta": 1.8684630786801801,
+        "recurrence": 20.24094226133497,
+        "gated_norm": 3.4520527944109203,
+        "operator_residual": 0.2491084600764199,
+        "moe_shared": 3.3681008488593482,
+        "moe_router_topk": 1.144217522257249,
+        "moe_dispatch_other": 1.8744907663579014
+      },
+      "operator_phase_sum_ms": 5.686767578125
+    },
+    {
+      "load": 0,
+      "rep": 3,
+      "length": 1024,
+      "slot": "A2",
+      "request_id": "a3b_len_0_measurement_3_1024_A2",
+      "output_ids": [
+        11
+      ],
+      "ttft_ms": 472.651797,
+      "e2e_ms": 472.709314,
+      "stage_ms": {
+        "input_projection": 2.03091,
+        "kda_operator": 5.534087,
+        "output_projection": 0.943082,
+        "moe_routed": 8.480909,
+        "moe_other": 1.2983770000000003,
+        "layer_other": 0.4329219999999996,
+        "short_conv": 0.8827075958251953,
+        "gate_beta": 0.3293285369873047,
+        "recurrence": 3.597566604614258,
+        "gated_norm": 0.6822891235351562,
+        "operator_residual": 0.04219513903808636,
+        "moe_shared": 0.734316,
+        "moe_router_topk": 0.210206,
+        "moe_dispatch_other": 0.35385500000000036,
+        "attention_total": 8.675847,
+        "moe_total": 9.779286,
+        "layer_total": 18.720287
+      },
+      "group_share_pct": {
+        "input_projection": 10.8487118813937,
+        "kda_operator": 29.561977335069706,
+        "output_projection": 5.0377539617848806,
+        "moe_routed": 45.30330651447812,
+        "moe_other": 6.935668240556357,
+        "layer_other": 2.3125820667172445
+      },
+      "detail_share_pct": {
+        "short_conv": 4.715246063402743,
+        "gate_beta": 1.7592066670094573,
+        "recurrence": 19.21747569689641,
+        "gated_norm": 3.6446509796305806,
+        "operator_residual": 0.22539792813051615,
+        "moe_shared": 3.92256806746606,
+        "moe_router_topk": 1.1228780840806556,
+        "moe_dispatch_other": 1.8902220890096417
+      },
+      "operator_phase_sum_ms": 5.502685546875
+    },
+    {
+      "load": 0,
+      "rep": 3,
+      "length": 512,
+      "slot": "A1",
+      "request_id": "a3b_len_0_measurement_3_512_A1",
+      "output_ids": [
+        17703
+      ],
+      "ttft_ms": 327.70266,
+      "e2e_ms": 327.792617,
+      "stage_ms": {
+        "input_projection": 1.556883,
+        "kda_operator": 3.380616,
+        "output_projection": 0.485892,
+        "moe_routed": 6.637019,
+        "moe_other": 0.9327050000000003,
+        "layer_other": 0.3805290000000001,
+        "short_conv": 0.5797748565673828,
+        "gate_beta": 0.22649383544921875,
+        "recurrence": 2.1035842895507812,
+        "gated_norm": 0.4320068359375,
+        "operator_residual": 0.03875618249511703,
+        "moe_shared": 0.51524,
+        "moe_router_topk": 0.178812,
+        "moe_dispatch_other": 0.2386530000000003,
+        "attention_total": 5.584433,
+        "moe_total": 7.569724,
+        "layer_total": 13.373644
+      },
+      "group_share_pct": {
+        "input_projection": 11.64142697383002,
+        "kda_operator": 25.278196428736997,
+        "output_projection": 3.6332057291191537,
+        "moe_routed": 49.627603366741326,
+        "moe_other": 6.974202393902516,
+        "layer_other": 2.845365107669982
+      },
+      "detail_share_pct": {
+        "short_conv": 4.335204799584786,
+        "gate_beta": 1.6935835547081914,
+        "recurrence": 15.72932769520993,
+        "gated_norm": 3.2302851484419652,
+        "operator_residual": 0.2897952307921239,
+        "moe_shared": 3.852652276372842,
+        "moe_router_topk": 1.337047703677472,
+        "moe_dispatch_other": 1.7845024138522028
+      },
+      "operator_phase_sum_ms": 3.352235794067383
+    },
+    {
+      "load": 0,
+      "rep": 3,
+      "length": 512,
+      "slot": "A2",
+      "request_id": "a3b_len_0_measurement_3_512_A2",
+      "output_ids": [
+        17703
+      ],
+      "ttft_ms": 335.021941,
+      "e2e_ms": 335.109062,
+      "stage_ms": {
+        "input_projection": 1.858335,
+        "kda_operator": 3.439789,
+        "output_projection": 0.533829,
+        "moe_routed": 7.071805,
+        "moe_other": 0.9985499999999989,
+        "layer_other": 0.39073199999999986,
+        "short_conv": 0.5998477935791016,
+        "gate_beta": 0.2283649444580078,
+        "recurrence": 2.15509033203125,
+        "gated_norm": 0.4182319641113281,
+        "operator_residual": 0.03825396582031271,
+        "moe_shared": 0.592446,
+        "moe_router_topk": 0.163502,
+        "moe_dispatch_other": 0.2426019999999989,
+        "attention_total": 5.993105,
+        "moe_total": 8.070355,
+        "layer_total": 14.29304
+      },
+      "group_share_pct": {
+        "input_projection": 13.001677739655108,
+        "kda_operator": 24.0661818619412,
+        "output_projection": 3.734887749562025,
+        "moe_routed": 49.47726305950309,
+        "moe_other": 6.9862674420557065,
+        "layer_other": 2.7337221472828728
+      },
+      "detail_share_pct": {
+        "short_conv": 4.1967824450159075,
+        "gate_beta": 1.5977352925480364,
+        "recurrence": 15.077900376905474,
+        "gated_norm": 2.9261232327855247,
+        "operator_residual": 0.2676405146862578,
+        "moe_shared": 4.144996445822582,
+        "moe_router_topk": 1.1439273940323402,
+        "moe_dispatch_other": 1.6973436022007837
+      },
+      "operator_phase_sum_ms": 3.4108829498291016
+    },
+    {
+      "load": 0,
+      "rep": 3,
+      "length": 256,
+      "slot": "A1",
+      "request_id": "a3b_len_0_measurement_3_256_A1",
+      "output_ids": [
+        18762
+      ],
+      "ttft_ms": 256.365747,
+      "e2e_ms": 256.447447,
+      "stage_ms": {
+        "input_projection": 1.328592,
+        "kda_operator": 2.254909,
+        "output_projection": 0.443658,
+        "moe_routed": 6.143706,
+        "moe_other": 0.7132050000000003,
+        "layer_other": 0.38210500000000014,
+        "short_conv": 0.45392799377441406,
+        "gate_beta": 0.20514297485351562,
+        "recurrence": 1.2218685150146484,
+        "gated_norm": 0.3355560302734375,
+        "operator_residual": 0.03841348608398443,
+        "moe_shared": 0.450157,
+        "moe_router_topk": 0.140967,
+        "moe_dispatch_other": 0.12208100000000033,
+        "attention_total": 4.192684,
+        "moe_total": 6.856911,
+        "layer_total": 11.266175
+      },
+      "group_share_pct": {
+        "input_projection": 11.792751310893005,
+        "kda_operator": 20.014858636582513,
+        "output_projection": 3.937964748461656,
+        "moe_routed": 54.5323146498257,
+        "moe_other": 6.33049815043704,
+        "layer_other": 3.3916125038000926
+      },
+      "detail_share_pct": {
+        "short_conv": 4.029122517397556,
+        "gate_beta": 1.8208750960598037,
+        "recurrence": 10.845460105267746,
+        "gated_norm": 2.978437937218599,
+        "operator_residual": 0.34096298063880975,
+        "moe_shared": 3.9956506977745323,
+        "moe_router_topk": 1.251240993504894,
+        "moe_dispatch_other": 1.083606459157614
+      },
+      "operator_phase_sum_ms": 2.224630355834961
+    },
+    {
+      "load": 0,
+      "rep": 3,
+      "length": 256,
+      "slot": "A2",
+      "request_id": "a3b_len_0_measurement_3_256_A2",
+      "output_ids": [
+        18762
+      ],
+      "ttft_ms": 240.542579,
+      "e2e_ms": 240.621404,
+      "stage_ms": {
+        "input_projection": 0.933451,
+        "kda_operator": 2.294855,
+        "output_projection": 0.293475,
+        "moe_routed": 5.987821,
+        "moe_other": 0.6112079999999995,
+        "layer_other": 0.33508099999999974,
+        "short_conv": 0.5306301116943359,
+        "gate_beta": 0.19426727294921875,
+        "recurrence": 1.2152748107910156,
+        "gated_norm": 0.32073211669921875,
+        "operator_residual": 0.03395068786621103,
+        "moe_shared": 0.323319,
+        "moe_router_topk": 0.122621,
+        "moe_dispatch_other": 0.16526799999999953,
+        "attention_total": 3.663961,
+        "moe_total": 6.599029,
+        "layer_total": 10.455891
+      },
+      "group_share_pct": {
+        "input_projection": 8.927512729426885,
+        "kda_operator": 21.94796215836604,
+        "output_projection": 2.8067909277172074,
+        "moe_routed": 57.26743899682965,
+        "moe_other": 5.845585039094225,
+        "layer_other": 3.204710148566007
+      },
+      "detail_share_pct": {
+        "short_conv": 5.0749392059876675,
+        "gate_beta": 1.8579695690134754,
+        "recurrence": 11.62287184125213,
+        "gated_norm": 3.0674776228942973,
+        "operator_residual": 0.32470391921846764,
+        "moe_shared": 3.092218539768634,
+        "moe_router_topk": 1.1727455842835393,
+        "moe_dispatch_other": 1.5806209150420518
+      },
+      "operator_phase_sum_ms": 2.268827438354492
+    },
+    {
+      "load": 0,
+      "rep": 3,
+      "length": 128,
+      "slot": "A1",
+      "request_id": "a3b_len_0_measurement_3_128_A1",
+      "output_ids": [
+        316
+      ],
+      "ttft_ms": 266.54858,
+      "e2e_ms": 266.625891,
+      "stage_ms": {
+        "input_projection": 0.678834,
+        "kda_operator": 1.647871,
+        "output_projection": 0.297261,
+        "moe_routed": 8.524803,
+        "moe_other": 0.6021730000000005,
+        "layer_other": 0.42401599999999817,
+        "short_conv": 0.32222557067871094,
+        "gate_beta": 0.18340110778808594,
+        "recurrence": 0.8238735198974609,
+        "gated_norm": 0.2780036926269531,
+        "operator_residual": 0.04036710900878915,
+        "moe_shared": 0.350238,
+        "moe_router_topk": 0.132231,
+        "moe_dispatch_other": 0.11970400000000053,
+        "attention_total": 2.796024,
+        "moe_total": 9.126976,
+        "layer_total": 12.174958
+      },
+      "group_share_pct": {
+        "input_projection": 5.575657837998292,
+        "kda_operator": 13.534921434636571,
+        "output_projection": 2.4415772111903795,
+        "moe_routed": 70.01915735561471,
+        "moe_other": 4.9459965282837155,
+        "layer_other": 3.4826896322763345
+      },
+      "detail_share_pct": {
+        "short_conv": 2.6466257269939732,
+        "gate_beta": 1.5063797985018588,
+        "recurrence": 6.766951638744552,
+        "gated_norm": 2.2834057630995783,
+        "operator_residual": 0.3315585072966096,
+        "moe_shared": 2.8767080757075303,
+        "moe_router_topk": 1.0860899889757318,
+        "moe_dispatch_other": 0.9831984636004537
+      },
+      "operator_phase_sum_ms": 1.6154594421386719
+    },
+    {
+      "load": 0,
+      "rep": 3,
+      "length": 128,
+      "slot": "A2",
+      "request_id": "a3b_len_0_measurement_3_128_A2",
+      "output_ids": [
+        316
+      ],
+      "ttft_ms": 264.445753,
+      "e2e_ms": 264.525909,
+      "stage_ms": {
+        "input_projection": 0.66407,
+        "kda_operator": 1.607156,
+        "output_projection": 0.282528,
+        "moe_routed": 8.471331,
+        "moe_other": 0.5352320000000006,
+        "layer_other": 0.3936100000000007,
+        "short_conv": 0.3260154724121094,
+        "gate_beta": 0.17998886108398438,
+        "recurrence": 0.7464580535888672,
+        "gated_norm": 0.3164234161376953,
+        "operator_residual": 0.03827019677734378,
+        "moe_shared": 0.258737,
+        "moe_router_topk": 0.131569,
+        "moe_dispatch_other": 0.1449260000000006,
+        "attention_total": 2.716637,
+        "moe_total": 9.006563,
+        "layer_total": 11.953927
+      },
+      "group_share_pct": {
+        "input_projection": 5.555245569092065,
+        "kda_operator": 13.444586034363434,
+        "output_projection": 2.363474362860004,
+        "moe_routed": 70.86651106368643,
+        "moe_other": 4.477457491584151,
+        "layer_other": 3.2927254784139195
+      },
+      "detail_share_pct": {
+        "short_conv": 2.727266716720868,
+        "gate_beta": 1.505688139838769,
+        "recurrence": 6.244458859326038,
+        "gated_norm": 2.6470248324060814,
+        "operator_residual": 0.32014748607167987,
+        "moe_shared": 2.1644518993632804,
+        "moe_router_topk": 1.1006341263419124,
+        "moe_dispatch_other": 1.2123714658789584
+      },
+      "operator_phase_sum_ms": 1.5774211883544922
+    },
+    {
+      "load": 1,
+      "rep": 0,
+      "length": 4096,
+      "slot": "A1",
+      "request_id": "a3b_len_1_measurement_0_4096_A1",
+      "output_ids": [
+        13
+      ],
+      "ttft_ms": 3681.314341,
+      "e2e_ms": 3681.416864,
+      "stage_ms": {
+        "input_projection": 51.191756,
+        "kda_operator": 39.760347,
+        "output_projection": 2.512503,
+        "moe_routed": 20.367541,
+        "moe_other": 6.930382000000002,
+        "layer_other": 13.364678999999992,
+        "short_conv": 9.422706604003906,
+        "gate_beta": 1.4062061309814453,
+        "recurrence": 16.372493743896484,
+        "gated_norm": 4.295909881591797,
+        "operator_residual": 8.26303063952637,
+        "moe_shared": 4.671137,
+        "moe_router_topk": 0.459831,
+        "moe_dispatch_other": 1.7994140000000018,
+        "attention_total": 105.34892,
+        "moe_total": 27.297923,
+        "layer_total": 134.127208
+      },
+      "group_share_pct": {
+        "input_projection": 38.166570946589744,
+        "kda_operator": 29.643759527149783,
+        "output_projection": 1.8732239621360047,
+        "moe_routed": 15.185241908561908,
+        "moe_other": 5.167021742523711,
+        "layer_other": 9.964181913038846
+      },
+      "detail_share_pct": {
+        "short_conv": 7.0252014818678,
+        "gate_beta": 1.0484122885652294,
+        "recurrence": 12.206690937677973,
+        "gated_norm": 3.2028623764328237,
+        "operator_residual": 6.160592442605956,
+        "moe_shared": 3.4826170391916307,
+        "moe_router_topk": 0.3428320076564928,
+        "moe_dispatch_other": 1.3415726956755871
+      },
+      "operator_phase_sum_ms": 31.514516830444336
+    },
+    {
+      "load": 1,
+      "rep": 0,
+      "length": 4096,
+      "slot": "A2",
+      "request_id": "a3b_len_1_measurement_0_4096_A2",
+      "output_ids": [
+        13
+      ],
+      "ttft_ms": 3617.312554,
+      "e2e_ms": 3617.412639,
+      "stage_ms": {
+        "input_projection": 46.4817,
+        "kda_operator": 41.376556,
+        "output_projection": 3.318803,
+        "moe_routed": 20.848189,
+        "moe_other": 12.303476999999997,
+        "layer_other": 13.47148900000002,
+        "short_conv": 9.032707214355469,
+        "gate_beta": 1.194528579711914,
+        "recurrence": 17.539335250854492,
+        "gated_norm": 4.689573287963867,
+        "operator_residual": 8.920411667114259,
+        "moe_shared": 9.925068,
+        "moe_router_topk": 0.532954,
+        "moe_dispatch_other": 1.8454549999999976,
+        "attention_total": 103.987442,
+        "moe_total": 33.151666,
+        "layer_total": 137.800214
+      },
+      "group_share_pct": {
+        "input_projection": 33.73122482959279,
+        "kda_operator": 30.02648167150161,
+        "output_projection": 2.408416433954159,
+        "moe_routed": 15.12928637396746,
+        "moe_other": 8.928489037034439,
+        "layer_other": 9.77610165394955
+      },
+      "detail_share_pct": {
+        "short_conv": 6.554929743690723,
+        "gate_beta": 0.8668553879835875,
+        "recurrence": 12.728089994732875,
+        "gated_norm": 3.4031683637036054,
+        "operator_residual": 6.4734381813908195,
+        "moe_shared": 7.202505505542973,
+        "moe_router_topk": 0.38675847049119966,
+        "moe_dispatch_other": 1.3392250610002663
+      },
+      "operator_phase_sum_ms": 32.471574783325195
+    },
+    {
+      "load": 1,
+      "rep": 0,
+      "length": 2048,
+      "slot": "A1",
+      "request_id": "a3b_len_1_measurement_0_2048_A1",
+      "output_ids": [
+        59800
+      ],
+      "ttft_ms": 1706.51068,
+      "e2e_ms": 1706.608938,
+      "stage_ms": {
+        "input_projection": 24.647608,
+        "kda_operator": 15.088853,
+        "output_projection": 2.190308,
+        "moe_routed": 12.969845,
+        "moe_other": 2.062588,
+        "layer_other": 5.468374999999993,
+        "short_conv": 4.747013092041016,
+        "gate_beta": 0.5626659393310547,
+        "recurrence": 6.34376335144043,
+        "gated_norm": 0.8069972991943359,
+        "operator_residual": 2.6284133179931644,
+        "moe_shared": 1.35385,
+        "moe_router_topk": 0.330368,
+        "moe_dispatch_other": 0.3783699999999999,
+        "attention_total": 46.82512,
+        "moe_total": 15.032433,
+        "layer_total": 62.427577
+      },
+      "group_share_pct": {
+        "input_projection": 39.48192318917007,
+        "kda_operator": 24.17017242235751,
+        "output_projection": 3.5085584052060836,
+        "moe_routed": 20.775826362762725,
+        "moe_other": 3.3039693339371476,
+        "layer_other": 8.759550286566453
+      },
+      "detail_share_pct": {
+        "short_conv": 7.604032256515443,
+        "gate_beta": 0.901309912013812,
+        "recurrence": 10.16179652694262,
+        "gated_norm": 1.292693610700822,
+        "operator_residual": 4.210340116184814,
+        "moe_shared": 2.1686729888619576,
+        "moe_router_topk": 0.5292020223690566,
+        "moe_dispatch_other": 0.6060943227061333
+      },
+      "operator_phase_sum_ms": 12.475658416748047
+    },
+    {
+      "load": 1,
+      "rep": 0,
+      "length": 2048,
+      "slot": "A2",
+      "request_id": "a3b_len_1_measurement_0_2048_A2",
+      "output_ids": [
+        59800
+      ],
+      "ttft_ms": 1653.420544,
+      "e2e_ms": 1653.517693,
+      "stage_ms": {
+        "input_projection": 24.996634,
+        "kda_operator": 15.349841,
+        "output_projection": 2.398954,
+        "moe_routed": 13.444021,
+        "moe_other": 2.1849860000000003,
+        "layer_other": 5.611935000000001,
+        "short_conv": 4.822063446044922,
+        "gate_beta": 0.5847663879394531,
+        "recurrence": 6.45025634765625,
+        "gated_norm": 0.8775997161865234,
+        "operator_residual": 2.615155102172851,
+        "moe_shared": 1.452686,
+        "moe_router_topk": 0.369076,
+        "moe_dispatch_other": 0.3632240000000004,
+        "attention_total": 47.830294,
+        "moe_total": 15.629007,
+        "layer_total": 63.986371
+      },
+      "group_share_pct": {
+        "input_projection": 39.065559758030346,
+        "kda_operator": 23.989235145090507,
+        "output_projection": 3.749164021194451,
+        "moe_routed": 21.01075711888708,
+        "moe_other": 3.4147678104763908,
+        "layer_other": 8.770516146321224
+      },
+      "detail_share_pct": {
+        "short_conv": 7.536078966011249,
+        "gate_beta": 0.9138920973334355,
+        "recurrence": 10.080672253871453,
+        "gated_norm": 1.3715416306177506,
+        "operator_residual": 4.087050197256618,
+        "moe_shared": 2.2703053436176277,
+        "moe_router_topk": 0.5768040822318241,
+        "moe_dispatch_other": 0.5676583846269394
+      },
+      "operator_phase_sum_ms": 12.749502182006836
+    },
+    {
+      "load": 1,
+      "rep": 0,
+      "length": 1024,
+      "slot": "A1",
+      "request_id": "a3b_len_1_measurement_0_1024_A1",
+      "output_ids": [
+        11
+      ],
+      "ttft_ms": 483.467577,
+      "e2e_ms": 483.566088,
+      "stage_ms": {
+        "input_projection": 2.314294,
+        "kda_operator": 5.68765,
+        "output_projection": 0.929295,
+        "moe_routed": 9.208417,
+        "moe_other": 1.3475339999999996,
+        "layer_other": 0.5225659999999994,
+        "short_conv": 0.8791236877441406,
+        "gate_beta": 0.3387413024902344,
+        "recurrence": 3.602426528930664,
+        "gated_norm": 0.8182716369628906,
+        "operator_residual": 0.04908684387206996,
+        "moe_shared": 0.842634,
+        "moe_router_topk": 0.279435,
+        "moe_dispatch_other": 0.22546499999999958,
+        "attention_total": 9.125257,
+        "moe_total": 10.555951,
+        "layer_total": 20.009756
+      },
+      "group_share_pct": {
+        "input_projection": 11.565828189009402,
+        "kda_operator": 28.42438458519934,
+        "output_projection": 4.644209554579276,
+        "moe_routed": 46.019636621256154,
+        "moe_other": 6.7343849670130895,
+        "layer_other": 2.6115560829427378
+      },
+      "detail_share_pct": {
+        "short_conv": 4.393475301468647,
+        "gate_beta": 1.6928807252334028,
+        "recurrence": 18.003350610225652,
+        "gated_norm": 4.089363393351177,
+        "operator_residual": 0.24531455492045962,
+        "moe_shared": 4.2111158177041235,
+        "moe_router_topk": 1.3964937903290775,
+        "moe_dispatch_other": 1.1267753589798875
+      },
+      "operator_phase_sum_ms": 5.650163650512695
+    },
+    {
+      "load": 1,
+      "rep": 0,
+      "length": 1024,
+      "slot": "A2",
+      "request_id": "a3b_len_1_measurement_0_1024_A2",
+      "output_ids": [
+        11
+      ],
+      "ttft_ms": 478.290739,
+      "e2e_ms": 478.38169,
+      "stage_ms": {
+        "input_projection": 2.650635,
+        "kda_operator": 5.599244,
+        "output_projection": 0.901715,
+        "moe_routed": 8.503375,
+        "moe_other": 1.0707579999999997,
+        "layer_other": 0.45789100000000005,
+        "short_conv": 0.9247875213623047,
+        "gate_beta": 0.3478126525878906,
+        "recurrence": 3.630786895751953,
+        "gated_norm": 0.6523551940917969,
+        "operator_residual": 0.04350173620605435,
+        "moe_shared": 0.669809,
+        "moe_router_topk": 0.218828,
+        "moe_dispatch_other": 0.18212099999999967,
+        "attention_total": 9.347788,
+        "moe_total": 9.574133,
+        "layer_total": 19.183618
+      },
+      "group_share_pct": {
+        "input_projection": 13.817179845845553,
+        "kda_operator": 29.18763290636834,
+        "output_projection": 4.7004428465996355,
+        "moe_routed": 44.32623189223222,
+        "moe_other": 5.581626990278892,
+        "layer_other": 2.3868855186753617
+      },
+      "detail_share_pct": {
+        "short_conv": 4.820714848274735,
+        "gate_beta": 1.8130711974555094,
+        "recurrence": 18.926497054684642,
+        "gated_norm": 3.400584780680041,
+        "operator_residual": 0.2267650252734096,
+        "moe_shared": 3.491567649022202,
+        "moe_router_topk": 1.1407024472651615,
+        "moe_dispatch_other": 0.949356893991528
+      },
+      "operator_phase_sum_ms": 5.567251205444336
+    },
+    {
+      "load": 1,
+      "rep": 0,
+      "length": 512,
+      "slot": "A1",
+      "request_id": "a3b_len_1_measurement_0_512_A1",
+      "output_ids": [
+        17703
+      ],
+      "ttft_ms": 323.106583,
+      "e2e_ms": 323.188312,
+      "stage_ms": {
+        "input_projection": 1.933178,
+        "kda_operator": 3.366299,
+        "output_projection": 0.50366,
+        "moe_routed": 6.602564,
+        "moe_other": 0.8209200000000001,
+        "layer_other": 0.40344400000000036,
+        "short_conv": 0.6028194427490234,
+        "gate_beta": 0.23155784606933594,
+        "recurrence": 2.0827274322509766,
+        "gated_norm": 0.4108104705810547,
+        "operator_residual": 0.03838380834960953,
+        "moe_shared": 0.494178,
+        "moe_router_topk": 0.182071,
+        "moe_dispatch_other": 0.14467100000000008,
+        "attention_total": 5.969898,
+        "moe_total": 7.423484,
+        "layer_total": 13.630065
+      },
+      "group_share_pct": {
+        "input_projection": 14.183189882073197,
+        "kda_operator": 24.697600488332228,
+        "output_projection": 3.6952134857757466,
+        "moe_routed": 48.44117764662164,
+        "moe_other": 6.022861959939297,
+        "layer_other": 2.9599565372578955
+      },
+      "detail_share_pct": {
+        "short_conv": 4.4227187672914505,
+        "gate_beta": 1.6988755818063668,
+        "recurrence": 15.280392516477189,
+        "gated_norm": 3.014002285249958,
+        "operator_residual": 0.28161133750726447,
+        "moe_shared": 3.6256466862043575,
+        "moe_router_topk": 1.335804341358607,
+        "moe_dispatch_other": 1.0614109323763319
+      },
+      "operator_phase_sum_ms": 3.3389358520507812
+    },
+    {
+      "load": 1,
+      "rep": 0,
+      "length": 512,
+      "slot": "A2",
+      "request_id": "a3b_len_1_measurement_0_512_A2",
+      "output_ids": [
+        17703
+      ],
+      "ttft_ms": 329.342612,
+      "e2e_ms": 329.451589,
+      "stage_ms": {
+        "input_projection": 2.104139,
+        "kda_operator": 3.294185,
+        "output_projection": 0.544511,
+        "moe_routed": 6.568054,
+        "moe_other": 0.8423739999999995,
+        "layer_other": 0.3952310000000008,
+        "short_conv": 0.5757274627685547,
+        "gate_beta": 0.22565841674804688,
+        "recurrence": 2.024656295776367,
+        "gated_norm": 0.4307518005371094,
+        "operator_residual": 0.037391024169922016,
+        "moe_shared": 0.54069,
+        "moe_router_topk": 0.163322,
+        "moe_dispatch_other": 0.1383619999999995,
+        "attention_total": 6.10416,
+        "moe_total": 7.410428,
+        "layer_total": 13.748494
+      },
+      "group_share_pct": {
+        "input_projection": 15.304505351640696,
+        "kda_operator": 23.960333400880124,
+        "output_projection": 3.9605137842733895,
+        "moe_routed": 47.772897889761595,
+        "moe_other": 6.127027440241815,
+        "layer_other": 2.8747221332023765
+      },
+      "detail_share_pct": {
+        "short_conv": 4.1875674729796195,
+        "gate_beta": 1.641331892409793,
+        "recurrence": 14.726386001087588,
+        "gated_norm": 3.133083525636403,
+        "operator_residual": 0.2719645087667203,
+        "moe_shared": 3.9327216493675596,
+        "moe_router_topk": 1.1879264739832596,
+        "moe_dispatch_other": 1.0063793168909956
+      },
+      "operator_phase_sum_ms": 3.265775680541992
+    },
+    {
+      "load": 1,
+      "rep": 0,
+      "length": 256,
+      "slot": "A1",
+      "request_id": "a3b_len_1_measurement_0_256_A1",
+      "output_ids": [
+        18762
+      ],
+      "ttft_ms": 242.738084,
+      "e2e_ms": 242.821492,
+      "stage_ms": {
+        "input_projection": 1.638982,
+        "kda_operator": 2.2854,
+        "output_projection": 0.48867,
+        "moe_routed": 6.056212,
+        "moe_other": 0.7844089999999992,
+        "layer_other": 0.41153499999999976,
+        "short_conv": 0.4612312316894531,
+        "gate_beta": 0.21201133728027344,
+        "recurrence": 1.1706657409667969,
+        "gated_norm": 0.3902740478515625,
+        "operator_residual": 0.05121764221191416,
+        "moe_shared": 0.496231,
+        "moe_router_topk": 0.146842,
+        "moe_dispatch_other": 0.14133599999999927,
+        "attention_total": 4.589667,
+        "moe_total": 6.840621,
+        "layer_total": 11.665208
+      },
+      "group_share_pct": {
+        "input_projection": 14.050173816017683,
+        "kda_operator": 19.591592365948387,
+        "output_projection": 4.18912376015927,
+        "moe_routed": 51.91687966472609,
+        "moe_other": 6.724346449716107,
+        "layer_other": 3.5278839434324687
+      },
+      "detail_share_pct": {
+        "short_conv": 3.9539049084204336,
+        "gate_beta": 1.8174672691671971,
+        "recurrence": 10.035532508008403,
+        "gated_norm": 3.345624423084119,
+        "operator_residual": 0.4390632572682301,
+        "moe_shared": 4.253940435524167,
+        "moe_router_topk": 1.258803100639097,
+        "moe_dispatch_other": 1.2116029135528426
+      },
+      "operator_phase_sum_ms": 2.243358612060547
+    },
+    {
+      "load": 1,
+      "rep": 0,
+      "length": 256,
+      "slot": "A2",
+      "request_id": "a3b_len_1_measurement_0_256_A2",
+      "output_ids": [
+        18762
+      ],
+      "ttft_ms": 246.527492,
+      "e2e_ms": 246.621305,
+      "stage_ms": {
+        "input_projection": 1.416781,
+        "kda_operator": 2.037579,
+        "output_projection": 0.308973,
+        "moe_routed": 5.88082,
+        "moe_other": 0.6574580000000001,
+        "layer_other": 0.38698999999999995,
+        "short_conv": 0.45499610900878906,
+        "gate_beta": 0.19202423095703125,
+        "recurrence": 1.0661849975585938,
+        "gated_norm": 0.2854595184326172,
+        "operator_residual": 0.03891414404296878,
+        "moe_shared": 0.377471,
+        "moe_router_topk": 0.145696,
+        "moe_dispatch_other": 0.1342910000000001,
+        "attention_total": 3.925525,
+        "moe_total": 6.538278,
+        "layer_total": 10.688601
+      },
+      "group_share_pct": {
+        "input_projection": 13.255064905126499,
+        "kda_operator": 19.063102832634506,
+        "output_projection": 2.8906776480850955,
+        "moe_routed": 55.01954839552903,
+        "moe_other": 6.151020138182725,
+        "layer_other": 3.6205860804421452
+      },
+      "detail_share_pct": {
+        "short_conv": 4.256835005898237,
+        "gate_beta": 1.7965328760707902,
+        "recurrence": 9.974972380001777,
+        "gated_norm": 2.6706911263000386,
+        "operator_residual": 0.36407144436366157,
+        "moe_shared": 3.5315285882595857,
+        "moe_router_topk": 1.3630970039951906,
+        "moe_dispatch_other": 1.256394545927948
+      },
+      "operator_phase_sum_ms": 2.0081558227539062
+    },
+    {
+      "load": 1,
+      "rep": 0,
+      "length": 128,
+      "slot": "A1",
+      "request_id": "a3b_len_1_measurement_0_128_A1",
+      "output_ids": [
+        316
+      ],
+      "ttft_ms": 266.665531,
+      "e2e_ms": 266.750872,
+      "stage_ms": {
+        "input_projection": 0.580548,
+        "kda_operator": 1.678127,
+        "output_projection": 0.239711,
+        "moe_routed": 8.290166,
+        "moe_other": 0.5789870000000015,
+        "layer_other": 0.40503299999999953,
+        "short_conv": 0.3234386444091797,
+        "gate_beta": 0.18824195861816406,
+        "recurrence": 0.8025474548339844,
+        "gated_norm": 0.32562828063964844,
+        "operator_residual": 0.03827066149902336,
+        "moe_shared": 0.311033,
+        "moe_router_topk": 0.139114,
+        "moe_dispatch_other": 0.12884000000000148,
+        "attention_total": 2.662402,
+        "moe_total": 8.869153,
+        "layer_total": 11.772572
+      },
+      "group_share_pct": {
+        "input_projection": 4.931360793546219,
+        "kda_operator": 14.25454862369922,
+        "output_projection": 2.03618206794573,
+        "moe_routed": 70.41932722942785,
+        "moe_other": 4.918101159202946,
+        "layer_other": 3.4404801261780307
+      },
+      "detail_share_pct": {
+        "short_conv": 2.7473915165622236,
+        "gate_beta": 1.5989875332099397,
+        "recurrence": 6.817095319816131,
+        "gated_norm": 2.765990988542253,
+        "operator_residual": 0.32508326556867406,
+        "moe_shared": 2.6420139966015923,
+        "moe_router_topk": 1.1816789058499704,
+        "moe_dispatch_other": 1.0944082567513835
+      },
+      "operator_phase_sum_ms": 1.6491203308105469
+    },
+    {
+      "load": 1,
+      "rep": 0,
+      "length": 128,
+      "slot": "A2",
+      "request_id": "a3b_len_1_measurement_0_128_A2",
+      "output_ids": [
+        316
+      ],
+      "ttft_ms": 275.67054,
+      "e2e_ms": 275.72429,
+      "stage_ms": {
+        "input_projection": 0.603936,
+        "kda_operator": 1.514666,
+        "output_projection": 0.217526,
+        "moe_routed": 8.077951,
+        "moe_other": 0.4733609999999988,
+        "layer_other": 0.3809459999999998,
+        "short_conv": 0.3058357238769531,
+        "gate_beta": 0.18799209594726562,
+        "recurrence": 0.727203369140625,
+        "gated_norm": 0.25602149963378906,
+        "operator_residual": 0.037613311401367255,
+        "moe_shared": 0.245171,
+        "moe_router_topk": 0.115764,
+        "moe_dispatch_other": 0.1124259999999988,
+        "attention_total": 2.503545,
+        "moe_total": 8.551312,
+        "layer_total": 11.268386
+      },
+      "group_share_pct": {
+        "input_projection": 5.359560810217187,
+        "kda_operator": 13.441729809397726,
+        "output_projection": 1.930409554660268,
+        "moe_routed": 71.68685027296723,
+        "moe_other": 4.200787938929309,
+        "layer_other": 3.380661613828279
+      },
+      "detail_share_pct": {
+        "short_conv": 2.7141040773448224,
+        "gate_beta": 1.6683143082537786,
+        "recurrence": 6.453482949027705,
+        "gated_norm": 2.272033453892945,
+        "operator_residual": 0.3337950208784759,
+        "moe_shared": 2.175741938552691,
+        "moe_router_topk": 1.0273343493912972,
+        "moe_dispatch_other": 0.9977116509853213
+      },
+      "operator_phase_sum_ms": 1.4866981506347656
+    },
+    {
+      "load": 1,
+      "rep": 1,
+      "length": 128,
+      "slot": "A1",
+      "request_id": "a3b_len_1_measurement_1_128_A1",
+      "output_ids": [
+        316
+      ],
+      "ttft_ms": 266.133927,
+      "e2e_ms": 266.190786,
+      "stage_ms": {
+        "input_projection": 0.715723,
+        "kda_operator": 1.592185,
+        "output_projection": 0.238325,
+        "moe_routed": 8.387576,
+        "moe_other": 0.5822050000000001,
+        "layer_other": 0.4094899999999999,
+        "short_conv": 0.32586097717285156,
+        "gate_beta": 0.18514633178710938,
+        "recurrence": 0.7704811096191406,
+        "gated_norm": 0.26911354064941406,
+        "operator_residual": 0.041583040771484336,
+        "moe_shared": 0.318863,
+        "moe_router_topk": 0.128807,
+        "moe_dispatch_other": 0.13453500000000007,
+        "attention_total": 2.723938,
+        "moe_total": 8.969781,
+        "layer_total": 11.925504
+      },
+      "group_share_pct": {
+        "input_projection": 6.0016163677442895,
+        "kda_operator": 13.351091911922547,
+        "output_projection": 1.998448032049631,
+        "moe_routed": 70.33309451743087,
+        "moe_other": 4.882015887965826,
+        "layer_other": 3.433733282886827
+      },
+      "detail_share_pct": {
+        "short_conv": 2.7324713250932753,
+        "gate_beta": 1.5525241682624848,
+        "recurrence": 6.460784463441886,
+        "gated_norm": 2.2566219477970413,
+        "operator_residual": 0.3486900073278608,
+        "moe_shared": 2.6737905584535464,
+        "moe_router_topk": 1.080096908273227,
+        "moe_dispatch_other": 1.1281284212390525
+      },
+      "operator_phase_sum_ms": 1.5603866577148438
+    },
+    {
+      "load": 1,
+      "rep": 1,
+      "length": 128,
+      "slot": "A2",
+      "request_id": "a3b_len_1_measurement_1_128_A2",
+      "output_ids": [
+        316
+      ],
+      "ttft_ms": 268.461187,
+      "e2e_ms": 268.542623,
+      "stage_ms": {
+        "input_projection": 0.644924,
+        "kda_operator": 1.880054,
+        "output_projection": 0.296163,
+        "moe_routed": 8.693202,
+        "moe_other": 0.6218090000000007,
+        "layer_other": 0.44667800000000035,
+        "short_conv": 0.4547405242919922,
+        "gate_beta": 0.1849365234375,
+        "recurrence": 0.8579063415527344,
+        "gated_norm": 0.33551788330078125,
+        "operator_residual": 0.04695272741699208,
+        "moe_shared": 0.347777,
+        "moe_router_topk": 0.143092,
+        "moe_dispatch_other": 0.13094000000000072,
+        "attention_total": 3.025327,
+        "moe_total": 9.315011,
+        "layer_total": 12.58283
+      },
+      "group_share_pct": {
+        "input_projection": 5.125428858213931,
+        "kda_operator": 14.941424147032107,
+        "output_projection": 2.353707393328846,
+        "moe_routed": 69.08781251912328,
+        "moe_other": 4.941726145867033,
+        "layer_other": 3.549900936434811
+      },
+      "detail_share_pct": {
+        "short_conv": 3.6139765401900226,
+        "gate_beta": 1.4697530161140222,
+        "recurrence": 6.818071463674979,
+        "gated_norm": 2.6664739434672584,
+        "operator_residual": 0.37314918358582355,
+        "moe_shared": 2.7639012845282025,
+        "moe_router_topk": 1.1372004549056136,
+        "moe_dispatch_other": 1.0406244064332169
+      },
+      "operator_phase_sum_ms": 1.8446331024169922
+    },
+    {
+      "load": 1,
+      "rep": 1,
+      "length": 256,
+      "slot": "A1",
+      "request_id": "a3b_len_1_measurement_1_256_A1",
+      "output_ids": [
+        18762
+      ],
+      "ttft_ms": 237.790141,
+      "e2e_ms": 237.876474,
+      "stage_ms": {
+        "input_projection": 1.079775,
+        "kda_operator": 2.062809,
+        "output_projection": 0.297716,
+        "moe_routed": 5.891216,
+        "moe_other": 0.65015,
+        "layer_other": 0.37957900000000055,
+        "short_conv": 0.46100425720214844,
+        "gate_beta": 0.1878643035888672,
+        "recurrence": 1.0201568603515625,
+        "gated_norm": 0.3562793731689453,
+        "operator_residual": 0.03750420568847668,
+        "moe_shared": 0.352951,
+        "moe_router_topk": 0.137272,
+        "moe_dispatch_other": 0.15992699999999999,
+        "attention_total": 3.600826,
+        "moe_total": 6.541366,
+        "layer_total": 10.361245
+      },
+      "group_share_pct": {
+        "input_projection": 10.421286245041014,
+        "kda_operator": 19.90889125775908,
+        "output_projection": 2.8733612611225774,
+        "moe_routed": 56.85818644381057,
+        "moe_other": 6.274825081348815,
+        "layer_other": 3.6634497109179502
+      },
+      "detail_share_pct": {
+        "short_conv": 4.449313351842838,
+        "gate_beta": 1.8131441114351332,
+        "recurrence": 9.845890724054518,
+        "gated_norm": 3.4385768618437775,
+        "operator_residual": 0.3619662085828168,
+        "moe_shared": 3.4064535680798977,
+        "moe_router_topk": 1.3248600916202637,
+        "moe_dispatch_other": 1.543511421648653
+      },
+      "operator_phase_sum_ms": 2.034025192260742
+    },
+    {
+      "load": 1,
+      "rep": 1,
+      "length": 256,
+      "slot": "A2",
+      "request_id": "a3b_len_1_measurement_1_256_A2",
+      "output_ids": [
+        18762
+      ],
+      "ttft_ms": 248.176076,
+      "e2e_ms": 248.232241,
+      "stage_ms": {
+        "input_projection": 1.335815,
+        "kda_operator": 1.969529,
+        "output_projection": 0.283092,
+        "moe_routed": 5.845147,
+        "moe_other": 0.5949140000000002,
+        "layer_other": 0.3780429999999999,
+        "short_conv": 0.45598411560058594,
+        "gate_beta": 0.20224952697753906,
+        "recurrence": 1.0096588134765625,
+        "gated_norm": 0.2605915069580078,
+        "operator_residual": 0.04104503698730477,
+        "moe_shared": 0.335297,
+        "moe_router_topk": 0.138035,
+        "moe_dispatch_other": 0.12158200000000016,
+        "attention_total": 3.751798,
+        "moe_total": 6.440061,
+        "layer_total": 10.40654
+      },
+      "group_share_pct": {
+        "input_projection": 12.836302940266409,
+        "kda_operator": 18.92587738095467,
+        "output_projection": 2.720327793868087,
+        "moe_routed": 56.16801549794649,
+        "moe_other": 5.71673197815989,
+        "layer_other": 3.632744408804463
+      },
+      "detail_share_pct": {
+        "short_conv": 4.381707230266601,
+        "gate_beta": 1.943484837203711,
+        "recurrence": 9.702156657991633,
+        "gated_norm": 2.5041128651598688,
+        "operator_residual": 0.3944157903328558,
+        "moe_shared": 3.221983483463284,
+        "moe_router_topk": 1.3264254978119527,
+        "moe_dispatch_other": 1.1683229968846531
+      },
+      "operator_phase_sum_ms": 1.9381389617919922
+    },
+    {
+      "load": 1,
+      "rep": 1,
+      "length": 512,
+      "slot": "A1",
+      "request_id": "a3b_len_1_measurement_1_512_A1",
+      "output_ids": [
+        17703
+      ],
+      "ttft_ms": 341.52334,
+      "e2e_ms": 341.619257,
+      "stage_ms": {
+        "input_projection": 1.285022,
+        "kda_operator": 2.943229,
+        "output_projection": 0.406439,
+        "moe_routed": 6.549515,
+        "moe_other": 0.6900039999999992,
+        "layer_other": 0.380382,
+        "short_conv": 0.5829963684082031,
+        "gate_beta": 0.21159744262695312,
+        "recurrence": 1.7264537811279297,
+        "gated_norm": 0.38733482360839844,
+        "operator_residual": 0.03484658422851572,
+        "moe_shared": 0.403204,
+        "moe_router_topk": 0.161325,
+        "moe_dispatch_other": 0.12547499999999917,
+        "attention_total": 4.794248,
+        "moe_total": 7.239519,
+        "layer_total": 12.254591
+      },
+      "group_share_pct": {
+        "input_projection": 10.486045597115401,
+        "kda_operator": 24.017358066050512,
+        "output_projection": 3.3166263974048587,
+        "moe_routed": 53.44539854492084,
+        "moe_other": 5.630575512475277,
+        "layer_other": 3.103995882033109
+      },
+      "detail_share_pct": {
+        "short_conv": 4.757371081647712,
+        "gate_beta": 1.7266789452781668,
+        "recurrence": 14.088220334141955,
+        "gated_norm": 3.1607323623317862,
+        "operator_residual": 0.28435534265089485,
+        "moe_shared": 3.2902281275646006,
+        "moe_router_topk": 1.3164454040122595,
+        "moe_dispatch_other": 1.0239019808984173
+      },
+      "operator_phase_sum_ms": 2.9165420532226562
+    },
+    {
+      "load": 1,
+      "rep": 1,
+      "length": 512,
+      "slot": "A2",
+      "request_id": "a3b_len_1_measurement_1_512_A2",
+      "output_ids": [
+        17703
+      ],
+      "ttft_ms": 333.624415,
+      "e2e_ms": 333.729267,
+      "stage_ms": {
+        "input_projection": 1.99354,
+        "kda_operator": 3.721506,
+        "output_projection": 0.533833,
+        "moe_routed": 6.717766,
+        "moe_other": 0.8441989999999997,
+        "layer_other": 0.36563500000000193,
+        "short_conv": 0.6010894775390625,
+        "gate_beta": 0.23467063903808594,
+        "recurrence": 2.445476531982422,
+        "gated_norm": 0.4029407501220703,
+        "operator_residual": 0.03732860131835958,
+        "moe_shared": 0.54448,
+        "moe_router_topk": 0.16495,
+        "moe_dispatch_other": 0.13476899999999972,
+        "attention_total": 6.401518,
+        "moe_total": 7.561965,
+        "layer_total": 14.176479
+      },
+      "group_share_pct": {
+        "input_projection": 14.062307008672606,
+        "kda_operator": 26.251271560448824,
+        "output_projection": 3.765624736579513,
+        "moe_routed": 47.386703002910664,
+        "moe_other": 5.954927171972671,
+        "layer_other": 2.5791665194157303
+      },
+      "detail_share_pct": {
+        "short_conv": 4.2400477406206605,
+        "gate_beta": 1.6553520732340232,
+        "recurrence": 17.25023916010754,
+        "gated_norm": 2.8423189574933967,
+        "operator_residual": 0.2633136289932047,
+        "moe_shared": 3.840728011518234,
+        "moe_router_topk": 1.1635470274389008,
+        "moe_dispatch_other": 0.9506521330155374
+      },
+      "operator_phase_sum_ms": 3.6929149627685547
+    },
+    {
+      "load": 1,
+      "rep": 1,
+      "length": 1024,
+      "slot": "A1",
+      "request_id": "a3b_len_1_measurement_1_1024_A1",
+      "output_ids": [
+        11
+      ],
+      "ttft_ms": 482.638111,
+      "e2e_ms": 482.726803,
+      "stage_ms": {
+        "input_projection": 2.809746,
+        "kda_operator": 5.98721,
+        "output_projection": 0.961449,
+        "moe_routed": 8.761911,
+        "moe_other": 1.0582779999999996,
+        "layer_other": 0.41229400000000105,
+        "short_conv": 1.012929916381836,
+        "gate_beta": 0.33745574951171875,
+        "recurrence": 3.9831371307373047,
+        "gated_norm": 0.6119403839111328,
+        "operator_residual": 0.041746819458007955,
+        "moe_shared": 0.673427,
+        "moe_router_topk": 0.212,
+        "moe_dispatch_other": 0.17285099999999962,
+        "attention_total": 9.929159,
+        "moe_total": 9.820189,
+        "layer_total": 19.990888
+      },
+      "group_share_pct": {
+        "input_projection": 14.055133518831179,
+        "kda_operator": 29.949695081078936,
+        "output_projection": 4.8094361791232085,
+        "moe_routed": 43.82952373101185,
+        "moe_other": 5.293801856125648,
+        "layer_other": 2.0624096338291777
+      },
+      "detail_share_pct": {
+        "short_conv": 5.066958088014078,
+        "gate_beta": 1.6880478221463637,
+        "recurrence": 19.924763375880573,
+        "gated_norm": 3.061096555146188,
+        "operator_residual": 0.20882923989173444,
+        "moe_shared": 3.3686697659453646,
+        "moe_router_topk": 1.060483156125931,
+        "moe_dispatch_other": 0.8646489340543531
+      },
+      "operator_phase_sum_ms": 5.955259323120117
+    },
+    {
+      "load": 1,
+      "rep": 1,
+      "length": 1024,
+      "slot": "A2",
+      "request_id": "a3b_len_1_measurement_1_1024_A2",
+      "output_ids": [
+        11
+      ],
+      "ttft_ms": 476.187344,
+      "e2e_ms": 476.279944,
+      "stage_ms": {
+        "input_projection": 2.509199,
+        "kda_operator": 6.05571,
+        "output_projection": 0.948386,
+        "moe_routed": 8.487447,
+        "moe_other": 1.0161309999999997,
+        "layer_other": 0.5505440000000004,
+        "short_conv": 1.2765388488769531,
+        "gate_beta": 0.3447608947753906,
+        "recurrence": 3.6282882690429688,
+        "gated_norm": 0.7048187255859375,
+        "operator_residual": 0.10130326171875037,
+        "moe_shared": 0.648046,
+        "moe_router_topk": 0.215728,
+        "moe_dispatch_other": 0.15235699999999966,
+        "attention_total": 9.788415,
+        "moe_total": 9.503578,
+        "layer_total": 19.567417
+      },
+      "group_share_pct": {
+        "input_projection": 12.823353230526033,
+        "kda_operator": 30.947927363126166,
+        "output_projection": 4.846761327772593,
+        "moe_routed": 43.375408210496055,
+        "moe_other": 5.192974627156971,
+        "layer_other": 2.813575240922194
+      },
+      "detail_share_pct": {
+        "short_conv": 6.523798459842468,
+        "gate_beta": 1.7619131578551765,
+        "recurrence": 18.5424998559747,
+        "gated_norm": 3.602001866602718,
+        "operator_residual": 0.5177140228511018,
+        "moe_shared": 3.3118627767783555,
+        "moe_router_topk": 1.1024858314206725,
+        "moe_dispatch_other": 0.7786260189579425
+      },
+      "operator_phase_sum_ms": 5.987339019775391
+    },
+    {
+      "load": 1,
+      "rep": 1,
+      "length": 2048,
+      "slot": "A1",
+      "request_id": "a3b_len_1_measurement_1_2048_A1",
+      "output_ids": [
+        59800
+      ],
+      "ttft_ms": 1663.335867,
+      "e2e_ms": 1663.447911,
+      "stage_ms": {
+        "input_projection": 24.210252,
+        "kda_operator": 14.997738,
+        "output_projection": 2.200872,
+        "moe_routed": 13.249275,
+        "moe_other": 1.932162,
+        "layer_other": 4.842802999999995,
+        "short_conv": 4.66566276550293,
+        "gate_beta": 0.5582771301269531,
+        "recurrence": 6.464500427246094,
+        "gated_norm": 0.7969951629638672,
+        "operator_residual": 2.5123025141601563,
+        "moe_shared": 1.259725,
+        "moe_router_topk": 0.317051,
+        "moe_dispatch_other": 0.3553859999999999,
+        "attention_total": 45.783636,
+        "moe_total": 15.181437,
+        "layer_total": 61.433102
+      },
+      "group_share_pct": {
+        "input_projection": 39.40913157860725,
+        "kda_operator": 24.413121772688605,
+        "output_projection": 3.5825506581126243,
+        "moe_routed": 21.566996568071723,
+        "moe_other": 3.145148034361019,
+        "layer_other": 7.883051388158773
+      },
+      "detail_share_pct": {
+        "short_conv": 7.59470483112334,
+        "gate_beta": 0.9087562111497367,
+        "recurrence": 10.52282925131486,
+        "gated_norm": 1.2973383029948045,
+        "operator_residual": 4.089493176105866,
+        "moe_shared": 2.0505638800397867,
+        "moe_router_topk": 0.5160914713373908,
+        "moe_dispatch_other": 0.5784926829838414
+      },
+      "operator_phase_sum_ms": 12.499597549438477
+    },
+    {
+      "load": 1,
+      "rep": 1,
+      "length": 2048,
+      "slot": "A2",
+      "request_id": "a3b_len_1_measurement_1_2048_A2",
+      "output_ids": [
+        59800
+      ],
+      "ttft_ms": 1642.552745,
+      "e2e_ms": 1642.640213,
+      "stage_ms": {
+        "input_projection": 25.495321,
+        "kda_operator": 16.123481,
+        "output_projection": 2.414077,
+        "moe_routed": 12.825362,
+        "moe_other": 1.9419640000000005,
+        "layer_other": 5.188687999999999,
+        "short_conv": 5.2303466796875,
+        "gate_beta": 0.6363277435302734,
+        "recurrence": 6.495000839233398,
+        "gated_norm": 0.9360713958740234,
+        "operator_residual": 2.8257343416748064,
+        "moe_shared": 1.279547,
+        "moe_router_topk": 0.299444,
+        "moe_dispatch_other": 0.3629730000000005,
+        "attention_total": 48.695685,
+        "moe_total": 14.767326,
+        "layer_total": 63.988893
+      },
+      "group_share_pct": {
+        "input_projection": 39.84335375203319,
+        "kda_operator": 25.197311977252056,
+        "output_projection": 3.7726500441256263,
+        "moe_routed": 20.043106543505917,
+        "moe_other": 3.0348454379418635,
+        "layer_other": 8.108732245141354
+      },
+      "detail_share_pct": {
+        "short_conv": 8.17383523057275,
+        "gate_beta": 0.9944346802972095,
+        "recurrence": 10.150200346853005,
+        "gated_norm": 1.4628654317773921,
+        "operator_residual": 4.415976287751699,
+        "moe_shared": 1.9996392186375218,
+        "moe_router_topk": 0.46796246342314435,
+        "moe_dispatch_other": 0.5672437558811972
+      },
+      "operator_phase_sum_ms": 13.320335388183594
+    },
+    {
+      "load": 1,
+      "rep": 1,
+      "length": 4096,
+      "slot": "A1",
+      "request_id": "a3b_len_1_measurement_1_4096_A1",
+      "output_ids": [
+        13
+      ],
+      "ttft_ms": 3646.886527,
+      "e2e_ms": 3646.982084,
+      "stage_ms": {
+        "input_projection": 49.436162,
+        "kda_operator": 42.458759,
+        "output_projection": 2.869982,
+        "moe_routed": 19.780891,
+        "moe_other": 6.4349430000000005,
+        "layer_other": 12.041044000000007,
+        "short_conv": 9.43996810913086,
+        "gate_beta": 1.412942886352539,
+        "recurrence": 18.22979164123535,
+        "gated_norm": 4.756481170654297,
+        "operator_residual": 8.619575192626954,
+        "moe_shared": 4.067271,
+        "moe_router_topk": 0.598857,
+        "moe_dispatch_other": 1.7688150000000007,
+        "attention_total": 106.178533,
+        "moe_total": 26.215834,
+        "layer_total": 133.021781
+      },
+      "group_share_pct": {
+        "input_projection": 37.163960389313985,
+        "kda_operator": 31.918651728170744,
+        "output_projection": 2.157527871319058,
+        "moe_routed": 14.870415093901052,
+        "moe_other": 4.837510783290445,
+        "layer_other": 9.05193413400472
+      },
+      "detail_share_pct": {
+        "short_conv": 7.096558201345131,
+        "gate_beta": 1.0621891210075882,
+        "recurrence": 13.704365934805333,
+        "gated_norm": 3.57571604807659,
+        "operator_residual": 6.479822422936101,
+        "moe_shared": 3.057597762880652,
+        "moe_router_topk": 0.4501946940554043,
+        "moe_dispatch_other": 1.329718326354389
+      },
+      "operator_phase_sum_ms": 33.85519599914551
+    },
+    {
+      "load": 1,
+      "rep": 1,
+      "length": 4096,
+      "slot": "A2",
+      "request_id": "a3b_len_1_measurement_1_4096_A2",
+      "output_ids": [
+        13
+      ],
+      "ttft_ms": 3692.008175,
+      "e2e_ms": 3692.103024,
+      "stage_ms": {
+        "input_projection": 48.01076,
+        "kda_operator": 39.849442,
+        "output_projection": 2.804503,
+        "moe_routed": 20.492383,
+        "moe_other": 11.482973000000001,
+        "layer_other": 12.415882000000007,
+        "short_conv": 9.240440368652344,
+        "gate_beta": 1.3608760833740234,
+        "recurrence": 16.33034324645996,
+        "gated_norm": 4.544973373413086,
+        "operator_residual": 8.37280892810059,
+        "moe_shared": 9.223244,
+        "moe_router_topk": 0.524558,
+        "moe_dispatch_other": 1.735171000000002,
+        "attention_total": 102.457142,
+        "moe_total": 31.975356,
+        "layer_total": 135.055943
+      },
+      "group_share_pct": {
+        "input_projection": 35.54879476869818,
+        "kda_operator": 29.505878167834492,
+        "output_projection": 2.076549123054881,
+        "moe_routed": 15.173255278370087,
+        "moe_other": 8.502382601556453,
+        "layer_other": 9.193140060485902
+      },
+      "detail_share_pct": {
+        "short_conv": 6.84193539609904,
+        "gate_beta": 1.007638800000103,
+        "recurrence": 12.091539908362241,
+        "gated_norm": 3.365252407599039,
+        "operator_residual": 6.1995116557740735,
+        "moe_shared": 6.829202621612882,
+        "moe_router_topk": 0.38840053117840206,
+        "moe_dispatch_other": 1.2847794487651698
+      },
+      "operator_phase_sum_ms": 31.49173355102539
+    },
+    {
+      "load": 1,
+      "rep": 2,
+      "length": 4096,
+      "slot": "A1",
+      "request_id": "a3b_len_1_measurement_2_4096_A1",
+      "output_ids": [
+        13
+      ],
+      "ttft_ms": 3604.321984,
+      "e2e_ms": 3604.42763,
+      "stage_ms": {
+        "input_projection": 47.981788,
+        "kda_operator": 39.764583,
+        "output_projection": 2.51624,
+        "moe_routed": 20.446786,
+        "moe_other": 11.335364000000002,
+        "layer_other": 11.891935000000018,
+        "short_conv": 9.625259399414062,
+        "gate_beta": 1.394052505493164,
+        "recurrence": 16.133886337280273,
+        "gated_norm": 4.391805648803711,
+        "operator_residual": 8.21957910900879,
+        "moe_shared": 9.051239,
+        "moe_router_topk": 0.501097,
+        "moe_dispatch_other": 1.7830280000000012,
+        "attention_total": 101.565746,
+        "moe_total": 31.78215,
+        "layer_total": 133.936696
+      },
+      "group_share_pct": {
+        "input_projection": 35.82422848477612,
+        "kda_operator": 29.689087597024194,
+        "output_projection": 1.8786785661787562,
+        "moe_routed": 15.266007457732119,
+        "moe_other": 8.463225044762938,
+        "layer_other": 8.878772849525882
+      },
+      "detail_share_pct": {
+        "short_conv": 7.18642439814557,
+        "gate_beta": 1.040829397115458,
+        "recurrence": 12.045904385516776,
+        "gated_norm": 3.279015967964232,
+        "operator_residual": 6.136913448282157,
+        "moe_shared": 6.757848498816187,
+        "moe_router_topk": 0.37412973066022176,
+        "moe_dispatch_other": 1.3312468152865298
+      },
+      "operator_phase_sum_ms": 31.561872482299805
+    },
+    {
+      "load": 1,
+      "rep": 2,
+      "length": 4096,
+      "slot": "A2",
+      "request_id": "a3b_len_1_measurement_2_4096_A2",
+      "output_ids": [
+        13
+      ],
+      "ttft_ms": 3512.777589,
+      "e2e_ms": 3512.869604,
+      "stage_ms": {
+        "input_projection": 49.160598,
+        "kda_operator": 41.601074,
+        "output_projection": 2.906086,
+        "moe_routed": 19.688735,
+        "moe_other": 11.440942,
+        "layer_other": 13.798850999999999,
+        "short_conv": 9.357444763183594,
+        "gate_beta": 1.3263378143310547,
+        "recurrence": 16.319091796875,
+        "gated_norm": 6.181529998779297,
+        "operator_residual": 8.416669626831052,
+        "moe_shared": 9.103978,
+        "moe_router_topk": 0.450559,
+        "moe_dispatch_other": 1.886405,
+        "attention_total": 106.883218,
+        "moe_total": 31.129677,
+        "layer_total": 138.596286
+      },
+      "group_share_pct": {
+        "input_projection": 35.470357409144434,
+        "kda_operator": 30.016009231300757,
+        "output_projection": 2.0967993327036196,
+        "moe_routed": 14.205817174639154,
+        "moe_other": 8.254869109551754,
+        "layer_other": 9.95614774266029
+      },
+      "detail_share_pct": {
+        "short_conv": 6.751584067111001,
+        "gate_beta": 0.9569793337254757,
+        "recurrence": 11.774552022898362,
+        "gated_norm": 4.4600978692742865,
+        "operator_residual": 6.07279593829163,
+        "moe_shared": 6.568702714010676,
+        "moe_router_topk": 0.3250873547939084,
+        "moe_dispatch_other": 1.3610790407471671
+      },
+      "operator_phase_sum_ms": 33.20229911804199
+    },
+    {
+      "load": 1,
+      "rep": 2,
+      "length": 2048,
+      "slot": "A1",
+      "request_id": "a3b_len_1_measurement_2_2048_A1",
+      "output_ids": [
+        59800
+      ],
+      "ttft_ms": 1695.282185,
+      "e2e_ms": 1695.380753,
+      "stage_ms": {
+        "input_projection": 24.619021,
+        "kda_operator": 15.281329,
+        "output_projection": 2.225394,
+        "moe_routed": 12.939699,
+        "moe_other": 1.9819850000000017,
+        "layer_other": 5.334099,
+        "short_conv": 4.728687286376953,
+        "gate_beta": 0.5718441009521484,
+        "recurrence": 6.484533309936523,
+        "gated_norm": 0.8588924407958984,
+        "operator_residual": 2.637371861938476,
+        "moe_shared": 1.313711,
+        "moe_router_topk": 0.307181,
+        "moe_dispatch_other": 0.3610930000000016,
+        "attention_total": 46.920294,
+        "moe_total": 14.921684,
+        "layer_total": 62.381527
+      },
+      "group_share_pct": {
+        "input_projection": 39.46524265108163,
+        "kda_operator": 24.49656129770597,
+        "output_projection": 3.5673926353229546,
+        "moe_routed": 20.742837859675987,
+        "moe_other": 3.177198595988203,
+        "layer_other": 8.55076696022526
+      },
+      "detail_share_pct": {
+        "short_conv": 7.580268572741018,
+        "gate_beta": 0.9166882063533783,
+        "recurrence": 10.394957644971601,
+        "gated_norm": 1.3768377949387138,
+        "operator_residual": 4.227809078701257,
+        "moe_shared": 2.105929532632313,
+        "moe_router_topk": 0.4924230213216807,
+        "moe_dispatch_other": 0.5788460420342093
+      },
+      "operator_phase_sum_ms": 12.659177780151367
+    },
+    {
+      "load": 1,
+      "rep": 2,
+      "length": 2048,
+      "slot": "A2",
+      "request_id": "a3b_len_1_measurement_2_2048_A2",
+      "output_ids": [
+        59800
+      ],
+      "ttft_ms": 1672.643659,
+      "e2e_ms": 1672.739404,
+      "stage_ms": {
+        "input_projection": 25.037386,
+        "kda_operator": 16.575344,
+        "output_projection": 2.310637,
+        "moe_routed": 13.227255,
+        "moe_other": 1.958965000000001,
+        "layer_other": 5.597307000000006,
+        "short_conv": 4.720518112182617,
+        "gate_beta": 0.6220359802246094,
+        "recurrence": 7.619964599609375,
+        "gated_norm": 0.9165325164794922,
+        "operator_residual": 2.6962927915039074,
+        "moe_shared": 1.271888,
+        "moe_router_topk": 0.311255,
+        "moe_dispatch_other": 0.37582200000000104,
+        "attention_total": 48.994948,
+        "moe_total": 15.18622,
+        "layer_total": 64.706894
+      },
+      "group_share_pct": {
+        "input_projection": 38.693537044136285,
+        "kda_operator": 25.61604023212735,
+        "output_projection": 3.5709286246995564,
+        "moe_routed": 20.441801765357486,
+        "moe_other": 3.0274440309250523,
+        "layer_other": 8.650248302754271
+      },
+      "detail_share_pct": {
+        "short_conv": 7.29523211573502,
+        "gate_beta": 0.9613133033778585,
+        "recurrence": 11.776124812310377,
+        "gated_norm": 1.416437198298364,
+        "operator_residual": 4.166932802405733,
+        "moe_shared": 1.965614359422042,
+        "moe_router_topk": 0.48102293397052864,
+        "moe_dispatch_other": 0.5808067375324815
+      },
+      "operator_phase_sum_ms": 13.894065856933594
+    },
+    {
+      "load": 1,
+      "rep": 2,
+      "length": 1024,
+      "slot": "A1",
+      "request_id": "a3b_len_1_measurement_2_1024_A1",
+      "output_ids": [
+        11
+      ],
+      "ttft_ms": 477.183189,
+      "e2e_ms": 477.238795,
+      "stage_ms": {
+        "input_projection": 2.574052,
+        "kda_operator": 5.734498,
+        "output_projection": 0.936016,
+        "moe_routed": 8.48586,
+        "moe_other": 1.0968009999999992,
+        "layer_other": 0.49913700000000283,
+        "short_conv": 0.9545536041259766,
+        "gate_beta": 0.3689708709716797,
+        "recurrence": 3.6566925048828125,
+        "gated_norm": 0.7051601409912109,
+        "operator_residual": 0.04912087902832063,
+        "moe_shared": 0.692468,
+        "moe_router_topk": 0.225713,
+        "moe_dispatch_other": 0.17861999999999928,
+        "attention_total": 9.446755,
+        "moe_total": 9.582661,
+        "layer_total": 19.326364
+      },
+      "group_share_pct": {
+        "input_projection": 13.318863289545824,
+        "kda_operator": 29.67189275747885,
+        "output_projection": 4.843207961932207,
+        "moe_routed": 43.908207462096854,
+        "moe_other": 5.675154416009132,
+        "layer_other": 2.58267411293714
+      },
+      "detail_share_pct": {
+        "short_conv": 4.939126698255174,
+        "gate_beta": 1.9091582408966306,
+        "recurrence": 18.920747352594685,
+        "gated_norm": 3.6486953313681294,
+        "operator_residual": 0.2541651343642323,
+        "moe_shared": 3.5830226523726862,
+        "moe_router_topk": 1.1679020430330298,
+        "moe_dispatch_other": 0.9242297206034166
+      },
+      "operator_phase_sum_ms": 5.696779251098633
+    },
+    {
+      "load": 1,
+      "rep": 2,
+      "length": 1024,
+      "slot": "A2",
+      "request_id": "a3b_len_1_measurement_2_1024_A2",
+      "output_ids": [
+        11
+      ],
+      "ttft_ms": 477.518752,
+      "e2e_ms": 477.613418,
+      "stage_ms": {
+        "input_projection": 2.703652,
+        "kda_operator": 5.546725,
+        "output_projection": 0.947784,
+        "moe_routed": 8.570319,
+        "moe_other": 1.0909709999999997,
+        "layer_other": 0.4666209999999982,
+        "short_conv": 0.8846035003662109,
+        "gate_beta": 0.3565044403076172,
+        "recurrence": 3.5653953552246094,
+        "gated_norm": 0.6953334808349609,
+        "operator_residual": 0.04488822326660191,
+        "moe_shared": 0.705692,
+        "moe_router_topk": 0.206711,
+        "moe_dispatch_other": 0.1785679999999997,
+        "attention_total": 9.389107,
+        "moe_total": 9.66129,
+        "layer_total": 19.326072
+      },
+      "group_share_pct": {
+        "input_projection": 13.989661220345242,
+        "kda_operator": 28.700736497307886,
+        "output_projection": 4.904172974208105,
+        "moe_routed": 44.34589191223131,
+        "moe_other": 5.645073660079501,
+        "layer_other": 2.414463735827944
+      },
+      "detail_share_pct": {
+        "short_conv": 4.5772545003775775,
+        "gate_beta": 1.8446813212101103,
+        "recurrence": 18.44862916388084,
+        "gated_norm": 3.5979038101222063,
+        "operator_residual": 0.2322677017171514,
+        "moe_shared": 3.6515024884518694,
+        "moe_router_topk": 1.0695965532985698,
+        "moe_dispatch_other": 0.9239746183290619
+      },
+      "operator_phase_sum_ms": 5.513343811035156
+    },
+    {
+      "load": 1,
+      "rep": 2,
+      "length": 512,
+      "slot": "A1",
+      "request_id": "a3b_len_1_measurement_2_512_A1",
+      "output_ids": [
+        17703
+      ],
+      "ttft_ms": 324.228877,
+      "e2e_ms": 324.333648,
+      "stage_ms": {
+        "input_projection": 1.911576,
+        "kda_operator": 3.349376,
+        "output_projection": 0.476352,
+        "moe_routed": 6.45134,
+        "moe_other": 0.7723170000000001,
+        "layer_other": 0.3938820000000005,
+        "short_conv": 0.5857181549072266,
+        "gate_beta": 0.23579025268554688,
+        "recurrence": 2.0744590759277344,
+        "gated_norm": 0.4112396240234375,
+        "operator_residual": 0.042168892456054596,
+        "moe_shared": 0.47624,
+        "moe_router_topk": 0.168734,
+        "moe_dispatch_other": 0.12734300000000015,
+        "attention_total": 5.907647,
+        "moe_total": 7.223657,
+        "layer_total": 13.354843
+      },
+      "group_share_pct": {
+        "input_projection": 14.31372873496154,
+        "kda_operator": 25.079860541977165,
+        "output_projection": 3.566885810638133,
+        "moe_routed": 48.30711974674655,
+        "moe_other": 5.7830481421608635,
+        "layer_other": 2.9493570235157427
+      },
+      "detail_share_pct": {
+        "short_conv": 4.385810862076226,
+        "gate_beta": 1.7655786195730407,
+        "recurrence": 15.533384225690517,
+        "gated_norm": 3.079329528796688,
+        "operator_residual": 0.31575730584069456,
+        "moe_shared": 3.5660471635645585,
+        "moe_router_topk": 1.263466743862133,
+        "moe_dispatch_other": 0.953534234734172
+      },
+      "operator_phase_sum_ms": 3.3173065185546875
+    },
+    {
+      "load": 1,
+      "rep": 2,
+      "length": 512,
+      "slot": "A2",
+      "request_id": "a3b_len_1_measurement_2_512_A2",
+      "output_ids": [
+        17703
+      ],
+      "ttft_ms": 332.102898,
+      "e2e_ms": 332.194706,
+      "stage_ms": {
+        "input_projection": 1.925661,
+        "kda_operator": 3.387793,
+        "output_projection": 0.516737,
+        "moe_routed": 6.505153,
+        "moe_other": 0.7884880000000001,
+        "layer_other": 0.37337299999999907,
+        "short_conv": 0.5933017730712891,
+        "gate_beta": 0.22260665893554688,
+        "recurrence": 2.130664825439453,
+        "gated_norm": 0.40116310119628906,
+        "operator_residual": 0.04005664135742171,
+        "moe_shared": 0.490843,
+        "moe_router_topk": 0.159597,
+        "moe_dispatch_other": 0.13804800000000012,
+        "attention_total": 5.989628,
+        "moe_total": 7.293641,
+        "layer_total": 13.497205
+      },
+      "group_share_pct": {
+        "input_projection": 14.267109375607767,
+        "kda_operator": 25.09995958422503,
+        "output_projection": 3.828474117419125,
+        "moe_routed": 48.19629693703252,
+        "moe_other": 5.841861333513124,
+        "layer_other": 2.7662986522024307
+      },
+      "detail_share_pct": {
+        "short_conv": 4.395738029253383,
+        "gate_beta": 1.6492796763148139,
+        "recurrence": 15.785970691261289,
+        "gated_norm": 2.972193881594664,
+        "operator_residual": 0.29677730580088035,
+        "moe_shared": 3.636626990551007,
+        "moe_router_topk": 1.1824448098698954,
+        "moe_dispatch_other": 1.0227895330922225
+      },
+      "operator_phase_sum_ms": 3.3566036224365234
+    },
+    {
+      "load": 1,
+      "rep": 2,
+      "length": 256,
+      "slot": "A1",
+      "request_id": "a3b_len_1_measurement_2_256_A1",
+      "output_ids": [
+        18762
+      ],
+      "ttft_ms": 241.408497,
+      "e2e_ms": 241.459653,
+      "stage_ms": {
+        "input_projection": 1.528964,
+        "kda_operator": 2.095581,
+        "output_projection": 0.383586,
+        "moe_routed": 5.777706,
+        "moe_other": 0.7477130000000001,
+        "layer_other": 0.38387499999999886,
+        "short_conv": 0.4587135314941406,
+        "gate_beta": 0.19066238403320312,
+        "recurrence": 1.062551498413086,
+        "gated_norm": 0.34457969665527344,
+        "operator_residual": 0.03907388940429701,
+        "moe_shared": 0.475753,
+        "moe_router_topk": 0.146192,
+        "moe_dispatch_other": 0.1257680000000001,
+        "attention_total": 4.171467,
+        "moe_total": 6.525419,
+        "layer_total": 10.917425
+      },
+      "group_share_pct": {
+        "input_projection": 14.004804246422578,
+        "kda_operator": 19.19482845084807,
+        "output_projection": 3.5135208164929,
+        "moe_routed": 52.921874892660135,
+        "moe_other": 6.848803632724751,
+        "layer_other": 3.5161679608515644
+      },
+      "detail_share_pct": {
+        "short_conv": 4.2016641423608645,
+        "gate_beta": 1.746404340155331,
+        "recurrence": 9.732620085900164,
+        "gated_norm": 3.1562359865561107,
+        "operator_residual": 0.3579038958756027,
+        "moe_shared": 4.35774003485254,
+        "moe_router_topk": 1.3390703393886378,
+        "moe_dispatch_other": 1.151993258483572
+      },
+      "operator_phase_sum_ms": 2.065988540649414
+    },
+    {
+      "load": 1,
+      "rep": 2,
+      "length": 256,
+      "slot": "A2",
+      "request_id": "a3b_len_1_measurement_2_256_A2",
+      "output_ids": [
+        18762
+      ],
+      "ttft_ms": 236.586365,
+      "e2e_ms": 236.678608,
+      "stage_ms": {
+        "input_projection": 1.266121,
+        "kda_operator": 1.985608,
+        "output_projection": 0.282851,
+        "moe_routed": 5.759299,
+        "moe_other": 0.6195379999999995,
+        "layer_other": 0.3816390000000007,
+        "short_conv": 0.4487190246582031,
+        "gate_beta": 0.18518829345703125,
+        "recurrence": 1.0483646392822266,
+        "gated_norm": 0.26346397399902344,
+        "operator_residual": 0.039872068603515665,
+        "moe_shared": 0.346295,
+        "moe_router_topk": 0.143786,
+        "moe_dispatch_other": 0.12945699999999946,
+        "attention_total": 3.693515,
+        "moe_total": 6.378837,
+        "layer_total": 10.295056
+      },
+      "group_share_pct": {
+        "input_projection": 12.298340096450179,
+        "kda_operator": 19.287005335376513,
+        "output_projection": 2.7474449871860824,
+        "moe_routed": 55.942376612618716,
+        "moe_other": 6.017820592719452,
+        "layer_other": 3.707012375649056
+      },
+      "detail_share_pct": {
+        "short_conv": 4.358587507034475,
+        "gate_beta": 1.7988080245219769,
+        "recurrence": 10.183185397750401,
+        "gated_norm": 2.559131043085374,
+        "operator_residual": 0.3872933629842874,
+        "moe_shared": 3.3637019555794545,
+        "moe_router_topk": 1.396650974992268,
+        "moe_dispatch_other": 1.2574676621477285
+      },
+      "operator_phase_sum_ms": 1.9547042846679688
+    },
+    {
+      "load": 1,
+      "rep": 2,
+      "length": 128,
+      "slot": "A1",
+      "request_id": "a3b_len_1_measurement_2_128_A1",
+      "output_ids": [
+        316
+      ],
+      "ttft_ms": 266.732652,
+      "e2e_ms": 266.788823,
+      "stage_ms": {
+        "input_projection": 0.725507,
+        "kda_operator": 1.636097,
+        "output_projection": 0.239525,
+        "moe_routed": 8.36528,
+        "moe_other": 0.595839999999999,
+        "layer_other": 0.4209720000000008,
+        "short_conv": 0.3198661804199219,
+        "gate_beta": 0.19109344482421875,
+        "recurrence": 0.7855300903320312,
+        "gated_norm": 0.2993049621582031,
+        "operator_residual": 0.04030232226562491,
+        "moe_shared": 0.322675,
+        "moe_router_topk": 0.130992,
+        "moe_dispatch_other": 0.14217299999999905,
+        "attention_total": 2.786825,
+        "moe_total": 8.96112,
+        "layer_total": 11.983221
+      },
+      "group_share_pct": {
+        "input_projection": 6.054357171581831,
+        "kda_operator": 13.653232298728362,
+        "output_projection": 1.9988365398585235,
+        "moe_routed": 69.8082760887077,
+        "moe_other": 4.972285831997916,
+        "layer_other": 3.5130120691256614
+      },
+      "detail_share_pct": {
+        "short_conv": 2.669283829614107,
+        "gate_beta": 1.5946751280329283,
+        "recurrence": 6.555249964362931,
+        "gated_norm": 2.4977004276079287,
+        "operator_residual": 0.33632294911046795,
+        "moe_shared": 2.6927234338747486,
+        "moe_router_topk": 1.0931284668788133,
+        "moe_dispatch_other": 1.1864339312443546
+      },
+      "operator_phase_sum_ms": 1.6052360534667969
+    },
+    {
+      "load": 1,
+      "rep": 2,
+      "length": 128,
+      "slot": "A2",
+      "request_id": "a3b_len_1_measurement_2_128_A2",
+      "output_ids": [
+        316
+      ],
+      "ttft_ms": 266.519266,
+      "e2e_ms": 266.603202,
+      "stage_ms": {
+        "input_projection": 0.625888,
+        "kda_operator": 1.675077,
+        "output_projection": 0.28502,
+        "moe_routed": 8.161184,
+        "moe_other": 0.5898219999999998,
+        "layer_other": 0.4306460000000012,
+        "short_conv": 0.3216419219970703,
+        "gate_beta": 0.18873023986816406,
+        "recurrence": 0.8115596771240234,
+        "gated_norm": 0.31621551513671875,
+        "operator_residual": 0.036929645874023365,
+        "moe_shared": 0.327123,
+        "moe_router_topk": 0.136557,
+        "moe_dispatch_other": 0.12614199999999984,
+        "attention_total": 2.77393,
+        "moe_total": 8.751006,
+        "layer_total": 11.767637
+      },
+      "group_share_pct": {
+        "input_projection": 5.3187228667913535,
+        "kda_operator": 14.234608018585208,
+        "output_projection": 2.422066554228347,
+        "moe_routed": 69.35278510035617,
+        "moe_other": 5.012238225907205,
+        "layer_other": 3.659579234131722
+      },
+      "detail_share_pct": {
+        "short_conv": 2.7332753550867546,
+        "gate_beta": 1.6038074582702038,
+        "recurrence": 6.896539017340723,
+        "gated_norm": 2.6871623855895517,
+        "operator_residual": 0.3138238022979751,
+        "moe_shared": 2.7798529135458545,
+        "moe_router_topk": 1.1604453808355917,
+        "moe_dispatch_other": 1.0719399315257587
+      },
+      "operator_phase_sum_ms": 1.6468524932861328
+    },
+    {
+      "load": 1,
+      "rep": 3,
+      "length": 128,
+      "slot": "A1",
+      "request_id": "a3b_len_1_measurement_3_128_A1",
+      "output_ids": [
+        316
+      ],
+      "ttft_ms": 264.638493,
+      "e2e_ms": 264.723975,
+      "stage_ms": {
+        "input_projection": 0.68624,
+        "kda_operator": 1.65678,
+        "output_projection": 0.233614,
+        "moe_routed": 8.126775,
+        "moe_other": 0.5328900000000001,
+        "layer_other": 0.5114770000000011,
+        "short_conv": 0.3162822723388672,
+        "gate_beta": 0.20446395874023438,
+        "recurrence": 0.8130626678466797,
+        "gated_norm": 0.28461647033691406,
+        "operator_residual": 0.03835463073730461,
+        "moe_shared": 0.287467,
+        "moe_router_topk": 0.124738,
+        "moe_dispatch_other": 0.12068500000000011,
+        "attention_total": 2.854208,
+        "moe_total": 8.659665,
+        "layer_total": 11.747776
+      },
+      "group_share_pct": {
+        "input_projection": 5.8414460745591335,
+        "kda_operator": 14.102924672721032,
+        "output_projection": 1.9885806470943945,
+        "moe_routed": 69.17713616602836,
+        "moe_other": 4.536092618722046,
+        "layer_other": 4.353819820875041
+      },
+      "detail_share_pct": {
+        "short_conv": 2.6922736042878856,
+        "gate_beta": 1.7404482239041192,
+        "recurrence": 6.920992261400623,
+        "gated_norm": 2.422726398059633,
+        "operator_residual": 0.3264841850687705,
+        "moe_shared": 2.4469908176662543,
+        "moe_router_topk": 1.061800974073731,
+        "moe_dispatch_other": 1.0273008269820612
+      },
+      "operator_phase_sum_ms": 1.6274185180664062
+    },
+    {
+      "load": 1,
+      "rep": 3,
+      "length": 128,
+      "slot": "A2",
+      "request_id": "a3b_len_1_measurement_3_128_A2",
+      "output_ids": [
+        316
+      ],
+      "ttft_ms": 264.807023,
+      "e2e_ms": 264.891566,
+      "stage_ms": {
+        "input_projection": 0.625209,
+        "kda_operator": 1.745906,
+        "output_projection": 0.249729,
+        "moe_routed": 8.382293,
+        "moe_other": 0.6791119999999999,
+        "layer_other": 0.43061099999999897,
+        "short_conv": 0.3344764709472656,
+        "gate_beta": 0.19343948364257812,
+        "recurrence": 0.8302593231201172,
+        "gated_norm": 0.3476848602294922,
+        "operator_residual": 0.04004586206054683,
+        "moe_shared": 0.391736,
+        "moe_router_topk": 0.145635,
+        "moe_dispatch_other": 0.14174099999999998,
+        "attention_total": 2.801936,
+        "moe_total": 9.061405,
+        "layer_total": 12.11286
+      },
+      "group_share_pct": {
+        "input_projection": 5.161530802799669,
+        "kda_operator": 14.413656229825161,
+        "output_projection": 2.0616848539486132,
+        "moe_routed": 69.20160061290233,
+        "moe_other": 5.6065371844469425,
+        "layer_other": 3.554990316077285
+      },
+      "detail_share_pct": {
+        "short_conv": 2.76133358221977,
+        "gate_beta": 1.596976136458096,
+        "recurrence": 6.854362414162446,
+        "gated_norm": 2.8703779308065327,
+        "operator_residual": 0.33060616617831656,
+        "moe_shared": 3.2340504224435844,
+        "moe_router_topk": 1.2023172066712569,
+        "moe_dispatch_other": 1.1701695553321014
+      },
+      "operator_phase_sum_ms": 1.7148571014404297
+    },
+    {
+      "load": 1,
+      "rep": 3,
+      "length": 256,
+      "slot": "A1",
+      "request_id": "a3b_len_1_measurement_3_256_A1",
+      "output_ids": [
+        18762
+      ],
+      "ttft_ms": 249.814925,
+      "e2e_ms": 249.870611,
+      "stage_ms": {
+        "input_projection": 1.172395,
+        "kda_operator": 2.126725,
+        "output_projection": 0.291395,
+        "moe_routed": 5.929421,
+        "moe_other": 0.641133,
+        "layer_other": 0.39101100000000066,
+        "short_conv": 0.4599494934082031,
+        "gate_beta": 0.1906757354736328,
+        "recurrence": 1.0486602783203125,
+        "gated_norm": 0.3873405456542969,
+        "operator_residual": 0.040098947143554664,
+        "moe_shared": 0.379833,
+        "moe_router_topk": 0.134744,
+        "moe_dispatch_other": 0.12655599999999997,
+        "attention_total": 3.766282,
+        "moe_total": 6.570554,
+        "layer_total": 10.55208
+      },
+      "group_share_pct": {
+        "input_projection": 11.110558297511012,
+        "kda_operator": 20.154557205783124,
+        "output_projection": 2.7614934685862886,
+        "moe_routed": 56.19196404879416,
+        "moe_other": 6.075892146382514,
+        "layer_other": 3.705534832942895
+      },
+      "detail_share_pct": {
+        "short_conv": 4.3588514625382215,
+        "gate_beta": 1.8069966819208423,
+        "recurrence": 9.937948521242376,
+        "gated_norm": 3.670750654414076,
+        "operator_residual": 0.38000988566760924,
+        "moe_shared": 3.5996031114244773,
+        "moe_router_topk": 1.2769425554013996,
+        "moe_dispatch_other": 1.1993464795566369
+      },
+      "operator_phase_sum_ms": 2.095905303955078
+    },
+    {
+      "load": 1,
+      "rep": 3,
+      "length": 256,
+      "slot": "A2",
+      "request_id": "a3b_len_1_measurement_3_256_A2",
+      "output_ids": [
+        18762
+      ],
+      "ttft_ms": 237.197146,
+      "e2e_ms": 237.296195,
+      "stage_ms": {
+        "input_projection": 1.320856,
+        "kda_operator": 2.216574,
+        "output_projection": 0.295567,
+        "moe_routed": 5.821214,
+        "moe_other": 0.603173,
+        "layer_other": 0.4352940000000016,
+        "short_conv": 0.5746250152587891,
+        "gate_beta": 0.24674224853515625,
+        "recurrence": 1.0772075653076172,
+        "gated_norm": 0.27313995361328125,
+        "operator_residual": 0.044859217285156294,
+        "moe_shared": 0.344086,
+        "moe_router_topk": 0.138952,
+        "moe_dispatch_other": 0.12013499999999996,
+        "attention_total": 4.034681,
+        "moe_total": 6.424387,
+        "layer_total": 10.692678
+      },
+      "group_share_pct": {
+        "input_projection": 12.352901677203782,
+        "kda_operator": 20.72983026328858,
+        "output_projection": 2.764199950657824,
+        "moe_routed": 54.4411231685832,
+        "moe_other": 5.640990965967552,
+        "layer_other": 4.070953974299063
+      },
+      "detail_share_pct": {
+        "short_conv": 5.37400467178371,
+        "gate_beta": 2.3075813985528812,
+        "recurrence": 10.074254226187463,
+        "gated_norm": 2.5544578599793355,
+        "operator_residual": 0.4195321067851879,
+        "moe_shared": 3.217959055720185,
+        "moe_router_topk": 1.2995060732213202,
+        "moe_dispatch_other": 1.1235258370260468
+      },
+      "operator_phase_sum_ms": 2.183542251586914
+    },
+    {
+      "load": 1,
+      "rep": 3,
+      "length": 512,
+      "slot": "A1",
+      "request_id": "a3b_len_1_measurement_3_512_A1",
+      "output_ids": [
+        17703
+      ],
+      "ttft_ms": 323.689074,
+      "e2e_ms": 323.782421,
+      "stage_ms": {
+        "input_projection": 1.57024,
+        "kda_operator": 3.309099,
+        "output_projection": 0.421934,
+        "moe_routed": 6.522185,
+        "moe_other": 0.6955079999999993,
+        "layer_other": 0.38850100000000065,
+        "short_conv": 0.5817413330078125,
+        "gate_beta": 0.23384666442871094,
+        "recurrence": 2.0501861572265625,
+        "gated_norm": 0.40413475036621094,
+        "operator_residual": 0.039190094970702916,
+        "moe_shared": 0.418595,
+        "moe_router_topk": 0.155042,
+        "moe_dispatch_other": 0.12187099999999934,
+        "attention_total": 5.454459,
+        "moe_total": 7.217693,
+        "layer_total": 12.907467
+      },
+      "group_share_pct": {
+        "input_projection": 12.165361336968749,
+        "kda_operator": 25.63709053062076,
+        "output_projection": 3.2689140324743806,
+        "moe_routed": 50.53032481121199,
+        "moe_other": 5.388415868117264,
+        "layer_other": 3.009893420606852
+      },
+      "detail_share_pct": {
+        "short_conv": 4.507013909141216,
+        "gate_beta": 1.8117161518112805,
+        "recurrence": 15.883721858258962,
+        "gated_norm": 3.131015174133011,
+        "operator_residual": 0.30362343727629065,
+        "moe_shared": 3.2430452853375495,
+        "moe_router_topk": 1.201180680919037,
+        "moe_dispatch_other": 0.9441899018606776
+      },
+      "operator_phase_sum_ms": 3.2799758911132812
+    },
+    {
+      "load": 1,
+      "rep": 3,
+      "length": 512,
+      "slot": "A2",
+      "request_id": "a3b_len_1_measurement_3_512_A2",
+      "output_ids": [
+        17703
+      ],
+      "ttft_ms": 324.378246,
+      "e2e_ms": 324.47553,
+      "stage_ms": {
+        "input_projection": 1.96215,
+        "kda_operator": 3.462985,
+        "output_projection": 0.484623,
+        "moe_routed": 6.434704,
+        "moe_other": 0.828487,
+        "layer_other": 0.3601270000000003,
+        "short_conv": 0.5902175903320312,
+        "gate_beta": 0.23241615295410156,
+        "recurrence": 2.2219085693359375,
+        "gated_norm": 0.3812370300292969,
+        "operator_residual": 0.037205657348633014,
+        "moe_shared": 0.529625,
+        "moe_router_topk": 0.159711,
+        "moe_dispatch_other": 0.13915099999999997,
+        "attention_total": 6.061896,
+        "moe_total": 7.263191,
+        "layer_total": 13.533076
+      },
+      "group_share_pct": {
+        "input_projection": 14.49892101396608,
+        "kda_operator": 25.58904568333171,
+        "output_projection": 3.581026220498577,
+        "moe_routed": 47.54797800588721,
+        "moe_other": 6.121941530513832,
+        "layer_other": 2.6610875458025975
+      },
+      "detail_share_pct": {
+        "short_conv": 4.36129665075428,
+        "gate_beta": 1.7173933919686963,
+        "recurrence": 16.418355807178926,
+        "gated_norm": 2.817075955453859,
+        "operator_residual": 0.2749238779759533,
+        "moe_shared": 3.9135596371438397,
+        "moe_router_topk": 1.1801529822192678,
+        "moe_dispatch_other": 1.0282289111507241
+      },
+      "operator_phase_sum_ms": 3.4350337982177734
+    },
+    {
+      "load": 1,
+      "rep": 3,
+      "length": 1024,
+      "slot": "A1",
+      "request_id": "a3b_len_1_measurement_3_1024_A1",
+      "output_ids": [
+        11
+      ],
+      "ttft_ms": 498.688972,
+      "e2e_ms": 498.770373,
+      "stage_ms": {
+        "input_projection": 2.823788,
+        "kda_operator": 5.476975,
+        "output_projection": 1.001728,
+        "moe_routed": 8.284108,
+        "moe_other": 1.115984000000001,
+        "layer_other": 0.44644699999999915,
+        "short_conv": 0.8767204284667969,
+        "gate_beta": 0.3434715270996094,
+        "recurrence": 3.572683334350586,
+        "gated_norm": 0.6407413482666016,
+        "operator_residual": 0.04335836181640662,
+        "moe_shared": 0.737946,
+        "moe_router_topk": 0.208872,
+        "moe_dispatch_other": 0.16916600000000098,
+        "attention_total": 9.496448,
+        "moe_total": 9.400092,
+        "layer_total": 19.14903
+      },
+      "group_share_pct": {
+        "input_projection": 14.746376187201127,
+        "kda_operator": 28.601840406537566,
+        "output_projection": 5.231220589241334,
+        "moe_routed": 43.26124090880843,
+        "moe_other": 5.827887887793799,
+        "layer_other": 2.33143402041774
+      },
+      "detail_share_pct": {
+        "short_conv": 4.578406470023792,
+        "gate_beta": 1.7936758525085048,
+        "recurrence": 18.6572548810597,
+        "gated_norm": 3.346077311835647,
+        "operator_residual": 0.22642589110992367,
+        "moe_shared": 3.8536991168743278,
+        "moe_router_topk": 1.0907706552237895,
+        "moe_dispatch_other": 0.8834181156956826
+      },
+      "operator_phase_sum_ms": 5.443693161010742
+    },
+    {
+      "load": 1,
+      "rep": 3,
+      "length": 1024,
+      "slot": "A2",
+      "request_id": "a3b_len_1_measurement_3_1024_A2",
+      "output_ids": [
+        11
+      ],
+      "ttft_ms": 486.022326,
+      "e2e_ms": 486.108027,
+      "stage_ms": {
+        "input_projection": 2.682564,
+        "kda_operator": 5.527925,
+        "output_projection": 0.951487,
+        "moe_routed": 8.417721,
+        "moe_other": 1.0676620000000003,
+        "layer_other": 0.4561250000000019,
+        "short_conv": 0.8898334503173828,
+        "gate_beta": 0.3712024688720703,
+        "recurrence": 3.5495223999023438,
+        "gated_norm": 0.6709976196289062,
+        "operator_residual": 0.04636906127929663,
+        "moe_shared": 0.665795,
+        "moe_router_topk": 0.216247,
+        "moe_dispatch_other": 0.1856200000000003,
+        "attention_total": 9.355569,
+        "moe_total": 9.485383,
+        "layer_total": 19.103484
+      },
+      "group_share_pct": {
+        "input_projection": 14.04227626751225,
+        "kda_operator": 28.936737403501887,
+        "output_projection": 4.980698808657101,
+        "moe_routed": 44.06380009007781,
+        "moe_other": 5.588833953010877,
+        "layer_other": 2.3876534772400775
+      },
+      "detail_share_pct": {
+        "short_conv": 4.657964224313129,
+        "gate_beta": 1.9431139831460602,
+        "recurrence": 18.58049767205994,
+        "gated_norm": 3.5124358448380737,
+        "operator_residual": 0.24272567914468704,
+        "moe_shared": 3.485201966301016,
+        "moe_router_topk": 1.1319767640290115,
+        "moe_dispatch_other": 0.9716552226808487
+      },
+      "operator_phase_sum_ms": 5.492397308349609
+    },
+    {
+      "load": 1,
+      "rep": 3,
+      "length": 2048,
+      "slot": "A1",
+      "request_id": "a3b_len_1_measurement_3_2048_A1",
+      "output_ids": [
+        59800
+      ],
+      "ttft_ms": 1627.156874,
+      "e2e_ms": 1627.258502,
+      "stage_ms": {
+        "input_projection": 24.62488,
+        "kda_operator": 15.102582,
+        "output_projection": 1.928861,
+        "moe_routed": 12.759748,
+        "moe_other": 1.8437029999999996,
+        "layer_other": 5.078216999999999,
+        "short_conv": 4.814727783203125,
+        "gate_beta": 0.6907367706298828,
+        "recurrence": 6.4630584716796875,
+        "gated_norm": 0.7505760192871094,
+        "operator_residual": 2.3834829552001953,
+        "moe_shared": 1.175204,
+        "moe_router_topk": 0.296981,
+        "moe_dispatch_other": 0.37151799999999974,
+        "attention_total": 46.179779,
+        "moe_total": 14.603451,
+        "layer_total": 61.337991
+      },
+      "group_share_pct": {
+        "input_projection": 40.14621215748654,
+        "kda_operator": 24.621905207165977,
+        "output_projection": 3.144643260324584,
+        "moe_routed": 20.802357220992125,
+        "moe_other": 3.0058092381930144,
+        "layer_other": 8.279072915837753
+      },
+      "detail_share_pct": {
+        "short_conv": 7.849503553520567,
+        "gate_beta": 1.126115738987739,
+        "recurrence": 10.536795167744714,
+        "gated_norm": 1.2236723228954618,
+        "operator_residual": 3.885818424017499,
+        "moe_shared": 1.9159479807547004,
+        "moe_router_topk": 0.48417138409375027,
+        "moe_dispatch_other": 0.6056898733445635
+      },
+      "operator_phase_sum_ms": 12.735395431518555
+    },
+    {
+      "load": 1,
+      "rep": 3,
+      "length": 2048,
+      "slot": "A2",
+      "request_id": "a3b_len_1_measurement_3_2048_A2",
+      "output_ids": [
+        59800
+      ],
+      "ttft_ms": 1634.608947,
+      "e2e_ms": 1634.699236,
+      "stage_ms": {
+        "input_projection": 24.754637,
+        "kda_operator": 15.282438,
+        "output_projection": 2.225171,
+        "moe_routed": 13.114631,
+        "moe_other": 1.9079170000000012,
+        "layer_other": 5.100675999999996,
+        "short_conv": 4.76569938659668,
+        "gate_beta": 0.5769767761230469,
+        "recurrence": 6.448860168457031,
+        "gated_norm": 0.8720245361328125,
+        "operator_residual": 2.6188771326904305,
+        "moe_shared": 1.229485,
+        "moe_router_topk": 0.307256,
+        "moe_dispatch_other": 0.3711760000000013,
+        "attention_total": 46.845499,
+        "moe_total": 15.022548,
+        "layer_total": 62.38547
+      },
+      "group_share_pct": {
+        "input_projection": 39.68013224874318,
+        "kda_operator": 24.496790678983427,
+        "output_projection": 3.566809707452713,
+        "moe_routed": 21.02193186971261,
+        "moe_other": 3.058271421213948,
+        "layer_other": 8.176064073894123
+      },
+      "detail_share_pct": {
+        "short_conv": 7.639117548680294,
+        "gate_beta": 0.924857624897347,
+        "recurrence": 10.33711883305044,
+        "gated_norm": 1.3978006996385737,
+        "operator_residual": 4.197895972716773,
+        "moe_shared": 1.9707874285470641,
+        "moe_router_topk": 0.4925121186071051,
+        "moe_dispatch_other": 0.5949718740597791
+      },
+      "operator_phase_sum_ms": 12.678848266601562
+    },
+    {
+      "load": 1,
+      "rep": 3,
+      "length": 4096,
+      "slot": "A1",
+      "request_id": "a3b_len_1_measurement_3_4096_A1",
+      "output_ids": [
+        13
+      ],
+      "ttft_ms": 3633.111906,
+      "e2e_ms": 3633.21326,
+      "stage_ms": {
+        "input_projection": 50.377519,
+        "kda_operator": 41.605199,
+        "output_projection": 2.783925,
+        "moe_routed": 20.251849,
+        "moe_other": 6.033982000000002,
+        "layer_other": 12.203027000000006,
+        "short_conv": 10.394325256347656,
+        "gate_beta": 1.4128265380859375,
+        "recurrence": 16.518802642822266,
+        "gated_norm": 4.615434646606445,
+        "operator_residual": 8.663809916137694,
+        "moe_shared": 3.840534,
+        "moe_router_topk": 0.447174,
+        "moe_dispatch_other": 1.7462740000000019,
+        "attention_total": 106.361804,
+        "moe_total": 26.285831,
+        "layer_total": 133.255501
+      },
+      "group_share_pct": {
+        "input_projection": 37.80520775648879,
+        "kda_operator": 31.222124931262684,
+        "output_projection": 2.0891632833979585,
+        "moe_routed": 15.197758327440456,
+        "moe_other": 4.528129761787471,
+        "layer_other": 9.157615939622639
+      },
+      "detail_share_pct": {
+        "short_conv": 7.800297307311654,
+        "gate_beta": 1.06023881001801,
+        "recurrence": 12.396338251598532,
+        "gated_norm": 3.463597834213572,
+        "operator_residual": 6.5016527281209155,
+        "moe_shared": 2.8820828942739105,
+        "moe_router_topk": 0.33557639020095686,
+        "moe_dispatch_other": 1.310470477312604
+      },
+      "operator_phase_sum_ms": 32.96017074584961
+    },
+    {
+      "load": 1,
+      "rep": 3,
+      "length": 4096,
+      "slot": "A2",
+      "request_id": "a3b_len_1_measurement_3_4096_A2",
+      "output_ids": [
+        13
+      ],
+      "ttft_ms": 3688.388442,
+      "e2e_ms": 3688.478697,
+      "stage_ms": {
+        "input_projection": 47.852071,
+        "kda_operator": 39.180488,
+        "output_projection": 2.607793,
+        "moe_routed": 19.969598,
+        "moe_other": 11.159295999999998,
+        "layer_other": 12.071728999999994,
+        "short_conv": 9.280706405639648,
+        "gate_beta": 1.2247333526611328,
+        "recurrence": 15.913656234741211,
+        "gated_norm": 4.497501373291016,
+        "operator_residual": 8.263890633666989,
+        "moe_shared": 8.911327,
+        "moe_router_topk": 0.497401,
+        "moe_dispatch_other": 1.7505679999999977,
+        "attention_total": 101.139305,
+        "moe_total": 31.128894,
+        "layer_total": 132.840975
+      },
+      "group_share_pct": {
+        "input_projection": 36.02207150316384,
+        "kda_operator": 29.49427915596073,
+        "output_projection": 1.9630938420920205,
+        "moe_routed": 15.03270959882672,
+        "moe_other": 8.400492393254416,
+        "layer_other": 9.087353506702277
+      },
+      "detail_share_pct": {
+        "short_conv": 6.9863281307892,
+        "gate_beta": 0.9219545043697044,
+        "recurrence": 11.97947864711262,
+        "gated_norm": 3.38562809651993,
+        "operator_residual": 6.220889777169273,
+        "moe_shared": 6.708266782895865,
+        "moe_router_topk": 0.37443341559334387,
+        "moe_dispatch_other": 1.3177921947652054
+      },
+      "operator_phase_sum_ms": 30.93195152282715
+    }
+  ]
+}

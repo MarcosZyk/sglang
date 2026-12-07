@@ -1,0 +1,38 @@
+ninja_required_version = 1.3
+cxx = c++
+
+cflags = -DTORCH_EXTENSION_NAME=sgl_moe_workspace_20261129 -DTORCH_API_INCLUDE_EXTENSION_H -I/opt/.venv/lib/python3.12/site-packages/sglang/kernels/aot/csrc/cpu -I/opt/.venv/lib/python3.12/site-packages/sglang/kernels/aot/csrc -I/opt/.venv/lib/python3.12/site-packages/sglang/kernels/aot/include -isystem /opt/.venv/lib/python3.12/site-packages/torch/include -isystem /opt/.venv/lib/python3.12/site-packages/torch/include/torch/csrc/api/include -isystem /usr/local/share/uv/python/cpython-3.12.15-linux-x86_64-gnu/include/python3.12 -fPIC -std=c++20 -O3 -std=c++20 -march=x86-64-v4 -mavx512bf16 -mavx512vnni -mamx-tile -mamx-bf16 -mamx-int8 -fopenmp -DSGLANG_CPU_FP8_CVT_FTZ
+post_cflags = 
+cuda_dlink_post_cflags = 
+sycl_dlink_post_cflags = 
+ldflags = -shared -fopenmp -L/opt/.venv/lib/python3.12/site-packages/torch/lib -lc10 -ltorch_cpu -ltorch -ltorch_python
+
+rule compile
+  command = $cxx -MMD -MF $out.d $cflags -c $in -o $out $post_cflags
+  depfile = $out.d
+  deps = gcc
+
+
+
+
+
+rule link
+  command = $cxx $in $ldflags -o $out
+
+build moe.o: compile /workspace/.cache/moe_workspace_20261129/src/moe.cpp
+build moe_fp8.o: compile /workspace/.cache/moe_workspace_20261129/src/moe_fp8.cpp
+build moe_int8.o: compile /workspace/.cache/moe_workspace_20261129/src/moe_int8.cpp
+build moe_int4.o: compile /workspace/.cache/moe_workspace_20261129/src/moe_int4.cpp
+build gemm.o: compile /workspace/.cache/moe_workspace_20261129/src/gemm.cpp
+build gemm_fp8.o: compile /workspace/.cache/moe_workspace_20261129/src/gemm_fp8.cpp
+build gemm_int8.o: compile /workspace/.cache/moe_workspace_20261129/src/gemm_int8.cpp
+build gemm_int4.o: compile /workspace/.cache/moe_workspace_20261129/src/gemm_int4.cpp
+build workspace_extension.o: compile /workspace/.cache/moe_workspace_20261129/src/workspace_extension.cpp
+
+
+
+
+
+build sgl_moe_workspace_20261129.so: link moe.o moe_fp8.o moe_int8.o moe_int4.o gemm.o gemm_fp8.o gemm_int8.o gemm_int4.o workspace_extension.o
+
+default sgl_moe_workspace_20261129.so

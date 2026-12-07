@@ -1,0 +1,20 @@
+% Generated only from the completed three-load experiment.
+% Requires booktabs. Daggers retain results failing max A/A <= 5%.
+\begin{table*}[t]
+\centering\small
+\caption{Prefill on Kimi-Linear-48B-A3B at a fixed budget of 64 physical CPU cores, batch 1. G is the GPU-dataflow CPU port; S3 uses head serialization, W8 buffering and two value workers. Timings are milliseconds. Speedups use paired A/C/A ratios over three independent model loads; displayed latency medians need not divide to the speedup. $\dagger$: maximum A/A exceeds 5\%.}
+\label{tab:prefill-length}
+\begin{tabular}{r rrr rrr rrr}
+\toprule
+ & \multicolumn{3}{c}{KDA recurrence kernel} & \multicolumn{3}{c}{Decoder layer 1} & \multicolumn{3}{c}{Model prefill} \\
+Tokens & G & S3 & Speedup & G & S3 & Speedup & G & S3 & Speedup \\
+\midrule
+1024 & 3.818 & 1.466 & 2.659$^{\dagger}$ & 19.137 & 16.314 & 1.136$^{\dagger}$ & 468.498 & 425.702 & 1.109 \\
+2048 & 7.320 & 2.474 & 2.845$^{\dagger}$ & 31.710 & 26.056 & 1.182$^{\dagger}$ & 770.228 & 669.745 & 1.131$^{\dagger}$ \\
+4096 & 15.194 & 5.059 & 2.903$^{\dagger}$ & 53.286 & 45.675 & 1.217$^{\dagger}$ & 1317.963 & 1145.179 & 1.163$^{\dagger}$ \\
+8192 & 27.705 & 8.482 & 3.213$^{\dagger}$ & 91.632 & 72.949 & 1.270$^{\dagger}$ & 2590.262 & 2200.226 & 1.168 \\
+16384 & 53.878 & 16.618 & 3.125$^{\dagger}$ & 176.660 & 135.393 & 1.281$^{\dagger}$ & 5437.652 & 4585.459 & 1.175$^{\dagger}$ \\
+32768 & 109.325 & 37.098 & 2.935$^{\dagger}$ & 348.599 & 276.090 & 1.271$^{\dagger}$ & 13599.808 & 11703.287 & 1.130$^{\dagger}$ \\
+\bottomrule
+\end{tabular}
+\end{table*}

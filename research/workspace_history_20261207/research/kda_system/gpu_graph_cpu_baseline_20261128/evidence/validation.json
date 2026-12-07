@@ -1,0 +1,280 @@
+{
+  "complete": true,
+  "rows": [
+    {
+      "case": "prefill_B1_small",
+      "reserved_bytes": 36120,
+      "width": 4,
+      "lengths": [
+        17
+      ],
+      "H": 2,
+      "lower_bound": null,
+      "decode": false,
+      "output": {
+        "bitwise": true,
+        "max_abs": 0.0,
+        "normalized_rms": 0.0
+      },
+      "conv_state": {
+        "bitwise": true,
+        "max_abs": 0.0,
+        "normalized_rms": 0.0
+      },
+      "kda_state": {
+        "bitwise": true,
+        "max_abs": 0.0,
+        "normalized_rms": 0.0
+      },
+      "phase_ms": [
+        0.03402900695800781,
+        0.044231414794921875,
+        0.09245491027832031,
+        0.20300865173339844,
+        0.07837867736816406
+      ],
+      "unprofiled_match": true
+    },
+    {
+      "case": "prefill_B2_prefix_safe",
+      "reserved_bytes": 203304,
+      "width": 4,
+      "lengths": [
+        65,
+        33
+      ],
+      "H": 2,
+      "lower_bound": -5.0,
+      "decode": false,
+      "output": {
+        "bitwise": true,
+        "max_abs": 0.0,
+        "normalized_rms": 0.0
+      },
+      "conv_state": {
+        "bitwise": true,
+        "max_abs": 0.0,
+        "normalized_rms": 0.0
+      },
+      "kda_state": {
+        "bitwise": true,
+        "max_abs": 0.0,
+        "normalized_rms": 0.0
+      },
+      "phase_ms": [
+        0.0129241943359375,
+        0.07120323181152344,
+        0.06580924987792969,
+        0.34779930114746094,
+        0.09024810791015625
+      ]
+    },
+    {
+      "case": "prefill_A3B_B1",
+      "reserved_bytes": 42485376,
+      "width": 4,
+      "lengths": [
+        1286
+      ],
+      "H": 32,
+      "lower_bound": null,
+      "decode": false,
+      "output": {
+        "bitwise": true,
+        "max_abs": 0.0,
+        "normalized_rms": 0.0
+      },
+      "conv_state": {
+        "bitwise": true,
+        "max_abs": 0.0,
+        "normalized_rms": 0.0
+      },
+      "kda_state": {
+        "bitwise": true,
+        "max_abs": 0.0,
+        "normalized_rms": 0.0
+      },
+      "phase_ms": [
+        0.13909530639648438,
+        3.1613636016845703,
+        1.0551490783691406,
+        13.40864372253418,
+        1.1910400390625
+      ]
+    },
+    {
+      "case": "prefill_A3B_B4_first",
+      "reserved_bytes": 135282816,
+      "width": 4,
+      "lengths": [
+        1286,
+        1286,
+        1286,
+        238
+      ],
+      "H": 32,
+      "lower_bound": null,
+      "decode": false,
+      "output": {
+        "bitwise": true,
+        "max_abs": 0.0,
+        "normalized_rms": 0.0
+      },
+      "conv_state": {
+        "bitwise": true,
+        "max_abs": 0.0,
+        "normalized_rms": 0.0
+      },
+      "kda_state": {
+        "bitwise": true,
+        "max_abs": 0.0,
+        "normalized_rms": 0.0
+      },
+      "phase_ms": [
+        0.1266002655029297,
+        14.323444366455078,
+        3.292268753051758,
+        47.26341438293457,
+        7.307331085205078
+      ]
+    },
+    {
+      "case": "prefill_W3_prefix",
+      "reserved_bytes": 135282816,
+      "width": 3,
+      "lengths": [
+        9,
+        7
+      ],
+      "H": 2,
+      "lower_bound": null,
+      "decode": false,
+      "output": {
+        "bitwise": true,
+        "max_abs": 0.0,
+        "normalized_rms": 0.0
+      },
+      "conv_state": {
+        "bitwise": true,
+        "max_abs": 0.0,
+        "normalized_rms": 0.0
+      },
+      "kda_state": {
+        "bitwise": true,
+        "max_abs": 0.0,
+        "normalized_rms": 0.0
+      },
+      "phase_ms": [
+        0.012622833251953125,
+        0.04132652282714844,
+        0.0556640625,
+        0.14882278442382812,
+        0.049297332763671875
+      ]
+    },
+    {
+      "case": "decode_B1",
+      "reserved_bytes": 135282816,
+      "width": 4,
+      "lengths": [
+        1
+      ],
+      "H": 2,
+      "lower_bound": null,
+      "decode": true,
+      "output": {
+        "bitwise": true,
+        "max_abs": 0.0,
+        "normalized_rms": 0.0
+      },
+      "conv_state": {
+        "bitwise": true,
+        "max_abs": 0.0,
+        "normalized_rms": 0.0
+      },
+      "kda_state": {
+        "bitwise": true,
+        "max_abs": 0.0,
+        "normalized_rms": 0.0
+      },
+      "phase_ms": [
+        0.0080108642578125,
+        0.01409912109375,
+        0.011404037475585938,
+        0.024251937866210938,
+        0.03938865661621094
+      ]
+    },
+    {
+      "case": "decode_B4",
+      "reserved_bytes": 135282816,
+      "width": 4,
+      "lengths": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "H": 2,
+      "lower_bound": null,
+      "decode": true,
+      "output": {
+        "bitwise": true,
+        "max_abs": 0.0,
+        "normalized_rms": 0.0
+      },
+      "conv_state": {
+        "bitwise": true,
+        "max_abs": 0.0,
+        "normalized_rms": 0.0
+      },
+      "kda_state": {
+        "bitwise": true,
+        "max_abs": 0.0,
+        "normalized_rms": 0.0
+      },
+      "phase_ms": [
+        0.009031295776367188,
+        0.03668022155761719,
+        0.015878677368164062,
+        0.03840065002441406,
+        0.02831268310546875
+      ]
+    },
+    {
+      "case": "decode_A3B_B1",
+      "reserved_bytes": 135282816,
+      "width": 4,
+      "lengths": [
+        1
+      ],
+      "H": 32,
+      "lower_bound": null,
+      "decode": true,
+      "output": {
+        "bitwise": true,
+        "max_abs": 0.0,
+        "normalized_rms": 0.0
+      },
+      "conv_state": {
+        "bitwise": true,
+        "max_abs": 0.0,
+        "normalized_rms": 0.0
+      },
+      "kda_state": {
+        "bitwise": true,
+        "max_abs": 0.0,
+        "normalized_rms": 0.0
+      },
+      "phase_ms": [
+        0.09184455871582031,
+        0.10564422607421875,
+        0.026807785034179688,
+        0.07459640502929688,
+        0.03899955749511719
+      ]
+    }
+  ],
+  "source_sha256": "e28fff647ef18721678ffb65dfb3ef7633801399b14b19f39ac7029a322e6937",
+  "binary_sha256": "9d456b2f5c474d2cd87c98796571a0802717b8686dead5e57566bebc5ed96c30"
+}

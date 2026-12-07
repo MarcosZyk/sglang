@@ -1,0 +1,1272 @@
+{
+  "case_id": "M_B1",
+  "input_tokens": 1024,
+  "output_tokens": 1,
+  "layer_id": 1,
+  "loads": 3,
+  "repetitions": 6,
+  "metrics": {
+    "prefill-kernel": {
+      "baseline_ms": 3.6549386978149414,
+      "candidate_ms": 3.7848008473714194,
+      "paired_speedup": 0.9862083286357731,
+      "process_speedup_range": [
+        0.9143934344237995,
+        1.070441497975671
+      ],
+      "aa_ratio_range": [
+        0.980234927039241,
+        1.0129119010027205
+      ],
+      "processes": [
+        {
+          "load": 0,
+          "baseline_ms": 3.7089672088623047,
+          "candidate_ms": 3.7848008473714194,
+          "paired_speedup": 0.979963638361109,
+          "aa_ratio": 1.0129119010027205
+        },
+        {
+          "load": 1,
+          "baseline_ms": 3.509185314178467,
+          "candidate_ms": 3.837719281514486,
+          "paired_speedup": 0.9143934344237995,
+          "aa_ratio": 1.0069297523658678
+        },
+        {
+          "load": 2,
+          "baseline_ms": 3.6549386978149414,
+          "candidate_ms": 3.414421717325846,
+          "paired_speedup": 1.070441497975671,
+          "aa_ratio": 0.980234927039241
+        }
+      ]
+    },
+    "prefill-KDA-layer": {
+      "baseline_ms": 38.309281166666665,
+      "candidate_ms": 23.110945,
+      "paired_speedup": 1.6397020976078749,
+      "process_speedup_range": [
+        1.5739759105677302,
+        1.7670022489634662
+      ],
+      "aa_ratio_range": [
+        0.8199431996763926,
+        0.9964922533565896
+      ],
+      "processes": [
+        {
+          "load": 0,
+          "baseline_ms": 38.309281166666665,
+          "candidate_ms": 24.339178833333335,
+          "paired_speedup": 1.5739759105677302,
+          "aa_ratio": 0.9866448908346627
+        },
+        {
+          "load": 1,
+          "baseline_ms": 36.63341258333333,
+          "candidate_ms": 23.110945,
+          "paired_speedup": 1.5851109759178317,
+          "aa_ratio": 0.9964922533565896
+        },
+        {
+          "load": 2,
+          "baseline_ms": 38.87180008333333,
+          "candidate_ms": 21.998727000000002,
+          "paired_speedup": 1.7670022489634662,
+          "aa_ratio": 0.8199431996763926
+        }
+      ]
+    },
+    "e2e-prefill": {
+      "baseline_ms": 937.0781595,
+      "candidate_ms": 629.194691,
+      "paired_speedup": 1.5163063354576947,
+      "process_speedup_range": [
+        1.399199094551425,
+        1.6729792977805729
+      ],
+      "aa_ratio_range": [
+        0.9801622963166695,
+        0.9961520822174968
+      ],
+      "processes": [
+        {
+          "load": 0,
+          "baseline_ms": 937.0781595,
+          "candidate_ms": 629.194691,
+          "paired_speedup": 1.4893294125077097,
+          "aa_ratio": 0.9863120546371446
+        },
+        {
+          "load": 1,
+          "baseline_ms": 1073.5089993333333,
+          "candidate_ms": 767.2310563333333,
+          "paired_speedup": 1.399199094551425,
+          "aa_ratio": 0.9801622963166695
+        },
+        {
+          "load": 2,
+          "baseline_ms": 784.40064825,
+          "candidate_ms": 468.8645276666667,
+          "paired_speedup": 1.6729792977805729,
+          "aa_ratio": 0.9961520822174968
+        }
+      ]
+    },
+    "e2e-total": {
+      "baseline_ms": 937.1734656666666,
+      "candidate_ms": 629.2858873333333,
+      "paired_speedup": 1.5162420601107265,
+      "process_speedup_range": [
+        1.399148766848276,
+        1.6728990451796346
+      ],
+      "aa_ratio_range": [
+        0.9801652518995393,
+        0.9961521462690577
+      ],
+      "processes": [
+        {
+          "load": 0,
+          "baseline_ms": 937.1734656666666,
+          "candidate_ms": 629.2858873333333,
+          "paired_speedup": 1.4892650296640848,
+          "aa_ratio": 0.9863194545326861
+        },
+        {
+          "load": 1,
+          "baseline_ms": 1073.5966310833332,
+          "candidate_ms": 767.321286,
+          "paired_speedup": 1.399148766848276,
+          "aa_ratio": 0.9801652518995393
+        },
+        {
+          "load": 2,
+          "baseline_ms": 784.49241075,
+          "candidate_ms": 468.9418725,
+          "paired_speedup": 1.6728990451796346,
+          "aa_ratio": 0.9961521462690577
+        }
+      ]
+    },
+    "routed-MoE-op": {
+      "baseline_ms": 20.1137255,
+      "candidate_ms": 8.456189166666666,
+      "paired_speedup": 2.4108777583632617,
+      "process_speedup_range": [
+        2.378580363278297,
+        2.4311579975776962
+      ],
+      "aa_ratio_range": [
+        0.897756460248012,
+        0.9884764860608135
+      ],
+      "processes": [
+        {
+          "load": 0,
+          "baseline_ms": 21.19720175,
+          "candidate_ms": 8.718973333333334,
+          "paired_speedup": 2.4311579975776962,
+          "aa_ratio": 0.897756460248012
+        },
+        {
+          "load": 1,
+          "baseline_ms": 20.1137255,
+          "candidate_ms": 8.456189166666666,
+          "paired_speedup": 2.378580363278297,
+          "aa_ratio": 0.9884764860608135
+        },
+        {
+          "load": 2,
+          "baseline_ms": 20.05212,
+          "candidate_ms": 8.274956833333334,
+          "paired_speedup": 2.4232295592438233,
+          "aa_ratio": 0.9872590684545965
+        }
+      ]
+    },
+    "MoE-forward": {
+      "baseline_ms": 21.57337925,
+      "candidate_ms": 9.895400500000001,
+      "paired_speedup": 2.2128802891109,
+      "process_speedup_range": [
+        2.1801421023838294,
+        2.238432343365122
+      ],
+      "aa_ratio_range": [
+        0.9025822372764669,
+        0.9899903345618776
+      ],
+      "processes": [
+        {
+          "load": 0,
+          "baseline_ms": 22.63932975,
+          "candidate_ms": 10.113921833333333,
+          "paired_speedup": 2.238432343365122,
+          "aa_ratio": 0.9025822372764669
+        },
+        {
+          "load": 1,
+          "baseline_ms": 21.57337925,
+          "candidate_ms": 9.895400500000001,
+          "paired_speedup": 2.1801421023838294,
+          "aa_ratio": 0.9899903345618776
+        },
+        {
+          "load": 2,
+          "baseline_ms": 21.50484275,
+          "candidate_ms": 9.684814,
+          "paired_speedup": 2.2204703931330023,
+          "aa_ratio": 0.9872953021199959
+        }
+      ]
+    },
+    "routed-experts-module": {
+      "baseline_ms": 20.247010083333333,
+      "candidate_ms": 8.581543833333333,
+      "paired_speedup": 2.393339152117298,
+      "process_speedup_range": [
+        2.359366854794562,
+        2.41523964637083
+      ],
+      "aa_ratio_range": [
+        0.8971910107990819,
+        0.9886868181111883
+      ],
+      "processes": [
+        {
+          "load": 0,
+          "baseline_ms": 21.347336333333335,
+          "candidate_ms": 8.838599666666667,
+          "paired_speedup": 2.41523964637083,
+          "aa_ratio": 0.8971910107990819
+        },
+        {
+          "load": 1,
+          "baseline_ms": 20.247010083333333,
+          "candidate_ms": 8.581543833333333,
+          "paired_speedup": 2.359366854794562,
+          "aa_ratio": 0.9886868181111883
+        },
+        {
+          "load": 2,
+          "baseline_ms": 20.182803,
+          "candidate_ms": 8.389275333333334,
+          "paired_speedup": 2.405786220867865,
+          "aa_ratio": 0.9877115491143764
+        }
+      ]
+    },
+    "full-model-forward": {
+      "baseline_ms": 929.8254956666667,
+      "candidate_ms": 622.3682825,
+      "paired_speedup": 1.5225665163430278,
+      "process_speedup_range": [
+        1.402852520289549,
+        1.6840803518068375
+      ],
+      "aa_ratio_range": [
+        0.9799831129848535,
+        0.9963263231262509
+      ],
+      "processes": [
+        {
+          "load": 0,
+          "baseline_ms": 929.8254956666667,
+          "candidate_ms": 622.3682825,
+          "paired_speedup": 1.4940116998437605,
+          "aa_ratio": 0.9852354461037692
+        },
+        {
+          "load": 1,
+          "baseline_ms": 1066.5232923333333,
+          "candidate_ms": 760.2533245,
+          "paired_speedup": 1.402852520289549,
+          "aa_ratio": 0.9799831129848535
+        },
+        {
+          "load": 2,
+          "baseline_ms": 777.1504158333333,
+          "candidate_ms": 461.46872683333333,
+          "paired_speedup": 1.6840803518068375,
+          "aa_ratio": 0.9963263231262509
+        }
+      ]
+    }
+  },
+  "raw": [
+    {
+      "load": 0,
+      "rep": 0,
+      "variant": "A1",
+      "output_ids": [
+        11
+      ],
+      "metrics": {
+        "prefill-kernel": 3.604127883911133,
+        "prefill-KDA-layer": 46.719061,
+        "e2e-prefill": 867.848558,
+        "e2e-total": 867.930872,
+        "routed-MoE-op": 19.089964,
+        "MoE-forward": 20.585836,
+        "routed-experts-module": 19.219461,
+        "full-model-forward": 861.275687
+      }
+    },
+    {
+      "load": 0,
+      "rep": 0,
+      "variant": "B",
+      "output_ids": [
+        11
+      ],
+      "metrics": {
+        "prefill-kernel": 3.950460433959961,
+        "prefill-KDA-layer": 35.50724,
+        "e2e-prefill": 601.66363,
+        "e2e-total": 601.745862,
+        "routed-MoE-op": 9.736742,
+        "MoE-forward": 11.153025,
+        "routed-experts-module": 9.863007,
+        "full-model-forward": 595.122719
+      }
+    },
+    {
+      "load": 0,
+      "rep": 0,
+      "variant": "A2",
+      "output_ids": [
+        11
+      ],
+      "metrics": {
+        "prefill-kernel": 3.5248279571533203,
+        "prefill-KDA-layer": 35.557495,
+        "e2e-prefill": 917.099917,
+        "e2e-total": 917.18579,
+        "routed-MoE-op": 19.305491,
+        "MoE-forward": 20.656717,
+        "routed-experts-module": 19.445328,
+        "full-model-forward": 910.471215
+      }
+    },
+    {
+      "load": 0,
+      "rep": 1,
+      "variant": "A1",
+      "output_ids": [
+        11
+      ],
+      "metrics": {
+        "prefill-kernel": 3.9801368713378906,
+        "prefill-KDA-layer": 30.899233,
+        "e2e-prefill": 921.071526,
+        "e2e-total": 921.183548,
+        "routed-MoE-op": 19.474116,
+        "MoE-forward": 20.83648,
+        "routed-experts-module": 19.604647,
+        "full-model-forward": 913.837934
+      }
+    },
+    {
+      "load": 0,
+      "rep": 1,
+      "variant": "B",
+      "output_ids": [
+        11
+      ],
+      "metrics": {
+        "prefill-kernel": 4.189533233642578,
+        "prefill-KDA-layer": 20.409803,
+        "e2e-prefill": 686.124013,
+        "e2e-total": 686.211654,
+        "routed-MoE-op": 8.716625,
+        "MoE-forward": 10.115057,
+        "routed-experts-module": 8.828009,
+        "full-model-forward": 679.190969
+      }
+    },
+    {
+      "load": 0,
+      "rep": 1,
+      "variant": "A2",
+      "output_ids": [
+        11
+      ],
+      "metrics": {
+        "prefill-kernel": 3.820018768310547,
+        "prefill-KDA-layer": 37.414074,
+        "e2e-prefill": 911.393316,
+        "e2e-total": 911.497079,
+        "routed-MoE-op": 18.856355,
+        "MoE-forward": 20.240509,
+        "routed-experts-module": 18.98426,
+        "full-model-forward": 904.484381
+      }
+    },
+    {
+      "load": 0,
+      "rep": 2,
+      "variant": "A1",
+      "output_ids": [
+        11
+      ],
+      "metrics": {
+        "prefill-kernel": 3.8497085571289062,
+        "prefill-KDA-layer": 35.034847,
+        "e2e-prefill": 962.135507,
+        "e2e-total": 962.242258,
+        "routed-MoE-op": 22.964853,
+        "MoE-forward": 24.324908,
+        "routed-experts-module": 23.110859,
+        "full-model-forward": 950.488893
+      }
+    },
+    {
+      "load": 0,
+      "rep": 2,
+      "variant": "B",
+      "output_ids": [
+        11
+      ],
+      "metrics": {
+        "prefill-kernel": 3.8599605560302734,
+        "prefill-KDA-layer": 26.975653,
+        "e2e-prefill": 638.376822,
+        "e2e-total": 638.468874,
+        "routed-MoE-op": 8.735093,
+        "MoE-forward": 10.237694,
+        "routed-experts-module": 8.86073,
+        "full-model-forward": 631.559875
+      }
+    },
+    {
+      "load": 0,
+      "rep": 2,
+      "variant": "A2",
+      "output_ids": [
+        11
+      ],
+      "metrics": {
+        "prefill-kernel": 3.8032703399658203,
+        "prefill-KDA-layer": 37.405357,
+        "e2e-prefill": 979.520255,
+        "e2e-total": 979.618011,
+        "routed-MoE-op": 19.765478,
+        "MoE-forward": 21.159335,
+        "routed-experts-module": 19.900295,
+        "full-model-forward": 972.882331
+      }
+    },
+    {
+      "load": 0,
+      "rep": 3,
+      "variant": "A1",
+      "output_ids": [
+        11
+      ],
+      "metrics": {
+        "prefill-kernel": 3.414876937866211,
+        "prefill-KDA-layer": 30.21535,
+        "e2e-prefill": 961.261359,
+        "e2e-total": 961.357192,
+        "routed-MoE-op": 19.669251,
+        "MoE-forward": 20.983062,
+        "routed-experts-module": 19.797128,
+        "full-model-forward": 953.943541
+      }
+    },
+    {
+      "load": 0,
+      "rep": 3,
+      "variant": "B",
+      "output_ids": [
+        11
+      ],
+      "metrics": {
+        "prefill-kernel": 3.9045581817626953,
+        "prefill-KDA-layer": 25.608383,
+        "e2e-prefill": 596.522328,
+        "e2e-total": 596.61784,
+        "routed-MoE-op": 8.414421,
+        "MoE-forward": 9.874517,
+        "routed-experts-module": 8.538807,
+        "full-model-forward": 589.600001
+      }
+    },
+    {
+      "load": 0,
+      "rep": 3,
+      "variant": "A2",
+      "output_ids": [
+        11
+      ],
+      "metrics": {
+        "prefill-kernel": 3.790403366088867,
+        "prefill-KDA-layer": 53.916646,
+        "e2e-prefill": 1002.092992,
+        "e2e-total": 1002.181199,
+        "routed-MoE-op": 37.272102,
+        "MoE-forward": 38.856781,
+        "routed-experts-module": 37.412793,
+        "full-model-forward": 994.955415
+      }
+    },
+    {
+      "load": 0,
+      "rep": 4,
+      "variant": "A1",
+      "output_ids": [
+        11
+      ],
+      "metrics": {
+        "prefill-kernel": 4.062686920166016,
+        "prefill-KDA-layer": 48.618378,
+        "e2e-prefill": 942.73378,
+        "e2e-total": 942.824676,
+        "routed-MoE-op": 19.351894,
+        "MoE-forward": 20.854584,
+        "routed-experts-module": 19.492431,
+        "full-model-forward": 936.087887
+      }
+    },
+    {
+      "load": 0,
+      "rep": 4,
+      "variant": "B",
+      "output_ids": [
+        11
+      ],
+      "metrics": {
+        "prefill-kernel": 3.4086170196533203,
+        "prefill-KDA-layer": 18.848953,
+        "e2e-prefill": 621.943857,
+        "e2e-total": 622.036397,
+        "routed-MoE-op": 8.410521,
+        "MoE-forward": 9.736796,
+        "routed-experts-module": 8.52825,
+        "full-model-forward": 615.317152
+      }
+    },
+    {
+      "load": 0,
+      "rep": 4,
+      "variant": "A2",
+      "output_ids": [
+        11
+      ],
+      "metrics": {
+        "prefill-kernel": 3.557575225830078,
+        "prefill-KDA-layer": 30.975736,
+        "e2e-prefill": 926.186536,
+        "e2e-total": 926.272957,
+        "routed-MoE-op": 19.828072,
+        "MoE-forward": 21.354555,
+        "routed-experts-module": 20.138463,
+        "full-model-forward": 919.450914
+      }
+    },
+    {
+      "load": 0,
+      "rep": 5,
+      "variant": "A1",
+      "output_ids": [
+        11
+      ],
+      "metrics": {
+        "prefill-kernel": 3.485013961791992,
+        "prefill-KDA-layer": 36.823626,
+        "e2e-prefill": 928.673032,
+        "e2e-total": 928.774205,
+        "routed-MoE-op": 19.781009,
+        "MoE-forward": 21.29591,
+        "routed-experts-module": 19.918605,
+        "full-model-forward": 921.827353
+      }
+    },
+    {
+      "load": 0,
+      "rep": 5,
+      "variant": "B",
+      "output_ids": [
+        11
+      ],
+      "metrics": {
+        "prefill-kernel": 3.3956756591796875,
+        "prefill-KDA-layer": 18.685041,
+        "e2e-prefill": 630.537496,
+        "e2e-total": 630.634697,
+        "routed-MoE-op": 8.300438,
+        "MoE-forward": 9.566442,
+        "routed-experts-module": 8.412795,
+        "full-model-forward": 623.418979
+      }
+    },
+    {
+      "load": 0,
+      "rep": 5,
+      "variant": "A2",
+      "output_ids": [
+        11
+      ],
+      "metrics": {
+        "prefill-kernel": 3.614959716796875,
+        "prefill-KDA-layer": 36.131571,
+        "e2e-prefill": 924.921136,
+        "e2e-total": 925.013801,
+        "routed-MoE-op": 19.007836,
+        "MoE-forward": 20.52328,
+        "routed-experts-module": 19.143766,
+        "full-model-forward": 918.200397
+      }
+    },
+    {
+      "load": 1,
+      "rep": 0,
+      "variant": "A1",
+      "output_ids": [
+        11
+      ],
+      "metrics": {
+        "prefill-kernel": 3.2390499114990234,
+        "prefill-KDA-layer": 30.778331,
+        "e2e-prefill": 977.225995,
+        "e2e-total": 977.282131,
+        "routed-MoE-op": 20.287388,
+        "MoE-forward": 21.70324,
+        "routed-experts-module": 20.41606,
+        "full-model-forward": 970.15458
+      }
+    },
+    {
+      "load": 1,
+      "rep": 0,
+      "variant": "B",
+      "output_ids": [
+        11
+      ],
+      "metrics": {
+        "prefill-kernel": 3.291025161743164,
+        "prefill-KDA-layer": 18.642755,
+        "e2e-prefill": 739.069495,
+        "e2e-total": 739.157328,
+        "routed-MoE-op": 8.169241,
+        "MoE-forward": 9.552291,
+        "routed-experts-module": 8.29153,
+        "full-model-forward": 732.470179
+      }
+    },
+    {
+      "load": 1,
+      "rep": 0,
+      "variant": "A2",
+      "output_ids": [
+        11
+      ],
+      "metrics": {
+        "prefill-kernel": 3.5637645721435547,
+        "prefill-KDA-layer": 31.253631,
+        "e2e-prefill": 1076.33858,
+        "e2e-total": 1076.435012,
+        "routed-MoE-op": 20.346652,
+        "MoE-forward": 21.726406,
+        "routed-experts-module": 20.471216,
+        "full-model-forward": 1069.277025
+      }
+    },
+    {
+      "load": 1,
+      "rep": 1,
+      "variant": "A1",
+      "output_ids": [
+        11
+      ],
+      "metrics": {
+        "prefill-kernel": 3.632333755493164,
+        "prefill-KDA-layer": 31.06392,
+        "e2e-prefill": 1104.267263,
+        "e2e-total": 1104.36244,
+        "routed-MoE-op": 20.097455,
+        "MoE-forward": 21.501595,
+        "routed-experts-module": 20.224031,
+        "full-model-forward": 1096.994063
+      }
+    },
+    {
+      "load": 1,
+      "rep": 1,
+      "variant": "B",
+      "output_ids": [
+        11
+      ],
+      "metrics": {
+        "prefill-kernel": 3.6649227142333984,
+        "prefill-KDA-layer": 19.503191,
+        "e2e-prefill": 729.640404,
+        "e2e-total": 729.738188,
+        "routed-MoE-op": 8.251026,
+        "MoE-forward": 9.729593,
+        "routed-experts-module": 8.377802,
+        "full-model-forward": 722.625429
+      }
+    },
+    {
+      "load": 1,
+      "rep": 1,
+      "variant": "A2",
+      "output_ids": [
+        11
+      ],
+      "metrics": {
+        "prefill-kernel": 3.8608226776123047,
+        "prefill-KDA-layer": 51.671679,
+        "e2e-prefill": 1106.129339,
+        "e2e-total": 1106.228103,
+        "routed-MoE-op": 20.375867,
+        "MoE-forward": 21.855252,
+        "routed-experts-module": 20.522019,
+        "full-model-forward": 1099.302078
+      }
+    },
+    {
+      "load": 1,
+      "rep": 2,
+      "variant": "A1",
+      "output_ids": [
+        11
+      ],
+      "metrics": {
+        "prefill-kernel": 3.858539581298828,
+        "prefill-KDA-layer": 49.47125,
+        "e2e-prefill": 1136.74479,
+        "e2e-total": 1136.838619,
+        "routed-MoE-op": 20.021061,
+        "MoE-forward": 21.554197,
+        "routed-experts-module": 20.162961,
+        "full-model-forward": 1129.840236
+      }
+    },
+    {
+      "load": 1,
+      "rep": 2,
+      "variant": "B",
+      "output_ids": [
+        11
+      ],
+      "metrics": {
+        "prefill-kernel": 3.2731704711914062,
+        "prefill-KDA-layer": 18.625234,
+        "e2e-prefill": 805.310875,
+        "e2e-total": 805.393335,
+        "routed-MoE-op": 8.18574,
+        "MoE-forward": 9.565364,
+        "routed-experts-module": 8.316108,
+        "full-model-forward": 798.71623
+      }
+    },
+    {
+      "load": 1,
+      "rep": 2,
+      "variant": "A2",
+      "output_ids": [
+        11
+      ],
+      "metrics": {
+        "prefill-kernel": 3.2956619262695312,
+        "prefill-KDA-layer": 30.94705,
+        "e2e-prefill": 1075.642783,
+        "e2e-total": 1075.69113,
+        "routed-MoE-op": 20.388513,
+        "MoE-forward": 21.801234,
+        "routed-experts-module": 20.523062,
+        "full-model-forward": 1068.106767
+      }
+    },
+    {
+      "load": 1,
+      "rep": 3,
+      "variant": "A1",
+      "output_ids": [
+        11
+      ],
+      "metrics": {
+        "prefill-kernel": 3.768543243408203,
+        "prefill-KDA-layer": 46.79514,
+        "e2e-prefill": 1142.388298,
+        "e2e-total": 1142.479626,
+        "routed-MoE-op": 19.816655,
+        "MoE-forward": 21.333523,
+        "routed-experts-module": 19.958663,
+        "full-model-forward": 1135.458113
+      }
+    },
+    {
+      "load": 1,
+      "rep": 3,
+      "variant": "B",
+      "output_ids": [
+        11
+      ],
+      "metrics": {
+        "prefill-kernel": 3.281400680541992,
+        "prefill-KDA-layer": 18.678832,
+        "e2e-prefill": 733.997794,
+        "e2e-total": 734.090196,
+        "routed-MoE-op": 8.172932,
+        "MoE-forward": 9.590226,
+        "routed-experts-module": 8.300161,
+        "full-model-forward": 727.038219
+      }
+    },
+    {
+      "load": 1,
+      "rep": 3,
+      "variant": "A2",
+      "output_ids": [
+        11
+      ],
+      "metrics": {
+        "prefill-kernel": 3.6783313751220703,
+        "prefill-KDA-layer": 44.925828,
+        "e2e-prefill": 1071.493037,
+        "e2e-total": 1071.586817,
+        "routed-MoE-op": 19.934449,
+        "MoE-forward": 21.575181,
+        "routed-experts-module": 20.071642,
+        "full-model-forward": 1064.752446
+      }
+    },
+    {
+      "load": 1,
+      "rep": 4,
+      "variant": "A1",
+      "output_ids": [
+        11
+      ],
+      "metrics": {
+        "prefill-kernel": 3.338918685913086,
+        "prefill-KDA-layer": 30.682919,
+        "e2e-prefill": 1004.067321,
+        "e2e-total": 1004.158634,
+        "routed-MoE-op": 19.966898,
+        "MoE-forward": 21.425244,
+        "routed-experts-module": 20.100488,
+        "full-model-forward": 997.348479
+      }
+    },
+    {
+      "load": 1,
+      "rep": 4,
+      "variant": "B",
+      "output_ids": [
+        11
+      ],
+      "metrics": {
+        "prefill-kernel": 4.409069061279297,
+        "prefill-KDA-layer": 21.765928,
+        "e2e-prefill": 803.48809,
+        "e2e-total": 803.577775,
+        "routed-MoE-op": 9.580504,
+        "MoE-forward": 11.061048,
+        "routed-experts-module": 9.701043,
+        "full-model-forward": 796.500243
+      }
+    },
+    {
+      "load": 1,
+      "rep": 4,
+      "variant": "A2",
+      "output_ids": [
+        11
+      ],
+      "metrics": {
+        "prefill-kernel": 3.2786808013916016,
+        "prefill-KDA-layer": 30.259544,
+        "e2e-prefill": 1112.745105,
+        "e2e-total": 1112.835802,
+        "routed-MoE-op": 19.810178,
+        "MoE-forward": 21.153794,
+        "routed-experts-module": 19.93391,
+        "full-model-forward": 1105.82657
+      }
+    },
+    {
+      "load": 1,
+      "rep": 5,
+      "variant": "A1",
+      "output_ids": [
+        11
+      ],
+      "metrics": {
+        "prefill-kernel": 3.2904281616210938,
+        "prefill-KDA-layer": 30.622736,
+        "e2e-prefill": 1011.832426,
+        "e2e-total": 1011.934877,
+        "routed-MoE-op": 19.793524,
+        "MoE-forward": 21.271391,
+        "routed-experts-module": 19.928774,
+        "full-model-forward": 1004.651379
+      }
+    },
+    {
+      "load": 1,
+      "rep": 5,
+      "variant": "B",
+      "output_ids": [
+        11
+      ],
+      "metrics": {
+        "prefill-kernel": 5.106727600097656,
+        "prefill-KDA-layer": 41.44973,
+        "e2e-prefill": 791.87968,
+        "e2e-total": 791.970894,
+        "routed-MoE-op": 8.377692,
+        "MoE-forward": 9.873881,
+        "routed-experts-module": 8.502619,
+        "full-model-forward": 784.169647
+      }
+    },
+    {
+      "load": 1,
+      "rep": 5,
+      "variant": "A2",
+      "output_ids": [
+        11
+      ],
+      "metrics": {
+        "prefill-kernel": 3.3051490783691406,
+        "prefill-KDA-layer": 31.128923,
+        "e2e-prefill": 1063.233055,
+        "e2e-total": 1063.326382,
+        "routed-MoE-op": 20.526066,
+        "MoE-forward": 21.979494,
+        "routed-experts-module": 20.651295,
+        "full-model-forward": 1056.567772
+      }
+    },
+    {
+      "load": 2,
+      "rep": 0,
+      "variant": "A1",
+      "output_ids": [
+        11
+      ],
+      "metrics": {
+        "prefill-kernel": 3.8895263671875,
+        "prefill-KDA-layer": 31.602398,
+        "e2e-prefill": 763.81581,
+        "e2e-total": 763.900569,
+        "routed-MoE-op": 20.15149,
+        "MoE-forward": 21.555911,
+        "routed-experts-module": 20.284039,
+        "full-model-forward": 756.685546
+      }
+    },
+    {
+      "load": 2,
+      "rep": 0,
+      "variant": "B",
+      "output_ids": [
+        11
+      ],
+      "metrics": {
+        "prefill-kernel": 3.40155029296875,
+        "prefill-KDA-layer": 19.35915,
+        "e2e-prefill": 460.067027,
+        "e2e-total": 460.123505,
+        "routed-MoE-op": 8.311225,
+        "MoE-forward": 9.729833,
+        "routed-experts-module": 8.433178,
+        "full-model-forward": 452.769956
+      }
+    },
+    {
+      "load": 2,
+      "rep": 0,
+      "variant": "A2",
+      "output_ids": [
+        11
+      ],
+      "metrics": {
+        "prefill-kernel": 3.58526611328125,
+        "prefill-KDA-layer": 47.908845,
+        "e2e-prefill": 784.236219,
+        "e2e-total": 784.322695,
+        "routed-MoE-op": 20.338748,
+        "MoE-forward": 21.860184,
+        "routed-experts-module": 20.471178,
+        "full-model-forward": 777.320907
+      }
+    },
+    {
+      "load": 2,
+      "rep": 1,
+      "variant": "A1",
+      "output_ids": [
+        11
+      ],
+      "metrics": {
+        "prefill-kernel": 4.300376892089844,
+        "prefill-KDA-layer": 38.703778,
+        "e2e-prefill": 773.566836,
+        "e2e-total": 773.655529,
+        "routed-MoE-op": 19.978118,
+        "MoE-forward": 21.328528,
+        "routed-experts-module": 20.112833,
+        "full-model-forward": 766.633877
+      }
+    },
+    {
+      "load": 2,
+      "rep": 1,
+      "variant": "B",
+      "output_ids": [
+        11
+      ],
+      "metrics": {
+        "prefill-kernel": 3.3103504180908203,
+        "prefill-KDA-layer": 19.225144,
+        "e2e-prefill": 476.686333,
+        "e2e-total": 476.780958,
+        "routed-MoE-op": 8.299861,
+        "MoE-forward": 9.703528,
+        "routed-experts-module": 8.419847,
+        "full-model-forward": 469.009469
+      }
+    },
+    {
+      "load": 2,
+      "rep": 1,
+      "variant": "A2",
+      "output_ids": [
+        11
+      ],
+      "metrics": {
+        "prefill-kernel": 3.9971237182617188,
+        "prefill-KDA-layer": 50.896625,
+        "e2e-prefill": 797.252557,
+        "e2e-total": 797.354008,
+        "routed-MoE-op": 20.270696,
+        "MoE-forward": 21.837573,
+        "routed-experts-module": 20.410831,
+        "full-model-forward": 790.21828
+      }
+    },
+    {
+      "load": 2,
+      "rep": 2,
+      "variant": "A1",
+      "output_ids": [
+        11
+      ],
+      "metrics": {
+        "prefill-kernel": 3.296346664428711,
+        "prefill-KDA-layer": 30.721772,
+        "e2e-prefill": 804.784793,
+        "e2e-total": 804.884371,
+        "routed-MoE-op": 19.828843,
+        "MoE-forward": 21.400337,
+        "routed-experts-module": 19.963518,
+        "full-model-forward": 797.667793
+      }
+    },
+    {
+      "load": 2,
+      "rep": 2,
+      "variant": "B",
+      "output_ids": [
+        11
+      ],
+      "metrics": {
+        "prefill-kernel": 3.2441139221191406,
+        "prefill-KDA-layer": 18.818106,
+        "e2e-prefill": 460.59991,
+        "e2e-total": 460.656345,
+        "routed-MoE-op": 8.136747,
+        "MoE-forward": 9.520816,
+        "routed-experts-module": 8.245711,
+        "full-model-forward": 452.988023
+      }
+    },
+    {
+      "load": 2,
+      "rep": 2,
+      "variant": "A2",
+      "output_ids": [
+        11
+      ],
+      "metrics": {
+        "prefill-kernel": 3.5445518493652344,
+        "prefill-KDA-layer": 44.987889,
+        "e2e-prefill": 791.865632,
+        "e2e-total": 791.951046,
+        "routed-MoE-op": 20.2807,
+        "MoE-forward": 21.69339,
+        "routed-experts-module": 20.399557,
+        "full-model-forward": 783.074524
+      }
+    },
+    {
+      "load": 2,
+      "rep": 3,
+      "variant": "A1",
+      "output_ids": [
+        11
+      ],
+      "metrics": {
+        "prefill-kernel": 3.652555465698242,
+        "prefill-KDA-layer": 47.798603,
+        "e2e-prefill": 821.695704,
+        "e2e-total": 821.781153,
+        "routed-MoE-op": 19.786519,
+        "MoE-forward": 21.302554,
+        "routed-experts-module": 19.933055,
+        "full-model-forward": 814.34403
+      }
+    },
+    {
+      "load": 2,
+      "rep": 3,
+      "variant": "B",
+      "output_ids": [
+        11
+      ],
+      "metrics": {
+        "prefill-kernel": 3.390951156616211,
+        "prefill-KDA-layer": 19.095164,
+        "e2e-prefill": 460.914914,
+        "e2e-total": 461.020593,
+        "routed-MoE-op": 8.248685,
+        "MoE-forward": 9.598189,
+        "routed-experts-module": 8.36042,
+        "full-model-forward": 453.546196
+      }
+    },
+    {
+      "load": 2,
+      "rep": 3,
+      "variant": "A2",
+      "output_ids": [
+        11
+      ],
+      "metrics": {
+        "prefill-kernel": 3.4315147399902344,
+        "prefill-KDA-layer": 31.008076,
+        "e2e-prefill": 778.395385,
+        "e2e-total": 778.485186,
+        "routed-MoE-op": 20.312114,
+        "MoE-forward": 21.743439,
+        "routed-experts-module": 20.430107,
+        "full-model-forward": 771.339427
+      }
+    },
+    {
+      "load": 2,
+      "rep": 4,
+      "variant": "A1",
+      "output_ids": [
+        11
+      ],
+      "metrics": {
+        "prefill-kernel": 3.345823287963867,
+        "prefill-KDA-layer": 30.850888,
+        "e2e-prefill": 763.699138,
+        "e2e-total": 763.791446,
+        "routed-MoE-op": 19.906457,
+        "MoE-forward": 21.381626,
+        "routed-experts-module": 20.041675,
+        "full-model-forward": 756.660216
+      }
+    },
+    {
+      "load": 2,
+      "rep": 4,
+      "variant": "B",
+      "output_ids": [
+        11
+      ],
+      "metrics": {
+        "prefill-kernel": 3.270444869995117,
+        "prefill-KDA-layer": 19.324272,
+        "e2e-prefill": 469.495202,
+        "e2e-total": 469.58759,
+        "routed-MoE-op": 8.43801,
+        "MoE-forward": 9.863741,
+        "routed-experts-module": 8.546934,
+        "full-model-forward": 462.295852
+      }
+    },
+    {
+      "load": 2,
+      "rep": 4,
+      "variant": "A2",
+      "output_ids": [
+        11
+      ],
+      "metrics": {
+        "prefill-kernel": 3.6192398071289062,
+        "prefill-KDA-layer": 49.880397,
+        "e2e-prefill": 790.319393,
+        "e2e-total": 790.412832,
+        "routed-MoE-op": 20.103684,
+        "MoE-forward": 21.520907,
+        "routed-experts-module": 20.225543,
+        "full-model-forward": 783.230255
+      }
+    },
+    {
+      "load": 2,
+      "rep": 5,
+      "variant": "A1",
+      "output_ids": [
+        11
+      ],
+      "metrics": {
+        "prefill-kernel": 3.2261199951171875,
+        "prefill-KDA-layer": 30.47858,
+        "e2e-prefill": 769.769226,
+        "e2e-total": 769.868104,
+        "routed-MoE-op": 19.889931,
+        "MoE-forward": 21.235223,
+        "routed-experts-module": 20.013052,
+        "full-model-forward": 762.330273
+      }
+    },
+    {
+      "load": 2,
+      "rep": 5,
+      "variant": "B",
+      "output_ids": [
+        11
+      ],
+      "metrics": {
+        "prefill-kernel": 3.869119644165039,
+        "prefill-KDA-layer": 36.170526,
+        "e2e-prefill": 485.42378,
+        "e2e-total": 485.482244,
+        "routed-MoE-op": 8.215213,
+        "MoE-forward": 9.692777,
+        "routed-experts-module": 8.329562,
+        "full-model-forward": 478.202865
+      }
+    },
+    {
+      "load": 2,
+      "rep": 5,
+      "variant": "A2",
+      "output_ids": [
+        11
+      ],
+      "metrics": {
+        "prefill-kernel": 3.9708194732666016,
+        "prefill-KDA-layer": 31.62375,
+        "e2e-prefill": 773.407086,
+        "e2e-total": 773.50199,
+        "routed-MoE-op": 19.77814,
+        "MoE-forward": 21.198441,
+        "routed-experts-module": 19.908248,
+        "full-model-forward": 766.299862
+      }
+    }
+  ]
+}

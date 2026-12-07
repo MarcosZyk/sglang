@@ -1,0 +1,3464 @@
+{
+  "complete": true,
+  "started_utc": "2026-11-29T10:14:43.781529+00:00",
+  "model_revision": "e1df551a447157d4658b573f9a695d57658590e9",
+  "image_digest": "sha256:803a155b27835721da96406a79bd12be027adb72eefacf7e2262a21239504503",
+  "source_request": "L_B1_source59002",
+  "source_dataset_revision": "d70c8b2d5bc45f4b60a146fbc43dc5523f871c8b",
+  "lengths": [
+    128,
+    256,
+    512,
+    1024,
+    2048,
+    4096
+  ],
+  "loads": 2,
+  "reps": 4,
+  "layer_id": 1,
+  "cores": 64,
+  "batch_size": 1,
+  "output_tokens": 1,
+  "quantization": "BF16 UNQUANT, current MoE reusable workspace B",
+  "source_sha256": {
+    "research/kda_system/a3b_length_sweep_20261129/run_sweep.py": "de1545d93b61b8b786b4872419434a428ea4566ab7e7ea340c213d36a47ba809",
+    "research/kda_system/moe_workspace_20261129/runtime.py": "997b843168844eea3003d20e54a8bc84d2367a88038f01279b3cf5bb75685dc8",
+    "research/kda_system/moe_workspace_20261129/plugin/sitecustomize.py": "97196d65d450848372f9062e7a4f5c72b6c1d28c7931c9e326b95bc9b4253201",
+    "research/kda_system/moe_workspace_20261129/plugin/profile_runtime.py": "684b061b22bc668988ea950b9f353af6217c3e8c957f15206c5ed102a3e53293",
+    "research/kda_system/gpu_graph_cpu_baseline_20261128/unified_runtime_baseline.py": "770768f942c04d6d5bae785c5d8241ea4d8039590719a8ac11649bfccd780b39",
+    "research/kda_system/gpu_graph_cpu_baseline_20261128/profile_plugin/profile_runtime.py": "acb205f95241a4e9b85447f5ff5a06b31c6e61d508494eb499f8ea2180d0ece0",
+    "research/kda_system/gpu_graph_cpu_baseline_20261128/kda_gpu_graph_baseline.cpp": "0a9fd981361857ae5959fc307f6744fd1d3cd8410d3c1b4ffd2ce9dd53bb22ef"
+  },
+  "moe_binary_sha256": "902583d30cac639fd6a6c3f5fe8141b58028e90a42ed907b85ed0e2c95fc3b55",
+  "moe_source_sha256": "d28fb3d7200bae181e18e1e3f7492d614aefd9103da2ef3254d84fe335414031",
+  "kda_receipt": {
+    "complete": true,
+    "source": "research/kda_system/gpu_graph_cpu_baseline_20261128/kda_gpu_graph_baseline.cpp",
+    "source_sha256": "0a9fd981361857ae5959fc307f6744fd1d3cd8410d3c1b4ffd2ce9dd53bb22ef",
+    "binary": ".cache/torch_extensions/kda_gpu_graph_baseline_20261128/kda_gpu_graph_baseline_20261128.so",
+    "binary_sha256": "9d456b2f5c474d2cd87c98796571a0802717b8686dead5e57566bebc5ed96c30",
+    "gpu_flow_port_sha256": "ebf196a798a209f595c90fcf8fb9bfa380408c1e8d407ea3eb71f19be574af67",
+    "chunk": 64,
+    "port_op": "kda_gpu_port_v5::core",
+    "flags": [
+      "-O3",
+      "-march=native",
+      "-DCPU_CAPABILITY_AVX512",
+      "-fopenmp"
+    ]
+  },
+  "conv_receipt": {
+    "complete": true,
+    "source": "research/kda_system/gate_prealloc_20261128/direct_short_conv_fused_v2.cpp",
+    "source_sha256": "c468e5ce5c9ab03d493405f5bc2cb7611fdeaefecb54f10beb15bb81cebac8d6",
+    "binary": ".cache/torch_extensions/kda_short_conv_fused_v2_20261128/kda_short_conv_fused_v2_20261128.so",
+    "binary_sha256": "d74456353f145933eaf19befff6df5d41b5fc10141892e8d8cc6e40546a6694a",
+    "cflags": [
+      "-O3",
+      "-march=native",
+      "-DCPU_CAPABILITY_AVX512",
+      "-fopenmp"
+    ]
+  },
+  "runs": [
+    {
+      "load": 0,
+      "complete": true,
+      "rows": [
+        {
+          "load": 0,
+          "phase": "measurement",
+          "rep": 0,
+          "length": 128,
+          "slot": "A1",
+          "variant": "B",
+          "request_id": "a3b_len_0_measurement_0_128_A1",
+          "output_ids": [
+            316
+          ],
+          "ttft_ms": 266.07253,
+          "e2e_ms": 266.150596
+        },
+        {
+          "load": 0,
+          "phase": "measurement",
+          "rep": 0,
+          "length": 128,
+          "slot": "A2",
+          "variant": "B",
+          "request_id": "a3b_len_0_measurement_0_128_A2",
+          "output_ids": [
+            316
+          ],
+          "ttft_ms": 268.388028,
+          "e2e_ms": 268.470627
+        },
+        {
+          "load": 0,
+          "phase": "measurement",
+          "rep": 0,
+          "length": 256,
+          "slot": "A1",
+          "variant": "B",
+          "request_id": "a3b_len_0_measurement_0_256_A1",
+          "output_ids": [
+            18762
+          ],
+          "ttft_ms": 238.416187,
+          "e2e_ms": 238.4823
+        },
+        {
+          "load": 0,
+          "phase": "measurement",
+          "rep": 0,
+          "length": 256,
+          "slot": "A2",
+          "variant": "B",
+          "request_id": "a3b_len_0_measurement_0_256_A2",
+          "output_ids": [
+            18762
+          ],
+          "ttft_ms": 236.668382,
+          "e2e_ms": 236.756988
+        },
+        {
+          "load": 0,
+          "phase": "measurement",
+          "rep": 0,
+          "length": 512,
+          "slot": "A1",
+          "variant": "B",
+          "request_id": "a3b_len_0_measurement_0_512_A1",
+          "output_ids": [
+            17703
+          ],
+          "ttft_ms": 329.616467,
+          "e2e_ms": 329.706584
+        },
+        {
+          "load": 0,
+          "phase": "measurement",
+          "rep": 0,
+          "length": 512,
+          "slot": "A2",
+          "variant": "B",
+          "request_id": "a3b_len_0_measurement_0_512_A2",
+          "output_ids": [
+            17703
+          ],
+          "ttft_ms": 329.144305,
+          "e2e_ms": 329.228381
+        },
+        {
+          "load": 0,
+          "phase": "measurement",
+          "rep": 0,
+          "length": 1024,
+          "slot": "A1",
+          "variant": "B",
+          "request_id": "a3b_len_0_measurement_0_1024_A1",
+          "output_ids": [
+            11
+          ],
+          "ttft_ms": 473.287116,
+          "e2e_ms": 473.341247
+        },
+        {
+          "load": 0,
+          "phase": "measurement",
+          "rep": 0,
+          "length": 1024,
+          "slot": "A2",
+          "variant": "B",
+          "request_id": "a3b_len_0_measurement_0_1024_A2",
+          "output_ids": [
+            11
+          ],
+          "ttft_ms": 481.429896,
+          "e2e_ms": 481.526985
+        },
+        {
+          "load": 0,
+          "phase": "measurement",
+          "rep": 0,
+          "length": 2048,
+          "slot": "A1",
+          "variant": "B",
+          "request_id": "a3b_len_0_measurement_0_2048_A1",
+          "output_ids": [
+            59800
+          ],
+          "ttft_ms": 1330.248633,
+          "e2e_ms": 1330.337818
+        },
+        {
+          "load": 0,
+          "phase": "measurement",
+          "rep": 0,
+          "length": 2048,
+          "slot": "A2",
+          "variant": "B",
+          "request_id": "a3b_len_0_measurement_0_2048_A2",
+          "output_ids": [
+            59800
+          ],
+          "ttft_ms": 1321.602114,
+          "e2e_ms": 1321.694298
+        },
+        {
+          "load": 0,
+          "phase": "measurement",
+          "rep": 0,
+          "length": 4096,
+          "slot": "A1",
+          "variant": "B",
+          "request_id": "a3b_len_0_measurement_0_4096_A1",
+          "output_ids": [
+            13
+          ],
+          "ttft_ms": 3846.849093,
+          "e2e_ms": 3846.943407
+        },
+        {
+          "load": 0,
+          "phase": "measurement",
+          "rep": 0,
+          "length": 4096,
+          "slot": "A2",
+          "variant": "B",
+          "request_id": "a3b_len_0_measurement_0_4096_A2",
+          "output_ids": [
+            13
+          ],
+          "ttft_ms": 3811.161191,
+          "e2e_ms": 3811.252636
+        },
+        {
+          "load": 0,
+          "phase": "measurement",
+          "rep": 1,
+          "length": 4096,
+          "slot": "A1",
+          "variant": "B",
+          "request_id": "a3b_len_0_measurement_1_4096_A1",
+          "output_ids": [
+            13
+          ],
+          "ttft_ms": 3789.090358,
+          "e2e_ms": 3789.180159
+        },
+        {
+          "load": 0,
+          "phase": "measurement",
+          "rep": 1,
+          "length": 4096,
+          "slot": "A2",
+          "variant": "B",
+          "request_id": "a3b_len_0_measurement_1_4096_A2",
+          "output_ids": [
+            13
+          ],
+          "ttft_ms": 3795.836471,
+          "e2e_ms": 3795.920625
+        },
+        {
+          "load": 0,
+          "phase": "measurement",
+          "rep": 1,
+          "length": 2048,
+          "slot": "A1",
+          "variant": "B",
+          "request_id": "a3b_len_0_measurement_1_2048_A1",
+          "output_ids": [
+            59800
+          ],
+          "ttft_ms": 1346.662424,
+          "e2e_ms": 1346.742642
+        },
+        {
+          "load": 0,
+          "phase": "measurement",
+          "rep": 1,
+          "length": 2048,
+          "slot": "A2",
+          "variant": "B",
+          "request_id": "a3b_len_0_measurement_1_2048_A2",
+          "output_ids": [
+            59800
+          ],
+          "ttft_ms": 1349.458415,
+          "e2e_ms": 1349.544504
+        },
+        {
+          "load": 0,
+          "phase": "measurement",
+          "rep": 1,
+          "length": 1024,
+          "slot": "A1",
+          "variant": "B",
+          "request_id": "a3b_len_0_measurement_1_1024_A1",
+          "output_ids": [
+            11
+          ],
+          "ttft_ms": 464.592761,
+          "e2e_ms": 464.674166
+        },
+        {
+          "load": 0,
+          "phase": "measurement",
+          "rep": 1,
+          "length": 1024,
+          "slot": "A2",
+          "variant": "B",
+          "request_id": "a3b_len_0_measurement_1_1024_A2",
+          "output_ids": [
+            11
+          ],
+          "ttft_ms": 463.606124,
+          "e2e_ms": 463.701205
+        },
+        {
+          "load": 0,
+          "phase": "measurement",
+          "rep": 1,
+          "length": 512,
+          "slot": "A1",
+          "variant": "B",
+          "request_id": "a3b_len_0_measurement_1_512_A1",
+          "output_ids": [
+            17703
+          ],
+          "ttft_ms": 329.618279,
+          "e2e_ms": 329.691275
+        },
+        {
+          "load": 0,
+          "phase": "measurement",
+          "rep": 1,
+          "length": 512,
+          "slot": "A2",
+          "variant": "B",
+          "request_id": "a3b_len_0_measurement_1_512_A2",
+          "output_ids": [
+            17703
+          ],
+          "ttft_ms": 334.646649,
+          "e2e_ms": 334.728119
+        },
+        {
+          "load": 0,
+          "phase": "measurement",
+          "rep": 1,
+          "length": 256,
+          "slot": "A1",
+          "variant": "B",
+          "request_id": "a3b_len_0_measurement_1_256_A1",
+          "output_ids": [
+            18762
+          ],
+          "ttft_ms": 244.61437,
+          "e2e_ms": 244.692603
+        },
+        {
+          "load": 0,
+          "phase": "measurement",
+          "rep": 1,
+          "length": 256,
+          "slot": "A2",
+          "variant": "B",
+          "request_id": "a3b_len_0_measurement_1_256_A2",
+          "output_ids": [
+            18762
+          ],
+          "ttft_ms": 237.324567,
+          "e2e_ms": 237.40219
+        },
+        {
+          "load": 0,
+          "phase": "measurement",
+          "rep": 1,
+          "length": 128,
+          "slot": "A1",
+          "variant": "B",
+          "request_id": "a3b_len_0_measurement_1_128_A1",
+          "output_ids": [
+            316
+          ],
+          "ttft_ms": 279.605349,
+          "e2e_ms": 279.689343
+        },
+        {
+          "load": 0,
+          "phase": "measurement",
+          "rep": 1,
+          "length": 128,
+          "slot": "A2",
+          "variant": "B",
+          "request_id": "a3b_len_0_measurement_1_128_A2",
+          "output_ids": [
+            316
+          ],
+          "ttft_ms": 269.066947,
+          "e2e_ms": 269.150734
+        },
+        {
+          "load": 0,
+          "phase": "measurement",
+          "rep": 2,
+          "length": 128,
+          "slot": "A1",
+          "variant": "B",
+          "request_id": "a3b_len_0_measurement_2_128_A1",
+          "output_ids": [
+            316
+          ],
+          "ttft_ms": 265.044695,
+          "e2e_ms": 265.129704
+        },
+        {
+          "load": 0,
+          "phase": "measurement",
+          "rep": 2,
+          "length": 128,
+          "slot": "A2",
+          "variant": "B",
+          "request_id": "a3b_len_0_measurement_2_128_A2",
+          "output_ids": [
+            316
+          ],
+          "ttft_ms": 265.026356,
+          "e2e_ms": 265.10759
+        },
+        {
+          "load": 0,
+          "phase": "measurement",
+          "rep": 2,
+          "length": 256,
+          "slot": "A1",
+          "variant": "B",
+          "request_id": "a3b_len_0_measurement_2_256_A1",
+          "output_ids": [
+            18762
+          ],
+          "ttft_ms": 245.99658,
+          "e2e_ms": 246.079386
+        },
+        {
+          "load": 0,
+          "phase": "measurement",
+          "rep": 2,
+          "length": 256,
+          "slot": "A2",
+          "variant": "B",
+          "request_id": "a3b_len_0_measurement_2_256_A2",
+          "output_ids": [
+            18762
+          ],
+          "ttft_ms": 236.82827,
+          "e2e_ms": 236.919055
+        },
+        {
+          "load": 0,
+          "phase": "measurement",
+          "rep": 2,
+          "length": 512,
+          "slot": "A1",
+          "variant": "B",
+          "request_id": "a3b_len_0_measurement_2_512_A1",
+          "output_ids": [
+            17703
+          ],
+          "ttft_ms": 331.26403,
+          "e2e_ms": 331.349589
+        },
+        {
+          "load": 0,
+          "phase": "measurement",
+          "rep": 2,
+          "length": 512,
+          "slot": "A2",
+          "variant": "B",
+          "request_id": "a3b_len_0_measurement_2_512_A2",
+          "output_ids": [
+            17703
+          ],
+          "ttft_ms": 350.354154,
+          "e2e_ms": 350.434062
+        },
+        {
+          "load": 0,
+          "phase": "measurement",
+          "rep": 2,
+          "length": 1024,
+          "slot": "A1",
+          "variant": "B",
+          "request_id": "a3b_len_0_measurement_2_1024_A1",
+          "output_ids": [
+            11
+          ],
+          "ttft_ms": 474.681713,
+          "e2e_ms": 474.733835
+        },
+        {
+          "load": 0,
+          "phase": "measurement",
+          "rep": 2,
+          "length": 1024,
+          "slot": "A2",
+          "variant": "B",
+          "request_id": "a3b_len_0_measurement_2_1024_A2",
+          "output_ids": [
+            11
+          ],
+          "ttft_ms": 466.327355,
+          "e2e_ms": 466.406141
+        },
+        {
+          "load": 0,
+          "phase": "measurement",
+          "rep": 2,
+          "length": 2048,
+          "slot": "A1",
+          "variant": "B",
+          "request_id": "a3b_len_0_measurement_2_2048_A1",
+          "output_ids": [
+            59800
+          ],
+          "ttft_ms": 1384.782641,
+          "e2e_ms": 1384.874219
+        },
+        {
+          "load": 0,
+          "phase": "measurement",
+          "rep": 2,
+          "length": 2048,
+          "slot": "A2",
+          "variant": "B",
+          "request_id": "a3b_len_0_measurement_2_2048_A2",
+          "output_ids": [
+            59800
+          ],
+          "ttft_ms": 1331.703551,
+          "e2e_ms": 1331.787597
+        },
+        {
+          "load": 0,
+          "phase": "measurement",
+          "rep": 2,
+          "length": 4096,
+          "slot": "A1",
+          "variant": "B",
+          "request_id": "a3b_len_0_measurement_2_4096_A1",
+          "output_ids": [
+            13
+          ],
+          "ttft_ms": 3799.908004,
+          "e2e_ms": 3800.01231
+        },
+        {
+          "load": 0,
+          "phase": "measurement",
+          "rep": 2,
+          "length": 4096,
+          "slot": "A2",
+          "variant": "B",
+          "request_id": "a3b_len_0_measurement_2_4096_A2",
+          "output_ids": [
+            13
+          ],
+          "ttft_ms": 3862.975491,
+          "e2e_ms": 3863.071068
+        },
+        {
+          "load": 0,
+          "phase": "measurement",
+          "rep": 3,
+          "length": 4096,
+          "slot": "A1",
+          "variant": "B",
+          "request_id": "a3b_len_0_measurement_3_4096_A1",
+          "output_ids": [
+            13
+          ],
+          "ttft_ms": 3791.200566,
+          "e2e_ms": 3791.296381
+        },
+        {
+          "load": 0,
+          "phase": "measurement",
+          "rep": 3,
+          "length": 4096,
+          "slot": "A2",
+          "variant": "B",
+          "request_id": "a3b_len_0_measurement_3_4096_A2",
+          "output_ids": [
+            13
+          ],
+          "ttft_ms": 3821.695345,
+          "e2e_ms": 3821.782247
+        },
+        {
+          "load": 0,
+          "phase": "measurement",
+          "rep": 3,
+          "length": 2048,
+          "slot": "A1",
+          "variant": "B",
+          "request_id": "a3b_len_0_measurement_3_2048_A1",
+          "output_ids": [
+            59800
+          ],
+          "ttft_ms": 1345.888948,
+          "e2e_ms": 1345.977549
+        },
+        {
+          "load": 0,
+          "phase": "measurement",
+          "rep": 3,
+          "length": 2048,
+          "slot": "A2",
+          "variant": "B",
+          "request_id": "a3b_len_0_measurement_3_2048_A2",
+          "output_ids": [
+            59800
+          ],
+          "ttft_ms": 1365.333026,
+          "e2e_ms": 1365.427897
+        },
+        {
+          "load": 0,
+          "phase": "measurement",
+          "rep": 3,
+          "length": 1024,
+          "slot": "A1",
+          "variant": "B",
+          "request_id": "a3b_len_0_measurement_3_1024_A1",
+          "output_ids": [
+            11
+          ],
+          "ttft_ms": 472.438463,
+          "e2e_ms": 472.523904
+        },
+        {
+          "load": 0,
+          "phase": "measurement",
+          "rep": 3,
+          "length": 1024,
+          "slot": "A2",
+          "variant": "B",
+          "request_id": "a3b_len_0_measurement_3_1024_A2",
+          "output_ids": [
+            11
+          ],
+          "ttft_ms": 472.651797,
+          "e2e_ms": 472.709314
+        },
+        {
+          "load": 0,
+          "phase": "measurement",
+          "rep": 3,
+          "length": 512,
+          "slot": "A1",
+          "variant": "B",
+          "request_id": "a3b_len_0_measurement_3_512_A1",
+          "output_ids": [
+            17703
+          ],
+          "ttft_ms": 327.70266,
+          "e2e_ms": 327.792617
+        },
+        {
+          "load": 0,
+          "phase": "measurement",
+          "rep": 3,
+          "length": 512,
+          "slot": "A2",
+          "variant": "B",
+          "request_id": "a3b_len_0_measurement_3_512_A2",
+          "output_ids": [
+            17703
+          ],
+          "ttft_ms": 335.021941,
+          "e2e_ms": 335.109062
+        },
+        {
+          "load": 0,
+          "phase": "measurement",
+          "rep": 3,
+          "length": 256,
+          "slot": "A1",
+          "variant": "B",
+          "request_id": "a3b_len_0_measurement_3_256_A1",
+          "output_ids": [
+            18762
+          ],
+          "ttft_ms": 256.365747,
+          "e2e_ms": 256.447447
+        },
+        {
+          "load": 0,
+          "phase": "measurement",
+          "rep": 3,
+          "length": 256,
+          "slot": "A2",
+          "variant": "B",
+          "request_id": "a3b_len_0_measurement_3_256_A2",
+          "output_ids": [
+            18762
+          ],
+          "ttft_ms": 240.542579,
+          "e2e_ms": 240.621404
+        },
+        {
+          "load": 0,
+          "phase": "measurement",
+          "rep": 3,
+          "length": 128,
+          "slot": "A1",
+          "variant": "B",
+          "request_id": "a3b_len_0_measurement_3_128_A1",
+          "output_ids": [
+            316
+          ],
+          "ttft_ms": 266.54858,
+          "e2e_ms": 266.625891
+        },
+        {
+          "load": 0,
+          "phase": "measurement",
+          "rep": 3,
+          "length": 128,
+          "slot": "A2",
+          "variant": "B",
+          "request_id": "a3b_len_0_measurement_3_128_A2",
+          "output_ids": [
+            316
+          ],
+          "ttft_ms": 264.445753,
+          "e2e_ms": 264.525909
+        }
+      ],
+      "warmups": [
+        {
+          "load": 0,
+          "phase": "warmup",
+          "rep": 0,
+          "length": 128,
+          "slot": "warmup",
+          "variant": "B",
+          "request_id": "a3b_len_0_warmup_0_128_warmup",
+          "output_ids": [
+            316
+          ],
+          "ttft_ms": 396.839921,
+          "e2e_ms": 396.944074
+        },
+        {
+          "load": 0,
+          "phase": "warmup",
+          "rep": 0,
+          "length": 256,
+          "slot": "warmup",
+          "variant": "B",
+          "request_id": "a3b_len_0_warmup_0_256_warmup",
+          "output_ids": [
+            18762
+          ],
+          "ttft_ms": 457.339096,
+          "e2e_ms": 457.422153
+        },
+        {
+          "load": 0,
+          "phase": "warmup",
+          "rep": 0,
+          "length": 512,
+          "slot": "warmup",
+          "variant": "B",
+          "request_id": "a3b_len_0_warmup_0_512_warmup",
+          "output_ids": [
+            17703
+          ],
+          "ttft_ms": 453.479739,
+          "e2e_ms": 453.570934
+        },
+        {
+          "load": 0,
+          "phase": "warmup",
+          "rep": 0,
+          "length": 1024,
+          "slot": "warmup",
+          "variant": "B",
+          "request_id": "a3b_len_0_warmup_0_1024_warmup",
+          "output_ids": [
+            11
+          ],
+          "ttft_ms": 539.623981,
+          "e2e_ms": 539.706517
+        },
+        {
+          "load": 0,
+          "phase": "warmup",
+          "rep": 0,
+          "length": 2048,
+          "slot": "warmup",
+          "variant": "B",
+          "request_id": "a3b_len_0_warmup_0_2048_warmup",
+          "output_ids": [
+            59800
+          ],
+          "ttft_ms": 1286.125756,
+          "e2e_ms": 1286.217758
+        },
+        {
+          "load": 0,
+          "phase": "warmup",
+          "rep": 0,
+          "length": 4096,
+          "slot": "warmup",
+          "variant": "B",
+          "request_id": "a3b_len_0_warmup_0_4096_warmup",
+          "output_ids": [
+            13
+          ],
+          "ttft_ms": 3445.021685,
+          "e2e_ms": 3445.100699
+        },
+        {
+          "load": 0,
+          "phase": "warmup",
+          "rep": 1,
+          "length": 4096,
+          "slot": "warmup",
+          "variant": "B",
+          "request_id": "a3b_len_0_warmup_1_4096_warmup",
+          "output_ids": [
+            13
+          ],
+          "ttft_ms": 3794.739388,
+          "e2e_ms": 3794.826486
+        },
+        {
+          "load": 0,
+          "phase": "warmup",
+          "rep": 1,
+          "length": 2048,
+          "slot": "warmup",
+          "variant": "B",
+          "request_id": "a3b_len_0_warmup_1_2048_warmup",
+          "output_ids": [
+            59800
+          ],
+          "ttft_ms": 1372.977891,
+          "e2e_ms": 1373.071144
+        },
+        {
+          "load": 0,
+          "phase": "warmup",
+          "rep": 1,
+          "length": 1024,
+          "slot": "warmup",
+          "variant": "B",
+          "request_id": "a3b_len_0_warmup_1_1024_warmup",
+          "output_ids": [
+            11
+          ],
+          "ttft_ms": 485.293372,
+          "e2e_ms": 485.373706
+        },
+        {
+          "load": 0,
+          "phase": "warmup",
+          "rep": 1,
+          "length": 512,
+          "slot": "warmup",
+          "variant": "B",
+          "request_id": "a3b_len_0_warmup_1_512_warmup",
+          "output_ids": [
+            17703
+          ],
+          "ttft_ms": 329.496911,
+          "e2e_ms": 329.565885
+        },
+        {
+          "load": 0,
+          "phase": "warmup",
+          "rep": 1,
+          "length": 256,
+          "slot": "warmup",
+          "variant": "B",
+          "request_id": "a3b_len_0_warmup_1_256_warmup",
+          "output_ids": [
+            18762
+          ],
+          "ttft_ms": 240.800237,
+          "e2e_ms": 240.898703
+        },
+        {
+          "load": 0,
+          "phase": "warmup",
+          "rep": 1,
+          "length": 128,
+          "slot": "warmup",
+          "variant": "B",
+          "request_id": "a3b_len_0_warmup_1_128_warmup",
+          "output_ids": [
+            316
+          ],
+          "ttft_ms": 266.605419,
+          "e2e_ms": 266.687024
+        }
+      ],
+      "server_pid": 34348,
+      "ready_utc": "2026-11-29T10:16:11.187419+00:00",
+      "workspace_ptrs": [
+        397379648,
+        139918602952768
+      ],
+      "measured_trace_records": 48
+    },
+    {
+      "load": 1,
+      "complete": true,
+      "rows": [
+        {
+          "load": 1,
+          "phase": "measurement",
+          "rep": 0,
+          "length": 4096,
+          "slot": "A1",
+          "variant": "B",
+          "request_id": "a3b_len_1_measurement_0_4096_A1",
+          "output_ids": [
+            13
+          ],
+          "ttft_ms": 3681.314341,
+          "e2e_ms": 3681.416864
+        },
+        {
+          "load": 1,
+          "phase": "measurement",
+          "rep": 0,
+          "length": 4096,
+          "slot": "A2",
+          "variant": "B",
+          "request_id": "a3b_len_1_measurement_0_4096_A2",
+          "output_ids": [
+            13
+          ],
+          "ttft_ms": 3617.312554,
+          "e2e_ms": 3617.412639
+        },
+        {
+          "load": 1,
+          "phase": "measurement",
+          "rep": 0,
+          "length": 2048,
+          "slot": "A1",
+          "variant": "B",
+          "request_id": "a3b_len_1_measurement_0_2048_A1",
+          "output_ids": [
+            59800
+          ],
+          "ttft_ms": 1706.51068,
+          "e2e_ms": 1706.608938
+        },
+        {
+          "load": 1,
+          "phase": "measurement",
+          "rep": 0,
+          "length": 2048,
+          "slot": "A2",
+          "variant": "B",
+          "request_id": "a3b_len_1_measurement_0_2048_A2",
+          "output_ids": [
+            59800
+          ],
+          "ttft_ms": 1653.420544,
+          "e2e_ms": 1653.517693
+        },
+        {
+          "load": 1,
+          "phase": "measurement",
+          "rep": 0,
+          "length": 1024,
+          "slot": "A1",
+          "variant": "B",
+          "request_id": "a3b_len_1_measurement_0_1024_A1",
+          "output_ids": [
+            11
+          ],
+          "ttft_ms": 483.467577,
+          "e2e_ms": 483.566088
+        },
+        {
+          "load": 1,
+          "phase": "measurement",
+          "rep": 0,
+          "length": 1024,
+          "slot": "A2",
+          "variant": "B",
+          "request_id": "a3b_len_1_measurement_0_1024_A2",
+          "output_ids": [
+            11
+          ],
+          "ttft_ms": 478.290739,
+          "e2e_ms": 478.38169
+        },
+        {
+          "load": 1,
+          "phase": "measurement",
+          "rep": 0,
+          "length": 512,
+          "slot": "A1",
+          "variant": "B",
+          "request_id": "a3b_len_1_measurement_0_512_A1",
+          "output_ids": [
+            17703
+          ],
+          "ttft_ms": 323.106583,
+          "e2e_ms": 323.188312
+        },
+        {
+          "load": 1,
+          "phase": "measurement",
+          "rep": 0,
+          "length": 512,
+          "slot": "A2",
+          "variant": "B",
+          "request_id": "a3b_len_1_measurement_0_512_A2",
+          "output_ids": [
+            17703
+          ],
+          "ttft_ms": 329.342612,
+          "e2e_ms": 329.451589
+        },
+        {
+          "load": 1,
+          "phase": "measurement",
+          "rep": 0,
+          "length": 256,
+          "slot": "A1",
+          "variant": "B",
+          "request_id": "a3b_len_1_measurement_0_256_A1",
+          "output_ids": [
+            18762
+          ],
+          "ttft_ms": 242.738084,
+          "e2e_ms": 242.821492
+        },
+        {
+          "load": 1,
+          "phase": "measurement",
+          "rep": 0,
+          "length": 256,
+          "slot": "A2",
+          "variant": "B",
+          "request_id": "a3b_len_1_measurement_0_256_A2",
+          "output_ids": [
+            18762
+          ],
+          "ttft_ms": 246.527492,
+          "e2e_ms": 246.621305
+        },
+        {
+          "load": 1,
+          "phase": "measurement",
+          "rep": 0,
+          "length": 128,
+          "slot": "A1",
+          "variant": "B",
+          "request_id": "a3b_len_1_measurement_0_128_A1",
+          "output_ids": [
+            316
+          ],
+          "ttft_ms": 266.665531,
+          "e2e_ms": 266.750872
+        },
+        {
+          "load": 1,
+          "phase": "measurement",
+          "rep": 0,
+          "length": 128,
+          "slot": "A2",
+          "variant": "B",
+          "request_id": "a3b_len_1_measurement_0_128_A2",
+          "output_ids": [
+            316
+          ],
+          "ttft_ms": 275.67054,
+          "e2e_ms": 275.72429
+        },
+        {
+          "load": 1,
+          "phase": "measurement",
+          "rep": 1,
+          "length": 128,
+          "slot": "A1",
+          "variant": "B",
+          "request_id": "a3b_len_1_measurement_1_128_A1",
+          "output_ids": [
+            316
+          ],
+          "ttft_ms": 266.133927,
+          "e2e_ms": 266.190786
+        },
+        {
+          "load": 1,
+          "phase": "measurement",
+          "rep": 1,
+          "length": 128,
+          "slot": "A2",
+          "variant": "B",
+          "request_id": "a3b_len_1_measurement_1_128_A2",
+          "output_ids": [
+            316
+          ],
+          "ttft_ms": 268.461187,
+          "e2e_ms": 268.542623
+        },
+        {
+          "load": 1,
+          "phase": "measurement",
+          "rep": 1,
+          "length": 256,
+          "slot": "A1",
+          "variant": "B",
+          "request_id": "a3b_len_1_measurement_1_256_A1",
+          "output_ids": [
+            18762
+          ],
+          "ttft_ms": 237.790141,
+          "e2e_ms": 237.876474
+        },
+        {
+          "load": 1,
+          "phase": "measurement",
+          "rep": 1,
+          "length": 256,
+          "slot": "A2",
+          "variant": "B",
+          "request_id": "a3b_len_1_measurement_1_256_A2",
+          "output_ids": [
+            18762
+          ],
+          "ttft_ms": 248.176076,
+          "e2e_ms": 248.232241
+        },
+        {
+          "load": 1,
+          "phase": "measurement",
+          "rep": 1,
+          "length": 512,
+          "slot": "A1",
+          "variant": "B",
+          "request_id": "a3b_len_1_measurement_1_512_A1",
+          "output_ids": [
+            17703
+          ],
+          "ttft_ms": 341.52334,
+          "e2e_ms": 341.619257
+        },
+        {
+          "load": 1,
+          "phase": "measurement",
+          "rep": 1,
+          "length": 512,
+          "slot": "A2",
+          "variant": "B",
+          "request_id": "a3b_len_1_measurement_1_512_A2",
+          "output_ids": [
+            17703
+          ],
+          "ttft_ms": 333.624415,
+          "e2e_ms": 333.729267
+        },
+        {
+          "load": 1,
+          "phase": "measurement",
+          "rep": 1,
+          "length": 1024,
+          "slot": "A1",
+          "variant": "B",
+          "request_id": "a3b_len_1_measurement_1_1024_A1",
+          "output_ids": [
+            11
+          ],
+          "ttft_ms": 482.638111,
+          "e2e_ms": 482.726803
+        },
+        {
+          "load": 1,
+          "phase": "measurement",
+          "rep": 1,
+          "length": 1024,
+          "slot": "A2",
+          "variant": "B",
+          "request_id": "a3b_len_1_measurement_1_1024_A2",
+          "output_ids": [
+            11
+          ],
+          "ttft_ms": 476.187344,
+          "e2e_ms": 476.279944
+        },
+        {
+          "load": 1,
+          "phase": "measurement",
+          "rep": 1,
+          "length": 2048,
+          "slot": "A1",
+          "variant": "B",
+          "request_id": "a3b_len_1_measurement_1_2048_A1",
+          "output_ids": [
+            59800
+          ],
+          "ttft_ms": 1663.335867,
+          "e2e_ms": 1663.447911
+        },
+        {
+          "load": 1,
+          "phase": "measurement",
+          "rep": 1,
+          "length": 2048,
+          "slot": "A2",
+          "variant": "B",
+          "request_id": "a3b_len_1_measurement_1_2048_A2",
+          "output_ids": [
+            59800
+          ],
+          "ttft_ms": 1642.552745,
+          "e2e_ms": 1642.640213
+        },
+        {
+          "load": 1,
+          "phase": "measurement",
+          "rep": 1,
+          "length": 4096,
+          "slot": "A1",
+          "variant": "B",
+          "request_id": "a3b_len_1_measurement_1_4096_A1",
+          "output_ids": [
+            13
+          ],
+          "ttft_ms": 3646.886527,
+          "e2e_ms": 3646.982084
+        },
+        {
+          "load": 1,
+          "phase": "measurement",
+          "rep": 1,
+          "length": 4096,
+          "slot": "A2",
+          "variant": "B",
+          "request_id": "a3b_len_1_measurement_1_4096_A2",
+          "output_ids": [
+            13
+          ],
+          "ttft_ms": 3692.008175,
+          "e2e_ms": 3692.103024
+        },
+        {
+          "load": 1,
+          "phase": "measurement",
+          "rep": 2,
+          "length": 4096,
+          "slot": "A1",
+          "variant": "B",
+          "request_id": "a3b_len_1_measurement_2_4096_A1",
+          "output_ids": [
+            13
+          ],
+          "ttft_ms": 3604.321984,
+          "e2e_ms": 3604.42763
+        },
+        {
+          "load": 1,
+          "phase": "measurement",
+          "rep": 2,
+          "length": 4096,
+          "slot": "A2",
+          "variant": "B",
+          "request_id": "a3b_len_1_measurement_2_4096_A2",
+          "output_ids": [
+            13
+          ],
+          "ttft_ms": 3512.777589,
+          "e2e_ms": 3512.869604
+        },
+        {
+          "load": 1,
+          "phase": "measurement",
+          "rep": 2,
+          "length": 2048,
+          "slot": "A1",
+          "variant": "B",
+          "request_id": "a3b_len_1_measurement_2_2048_A1",
+          "output_ids": [
+            59800
+          ],
+          "ttft_ms": 1695.282185,
+          "e2e_ms": 1695.380753
+        },
+        {
+          "load": 1,
+          "phase": "measurement",
+          "rep": 2,
+          "length": 2048,
+          "slot": "A2",
+          "variant": "B",
+          "request_id": "a3b_len_1_measurement_2_2048_A2",
+          "output_ids": [
+            59800
+          ],
+          "ttft_ms": 1672.643659,
+          "e2e_ms": 1672.739404
+        },
+        {
+          "load": 1,
+          "phase": "measurement",
+          "rep": 2,
+          "length": 1024,
+          "slot": "A1",
+          "variant": "B",
+          "request_id": "a3b_len_1_measurement_2_1024_A1",
+          "output_ids": [
+            11
+          ],
+          "ttft_ms": 477.183189,
+          "e2e_ms": 477.238795
+        },
+        {
+          "load": 1,
+          "phase": "measurement",
+          "rep": 2,
+          "length": 1024,
+          "slot": "A2",
+          "variant": "B",
+          "request_id": "a3b_len_1_measurement_2_1024_A2",
+          "output_ids": [
+            11
+          ],
+          "ttft_ms": 477.518752,
+          "e2e_ms": 477.613418
+        },
+        {
+          "load": 1,
+          "phase": "measurement",
+          "rep": 2,
+          "length": 512,
+          "slot": "A1",
+          "variant": "B",
+          "request_id": "a3b_len_1_measurement_2_512_A1",
+          "output_ids": [
+            17703
+          ],
+          "ttft_ms": 324.228877,
+          "e2e_ms": 324.333648
+        },
+        {
+          "load": 1,
+          "phase": "measurement",
+          "rep": 2,
+          "length": 512,
+          "slot": "A2",
+          "variant": "B",
+          "request_id": "a3b_len_1_measurement_2_512_A2",
+          "output_ids": [
+            17703
+          ],
+          "ttft_ms": 332.102898,
+          "e2e_ms": 332.194706
+        },
+        {
+          "load": 1,
+          "phase": "measurement",
+          "rep": 2,
+          "length": 256,
+          "slot": "A1",
+          "variant": "B",
+          "request_id": "a3b_len_1_measurement_2_256_A1",
+          "output_ids": [
+            18762
+          ],
+          "ttft_ms": 241.408497,
+          "e2e_ms": 241.459653
+        },
+        {
+          "load": 1,
+          "phase": "measurement",
+          "rep": 2,
+          "length": 256,
+          "slot": "A2",
+          "variant": "B",
+          "request_id": "a3b_len_1_measurement_2_256_A2",
+          "output_ids": [
+            18762
+          ],
+          "ttft_ms": 236.586365,
+          "e2e_ms": 236.678608
+        },
+        {
+          "load": 1,
+          "phase": "measurement",
+          "rep": 2,
+          "length": 128,
+          "slot": "A1",
+          "variant": "B",
+          "request_id": "a3b_len_1_measurement_2_128_A1",
+          "output_ids": [
+            316
+          ],
+          "ttft_ms": 266.732652,
+          "e2e_ms": 266.788823
+        },
+        {
+          "load": 1,
+          "phase": "measurement",
+          "rep": 2,
+          "length": 128,
+          "slot": "A2",
+          "variant": "B",
+          "request_id": "a3b_len_1_measurement_2_128_A2",
+          "output_ids": [
+            316
+          ],
+          "ttft_ms": 266.519266,
+          "e2e_ms": 266.603202
+        },
+        {
+          "load": 1,
+          "phase": "measurement",
+          "rep": 3,
+          "length": 128,
+          "slot": "A1",
+          "variant": "B",
+          "request_id": "a3b_len_1_measurement_3_128_A1",
+          "output_ids": [
+            316
+          ],
+          "ttft_ms": 264.638493,
+          "e2e_ms": 264.723975
+        },
+        {
+          "load": 1,
+          "phase": "measurement",
+          "rep": 3,
+          "length": 128,
+          "slot": "A2",
+          "variant": "B",
+          "request_id": "a3b_len_1_measurement_3_128_A2",
+          "output_ids": [
+            316
+          ],
+          "ttft_ms": 264.807023,
+          "e2e_ms": 264.891566
+        },
+        {
+          "load": 1,
+          "phase": "measurement",
+          "rep": 3,
+          "length": 256,
+          "slot": "A1",
+          "variant": "B",
+          "request_id": "a3b_len_1_measurement_3_256_A1",
+          "output_ids": [
+            18762
+          ],
+          "ttft_ms": 249.814925,
+          "e2e_ms": 249.870611
+        },
+        {
+          "load": 1,
+          "phase": "measurement",
+          "rep": 3,
+          "length": 256,
+          "slot": "A2",
+          "variant": "B",
+          "request_id": "a3b_len_1_measurement_3_256_A2",
+          "output_ids": [
+            18762
+          ],
+          "ttft_ms": 237.197146,
+          "e2e_ms": 237.296195
+        },
+        {
+          "load": 1,
+          "phase": "measurement",
+          "rep": 3,
+          "length": 512,
+          "slot": "A1",
+          "variant": "B",
+          "request_id": "a3b_len_1_measurement_3_512_A1",
+          "output_ids": [
+            17703
+          ],
+          "ttft_ms": 323.689074,
+          "e2e_ms": 323.782421
+        },
+        {
+          "load": 1,
+          "phase": "measurement",
+          "rep": 3,
+          "length": 512,
+          "slot": "A2",
+          "variant": "B",
+          "request_id": "a3b_len_1_measurement_3_512_A2",
+          "output_ids": [
+            17703
+          ],
+          "ttft_ms": 324.378246,
+          "e2e_ms": 324.47553
+        },
+        {
+          "load": 1,
+          "phase": "measurement",
+          "rep": 3,
+          "length": 1024,
+          "slot": "A1",
+          "variant": "B",
+          "request_id": "a3b_len_1_measurement_3_1024_A1",
+          "output_ids": [
+            11
+          ],
+          "ttft_ms": 498.688972,
+          "e2e_ms": 498.770373
+        },
+        {
+          "load": 1,
+          "phase": "measurement",
+          "rep": 3,
+          "length": 1024,
+          "slot": "A2",
+          "variant": "B",
+          "request_id": "a3b_len_1_measurement_3_1024_A2",
+          "output_ids": [
+            11
+          ],
+          "ttft_ms": 486.022326,
+          "e2e_ms": 486.108027
+        },
+        {
+          "load": 1,
+          "phase": "measurement",
+          "rep": 3,
+          "length": 2048,
+          "slot": "A1",
+          "variant": "B",
+          "request_id": "a3b_len_1_measurement_3_2048_A1",
+          "output_ids": [
+            59800
+          ],
+          "ttft_ms": 1627.156874,
+          "e2e_ms": 1627.258502
+        },
+        {
+          "load": 1,
+          "phase": "measurement",
+          "rep": 3,
+          "length": 2048,
+          "slot": "A2",
+          "variant": "B",
+          "request_id": "a3b_len_1_measurement_3_2048_A2",
+          "output_ids": [
+            59800
+          ],
+          "ttft_ms": 1634.608947,
+          "e2e_ms": 1634.699236
+        },
+        {
+          "load": 1,
+          "phase": "measurement",
+          "rep": 3,
+          "length": 4096,
+          "slot": "A1",
+          "variant": "B",
+          "request_id": "a3b_len_1_measurement_3_4096_A1",
+          "output_ids": [
+            13
+          ],
+          "ttft_ms": 3633.111906,
+          "e2e_ms": 3633.21326
+        },
+        {
+          "load": 1,
+          "phase": "measurement",
+          "rep": 3,
+          "length": 4096,
+          "slot": "A2",
+          "variant": "B",
+          "request_id": "a3b_len_1_measurement_3_4096_A2",
+          "output_ids": [
+            13
+          ],
+          "ttft_ms": 3688.388442,
+          "e2e_ms": 3688.478697
+        }
+      ],
+      "warmups": [
+        {
+          "load": 1,
+          "phase": "warmup",
+          "rep": 0,
+          "length": 128,
+          "slot": "warmup",
+          "variant": "B",
+          "request_id": "a3b_len_1_warmup_0_128_warmup",
+          "output_ids": [
+            316
+          ],
+          "ttft_ms": 389.993434,
+          "e2e_ms": 390.094437
+        },
+        {
+          "load": 1,
+          "phase": "warmup",
+          "rep": 0,
+          "length": 256,
+          "slot": "warmup",
+          "variant": "B",
+          "request_id": "a3b_len_1_warmup_0_256_warmup",
+          "output_ids": [
+            18762
+          ],
+          "ttft_ms": 583.517769,
+          "e2e_ms": 583.601906
+        },
+        {
+          "load": 1,
+          "phase": "warmup",
+          "rep": 0,
+          "length": 512,
+          "slot": "warmup",
+          "variant": "B",
+          "request_id": "a3b_len_1_warmup_0_512_warmup",
+          "output_ids": [
+            17703
+          ],
+          "ttft_ms": 443.818171,
+          "e2e_ms": 443.894404
+        },
+        {
+          "load": 1,
+          "phase": "warmup",
+          "rep": 0,
+          "length": 1024,
+          "slot": "warmup",
+          "variant": "B",
+          "request_id": "a3b_len_1_warmup_0_1024_warmup",
+          "output_ids": [
+            11
+          ],
+          "ttft_ms": 539.831542,
+          "e2e_ms": 539.930801
+        },
+        {
+          "load": 1,
+          "phase": "warmup",
+          "rep": 0,
+          "length": 2048,
+          "slot": "warmup",
+          "variant": "B",
+          "request_id": "a3b_len_1_warmup_0_2048_warmup",
+          "output_ids": [
+            59800
+          ],
+          "ttft_ms": 1753.768175,
+          "e2e_ms": 1753.857837
+        },
+        {
+          "load": 1,
+          "phase": "warmup",
+          "rep": 0,
+          "length": 4096,
+          "slot": "warmup",
+          "variant": "B",
+          "request_id": "a3b_len_1_warmup_0_4096_warmup",
+          "output_ids": [
+            13
+          ],
+          "ttft_ms": 3874.679334,
+          "e2e_ms": 3874.769234
+        },
+        {
+          "load": 1,
+          "phase": "warmup",
+          "rep": 1,
+          "length": 4096,
+          "slot": "warmup",
+          "variant": "B",
+          "request_id": "a3b_len_1_warmup_1_4096_warmup",
+          "output_ids": [
+            13
+          ],
+          "ttft_ms": 3623.976755,
+          "e2e_ms": 3624.069057
+        },
+        {
+          "load": 1,
+          "phase": "warmup",
+          "rep": 1,
+          "length": 2048,
+          "slot": "warmup",
+          "variant": "B",
+          "request_id": "a3b_len_1_warmup_1_2048_warmup",
+          "output_ids": [
+            59800
+          ],
+          "ttft_ms": 1720.411544,
+          "e2e_ms": 1720.511539
+        },
+        {
+          "load": 1,
+          "phase": "warmup",
+          "rep": 1,
+          "length": 1024,
+          "slot": "warmup",
+          "variant": "B",
+          "request_id": "a3b_len_1_warmup_1_1024_warmup",
+          "output_ids": [
+            11
+          ],
+          "ttft_ms": 481.877585,
+          "e2e_ms": 481.972802
+        },
+        {
+          "load": 1,
+          "phase": "warmup",
+          "rep": 1,
+          "length": 512,
+          "slot": "warmup",
+          "variant": "B",
+          "request_id": "a3b_len_1_warmup_1_512_warmup",
+          "output_ids": [
+            17703
+          ],
+          "ttft_ms": 328.191131,
+          "e2e_ms": 328.279406
+        },
+        {
+          "load": 1,
+          "phase": "warmup",
+          "rep": 1,
+          "length": 256,
+          "slot": "warmup",
+          "variant": "B",
+          "request_id": "a3b_len_1_warmup_1_256_warmup",
+          "output_ids": [
+            18762
+          ],
+          "ttft_ms": 242.317082,
+          "e2e_ms": 242.402091
+        },
+        {
+          "load": 1,
+          "phase": "warmup",
+          "rep": 1,
+          "length": 128,
+          "slot": "warmup",
+          "variant": "B",
+          "request_id": "a3b_len_1_warmup_1_128_warmup",
+          "output_ids": [
+            316
+          ],
+          "ttft_ms": 268.488393,
+          "e2e_ms": 268.563782
+        }
+      ],
+      "server_pid": 34545,
+      "ready_utc": "2026-11-29T10:19:06.525129+00:00",
+      "workspace_ptrs": [
+        397413440,
+        139814688555072
+      ],
+      "measured_trace_records": 48
+    }
+  ],
+  "rows": [
+    {
+      "load": 0,
+      "phase": "measurement",
+      "rep": 0,
+      "length": 128,
+      "slot": "A1",
+      "variant": "B",
+      "request_id": "a3b_len_0_measurement_0_128_A1",
+      "output_ids": [
+        316
+      ],
+      "ttft_ms": 266.07253,
+      "e2e_ms": 266.150596
+    },
+    {
+      "load": 0,
+      "phase": "measurement",
+      "rep": 0,
+      "length": 128,
+      "slot": "A2",
+      "variant": "B",
+      "request_id": "a3b_len_0_measurement_0_128_A2",
+      "output_ids": [
+        316
+      ],
+      "ttft_ms": 268.388028,
+      "e2e_ms": 268.470627
+    },
+    {
+      "load": 0,
+      "phase": "measurement",
+      "rep": 0,
+      "length": 256,
+      "slot": "A1",
+      "variant": "B",
+      "request_id": "a3b_len_0_measurement_0_256_A1",
+      "output_ids": [
+        18762
+      ],
+      "ttft_ms": 238.416187,
+      "e2e_ms": 238.4823
+    },
+    {
+      "load": 0,
+      "phase": "measurement",
+      "rep": 0,
+      "length": 256,
+      "slot": "A2",
+      "variant": "B",
+      "request_id": "a3b_len_0_measurement_0_256_A2",
+      "output_ids": [
+        18762
+      ],
+      "ttft_ms": 236.668382,
+      "e2e_ms": 236.756988
+    },
+    {
+      "load": 0,
+      "phase": "measurement",
+      "rep": 0,
+      "length": 512,
+      "slot": "A1",
+      "variant": "B",
+      "request_id": "a3b_len_0_measurement_0_512_A1",
+      "output_ids": [
+        17703
+      ],
+      "ttft_ms": 329.616467,
+      "e2e_ms": 329.706584
+    },
+    {
+      "load": 0,
+      "phase": "measurement",
+      "rep": 0,
+      "length": 512,
+      "slot": "A2",
+      "variant": "B",
+      "request_id": "a3b_len_0_measurement_0_512_A2",
+      "output_ids": [
+        17703
+      ],
+      "ttft_ms": 329.144305,
+      "e2e_ms": 329.228381
+    },
+    {
+      "load": 0,
+      "phase": "measurement",
+      "rep": 0,
+      "length": 1024,
+      "slot": "A1",
+      "variant": "B",
+      "request_id": "a3b_len_0_measurement_0_1024_A1",
+      "output_ids": [
+        11
+      ],
+      "ttft_ms": 473.287116,
+      "e2e_ms": 473.341247
+    },
+    {
+      "load": 0,
+      "phase": "measurement",
+      "rep": 0,
+      "length": 1024,
+      "slot": "A2",
+      "variant": "B",
+      "request_id": "a3b_len_0_measurement_0_1024_A2",
+      "output_ids": [
+        11
+      ],
+      "ttft_ms": 481.429896,
+      "e2e_ms": 481.526985
+    },
+    {
+      "load": 0,
+      "phase": "measurement",
+      "rep": 0,
+      "length": 2048,
+      "slot": "A1",
+      "variant": "B",
+      "request_id": "a3b_len_0_measurement_0_2048_A1",
+      "output_ids": [
+        59800
+      ],
+      "ttft_ms": 1330.248633,
+      "e2e_ms": 1330.337818
+    },
+    {
+      "load": 0,
+      "phase": "measurement",
+      "rep": 0,
+      "length": 2048,
+      "slot": "A2",
+      "variant": "B",
+      "request_id": "a3b_len_0_measurement_0_2048_A2",
+      "output_ids": [
+        59800
+      ],
+      "ttft_ms": 1321.602114,
+      "e2e_ms": 1321.694298
+    },
+    {
+      "load": 0,
+      "phase": "measurement",
+      "rep": 0,
+      "length": 4096,
+      "slot": "A1",
+      "variant": "B",
+      "request_id": "a3b_len_0_measurement_0_4096_A1",
+      "output_ids": [
+        13
+      ],
+      "ttft_ms": 3846.849093,
+      "e2e_ms": 3846.943407
+    },
+    {
+      "load": 0,
+      "phase": "measurement",
+      "rep": 0,
+      "length": 4096,
+      "slot": "A2",
+      "variant": "B",
+      "request_id": "a3b_len_0_measurement_0_4096_A2",
+      "output_ids": [
+        13
+      ],
+      "ttft_ms": 3811.161191,
+      "e2e_ms": 3811.252636
+    },
+    {
+      "load": 0,
+      "phase": "measurement",
+      "rep": 1,
+      "length": 4096,
+      "slot": "A1",
+      "variant": "B",
+      "request_id": "a3b_len_0_measurement_1_4096_A1",
+      "output_ids": [
+        13
+      ],
+      "ttft_ms": 3789.090358,
+      "e2e_ms": 3789.180159
+    },
+    {
+      "load": 0,
+      "phase": "measurement",
+      "rep": 1,
+      "length": 4096,
+      "slot": "A2",
+      "variant": "B",
+      "request_id": "a3b_len_0_measurement_1_4096_A2",
+      "output_ids": [
+        13
+      ],
+      "ttft_ms": 3795.836471,
+      "e2e_ms": 3795.920625
+    },
+    {
+      "load": 0,
+      "phase": "measurement",
+      "rep": 1,
+      "length": 2048,
+      "slot": "A1",
+      "variant": "B",
+      "request_id": "a3b_len_0_measurement_1_2048_A1",
+      "output_ids": [
+        59800
+      ],
+      "ttft_ms": 1346.662424,
+      "e2e_ms": 1346.742642
+    },
+    {
+      "load": 0,
+      "phase": "measurement",
+      "rep": 1,
+      "length": 2048,
+      "slot": "A2",
+      "variant": "B",
+      "request_id": "a3b_len_0_measurement_1_2048_A2",
+      "output_ids": [
+        59800
+      ],
+      "ttft_ms": 1349.458415,
+      "e2e_ms": 1349.544504
+    },
+    {
+      "load": 0,
+      "phase": "measurement",
+      "rep": 1,
+      "length": 1024,
+      "slot": "A1",
+      "variant": "B",
+      "request_id": "a3b_len_0_measurement_1_1024_A1",
+      "output_ids": [
+        11
+      ],
+      "ttft_ms": 464.592761,
+      "e2e_ms": 464.674166
+    },
+    {
+      "load": 0,
+      "phase": "measurement",
+      "rep": 1,
+      "length": 1024,
+      "slot": "A2",
+      "variant": "B",
+      "request_id": "a3b_len_0_measurement_1_1024_A2",
+      "output_ids": [
+        11
+      ],
+      "ttft_ms": 463.606124,
+      "e2e_ms": 463.701205
+    },
+    {
+      "load": 0,
+      "phase": "measurement",
+      "rep": 1,
+      "length": 512,
+      "slot": "A1",
+      "variant": "B",
+      "request_id": "a3b_len_0_measurement_1_512_A1",
+      "output_ids": [
+        17703
+      ],
+      "ttft_ms": 329.618279,
+      "e2e_ms": 329.691275
+    },
+    {
+      "load": 0,
+      "phase": "measurement",
+      "rep": 1,
+      "length": 512,
+      "slot": "A2",
+      "variant": "B",
+      "request_id": "a3b_len_0_measurement_1_512_A2",
+      "output_ids": [
+        17703
+      ],
+      "ttft_ms": 334.646649,
+      "e2e_ms": 334.728119
+    },
+    {
+      "load": 0,
+      "phase": "measurement",
+      "rep": 1,
+      "length": 256,
+      "slot": "A1",
+      "variant": "B",
+      "request_id": "a3b_len_0_measurement_1_256_A1",
+      "output_ids": [
+        18762
+      ],
+      "ttft_ms": 244.61437,
+      "e2e_ms": 244.692603
+    },
+    {
+      "load": 0,
+      "phase": "measurement",
+      "rep": 1,
+      "length": 256,
+      "slot": "A2",
+      "variant": "B",
+      "request_id": "a3b_len_0_measurement_1_256_A2",
+      "output_ids": [
+        18762
+      ],
+      "ttft_ms": 237.324567,
+      "e2e_ms": 237.40219
+    },
+    {
+      "load": 0,
+      "phase": "measurement",
+      "rep": 1,
+      "length": 128,
+      "slot": "A1",
+      "variant": "B",
+      "request_id": "a3b_len_0_measurement_1_128_A1",
+      "output_ids": [
+        316
+      ],
+      "ttft_ms": 279.605349,
+      "e2e_ms": 279.689343
+    },
+    {
+      "load": 0,
+      "phase": "measurement",
+      "rep": 1,
+      "length": 128,
+      "slot": "A2",
+      "variant": "B",
+      "request_id": "a3b_len_0_measurement_1_128_A2",
+      "output_ids": [
+        316
+      ],
+      "ttft_ms": 269.066947,
+      "e2e_ms": 269.150734
+    },
+    {
+      "load": 0,
+      "phase": "measurement",
+      "rep": 2,
+      "length": 128,
+      "slot": "A1",
+      "variant": "B",
+      "request_id": "a3b_len_0_measurement_2_128_A1",
+      "output_ids": [
+        316
+      ],
+      "ttft_ms": 265.044695,
+      "e2e_ms": 265.129704
+    },
+    {
+      "load": 0,
+      "phase": "measurement",
+      "rep": 2,
+      "length": 128,
+      "slot": "A2",
+      "variant": "B",
+      "request_id": "a3b_len_0_measurement_2_128_A2",
+      "output_ids": [
+        316
+      ],
+      "ttft_ms": 265.026356,
+      "e2e_ms": 265.10759
+    },
+    {
+      "load": 0,
+      "phase": "measurement",
+      "rep": 2,
+      "length": 256,
+      "slot": "A1",
+      "variant": "B",
+      "request_id": "a3b_len_0_measurement_2_256_A1",
+      "output_ids": [
+        18762
+      ],
+      "ttft_ms": 245.99658,
+      "e2e_ms": 246.079386
+    },
+    {
+      "load": 0,
+      "phase": "measurement",
+      "rep": 2,
+      "length": 256,
+      "slot": "A2",
+      "variant": "B",
+      "request_id": "a3b_len_0_measurement_2_256_A2",
+      "output_ids": [
+        18762
+      ],
+      "ttft_ms": 236.82827,
+      "e2e_ms": 236.919055
+    },
+    {
+      "load": 0,
+      "phase": "measurement",
+      "rep": 2,
+      "length": 512,
+      "slot": "A1",
+      "variant": "B",
+      "request_id": "a3b_len_0_measurement_2_512_A1",
+      "output_ids": [
+        17703
+      ],
+      "ttft_ms": 331.26403,
+      "e2e_ms": 331.349589
+    },
+    {
+      "load": 0,
+      "phase": "measurement",
+      "rep": 2,
+      "length": 512,
+      "slot": "A2",
+      "variant": "B",
+      "request_id": "a3b_len_0_measurement_2_512_A2",
+      "output_ids": [
+        17703
+      ],
+      "ttft_ms": 350.354154,
+      "e2e_ms": 350.434062
+    },
+    {
+      "load": 0,
+      "phase": "measurement",
+      "rep": 2,
+      "length": 1024,
+      "slot": "A1",
+      "variant": "B",
+      "request_id": "a3b_len_0_measurement_2_1024_A1",
+      "output_ids": [
+        11
+      ],
+      "ttft_ms": 474.681713,
+      "e2e_ms": 474.733835
+    },
+    {
+      "load": 0,
+      "phase": "measurement",
+      "rep": 2,
+      "length": 1024,
+      "slot": "A2",
+      "variant": "B",
+      "request_id": "a3b_len_0_measurement_2_1024_A2",
+      "output_ids": [
+        11
+      ],
+      "ttft_ms": 466.327355,
+      "e2e_ms": 466.406141
+    },
+    {
+      "load": 0,
+      "phase": "measurement",
+      "rep": 2,
+      "length": 2048,
+      "slot": "A1",
+      "variant": "B",
+      "request_id": "a3b_len_0_measurement_2_2048_A1",
+      "output_ids": [
+        59800
+      ],
+      "ttft_ms": 1384.782641,
+      "e2e_ms": 1384.874219
+    },
+    {
+      "load": 0,
+      "phase": "measurement",
+      "rep": 2,
+      "length": 2048,
+      "slot": "A2",
+      "variant": "B",
+      "request_id": "a3b_len_0_measurement_2_2048_A2",
+      "output_ids": [
+        59800
+      ],
+      "ttft_ms": 1331.703551,
+      "e2e_ms": 1331.787597
+    },
+    {
+      "load": 0,
+      "phase": "measurement",
+      "rep": 2,
+      "length": 4096,
+      "slot": "A1",
+      "variant": "B",
+      "request_id": "a3b_len_0_measurement_2_4096_A1",
+      "output_ids": [
+        13
+      ],
+      "ttft_ms": 3799.908004,
+      "e2e_ms": 3800.01231
+    },
+    {
+      "load": 0,
+      "phase": "measurement",
+      "rep": 2,
+      "length": 4096,
+      "slot": "A2",
+      "variant": "B",
+      "request_id": "a3b_len_0_measurement_2_4096_A2",
+      "output_ids": [
+        13
+      ],
+      "ttft_ms": 3862.975491,
+      "e2e_ms": 3863.071068
+    },
+    {
+      "load": 0,
+      "phase": "measurement",
+      "rep": 3,
+      "length": 4096,
+      "slot": "A1",
+      "variant": "B",
+      "request_id": "a3b_len_0_measurement_3_4096_A1",
+      "output_ids": [
+        13
+      ],
+      "ttft_ms": 3791.200566,
+      "e2e_ms": 3791.296381
+    },
+    {
+      "load": 0,
+      "phase": "measurement",
+      "rep": 3,
+      "length": 4096,
+      "slot": "A2",
+      "variant": "B",
+      "request_id": "a3b_len_0_measurement_3_4096_A2",
+      "output_ids": [
+        13
+      ],
+      "ttft_ms": 3821.695345,
+      "e2e_ms": 3821.782247
+    },
+    {
+      "load": 0,
+      "phase": "measurement",
+      "rep": 3,
+      "length": 2048,
+      "slot": "A1",
+      "variant": "B",
+      "request_id": "a3b_len_0_measurement_3_2048_A1",
+      "output_ids": [
+        59800
+      ],
+      "ttft_ms": 1345.888948,
+      "e2e_ms": 1345.977549
+    },
+    {
+      "load": 0,
+      "phase": "measurement",
+      "rep": 3,
+      "length": 2048,
+      "slot": "A2",
+      "variant": "B",
+      "request_id": "a3b_len_0_measurement_3_2048_A2",
+      "output_ids": [
+        59800
+      ],
+      "ttft_ms": 1365.333026,
+      "e2e_ms": 1365.427897
+    },
+    {
+      "load": 0,
+      "phase": "measurement",
+      "rep": 3,
+      "length": 1024,
+      "slot": "A1",
+      "variant": "B",
+      "request_id": "a3b_len_0_measurement_3_1024_A1",
+      "output_ids": [
+        11
+      ],
+      "ttft_ms": 472.438463,
+      "e2e_ms": 472.523904
+    },
+    {
+      "load": 0,
+      "phase": "measurement",
+      "rep": 3,
+      "length": 1024,
+      "slot": "A2",
+      "variant": "B",
+      "request_id": "a3b_len_0_measurement_3_1024_A2",
+      "output_ids": [
+        11
+      ],
+      "ttft_ms": 472.651797,
+      "e2e_ms": 472.709314
+    },
+    {
+      "load": 0,
+      "phase": "measurement",
+      "rep": 3,
+      "length": 512,
+      "slot": "A1",
+      "variant": "B",
+      "request_id": "a3b_len_0_measurement_3_512_A1",
+      "output_ids": [
+        17703
+      ],
+      "ttft_ms": 327.70266,
+      "e2e_ms": 327.792617
+    },
+    {
+      "load": 0,
+      "phase": "measurement",
+      "rep": 3,
+      "length": 512,
+      "slot": "A2",
+      "variant": "B",
+      "request_id": "a3b_len_0_measurement_3_512_A2",
+      "output_ids": [
+        17703
+      ],
+      "ttft_ms": 335.021941,
+      "e2e_ms": 335.109062
+    },
+    {
+      "load": 0,
+      "phase": "measurement",
+      "rep": 3,
+      "length": 256,
+      "slot": "A1",
+      "variant": "B",
+      "request_id": "a3b_len_0_measurement_3_256_A1",
+      "output_ids": [
+        18762
+      ],
+      "ttft_ms": 256.365747,
+      "e2e_ms": 256.447447
+    },
+    {
+      "load": 0,
+      "phase": "measurement",
+      "rep": 3,
+      "length": 256,
+      "slot": "A2",
+      "variant": "B",
+      "request_id": "a3b_len_0_measurement_3_256_A2",
+      "output_ids": [
+        18762
+      ],
+      "ttft_ms": 240.542579,
+      "e2e_ms": 240.621404
+    },
+    {
+      "load": 0,
+      "phase": "measurement",
+      "rep": 3,
+      "length": 128,
+      "slot": "A1",
+      "variant": "B",
+      "request_id": "a3b_len_0_measurement_3_128_A1",
+      "output_ids": [
+        316
+      ],
+      "ttft_ms": 266.54858,
+      "e2e_ms": 266.625891
+    },
+    {
+      "load": 0,
+      "phase": "measurement",
+      "rep": 3,
+      "length": 128,
+      "slot": "A2",
+      "variant": "B",
+      "request_id": "a3b_len_0_measurement_3_128_A2",
+      "output_ids": [
+        316
+      ],
+      "ttft_ms": 264.445753,
+      "e2e_ms": 264.525909
+    },
+    {
+      "load": 1,
+      "phase": "measurement",
+      "rep": 0,
+      "length": 4096,
+      "slot": "A1",
+      "variant": "B",
+      "request_id": "a3b_len_1_measurement_0_4096_A1",
+      "output_ids": [
+        13
+      ],
+      "ttft_ms": 3681.314341,
+      "e2e_ms": 3681.416864
+    },
+    {
+      "load": 1,
+      "phase": "measurement",
+      "rep": 0,
+      "length": 4096,
+      "slot": "A2",
+      "variant": "B",
+      "request_id": "a3b_len_1_measurement_0_4096_A2",
+      "output_ids": [
+        13
+      ],
+      "ttft_ms": 3617.312554,
+      "e2e_ms": 3617.412639
+    },
+    {
+      "load": 1,
+      "phase": "measurement",
+      "rep": 0,
+      "length": 2048,
+      "slot": "A1",
+      "variant": "B",
+      "request_id": "a3b_len_1_measurement_0_2048_A1",
+      "output_ids": [
+        59800
+      ],
+      "ttft_ms": 1706.51068,
+      "e2e_ms": 1706.608938
+    },
+    {
+      "load": 1,
+      "phase": "measurement",
+      "rep": 0,
+      "length": 2048,
+      "slot": "A2",
+      "variant": "B",
+      "request_id": "a3b_len_1_measurement_0_2048_A2",
+      "output_ids": [
+        59800
+      ],
+      "ttft_ms": 1653.420544,
+      "e2e_ms": 1653.517693
+    },
+    {
+      "load": 1,
+      "phase": "measurement",
+      "rep": 0,
+      "length": 1024,
+      "slot": "A1",
+      "variant": "B",
+      "request_id": "a3b_len_1_measurement_0_1024_A1",
+      "output_ids": [
+        11
+      ],
+      "ttft_ms": 483.467577,
+      "e2e_ms": 483.566088
+    },
+    {
+      "load": 1,
+      "phase": "measurement",
+      "rep": 0,
+      "length": 1024,
+      "slot": "A2",
+      "variant": "B",
+      "request_id": "a3b_len_1_measurement_0_1024_A2",
+      "output_ids": [
+        11
+      ],
+      "ttft_ms": 478.290739,
+      "e2e_ms": 478.38169
+    },
+    {
+      "load": 1,
+      "phase": "measurement",
+      "rep": 0,
+      "length": 512,
+      "slot": "A1",
+      "variant": "B",
+      "request_id": "a3b_len_1_measurement_0_512_A1",
+      "output_ids": [
+        17703
+      ],
+      "ttft_ms": 323.106583,
+      "e2e_ms": 323.188312
+    },
+    {
+      "load": 1,
+      "phase": "measurement",
+      "rep": 0,
+      "length": 512,
+      "slot": "A2",
+      "variant": "B",
+      "request_id": "a3b_len_1_measurement_0_512_A2",
+      "output_ids": [
+        17703
+      ],
+      "ttft_ms": 329.342612,
+      "e2e_ms": 329.451589
+    },
+    {
+      "load": 1,
+      "phase": "measurement",
+      "rep": 0,
+      "length": 256,
+      "slot": "A1",
+      "variant": "B",
+      "request_id": "a3b_len_1_measurement_0_256_A1",
+      "output_ids": [
+        18762
+      ],
+      "ttft_ms": 242.738084,
+      "e2e_ms": 242.821492
+    },
+    {
+      "load": 1,
+      "phase": "measurement",
+      "rep": 0,
+      "length": 256,
+      "slot": "A2",
+      "variant": "B",
+      "request_id": "a3b_len_1_measurement_0_256_A2",
+      "output_ids": [
+        18762
+      ],
+      "ttft_ms": 246.527492,
+      "e2e_ms": 246.621305
+    },
+    {
+      "load": 1,
+      "phase": "measurement",
+      "rep": 0,
+      "length": 128,
+      "slot": "A1",
+      "variant": "B",
+      "request_id": "a3b_len_1_measurement_0_128_A1",
+      "output_ids": [
+        316
+      ],
+      "ttft_ms": 266.665531,
+      "e2e_ms": 266.750872
+    },
+    {
+      "load": 1,
+      "phase": "measurement",
+      "rep": 0,
+      "length": 128,
+      "slot": "A2",
+      "variant": "B",
+      "request_id": "a3b_len_1_measurement_0_128_A2",
+      "output_ids": [
+        316
+      ],
+      "ttft_ms": 275.67054,
+      "e2e_ms": 275.72429
+    },
+    {
+      "load": 1,
+      "phase": "measurement",
+      "rep": 1,
+      "length": 128,
+      "slot": "A1",
+      "variant": "B",
+      "request_id": "a3b_len_1_measurement_1_128_A1",
+      "output_ids": [
+        316
+      ],
+      "ttft_ms": 266.133927,
+      "e2e_ms": 266.190786
+    },
+    {
+      "load": 1,
+      "phase": "measurement",
+      "rep": 1,
+      "length": 128,
+      "slot": "A2",
+      "variant": "B",
+      "request_id": "a3b_len_1_measurement_1_128_A2",
+      "output_ids": [
+        316
+      ],
+      "ttft_ms": 268.461187,
+      "e2e_ms": 268.542623
+    },
+    {
+      "load": 1,
+      "phase": "measurement",
+      "rep": 1,
+      "length": 256,
+      "slot": "A1",
+      "variant": "B",
+      "request_id": "a3b_len_1_measurement_1_256_A1",
+      "output_ids": [
+        18762
+      ],
+      "ttft_ms": 237.790141,
+      "e2e_ms": 237.876474
+    },
+    {
+      "load": 1,
+      "phase": "measurement",
+      "rep": 1,
+      "length": 256,
+      "slot": "A2",
+      "variant": "B",
+      "request_id": "a3b_len_1_measurement_1_256_A2",
+      "output_ids": [
+        18762
+      ],
+      "ttft_ms": 248.176076,
+      "e2e_ms": 248.232241
+    },
+    {
+      "load": 1,
+      "phase": "measurement",
+      "rep": 1,
+      "length": 512,
+      "slot": "A1",
+      "variant": "B",
+      "request_id": "a3b_len_1_measurement_1_512_A1",
+      "output_ids": [
+        17703
+      ],
+      "ttft_ms": 341.52334,
+      "e2e_ms": 341.619257
+    },
+    {
+      "load": 1,
+      "phase": "measurement",
+      "rep": 1,
+      "length": 512,
+      "slot": "A2",
+      "variant": "B",
+      "request_id": "a3b_len_1_measurement_1_512_A2",
+      "output_ids": [
+        17703
+      ],
+      "ttft_ms": 333.624415,
+      "e2e_ms": 333.729267
+    },
+    {
+      "load": 1,
+      "phase": "measurement",
+      "rep": 1,
+      "length": 1024,
+      "slot": "A1",
+      "variant": "B",
+      "request_id": "a3b_len_1_measurement_1_1024_A1",
+      "output_ids": [
+        11
+      ],
+      "ttft_ms": 482.638111,
+      "e2e_ms": 482.726803
+    },
+    {
+      "load": 1,
+      "phase": "measurement",
+      "rep": 1,
+      "length": 1024,
+      "slot": "A2",
+      "variant": "B",
+      "request_id": "a3b_len_1_measurement_1_1024_A2",
+      "output_ids": [
+        11
+      ],
+      "ttft_ms": 476.187344,
+      "e2e_ms": 476.279944
+    },
+    {
+      "load": 1,
+      "phase": "measurement",
+      "rep": 1,
+      "length": 2048,
+      "slot": "A1",
+      "variant": "B",
+      "request_id": "a3b_len_1_measurement_1_2048_A1",
+      "output_ids": [
+        59800
+      ],
+      "ttft_ms": 1663.335867,
+      "e2e_ms": 1663.447911
+    },
+    {
+      "load": 1,
+      "phase": "measurement",
+      "rep": 1,
+      "length": 2048,
+      "slot": "A2",
+      "variant": "B",
+      "request_id": "a3b_len_1_measurement_1_2048_A2",
+      "output_ids": [
+        59800
+      ],
+      "ttft_ms": 1642.552745,
+      "e2e_ms": 1642.640213
+    },
+    {
+      "load": 1,
+      "phase": "measurement",
+      "rep": 1,
+      "length": 4096,
+      "slot": "A1",
+      "variant": "B",
+      "request_id": "a3b_len_1_measurement_1_4096_A1",
+      "output_ids": [
+        13
+      ],
+      "ttft_ms": 3646.886527,
+      "e2e_ms": 3646.982084
+    },
+    {
+      "load": 1,
+      "phase": "measurement",
+      "rep": 1,
+      "length": 4096,
+      "slot": "A2",
+      "variant": "B",
+      "request_id": "a3b_len_1_measurement_1_4096_A2",
+      "output_ids": [
+        13
+      ],
+      "ttft_ms": 3692.008175,
+      "e2e_ms": 3692.103024
+    },
+    {
+      "load": 1,
+      "phase": "measurement",
+      "rep": 2,
+      "length": 4096,
+      "slot": "A1",
+      "variant": "B",
+      "request_id": "a3b_len_1_measurement_2_4096_A1",
+      "output_ids": [
+        13
+      ],
+      "ttft_ms": 3604.321984,
+      "e2e_ms": 3604.42763
+    },
+    {
+      "load": 1,
+      "phase": "measurement",
+      "rep": 2,
+      "length": 4096,
+      "slot": "A2",
+      "variant": "B",
+      "request_id": "a3b_len_1_measurement_2_4096_A2",
+      "output_ids": [
+        13
+      ],
+      "ttft_ms": 3512.777589,
+      "e2e_ms": 3512.869604
+    },
+    {
+      "load": 1,
+      "phase": "measurement",
+      "rep": 2,
+      "length": 2048,
+      "slot": "A1",
+      "variant": "B",
+      "request_id": "a3b_len_1_measurement_2_2048_A1",
+      "output_ids": [
+        59800
+      ],
+      "ttft_ms": 1695.282185,
+      "e2e_ms": 1695.380753
+    },
+    {
+      "load": 1,
+      "phase": "measurement",
+      "rep": 2,
+      "length": 2048,
+      "slot": "A2",
+      "variant": "B",
+      "request_id": "a3b_len_1_measurement_2_2048_A2",
+      "output_ids": [
+        59800
+      ],
+      "ttft_ms": 1672.643659,
+      "e2e_ms": 1672.739404
+    },
+    {
+      "load": 1,
+      "phase": "measurement",
+      "rep": 2,
+      "length": 1024,
+      "slot": "A1",
+      "variant": "B",
+      "request_id": "a3b_len_1_measurement_2_1024_A1",
+      "output_ids": [
+        11
+      ],
+      "ttft_ms": 477.183189,
+      "e2e_ms": 477.238795
+    },
+    {
+      "load": 1,
+      "phase": "measurement",
+      "rep": 2,
+      "length": 1024,
+      "slot": "A2",
+      "variant": "B",
+      "request_id": "a3b_len_1_measurement_2_1024_A2",
+      "output_ids": [
+        11
+      ],
+      "ttft_ms": 477.518752,
+      "e2e_ms": 477.613418
+    },
+    {
+      "load": 1,
+      "phase": "measurement",
+      "rep": 2,
+      "length": 512,
+      "slot": "A1",
+      "variant": "B",
+      "request_id": "a3b_len_1_measurement_2_512_A1",
+      "output_ids": [
+        17703
+      ],
+      "ttft_ms": 324.228877,
+      "e2e_ms": 324.333648
+    },
+    {
+      "load": 1,
+      "phase": "measurement",
+      "rep": 2,
+      "length": 512,
+      "slot": "A2",
+      "variant": "B",
+      "request_id": "a3b_len_1_measurement_2_512_A2",
+      "output_ids": [
+        17703
+      ],
+      "ttft_ms": 332.102898,
+      "e2e_ms": 332.194706
+    },
+    {
+      "load": 1,
+      "phase": "measurement",
+      "rep": 2,
+      "length": 256,
+      "slot": "A1",
+      "variant": "B",
+      "request_id": "a3b_len_1_measurement_2_256_A1",
+      "output_ids": [
+        18762
+      ],
+      "ttft_ms": 241.408497,
+      "e2e_ms": 241.459653
+    },
+    {
+      "load": 1,
+      "phase": "measurement",
+      "rep": 2,
+      "length": 256,
+      "slot": "A2",
+      "variant": "B",
+      "request_id": "a3b_len_1_measurement_2_256_A2",
+      "output_ids": [
+        18762
+      ],
+      "ttft_ms": 236.586365,
+      "e2e_ms": 236.678608
+    },
+    {
+      "load": 1,
+      "phase": "measurement",
+      "rep": 2,
+      "length": 128,
+      "slot": "A1",
+      "variant": "B",
+      "request_id": "a3b_len_1_measurement_2_128_A1",
+      "output_ids": [
+        316
+      ],
+      "ttft_ms": 266.732652,
+      "e2e_ms": 266.788823
+    },
+    {
+      "load": 1,
+      "phase": "measurement",
+      "rep": 2,
+      "length": 128,
+      "slot": "A2",
+      "variant": "B",
+      "request_id": "a3b_len_1_measurement_2_128_A2",
+      "output_ids": [
+        316
+      ],
+      "ttft_ms": 266.519266,
+      "e2e_ms": 266.603202
+    },
+    {
+      "load": 1,
+      "phase": "measurement",
+      "rep": 3,
+      "length": 128,
+      "slot": "A1",
+      "variant": "B",
+      "request_id": "a3b_len_1_measurement_3_128_A1",
+      "output_ids": [
+        316
+      ],
+      "ttft_ms": 264.638493,
+      "e2e_ms": 264.723975
+    },
+    {
+      "load": 1,
+      "phase": "measurement",
+      "rep": 3,
+      "length": 128,
+      "slot": "A2",
+      "variant": "B",
+      "request_id": "a3b_len_1_measurement_3_128_A2",
+      "output_ids": [
+        316
+      ],
+      "ttft_ms": 264.807023,
+      "e2e_ms": 264.891566
+    },
+    {
+      "load": 1,
+      "phase": "measurement",
+      "rep": 3,
+      "length": 256,
+      "slot": "A1",
+      "variant": "B",
+      "request_id": "a3b_len_1_measurement_3_256_A1",
+      "output_ids": [
+        18762
+      ],
+      "ttft_ms": 249.814925,
+      "e2e_ms": 249.870611
+    },
+    {
+      "load": 1,
+      "phase": "measurement",
+      "rep": 3,
+      "length": 256,
+      "slot": "A2",
+      "variant": "B",
+      "request_id": "a3b_len_1_measurement_3_256_A2",
+      "output_ids": [
+        18762
+      ],
+      "ttft_ms": 237.197146,
+      "e2e_ms": 237.296195
+    },
+    {
+      "load": 1,
+      "phase": "measurement",
+      "rep": 3,
+      "length": 512,
+      "slot": "A1",
+      "variant": "B",
+      "request_id": "a3b_len_1_measurement_3_512_A1",
+      "output_ids": [
+        17703
+      ],
+      "ttft_ms": 323.689074,
+      "e2e_ms": 323.782421
+    },
+    {
+      "load": 1,
+      "phase": "measurement",
+      "rep": 3,
+      "length": 512,
+      "slot": "A2",
+      "variant": "B",
+      "request_id": "a3b_len_1_measurement_3_512_A2",
+      "output_ids": [
+        17703
+      ],
+      "ttft_ms": 324.378246,
+      "e2e_ms": 324.47553
+    },
+    {
+      "load": 1,
+      "phase": "measurement",
+      "rep": 3,
+      "length": 1024,
+      "slot": "A1",
+      "variant": "B",
+      "request_id": "a3b_len_1_measurement_3_1024_A1",
+      "output_ids": [
+        11
+      ],
+      "ttft_ms": 498.688972,
+      "e2e_ms": 498.770373
+    },
+    {
+      "load": 1,
+      "phase": "measurement",
+      "rep": 3,
+      "length": 1024,
+      "slot": "A2",
+      "variant": "B",
+      "request_id": "a3b_len_1_measurement_3_1024_A2",
+      "output_ids": [
+        11
+      ],
+      "ttft_ms": 486.022326,
+      "e2e_ms": 486.108027
+    },
+    {
+      "load": 1,
+      "phase": "measurement",
+      "rep": 3,
+      "length": 2048,
+      "slot": "A1",
+      "variant": "B",
+      "request_id": "a3b_len_1_measurement_3_2048_A1",
+      "output_ids": [
+        59800
+      ],
+      "ttft_ms": 1627.156874,
+      "e2e_ms": 1627.258502
+    },
+    {
+      "load": 1,
+      "phase": "measurement",
+      "rep": 3,
+      "length": 2048,
+      "slot": "A2",
+      "variant": "B",
+      "request_id": "a3b_len_1_measurement_3_2048_A2",
+      "output_ids": [
+        59800
+      ],
+      "ttft_ms": 1634.608947,
+      "e2e_ms": 1634.699236
+    },
+    {
+      "load": 1,
+      "phase": "measurement",
+      "rep": 3,
+      "length": 4096,
+      "slot": "A1",
+      "variant": "B",
+      "request_id": "a3b_len_1_measurement_3_4096_A1",
+      "output_ids": [
+        13
+      ],
+      "ttft_ms": 3633.111906,
+      "e2e_ms": 3633.21326
+    },
+    {
+      "load": 1,
+      "phase": "measurement",
+      "rep": 3,
+      "length": 4096,
+      "slot": "A2",
+      "variant": "B",
+      "request_id": "a3b_len_1_measurement_3_4096_A2",
+      "output_ids": [
+        13
+      ],
+      "ttft_ms": 3688.388442,
+      "e2e_ms": 3688.478697
+    }
+  ],
+  "launch_affinity": {
+    "requested_order": [
+      8,
+      48,
+      88,
+      9,
+      49,
+      89,
+      10,
+      50,
+      90,
+      11,
+      51,
+      91,
+      12,
+      52,
+      92,
+      13,
+      53,
+      93,
+      14,
+      54,
+      94,
+      15,
+      55,
+      95,
+      16,
+      56,
+      96,
+      17,
+      57,
+      97,
+      18,
+      58,
+      98,
+      19,
+      59,
+      99,
+      20,
+      60,
+      100,
+      21,
+      61,
+      101,
+      22,
+      62,
+      102,
+      23,
+      63,
+      103,
+      24,
+      64,
+      104,
+      25,
+      65,
+      105,
+      26,
+      66,
+      106,
+      27,
+      67,
+      107,
+      28,
+      68,
+      108,
+      29
+    ],
+    "worker_cpus": [
+      8,
+      48,
+      88,
+      9,
+      49,
+      89,
+      10,
+      50,
+      90,
+      11,
+      51,
+      91,
+      12,
+      52,
+      92,
+      13,
+      53,
+      93,
+      14,
+      54,
+      94,
+      15,
+      55,
+      95,
+      16,
+      56,
+      96,
+      17,
+      57,
+      97,
+      18,
+      58,
+      98,
+      19,
+      59,
+      99,
+      20,
+      60,
+      100,
+      21,
+      61,
+      101,
+      22,
+      62,
+      102,
+      23,
+      63,
+      103,
+      24,
+      64,
+      104,
+      25,
+      65,
+      105,
+      26,
+      66,
+      106,
+      27,
+      67,
+      107,
+      28,
+      68,
+      108,
+      29
+    ],
+    "worker_affinity_counts": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "domain_counts": [
+      22,
+      21,
+      21
+    ],
+    "physical_domain_basis": "User supplied 0-39/40-79/80-119; one logical OS NUMA node",
+    "omp_proc_bind": "true",
+    "omp_places": "{8},{48},{88},{9},{49},{89},{10},{50},{90},{11},{51},{91},{12},{52},{92},{13},{53},{93},{14},{54},{94},{15},{55},{95},{16},{56},{96},{17},{57},{97},{18},{58},{98},{19},{59},{99},{20},{60},{100},{21},{61},{101},{22},{62},{102},{23},{63},{103},{24},{64},{104},{25},{65},{105},{26},{66},{106},{27},{67},{107},{28},{68},{108},{29}",
+    "omp_wait_policy": "PASSIVE"
+  },
+  "command": [
+    "/opt/.venv/bin/python",
+    "-m",
+    "sglang.launch_server",
+    "--model-path",
+    "/workspace/models/Kimi-Linear-48B-A3B-Instruct",
+    "--served-model-name",
+    "kimi-linear-48b-a3b",
+    "--device",
+    "cpu",
+    "--attention-backend",
+    "intel_amx",
+    "--dtype",
+    "bfloat16",
+    "--tp",
+    "1",
+    "--random-seed",
+    "20261108",
+    "--disable-overlap-schedule",
+    "--cuda-graph-backend-decode",
+    "disabled",
+    "--cuda-graph-backend-prefill",
+    "disabled",
+    "--disable-radix-cache",
+    "--mamba-radix-cache-strategy",
+    "no_buffer",
+    "--context-length",
+    "262144",
+    "--chunked-prefill-size",
+    "4096",
+    "--max-prefill-tokens",
+    "4096",
+    "--max-total-tokens",
+    "266240",
+    "--max-running-requests",
+    "8",
+    "--mem-fraction-static",
+    "0.85",
+    "--watchdog-timeout",
+    "1800",
+    "--trust-remote-code",
+    "--host",
+    "0.0.0.0",
+    "--port",
+    "30000"
+  ],
+  "affinity_cpus": [
+    8,
+    48,
+    88,
+    9,
+    49,
+    89,
+    10,
+    50,
+    90,
+    11,
+    51,
+    91,
+    12,
+    52,
+    92,
+    13,
+    53,
+    93,
+    14,
+    54,
+    94,
+    15,
+    55,
+    95,
+    16,
+    56,
+    96,
+    17,
+    57,
+    97,
+    18,
+    58,
+    98,
+    19,
+    59,
+    99,
+    20,
+    60,
+    100,
+    21,
+    61,
+    101,
+    22,
+    62,
+    102,
+    23,
+    63,
+    103,
+    24,
+    64,
+    104,
+    25,
+    65,
+    105,
+    26,
+    66,
+    106,
+    27,
+    67,
+    107,
+    28,
+    68,
+    108,
+    29
+  ],
+  "active": null,
+  "outputs_by_length": {
+    "128": [
+      316
+    ],
+    "256": [
+      18762
+    ],
+    "512": [
+      17703
+    ],
+    "1024": [
+      11
+    ],
+    "2048": [
+      59800
+    ],
+    "4096": [
+      13
+    ]
+  },
+  "finished_utc": "2026-11-29T10:20:29.512940+00:00"
+}

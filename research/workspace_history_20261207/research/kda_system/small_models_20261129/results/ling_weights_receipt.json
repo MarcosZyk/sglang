@@ -1,0 +1,171 @@
+{
+  "complete_weights": true,
+  "repo": "inclusionAI/Ling-3.0-tiny-fp8",
+  "huggingface_revision": "2eaebc694fb57008b7a865d144dd3d5c8f943ed9",
+  "download_endpoint": "https://modelscope.cn/models/inclusionAI/Ling-3.0-tiny-fp8/resolve/master",
+  "weight_bytes": 8409692800,
+  "files": {
+    "model-00000-of-00032.safetensors": {
+      "size": 813173328,
+      "sha256": "269d2a7ff207ce785a2870013db14319c639b3595ce18f24d1077108c88c3bd3",
+      "reused": false
+    },
+    "model-00001-of-00032.safetensors": {
+      "size": 188813696,
+      "sha256": "6c13c39542d946bcaa8ec74454df0f1105846b77081f40f9d59d55c784213424",
+      "reused": true
+    },
+    "model-00002-of-00032.safetensors": {
+      "size": 188813696,
+      "sha256": "4d8d3154bf92b629cde27ad06291eb42cdc14431ec1ff2fbfba1310ab6289597",
+      "reused": true
+    },
+    "model-00003-of-00032.safetensors": {
+      "size": 188813696,
+      "sha256": "e828ba4736f42c6476c163d821345afa1333c353fc15ed9f2391ba76fd5a5bf8",
+      "reused": false
+    },
+    "model-00004-of-00032.safetensors": {
+      "size": 188813696,
+      "sha256": "84a99f8f684149a4489d265402dab6791192fd511146bf5601f87a859fe62f8b",
+      "reused": true
+    },
+    "model-00005-of-00032.safetensors": {
+      "size": 188813696,
+      "sha256": "247f9b3f07e50334668990ff253c994736af628aba109edb390466b82fd44907",
+      "reused": true
+    },
+    "model-00006-of-00032.safetensors": {
+      "size": 188814056,
+      "sha256": "e97ed9beeead64e662701fc404b7ee60806042174bf8e9acbf8ee4d10825735d",
+      "reused": true
+    },
+    "model-00007-of-00032.safetensors": {
+      "size": 188814176,
+      "sha256": "ac6656e96003e7699506df2ef24c80badc8dab8d1cec22acde6ec755e77b6f87",
+      "reused": false
+    },
+    "model-00008-of-00032.safetensors": {
+      "size": 342121312,
+      "sha256": "add7ca029674af5f4bcc61b4e9975ae41b9decfb4064c84a27a011c04c749c39",
+      "reused": true
+    },
+    "model-00009-of-00032.safetensors": {
+      "size": 226576768,
+      "sha256": "3cf1bb99d8f03fcf14964d41338170e0caa5218b42e00b5305bb32eb2de06b79",
+      "reused": false
+    },
+    "model-00010-of-00032.safetensors": {
+      "size": 226576768,
+      "sha256": "eaec7e8582c862818d2c1fe9c1117b721d326ca68385b13f3be068fdc8ac8955",
+      "reused": false
+    },
+    "model-00011-of-00032.safetensors": {
+      "size": 226576768,
+      "sha256": "74cd189e954c14c94c33d8713c9804cd059b03ea82a199fbd69af8b9daa9eddc",
+      "reused": false
+    },
+    "model-00012-of-00032.safetensors": {
+      "size": 226576768,
+      "sha256": "656c1f37277c94452625712ff71d246ba83f022a336a6956955723578651be1e",
+      "reused": false
+    },
+    "model-00013-of-00032.safetensors": {
+      "size": 226576768,
+      "sha256": "b93196d01396c4d947256fde3cda7861ae5f211a9436775052f6e4f5cb8fae30",
+      "reused": false
+    },
+    "model-00014-of-00032.safetensors": {
+      "size": 226577200,
+      "sha256": "84d2b00755cc67f9c2b1328b125f85af7d1c5cc48f80d0a0d089729c7ed0a2b1",
+      "reused": false
+    },
+    "model-00015-of-00032.safetensors": {
+      "size": 226577344,
+      "sha256": "24d7c7d7d2158e2a29329972ed83f0dcad53c15c28e40964a954ae2fceacf38f",
+      "reused": false
+    },
+    "model-00016-of-00032.safetensors": {
+      "size": 349585608,
+      "sha256": "77214fac21aebe53dd988ea24268c144bd134ee015c214931a94ceaac61d945e",
+      "reused": false
+    },
+    "model-00017-of-00032.safetensors": {
+      "size": 226577152,
+      "sha256": "bfa68d7389c5b2ea7d6749ad97ba250a9ecd9c8705ee69899aeedcd1d61b1c39",
+      "reused": false
+    },
+    "model-00018-of-00032.safetensors": {
+      "size": 226577152,
+      "sha256": "a2a113426d812181cf64cd387ef45f8d5efa20251371ef73ca8428a85f2b51be",
+      "reused": false
+    },
+    "model-00019-of-00032.safetensors": {
+      "size": 226577152,
+      "sha256": "7a382892bb1fdec652662333928f85e6fbfe8f93e69597eb1c335f66e4208cf2",
+      "reused": false
+    },
+    "model-00020-of-00032.safetensors": {
+      "size": 226577152,
+      "sha256": "f630679e069040811dfe6ae6c5ae4c56b4b67f17325af4bdb85708f8c15077a8",
+      "reused": false
+    },
+    "model-00021-of-00032.safetensors": {
+      "size": 226577152,
+      "sha256": "b5dc92b3125cf1e6eec142c9895292024eae76d96ca3f1ff7e4229d0ea206647",
+      "reused": false
+    },
+    "model-00022-of-00032.safetensors": {
+      "size": 226577584,
+      "sha256": "030cdd6e81bdf426d07c2fd73e12d9ac4a167935f34d4bca07a8965627ec821a",
+      "reused": false
+    },
+    "model-00023-of-00032.safetensors": {
+      "size": 226577728,
+      "sha256": "f5f13eee3cd4e23584816bb48327d8afd9a8cc5388c3d28230b552fcd7a331b5",
+      "reused": false
+    },
+    "model-00024-of-00032.safetensors": {
+      "size": 824995312,
+      "sha256": "589f9140499456ab1968ee9c86ba48c3df8a69274441e426a68b7ada0093d73b",
+      "reused": false
+    },
+    "model-00025-of-00032.safetensors": {
+      "size": 226577152,
+      "sha256": "b4e6c01b0818a567be862939efe27510bd50cdf9464150b0c2f40ab7c3635095",
+      "reused": false
+    },
+    "model-00026-of-00032.safetensors": {
+      "size": 226577152,
+      "sha256": "fb9bd6484be53e780be7d50eea40fb5663e22156ff981473f97641e10054063e",
+      "reused": false
+    },
+    "model-00027-of-00032.safetensors": {
+      "size": 226577152,
+      "sha256": "79e6cd44ec48c1708bd7b20c285d4e0f81b02471aa38a8de8911be12239c0263",
+      "reused": false
+    },
+    "model-00028-of-00032.safetensors": {
+      "size": 226577152,
+      "sha256": "756ee4f02445a282989f8f80ebe098102f158ca86a7b696b282b139527081ea9",
+      "reused": false
+    },
+    "model-00029-of-00032.safetensors": {
+      "size": 226577152,
+      "sha256": "fda4ab188244e23fad81740b813d40d9a4d3c3aed106103c096d9258b1a57a13",
+      "reused": false
+    },
+    "model-00030-of-00032.safetensors": {
+      "size": 226577584,
+      "sha256": "86b8db173d5c6d2ba01fa973752e90d1ab6b234f0ca06ad168d5c5497030fac5",
+      "reused": false
+    },
+    "model-00031-of-00032.safetensors": {
+      "size": 226577728,
+      "sha256": "571bd982aee42fdb207a63a25242f8a7b356ae4fc3c09aab0f5a373696fe56ed",
+      "reused": false
+    }
+  },
+  "script_sha256": "8d131ee82c17a98082f38a7d417b8166a2a944144bf66b8370b4d7455c5f9da1",
+  "finished_utc": "2026-11-29T08:07:19.888411+00:00"
+}

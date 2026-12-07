@@ -1,0 +1,2565 @@
+{
+  "complete": true,
+  "scope": "Decode with production interleaved state layout; four continued steps per case",
+  "affinity": {
+    "requested_order": [
+      8,
+      48,
+      88,
+      9,
+      49,
+      89,
+      10,
+      50,
+      90,
+      11,
+      51,
+      91,
+      12,
+      52,
+      92,
+      13,
+      53,
+      93,
+      14,
+      54,
+      94,
+      15,
+      55,
+      95,
+      16,
+      56,
+      96,
+      17,
+      57,
+      97,
+      18,
+      58,
+      98,
+      19,
+      59,
+      99,
+      20,
+      60,
+      100,
+      21,
+      61,
+      101,
+      22,
+      62,
+      102,
+      23,
+      63,
+      103,
+      24,
+      64,
+      104,
+      25,
+      65,
+      105,
+      26,
+      66,
+      106,
+      27,
+      67,
+      107,
+      28,
+      68,
+      108,
+      29
+    ],
+    "worker_cpus": [
+      8,
+      48,
+      88,
+      9,
+      49,
+      89,
+      10,
+      50,
+      90,
+      11,
+      51,
+      91,
+      12,
+      52,
+      92,
+      13,
+      53,
+      93,
+      14,
+      54,
+      94,
+      15,
+      55,
+      95,
+      16,
+      56,
+      96,
+      17,
+      57,
+      97,
+      18,
+      58,
+      98,
+      19,
+      59,
+      99,
+      20,
+      60,
+      100,
+      21,
+      61,
+      101,
+      22,
+      62,
+      102,
+      23,
+      63,
+      103,
+      24,
+      64,
+      104,
+      25,
+      65,
+      105,
+      26,
+      66,
+      106,
+      27,
+      67,
+      107,
+      28,
+      68,
+      108,
+      29
+    ],
+    "worker_affinity_counts": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "domain_counts": [
+      22,
+      21,
+      21
+    ],
+    "physical_domain_basis": "User supplied 0-39/40-79/80-119; one logical OS NUMA node",
+    "omp_proc_bind": "true",
+    "omp_places": "{8},{48},{88},{9},{49},{89},{10},{50},{90},{11},{51},{91},{12},{52},{92},{13},{53},{93},{14},{54},{94},{15},{55},{95},{16},{56},{96},{17},{57},{97},{18},{58},{98},{19},{59},{99},{20},{60},{100},{21},{61},{101},{22},{62},{102},{23},{63},{103},{24},{64},{104},{25},{65},{105},{26},{66},{106},{27},{67},{107},{28},{68},{108},{29}",
+    "omp_wait_policy": "PASSIVE"
+  },
+  "original_receipt": {
+    "complete": true,
+    "source": "research/kda_system/short_conv_20261127/direct_short_conv.cpp",
+    "source_sha256": "0b5e3afb3dad0180651b83c7d761f5e7cb9a66f939dcc9cac5e729a3a3fcc91e",
+    "binary": ".cache/torch_extensions/kda_short_conv_20261127/kda_short_conv_20261127.so",
+    "binary_sha256": "d8d229df9f850b94041efe06dca4b96428da434ec2e2b7d213dcfddb16a16cac",
+    "cflags": [
+      "-O3",
+      "-march=native",
+      "-fopenmp"
+    ]
+  },
+  "candidate_receipt": {
+    "complete": true,
+    "source": "research/kda_system/short_conv_support_20261127/direct_short_conv_interleaved_v5.cpp",
+    "source_sha256": "5de7117aa88d3b5a11f506fb5bd8f63074cdb156682509b9ead8a30831f00d2e",
+    "binary": ".cache/torch_extensions/kda_short_conv_interleaved_v5_20261127/kda_short_conv_interleaved_v5_20261127.so",
+    "binary_sha256": "1fa98d198d350bc24c9588f84f4bbfa8e1d4500c781cbb483266a63d038bc938",
+    "cflags": [
+      "-O3",
+      "-march=native",
+      "-fopenmp"
+    ]
+  },
+  "cases": 258,
+  "max_output_abs": 0.000244140625,
+  "states_exact": true,
+  "source_sha256": "a5cf602b349053c7ebe4eee9381819d16c9ce30823cdde00bb39c56605a1f7e2",
+  "rows": [
+    {
+      "channels": 1,
+      "batch": 1,
+      "state_dtype": "torch.bfloat16",
+      "pad": 0,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 1,
+      "batch": 1,
+      "state_dtype": "torch.bfloat16",
+      "pad": 0,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 1,
+      "batch": 1,
+      "state_dtype": "torch.bfloat16",
+      "pad": 7,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 1,
+      "batch": 1,
+      "state_dtype": "torch.bfloat16",
+      "pad": 7,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 1,
+      "batch": 1,
+      "state_dtype": "torch.float32",
+      "pad": 0,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 1,
+      "batch": 1,
+      "state_dtype": "torch.float32",
+      "pad": 0,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 1,
+      "batch": 1,
+      "state_dtype": "torch.float32",
+      "pad": 7,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 1,
+      "batch": 1,
+      "state_dtype": "torch.float32",
+      "pad": 7,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 1,
+      "batch": 4,
+      "state_dtype": "torch.bfloat16",
+      "pad": 0,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 1,
+      "batch": 4,
+      "state_dtype": "torch.bfloat16",
+      "pad": 0,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 1,
+      "batch": 4,
+      "state_dtype": "torch.bfloat16",
+      "pad": 7,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 1,
+      "batch": 4,
+      "state_dtype": "torch.bfloat16",
+      "pad": 7,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 1,
+      "batch": 4,
+      "state_dtype": "torch.float32",
+      "pad": 0,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 1,
+      "batch": 4,
+      "state_dtype": "torch.float32",
+      "pad": 0,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 1,
+      "batch": 4,
+      "state_dtype": "torch.float32",
+      "pad": 7,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 1,
+      "batch": 4,
+      "state_dtype": "torch.float32",
+      "pad": 7,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 1,
+      "batch": 8,
+      "state_dtype": "torch.bfloat16",
+      "pad": 0,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 1,
+      "batch": 8,
+      "state_dtype": "torch.bfloat16",
+      "pad": 0,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 1,
+      "batch": 8,
+      "state_dtype": "torch.bfloat16",
+      "pad": 7,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 1,
+      "batch": 8,
+      "state_dtype": "torch.bfloat16",
+      "pad": 7,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 1,
+      "batch": 8,
+      "state_dtype": "torch.float32",
+      "pad": 0,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 1,
+      "batch": 8,
+      "state_dtype": "torch.float32",
+      "pad": 0,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 1,
+      "batch": 8,
+      "state_dtype": "torch.float32",
+      "pad": 7,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 1,
+      "batch": 8,
+      "state_dtype": "torch.float32",
+      "pad": 7,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 7,
+      "batch": 1,
+      "state_dtype": "torch.bfloat16",
+      "pad": 0,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 7,
+      "batch": 1,
+      "state_dtype": "torch.bfloat16",
+      "pad": 0,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 7,
+      "batch": 1,
+      "state_dtype": "torch.bfloat16",
+      "pad": 7,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 7,
+      "batch": 1,
+      "state_dtype": "torch.bfloat16",
+      "pad": 7,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 7,
+      "batch": 1,
+      "state_dtype": "torch.float32",
+      "pad": 0,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 7,
+      "batch": 1,
+      "state_dtype": "torch.float32",
+      "pad": 0,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 7,
+      "batch": 1,
+      "state_dtype": "torch.float32",
+      "pad": 7,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 7,
+      "batch": 1,
+      "state_dtype": "torch.float32",
+      "pad": 7,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 7,
+      "batch": 4,
+      "state_dtype": "torch.bfloat16",
+      "pad": 0,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 7,
+      "batch": 4,
+      "state_dtype": "torch.bfloat16",
+      "pad": 0,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 7,
+      "batch": 4,
+      "state_dtype": "torch.bfloat16",
+      "pad": 7,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 7,
+      "batch": 4,
+      "state_dtype": "torch.bfloat16",
+      "pad": 7,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 7,
+      "batch": 4,
+      "state_dtype": "torch.float32",
+      "pad": 0,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 7,
+      "batch": 4,
+      "state_dtype": "torch.float32",
+      "pad": 0,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 7,
+      "batch": 4,
+      "state_dtype": "torch.float32",
+      "pad": 7,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 7,
+      "batch": 4,
+      "state_dtype": "torch.float32",
+      "pad": 7,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 7,
+      "batch": 8,
+      "state_dtype": "torch.bfloat16",
+      "pad": 0,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 7,
+      "batch": 8,
+      "state_dtype": "torch.bfloat16",
+      "pad": 0,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 7,
+      "batch": 8,
+      "state_dtype": "torch.bfloat16",
+      "pad": 7,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 7,
+      "batch": 8,
+      "state_dtype": "torch.bfloat16",
+      "pad": 7,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 7,
+      "batch": 8,
+      "state_dtype": "torch.float32",
+      "pad": 0,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 7,
+      "batch": 8,
+      "state_dtype": "torch.float32",
+      "pad": 0,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 7,
+      "batch": 8,
+      "state_dtype": "torch.float32",
+      "pad": 7,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 7,
+      "batch": 8,
+      "state_dtype": "torch.float32",
+      "pad": 7,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 15,
+      "batch": 1,
+      "state_dtype": "torch.bfloat16",
+      "pad": 0,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 15,
+      "batch": 1,
+      "state_dtype": "torch.bfloat16",
+      "pad": 0,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 15,
+      "batch": 1,
+      "state_dtype": "torch.bfloat16",
+      "pad": 7,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 15,
+      "batch": 1,
+      "state_dtype": "torch.bfloat16",
+      "pad": 7,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 15,
+      "batch": 1,
+      "state_dtype": "torch.float32",
+      "pad": 0,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 15,
+      "batch": 1,
+      "state_dtype": "torch.float32",
+      "pad": 0,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 15,
+      "batch": 1,
+      "state_dtype": "torch.float32",
+      "pad": 7,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 15,
+      "batch": 1,
+      "state_dtype": "torch.float32",
+      "pad": 7,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 15,
+      "batch": 4,
+      "state_dtype": "torch.bfloat16",
+      "pad": 0,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 15,
+      "batch": 4,
+      "state_dtype": "torch.bfloat16",
+      "pad": 0,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 15,
+      "batch": 4,
+      "state_dtype": "torch.bfloat16",
+      "pad": 7,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 15,
+      "batch": 4,
+      "state_dtype": "torch.bfloat16",
+      "pad": 7,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 15,
+      "batch": 4,
+      "state_dtype": "torch.float32",
+      "pad": 0,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 15,
+      "batch": 4,
+      "state_dtype": "torch.float32",
+      "pad": 0,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 15,
+      "batch": 4,
+      "state_dtype": "torch.float32",
+      "pad": 7,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 15,
+      "batch": 4,
+      "state_dtype": "torch.float32",
+      "pad": 7,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 15,
+      "batch": 8,
+      "state_dtype": "torch.bfloat16",
+      "pad": 0,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 15,
+      "batch": 8,
+      "state_dtype": "torch.bfloat16",
+      "pad": 0,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 15,
+      "batch": 8,
+      "state_dtype": "torch.bfloat16",
+      "pad": 7,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 15,
+      "batch": 8,
+      "state_dtype": "torch.bfloat16",
+      "pad": 7,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 15,
+      "batch": 8,
+      "state_dtype": "torch.float32",
+      "pad": 0,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 15,
+      "batch": 8,
+      "state_dtype": "torch.float32",
+      "pad": 0,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 15,
+      "batch": 8,
+      "state_dtype": "torch.float32",
+      "pad": 7,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 15,
+      "batch": 8,
+      "state_dtype": "torch.float32",
+      "pad": 7,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 16,
+      "batch": 1,
+      "state_dtype": "torch.bfloat16",
+      "pad": 0,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 16,
+      "batch": 1,
+      "state_dtype": "torch.bfloat16",
+      "pad": 0,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 16,
+      "batch": 1,
+      "state_dtype": "torch.bfloat16",
+      "pad": 7,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 16,
+      "batch": 1,
+      "state_dtype": "torch.bfloat16",
+      "pad": 7,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 16,
+      "batch": 1,
+      "state_dtype": "torch.float32",
+      "pad": 0,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 16,
+      "batch": 1,
+      "state_dtype": "torch.float32",
+      "pad": 0,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 16,
+      "batch": 1,
+      "state_dtype": "torch.float32",
+      "pad": 7,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 16,
+      "batch": 1,
+      "state_dtype": "torch.float32",
+      "pad": 7,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 16,
+      "batch": 4,
+      "state_dtype": "torch.bfloat16",
+      "pad": 0,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 16,
+      "batch": 4,
+      "state_dtype": "torch.bfloat16",
+      "pad": 0,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 16,
+      "batch": 4,
+      "state_dtype": "torch.bfloat16",
+      "pad": 7,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 16,
+      "batch": 4,
+      "state_dtype": "torch.bfloat16",
+      "pad": 7,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 16,
+      "batch": 4,
+      "state_dtype": "torch.float32",
+      "pad": 0,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 16,
+      "batch": 4,
+      "state_dtype": "torch.float32",
+      "pad": 0,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 16,
+      "batch": 4,
+      "state_dtype": "torch.float32",
+      "pad": 7,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 16,
+      "batch": 4,
+      "state_dtype": "torch.float32",
+      "pad": 7,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 16,
+      "batch": 8,
+      "state_dtype": "torch.bfloat16",
+      "pad": 0,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 16,
+      "batch": 8,
+      "state_dtype": "torch.bfloat16",
+      "pad": 0,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 16,
+      "batch": 8,
+      "state_dtype": "torch.bfloat16",
+      "pad": 7,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 16,
+      "batch": 8,
+      "state_dtype": "torch.bfloat16",
+      "pad": 7,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 16,
+      "batch": 8,
+      "state_dtype": "torch.float32",
+      "pad": 0,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 16,
+      "batch": 8,
+      "state_dtype": "torch.float32",
+      "pad": 0,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 16,
+      "batch": 8,
+      "state_dtype": "torch.float32",
+      "pad": 7,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 16,
+      "batch": 8,
+      "state_dtype": "torch.float32",
+      "pad": 7,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 17,
+      "batch": 1,
+      "state_dtype": "torch.bfloat16",
+      "pad": 0,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 17,
+      "batch": 1,
+      "state_dtype": "torch.bfloat16",
+      "pad": 0,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 17,
+      "batch": 1,
+      "state_dtype": "torch.bfloat16",
+      "pad": 7,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 17,
+      "batch": 1,
+      "state_dtype": "torch.bfloat16",
+      "pad": 7,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 17,
+      "batch": 1,
+      "state_dtype": "torch.float32",
+      "pad": 0,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 17,
+      "batch": 1,
+      "state_dtype": "torch.float32",
+      "pad": 0,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 17,
+      "batch": 1,
+      "state_dtype": "torch.float32",
+      "pad": 7,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 17,
+      "batch": 1,
+      "state_dtype": "torch.float32",
+      "pad": 7,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 17,
+      "batch": 4,
+      "state_dtype": "torch.bfloat16",
+      "pad": 0,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 17,
+      "batch": 4,
+      "state_dtype": "torch.bfloat16",
+      "pad": 0,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 17,
+      "batch": 4,
+      "state_dtype": "torch.bfloat16",
+      "pad": 7,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 17,
+      "batch": 4,
+      "state_dtype": "torch.bfloat16",
+      "pad": 7,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 17,
+      "batch": 4,
+      "state_dtype": "torch.float32",
+      "pad": 0,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 17,
+      "batch": 4,
+      "state_dtype": "torch.float32",
+      "pad": 0,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 17,
+      "batch": 4,
+      "state_dtype": "torch.float32",
+      "pad": 7,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 17,
+      "batch": 4,
+      "state_dtype": "torch.float32",
+      "pad": 7,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 17,
+      "batch": 8,
+      "state_dtype": "torch.bfloat16",
+      "pad": 0,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 17,
+      "batch": 8,
+      "state_dtype": "torch.bfloat16",
+      "pad": 0,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 17,
+      "batch": 8,
+      "state_dtype": "torch.bfloat16",
+      "pad": 7,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 17,
+      "batch": 8,
+      "state_dtype": "torch.bfloat16",
+      "pad": 7,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 17,
+      "batch": 8,
+      "state_dtype": "torch.float32",
+      "pad": 0,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 17,
+      "batch": 8,
+      "state_dtype": "torch.float32",
+      "pad": 0,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 17,
+      "batch": 8,
+      "state_dtype": "torch.float32",
+      "pad": 7,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 17,
+      "batch": 8,
+      "state_dtype": "torch.float32",
+      "pad": 7,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 31,
+      "batch": 1,
+      "state_dtype": "torch.bfloat16",
+      "pad": 0,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 31,
+      "batch": 1,
+      "state_dtype": "torch.bfloat16",
+      "pad": 0,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 31,
+      "batch": 1,
+      "state_dtype": "torch.bfloat16",
+      "pad": 7,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 31,
+      "batch": 1,
+      "state_dtype": "torch.bfloat16",
+      "pad": 7,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 31,
+      "batch": 1,
+      "state_dtype": "torch.float32",
+      "pad": 0,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 31,
+      "batch": 1,
+      "state_dtype": "torch.float32",
+      "pad": 0,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 31,
+      "batch": 1,
+      "state_dtype": "torch.float32",
+      "pad": 7,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 31,
+      "batch": 1,
+      "state_dtype": "torch.float32",
+      "pad": 7,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 31,
+      "batch": 4,
+      "state_dtype": "torch.bfloat16",
+      "pad": 0,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 31,
+      "batch": 4,
+      "state_dtype": "torch.bfloat16",
+      "pad": 0,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 31,
+      "batch": 4,
+      "state_dtype": "torch.bfloat16",
+      "pad": 7,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 31,
+      "batch": 4,
+      "state_dtype": "torch.bfloat16",
+      "pad": 7,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 31,
+      "batch": 4,
+      "state_dtype": "torch.float32",
+      "pad": 0,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 31,
+      "batch": 4,
+      "state_dtype": "torch.float32",
+      "pad": 0,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 31,
+      "batch": 4,
+      "state_dtype": "torch.float32",
+      "pad": 7,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 31,
+      "batch": 4,
+      "state_dtype": "torch.float32",
+      "pad": 7,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 31,
+      "batch": 8,
+      "state_dtype": "torch.bfloat16",
+      "pad": 0,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 31,
+      "batch": 8,
+      "state_dtype": "torch.bfloat16",
+      "pad": 0,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 31,
+      "batch": 8,
+      "state_dtype": "torch.bfloat16",
+      "pad": 7,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 31,
+      "batch": 8,
+      "state_dtype": "torch.bfloat16",
+      "pad": 7,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 31,
+      "batch": 8,
+      "state_dtype": "torch.float32",
+      "pad": 0,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 31,
+      "batch": 8,
+      "state_dtype": "torch.float32",
+      "pad": 0,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 31,
+      "batch": 8,
+      "state_dtype": "torch.float32",
+      "pad": 7,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 31,
+      "batch": 8,
+      "state_dtype": "torch.float32",
+      "pad": 7,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 32,
+      "batch": 1,
+      "state_dtype": "torch.bfloat16",
+      "pad": 0,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 32,
+      "batch": 1,
+      "state_dtype": "torch.bfloat16",
+      "pad": 0,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 32,
+      "batch": 1,
+      "state_dtype": "torch.bfloat16",
+      "pad": 7,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 32,
+      "batch": 1,
+      "state_dtype": "torch.bfloat16",
+      "pad": 7,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 32,
+      "batch": 1,
+      "state_dtype": "torch.float32",
+      "pad": 0,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 32,
+      "batch": 1,
+      "state_dtype": "torch.float32",
+      "pad": 0,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 32,
+      "batch": 1,
+      "state_dtype": "torch.float32",
+      "pad": 7,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 32,
+      "batch": 1,
+      "state_dtype": "torch.float32",
+      "pad": 7,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 32,
+      "batch": 4,
+      "state_dtype": "torch.bfloat16",
+      "pad": 0,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 32,
+      "batch": 4,
+      "state_dtype": "torch.bfloat16",
+      "pad": 0,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 32,
+      "batch": 4,
+      "state_dtype": "torch.bfloat16",
+      "pad": 7,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 32,
+      "batch": 4,
+      "state_dtype": "torch.bfloat16",
+      "pad": 7,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 32,
+      "batch": 4,
+      "state_dtype": "torch.float32",
+      "pad": 0,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 32,
+      "batch": 4,
+      "state_dtype": "torch.float32",
+      "pad": 0,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 32,
+      "batch": 4,
+      "state_dtype": "torch.float32",
+      "pad": 7,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 32,
+      "batch": 4,
+      "state_dtype": "torch.float32",
+      "pad": 7,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 32,
+      "batch": 8,
+      "state_dtype": "torch.bfloat16",
+      "pad": 0,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 32,
+      "batch": 8,
+      "state_dtype": "torch.bfloat16",
+      "pad": 0,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 32,
+      "batch": 8,
+      "state_dtype": "torch.bfloat16",
+      "pad": 7,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 32,
+      "batch": 8,
+      "state_dtype": "torch.bfloat16",
+      "pad": 7,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 32,
+      "batch": 8,
+      "state_dtype": "torch.float32",
+      "pad": 0,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 32,
+      "batch": 8,
+      "state_dtype": "torch.float32",
+      "pad": 0,
+      "bias": true,
+      "max_output_abs": 3.725290298461914e-09,
+      "state_exact": true
+    },
+    {
+      "channels": 32,
+      "batch": 8,
+      "state_dtype": "torch.float32",
+      "pad": 7,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 32,
+      "batch": 8,
+      "state_dtype": "torch.float32",
+      "pad": 7,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 33,
+      "batch": 1,
+      "state_dtype": "torch.bfloat16",
+      "pad": 0,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 33,
+      "batch": 1,
+      "state_dtype": "torch.bfloat16",
+      "pad": 0,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 33,
+      "batch": 1,
+      "state_dtype": "torch.bfloat16",
+      "pad": 7,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 33,
+      "batch": 1,
+      "state_dtype": "torch.bfloat16",
+      "pad": 7,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 33,
+      "batch": 1,
+      "state_dtype": "torch.float32",
+      "pad": 0,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 33,
+      "batch": 1,
+      "state_dtype": "torch.float32",
+      "pad": 0,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 33,
+      "batch": 1,
+      "state_dtype": "torch.float32",
+      "pad": 7,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 33,
+      "batch": 1,
+      "state_dtype": "torch.float32",
+      "pad": 7,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 33,
+      "batch": 4,
+      "state_dtype": "torch.bfloat16",
+      "pad": 0,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 33,
+      "batch": 4,
+      "state_dtype": "torch.bfloat16",
+      "pad": 0,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 33,
+      "batch": 4,
+      "state_dtype": "torch.bfloat16",
+      "pad": 7,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 33,
+      "batch": 4,
+      "state_dtype": "torch.bfloat16",
+      "pad": 7,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 33,
+      "batch": 4,
+      "state_dtype": "torch.float32",
+      "pad": 0,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 33,
+      "batch": 4,
+      "state_dtype": "torch.float32",
+      "pad": 0,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 33,
+      "batch": 4,
+      "state_dtype": "torch.float32",
+      "pad": 7,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 33,
+      "batch": 4,
+      "state_dtype": "torch.float32",
+      "pad": 7,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 33,
+      "batch": 8,
+      "state_dtype": "torch.bfloat16",
+      "pad": 0,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 33,
+      "batch": 8,
+      "state_dtype": "torch.bfloat16",
+      "pad": 0,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 33,
+      "batch": 8,
+      "state_dtype": "torch.bfloat16",
+      "pad": 7,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 33,
+      "batch": 8,
+      "state_dtype": "torch.bfloat16",
+      "pad": 7,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 33,
+      "batch": 8,
+      "state_dtype": "torch.float32",
+      "pad": 0,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 33,
+      "batch": 8,
+      "state_dtype": "torch.float32",
+      "pad": 0,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 33,
+      "batch": 8,
+      "state_dtype": "torch.float32",
+      "pad": 7,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 33,
+      "batch": 8,
+      "state_dtype": "torch.float32",
+      "pad": 7,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 64,
+      "batch": 1,
+      "state_dtype": "torch.bfloat16",
+      "pad": 0,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 64,
+      "batch": 1,
+      "state_dtype": "torch.bfloat16",
+      "pad": 0,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 64,
+      "batch": 1,
+      "state_dtype": "torch.bfloat16",
+      "pad": 7,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 64,
+      "batch": 1,
+      "state_dtype": "torch.bfloat16",
+      "pad": 7,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 64,
+      "batch": 1,
+      "state_dtype": "torch.float32",
+      "pad": 0,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 64,
+      "batch": 1,
+      "state_dtype": "torch.float32",
+      "pad": 0,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 64,
+      "batch": 1,
+      "state_dtype": "torch.float32",
+      "pad": 7,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 64,
+      "batch": 1,
+      "state_dtype": "torch.float32",
+      "pad": 7,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 64,
+      "batch": 4,
+      "state_dtype": "torch.bfloat16",
+      "pad": 0,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 64,
+      "batch": 4,
+      "state_dtype": "torch.bfloat16",
+      "pad": 0,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 64,
+      "batch": 4,
+      "state_dtype": "torch.bfloat16",
+      "pad": 7,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 64,
+      "batch": 4,
+      "state_dtype": "torch.bfloat16",
+      "pad": 7,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 64,
+      "batch": 4,
+      "state_dtype": "torch.float32",
+      "pad": 0,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 64,
+      "batch": 4,
+      "state_dtype": "torch.float32",
+      "pad": 0,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 64,
+      "batch": 4,
+      "state_dtype": "torch.float32",
+      "pad": 7,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 64,
+      "batch": 4,
+      "state_dtype": "torch.float32",
+      "pad": 7,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 64,
+      "batch": 8,
+      "state_dtype": "torch.bfloat16",
+      "pad": 0,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 64,
+      "batch": 8,
+      "state_dtype": "torch.bfloat16",
+      "pad": 0,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 64,
+      "batch": 8,
+      "state_dtype": "torch.bfloat16",
+      "pad": 7,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 64,
+      "batch": 8,
+      "state_dtype": "torch.bfloat16",
+      "pad": 7,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 64,
+      "batch": 8,
+      "state_dtype": "torch.float32",
+      "pad": 0,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 64,
+      "batch": 8,
+      "state_dtype": "torch.float32",
+      "pad": 0,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 64,
+      "batch": 8,
+      "state_dtype": "torch.float32",
+      "pad": 7,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 64,
+      "batch": 8,
+      "state_dtype": "torch.float32",
+      "pad": 7,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 97,
+      "batch": 1,
+      "state_dtype": "torch.bfloat16",
+      "pad": 0,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 97,
+      "batch": 1,
+      "state_dtype": "torch.bfloat16",
+      "pad": 0,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 97,
+      "batch": 1,
+      "state_dtype": "torch.bfloat16",
+      "pad": 7,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 97,
+      "batch": 1,
+      "state_dtype": "torch.bfloat16",
+      "pad": 7,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 97,
+      "batch": 1,
+      "state_dtype": "torch.float32",
+      "pad": 0,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 97,
+      "batch": 1,
+      "state_dtype": "torch.float32",
+      "pad": 0,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 97,
+      "batch": 1,
+      "state_dtype": "torch.float32",
+      "pad": 7,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 97,
+      "batch": 1,
+      "state_dtype": "torch.float32",
+      "pad": 7,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 97,
+      "batch": 4,
+      "state_dtype": "torch.bfloat16",
+      "pad": 0,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 97,
+      "batch": 4,
+      "state_dtype": "torch.bfloat16",
+      "pad": 0,
+      "bias": true,
+      "max_output_abs": 6.103515625e-05,
+      "state_exact": true
+    },
+    {
+      "channels": 97,
+      "batch": 4,
+      "state_dtype": "torch.bfloat16",
+      "pad": 7,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 97,
+      "batch": 4,
+      "state_dtype": "torch.bfloat16",
+      "pad": 7,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 97,
+      "batch": 4,
+      "state_dtype": "torch.float32",
+      "pad": 0,
+      "bias": false,
+      "max_output_abs": 1.9073486328125e-06,
+      "state_exact": true
+    },
+    {
+      "channels": 97,
+      "batch": 4,
+      "state_dtype": "torch.float32",
+      "pad": 0,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 97,
+      "batch": 4,
+      "state_dtype": "torch.float32",
+      "pad": 7,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 97,
+      "batch": 4,
+      "state_dtype": "torch.float32",
+      "pad": 7,
+      "bias": true,
+      "max_output_abs": 1.4901161193847656e-08,
+      "state_exact": true
+    },
+    {
+      "channels": 97,
+      "batch": 8,
+      "state_dtype": "torch.bfloat16",
+      "pad": 0,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 97,
+      "batch": 8,
+      "state_dtype": "torch.bfloat16",
+      "pad": 0,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 97,
+      "batch": 8,
+      "state_dtype": "torch.bfloat16",
+      "pad": 7,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 97,
+      "batch": 8,
+      "state_dtype": "torch.bfloat16",
+      "pad": 7,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 97,
+      "batch": 8,
+      "state_dtype": "torch.float32",
+      "pad": 0,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 97,
+      "batch": 8,
+      "state_dtype": "torch.float32",
+      "pad": 0,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 97,
+      "batch": 8,
+      "state_dtype": "torch.float32",
+      "pad": 7,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 97,
+      "batch": 8,
+      "state_dtype": "torch.float32",
+      "pad": 7,
+      "bias": true,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 12288,
+      "batch": 1,
+      "state_dtype": "torch.bfloat16",
+      "pad": 0,
+      "bias": false,
+      "max_output_abs": 1.1920928955078125e-07,
+      "state_exact": true
+    },
+    {
+      "channels": 12288,
+      "batch": 1,
+      "state_dtype": "torch.bfloat16",
+      "pad": 0,
+      "bias": true,
+      "max_output_abs": 9.5367431640625e-07,
+      "state_exact": true
+    },
+    {
+      "channels": 12288,
+      "batch": 1,
+      "state_dtype": "torch.bfloat16",
+      "pad": 7,
+      "bias": false,
+      "max_output_abs": 1.862645149230957e-09,
+      "state_exact": true
+    },
+    {
+      "channels": 12288,
+      "batch": 1,
+      "state_dtype": "torch.bfloat16",
+      "pad": 7,
+      "bias": true,
+      "max_output_abs": 3.0517578125e-05,
+      "state_exact": true
+    },
+    {
+      "channels": 12288,
+      "batch": 1,
+      "state_dtype": "torch.float32",
+      "pad": 0,
+      "bias": false,
+      "max_output_abs": 0.0,
+      "state_exact": true
+    },
+    {
+      "channels": 12288,
+      "batch": 1,
+      "state_dtype": "torch.float32",
+      "pad": 0,
+      "bias": true,
+      "max_output_abs": 1.1920928955078125e-07,
+      "state_exact": true
+    },
+    {
+      "channels": 12288,
+      "batch": 1,
+      "state_dtype": "torch.float32",
+      "pad": 7,
+      "bias": false,
+      "max_output_abs": 1.9073486328125e-06,
+      "state_exact": true
+    },
+    {
+      "channels": 12288,
+      "batch": 1,
+      "state_dtype": "torch.float32",
+      "pad": 7,
+      "bias": true,
+      "max_output_abs": 7.450580596923828e-09,
+      "state_exact": true
+    },
+    {
+      "channels": 12288,
+      "batch": 4,
+      "state_dtype": "torch.bfloat16",
+      "pad": 0,
+      "bias": false,
+      "max_output_abs": 6.103515625e-05,
+      "state_exact": true
+    },
+    {
+      "channels": 12288,
+      "batch": 4,
+      "state_dtype": "torch.bfloat16",
+      "pad": 0,
+      "bias": true,
+      "max_output_abs": 6.103515625e-05,
+      "state_exact": true
+    },
+    {
+      "channels": 12288,
+      "batch": 4,
+      "state_dtype": "torch.bfloat16",
+      "pad": 7,
+      "bias": false,
+      "max_output_abs": 0.0001220703125,
+      "state_exact": true
+    },
+    {
+      "channels": 12288,
+      "batch": 4,
+      "state_dtype": "torch.bfloat16",
+      "pad": 7,
+      "bias": true,
+      "max_output_abs": 0.0001220703125,
+      "state_exact": true
+    },
+    {
+      "channels": 12288,
+      "batch": 4,
+      "state_dtype": "torch.float32",
+      "pad": 0,
+      "bias": false,
+      "max_output_abs": 0.000244140625,
+      "state_exact": true
+    },
+    {
+      "channels": 12288,
+      "batch": 4,
+      "state_dtype": "torch.float32",
+      "pad": 0,
+      "bias": true,
+      "max_output_abs": 1.52587890625e-05,
+      "state_exact": true
+    },
+    {
+      "channels": 12288,
+      "batch": 4,
+      "state_dtype": "torch.float32",
+      "pad": 7,
+      "bias": false,
+      "max_output_abs": 7.62939453125e-06,
+      "state_exact": true
+    },
+    {
+      "channels": 12288,
+      "batch": 4,
+      "state_dtype": "torch.float32",
+      "pad": 7,
+      "bias": true,
+      "max_output_abs": 0.000244140625,
+      "state_exact": true
+    },
+    {
+      "channels": 12288,
+      "batch": 8,
+      "state_dtype": "torch.bfloat16",
+      "pad": 288,
+      "bias": false,
+      "max_output_abs": 3.0517578125e-05,
+      "state_exact": true
+    },
+    {
+      "channels": 12288,
+      "batch": 8,
+      "state_dtype": "torch.float32",
+      "pad": 288,
+      "bias": true,
+      "max_output_abs": 3.0517578125e-05,
+      "state_exact": true
+    }
+  ]
+}

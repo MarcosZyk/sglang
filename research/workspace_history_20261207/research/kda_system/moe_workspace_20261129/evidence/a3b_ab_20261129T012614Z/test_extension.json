@@ -1,0 +1,1 @@
+{"rows": [{"tokens": 64, "equal": true, "max_abs": 0.0}, {"tokens": 128, "equal": true, "max_abs": 0.0}, {"tokens": 32, "equal": true, "max_abs": 0.0}, {"tokens": 128, "equal": true, "max_abs": 0.0}], "pointer_stable": true, "undersized_rejected": true}

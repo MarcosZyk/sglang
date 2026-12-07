@@ -1,0 +1,19 @@
+{
+  "complete": true,
+  "candidate_path": "/workspace/research/kda_system/cooperative_head_20261130/cooperative_head.inc",
+  "candidate_sha256": "82b3c21d188f8098de206be3858afee83c4a69e5d5a1126c8720940a45c10372",
+  "diagnostic_builder_sha256": "09ad6451d259141d018710fba0aedc2ce2044d13c6c586e1bf1b30cb5a9a104d",
+  "plain_binary_sha256": "d0fb0c52c175fc887bfcaaa9e4a6b55ca3c8f624b4273d3a4fa70e4aa8b6025f",
+  "legacy_binary_sha256": "ed47b39513b5706588e73afe4b8dbe8c7e96272f40365eb7514c649759a83cf4",
+  "legacy_cpp_sha256": "90f55bd518e2fc70f23bd64f46bf077ed9082d140f9712906e72b70f74494453",
+  "patch_measured_sha256": "62483955cc919b7e5f38547b344071e05dec7e4c1ae5128c5e8f7045d5d8f92c",
+  "patch_reproducible_sha256": "d85b082cbcdf1cc2905bfae41deac61ecd9745780f00358b5ea486ec4ff96cc0",
+  "changes_applied": true,
+  "plain_flags": [
+    "-O3",
+    "-std=c++20",
+    "-march=native",
+    "-DCPU_CAPABILITY_AVX512",
+    "-fopenmp"
+  ]
+}

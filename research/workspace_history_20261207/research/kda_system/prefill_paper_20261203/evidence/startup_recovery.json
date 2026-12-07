@@ -1,0 +1,28 @@
+{
+  "utc": "2026-12-03T02:29:59Z",
+  "cause": "Third load failed before any warmup/main requests: SIGBUS at load snapshot creation, /dev/shm 100% full.",
+  "removed": [
+    {
+      "name": "deepspeed_allreduce_buffer_1458538_0.0.0.0_22864_0",
+      "bytes": 270532628,
+      "mtime": 1796260859.8509755
+    },
+    {
+      "name": "deepspeed_allreduce_buffer_1458538_0.0.0.0_24780_0",
+      "bytes": 270532628,
+      "mtime": 1796261289.8463922
+    },
+    {
+      "name": "deepspeed_allreduce_buffer_1458538_0.0.0.0_28743_0",
+      "bytes": 270532628,
+      "mtime": 1796262830.5299177
+    },
+    {
+      "name": "deepspeed_allreduce_buffer_1458538_0.0.0.0_29300_0",
+      "bytes": 199700480,
+      "mtime": 1796264352.8371673
+    }
+  ],
+  "scope": "Only terminated pilot/main0/main1/failed-main2 buffers; old unrelated IPC files retained.",
+  "free_bytes_after": 1011310592
+}

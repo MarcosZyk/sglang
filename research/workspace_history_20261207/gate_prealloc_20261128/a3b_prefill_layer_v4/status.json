@@ -1,0 +1,523 @@
+{
+  "complete": true,
+  "started_utc": "2026-11-28T08:37:31.199743+00:00",
+  "layer_id": 1,
+  "core": "optimized",
+  "shadow": false,
+  "cases": [
+    "M_B1"
+  ],
+  "repetitions": 6,
+  "output_tokens": 1,
+  "warmups": [
+    {
+      "case_id": "M_B1",
+      "phase": "warmup",
+      "rep": 0,
+      "output_tokens": 1,
+      "elapsed_ms": 1874.143948,
+      "requests": [
+        {
+          "request": "M_B1_source42290",
+          "output_ids": [
+            1008
+          ],
+          "output_sha256": "7d2acf41698086bffc12e7fbfb2e45152a0782040abca00e71a17fca747005f3"
+        }
+      ]
+    },
+    {
+      "case_id": "M_B1",
+      "phase": "warmup",
+      "rep": 1,
+      "output_tokens": 1,
+      "elapsed_ms": 1178.195768,
+      "requests": [
+        {
+          "request": "M_B1_source42290",
+          "output_ids": [
+            1008
+          ],
+          "output_sha256": "7d2acf41698086bffc12e7fbfb2e45152a0782040abca00e71a17fca747005f3"
+        }
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "case_id": "M_B1",
+      "phase": "measurement",
+      "rep": 0,
+      "output_tokens": 1,
+      "elapsed_ms": 1127.223945,
+      "requests": [
+        {
+          "request": "M_B1_source42290",
+          "output_ids": [
+            1008
+          ],
+          "output_sha256": "7d2acf41698086bffc12e7fbfb2e45152a0782040abca00e71a17fca747005f3"
+        }
+      ]
+    },
+    {
+      "case_id": "M_B1",
+      "phase": "measurement",
+      "rep": 1,
+      "output_tokens": 1,
+      "elapsed_ms": 1295.156757,
+      "requests": [
+        {
+          "request": "M_B1_source42290",
+          "output_ids": [
+            1008
+          ],
+          "output_sha256": "7d2acf41698086bffc12e7fbfb2e45152a0782040abca00e71a17fca747005f3"
+        }
+      ]
+    },
+    {
+      "case_id": "M_B1",
+      "phase": "measurement",
+      "rep": 2,
+      "output_tokens": 1,
+      "elapsed_ms": 1162.375551,
+      "requests": [
+        {
+          "request": "M_B1_source42290",
+          "output_ids": [
+            1008
+          ],
+          "output_sha256": "7d2acf41698086bffc12e7fbfb2e45152a0782040abca00e71a17fca747005f3"
+        }
+      ]
+    },
+    {
+      "case_id": "M_B1",
+      "phase": "measurement",
+      "rep": 3,
+      "output_tokens": 1,
+      "elapsed_ms": 1191.889571,
+      "requests": [
+        {
+          "request": "M_B1_source42290",
+          "output_ids": [
+            1008
+          ],
+          "output_sha256": "7d2acf41698086bffc12e7fbfb2e45152a0782040abca00e71a17fca747005f3"
+        }
+      ]
+    },
+    {
+      "case_id": "M_B1",
+      "phase": "measurement",
+      "rep": 4,
+      "output_tokens": 1,
+      "elapsed_ms": 1151.712287,
+      "requests": [
+        {
+          "request": "M_B1_source42290",
+          "output_ids": [
+            1008
+          ],
+          "output_sha256": "7d2acf41698086bffc12e7fbfb2e45152a0782040abca00e71a17fca747005f3"
+        }
+      ]
+    },
+    {
+      "case_id": "M_B1",
+      "phase": "measurement",
+      "rep": 5,
+      "output_tokens": 1,
+      "elapsed_ms": 1154.252951,
+      "requests": [
+        {
+          "request": "M_B1_source42290",
+          "output_ids": [
+            1008
+          ],
+          "output_sha256": "7d2acf41698086bffc12e7fbfb2e45152a0782040abca00e71a17fca747005f3"
+        }
+      ]
+    }
+  ],
+  "trace": {
+    "records": 9,
+    "measured_records": 6,
+    "counts": {
+      "M_B1_r0": {
+        "prefill": 1,
+        "decode": 0
+      },
+      "M_B1_r1": {
+        "prefill": 1,
+        "decode": 0
+      },
+      "M_B1_r2": {
+        "prefill": 1,
+        "decode": 0
+      },
+      "M_B1_r3": {
+        "prefill": 1,
+        "decode": 0
+      },
+      "M_B1_r4": {
+        "prefill": 1,
+        "decode": 0
+      },
+      "M_B1_r5": {
+        "prefill": 1,
+        "decode": 0
+      }
+    },
+    "all_selected_operator_calls_once": true,
+    "outputs_stable_across_repetitions": true
+  },
+  "source_sha256": {
+    "research/kda_system/gate_prealloc_20261128/kda_unified_v4.cpp": "b3ec59b5b6247e759f701f6ce2bb9608eb6f9cd84de33e04e376806286f11654",
+    "research/kda_system/gate_prealloc_20261128/unified_runtime_v4.py": "725858feaf12af42927b007472a1f01b2b983f15d7546be0388f698f5ead577c",
+    "research/kda_system/gate_prealloc_20261128/a3b_plugin/profile_runtime.py": "fe1cf4ef0b154328d61f25bf016c2e3060e171cc093abbc20da0341d280a9f43",
+    "research/kda_system/gate_prealloc_20261128/a3b_plugin/sitecustomize.py": "d8e0af2747be630b63c3a4aac4faa9f06f17ccd540e79ed13c608e9b32e4a80d",
+    "research/kda_system/gate_prealloc_20261128/a3b_prefill_layer_v4.py": "648a9074f4fadce26157ceeda44528e2bf72a2536928975172667a878f8b36ba"
+  },
+  "binary_receipt": {
+    "complete": true,
+    "source": "research/kda_system/gate_prealloc_20261128/kda_unified_v4.cpp",
+    "source_sha256": "b3ec59b5b6247e759f701f6ce2bb9608eb6f9cd84de33e04e376806286f11654",
+    "binary": ".cache/torch_extensions/kda_unified_cpu_v4_20261128/kda_unified_cpu_v4_20261128.so",
+    "binary_sha256": "fe9719bfb57ee5b0074d7380c83fc29343a9fe02f2cbee21ee3cbd5ed99c5897",
+    "flags": [
+      "-O3",
+      "-march=native",
+      "-DCPU_CAPABILITY_AVX512",
+      "-fopenmp"
+    ]
+  },
+  "model_revision": "e1df551a447157d4658b573f9a695d57658590e9",
+  "image_digest": "sha256:803a155b27835721da96406a79bd12be027adb72eefacf7e2262a21239504503",
+  "launch_affinity": {
+    "requested_order": [
+      8,
+      48,
+      88,
+      9,
+      49,
+      89,
+      10,
+      50,
+      90,
+      11,
+      51,
+      91,
+      12,
+      52,
+      92,
+      13,
+      53,
+      93,
+      14,
+      54,
+      94,
+      15,
+      55,
+      95,
+      16,
+      56,
+      96,
+      17,
+      57,
+      97,
+      18,
+      58,
+      98,
+      19,
+      59,
+      99,
+      20,
+      60,
+      100,
+      21,
+      61,
+      101,
+      22,
+      62,
+      102,
+      23,
+      63,
+      103,
+      24,
+      64,
+      104,
+      25,
+      65,
+      105,
+      26,
+      66,
+      106,
+      27,
+      67,
+      107,
+      28,
+      68,
+      108,
+      29
+    ],
+    "worker_cpus": [
+      8,
+      48,
+      88,
+      9,
+      49,
+      89,
+      10,
+      50,
+      90,
+      11,
+      51,
+      91,
+      12,
+      52,
+      92,
+      13,
+      53,
+      93,
+      14,
+      54,
+      94,
+      15,
+      55,
+      95,
+      16,
+      56,
+      96,
+      17,
+      57,
+      97,
+      18,
+      58,
+      98,
+      19,
+      59,
+      99,
+      20,
+      60,
+      100,
+      21,
+      61,
+      101,
+      22,
+      62,
+      102,
+      23,
+      63,
+      103,
+      24,
+      64,
+      104,
+      25,
+      65,
+      105,
+      26,
+      66,
+      106,
+      27,
+      67,
+      107,
+      28,
+      68,
+      108,
+      29
+    ],
+    "worker_affinity_counts": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "domain_counts": [
+      22,
+      21,
+      21
+    ],
+    "physical_domain_basis": "User supplied 0-39/40-79/80-119; one logical OS NUMA node",
+    "omp_proc_bind": "true",
+    "omp_places": "{8},{48},{88},{9},{49},{89},{10},{50},{90},{11},{51},{91},{12},{52},{92},{13},{53},{93},{14},{54},{94},{15},{55},{95},{16},{56},{96},{17},{57},{97},{18},{58},{98},{19},{59},{99},{20},{60},{100},{21},{61},{101},{22},{62},{102},{23},{63},{103},{24},{64},{104},{25},{65},{105},{26},{66},{106},{27},{67},{107},{28},{68},{108},{29}",
+    "omp_wait_policy": "PASSIVE"
+  },
+  "command": [
+    "/opt/.venv/bin/python",
+    "-m",
+    "sglang.launch_server",
+    "--model-path",
+    "/workspace/models/Kimi-Linear-48B-A3B-Instruct",
+    "--served-model-name",
+    "kimi-linear-48b-a3b",
+    "--device",
+    "cpu",
+    "--attention-backend",
+    "intel_amx",
+    "--dtype",
+    "bfloat16",
+    "--tp",
+    "1",
+    "--random-seed",
+    "20261108",
+    "--disable-overlap-schedule",
+    "--cuda-graph-backend-decode",
+    "disabled",
+    "--cuda-graph-backend-prefill",
+    "disabled",
+    "--disable-radix-cache",
+    "--mamba-radix-cache-strategy",
+    "no_buffer",
+    "--context-length",
+    "262144",
+    "--chunked-prefill-size",
+    "4096",
+    "--max-prefill-tokens",
+    "4096",
+    "--max-total-tokens",
+    "266240",
+    "--max-running-requests",
+    "8",
+    "--mem-fraction-static",
+    "0.85",
+    "--watchdog-timeout",
+    "1800",
+    "--trust-remote-code",
+    "--host",
+    "0.0.0.0",
+    "--port",
+    "30000"
+  ],
+  "affinity_cpus": [
+    8,
+    48,
+    88,
+    9,
+    49,
+    89,
+    10,
+    50,
+    90,
+    11,
+    51,
+    91,
+    12,
+    52,
+    92,
+    13,
+    53,
+    93,
+    14,
+    54,
+    94,
+    15,
+    55,
+    95,
+    16,
+    56,
+    96,
+    17,
+    57,
+    97,
+    18,
+    58,
+    98,
+    19,
+    59,
+    99,
+    20,
+    60,
+    100,
+    21,
+    61,
+    101,
+    22,
+    62,
+    102,
+    23,
+    63,
+    103,
+    24,
+    64,
+    104,
+    25,
+    65,
+    105,
+    26,
+    66,
+    106,
+    27,
+    67,
+    107,
+    28,
+    68,
+    108,
+    29
+  ],
+  "server_pid": 6545,
+  "ready_utc": "2026-11-28T08:38:58.578777+00:00",
+  "active": null,
+  "finished_utc": "2026-11-28T08:39:08.721498+00:00"
+}

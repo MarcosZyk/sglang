@@ -1,0 +1,11 @@
+{
+  "source_sha256": "27d074145d9fd7685be88a9de8f518e688ea45d40282ebb91fd34a67d559e245",
+  "binary_sha256": "b1b29b27dd63eddca5b7fbc50b33a9b409fc20c0bebfd3b7a9bb60e600b6db30",
+  "binary": ".cache/torch_extensions/kda_gpu_port_v5_scratch_reuse_20261130/kda_gpu_port_v5_scratch_reuse.so",
+  "flags": [
+    "-O3",
+    "-march=native",
+    "-DCPU_CAPABILITY_AVX512",
+    "-fopenmp"
+  ]
+}

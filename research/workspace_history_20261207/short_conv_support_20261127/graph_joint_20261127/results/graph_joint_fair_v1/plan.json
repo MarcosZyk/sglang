@@ -1,0 +1,314 @@
+{
+  "frozen_before_new_timing": true,
+  "utc": "2026-11-28T01:50:13.252719+00:00",
+  "seed": 20261110,
+  "selection_basis": "Exact six previously frozen ServeGen-derived text geometries and source IDs; no new workloads selected.",
+  "source_revision": "d70c8b2d5bc45f4b60a146fbc43dc5523f871c8b",
+  "source_rows": 85205,
+  "cores": 64,
+  "independent_server_processes": 3,
+  "cases": [
+    {
+      "case_id": "M_B1",
+      "factor": "input_length",
+      "requests": [
+        "M_B1_source42290"
+      ],
+      "lengths": [
+        1286
+      ],
+      "batch_size": 1,
+      "total_input_tokens": 1286,
+      "max_over_min": 1.0,
+      "source_request_ids": [
+        42290
+      ]
+    },
+    {
+      "case_id": "M_B4_equal",
+      "factor": "batch_size",
+      "requests": [
+        "M_B4_equal_source48437",
+        "M_B4_equal_source39616",
+        "M_B4_equal_source74297",
+        "M_B4_equal_source64400"
+      ],
+      "lengths": [
+        1286,
+        1286,
+        1286,
+        1286
+      ],
+      "batch_size": 4,
+      "total_input_tokens": 5144,
+      "max_over_min": 1.0,
+      "source_request_ids": [
+        48437,
+        39616,
+        74297,
+        64400
+      ]
+    }
+  ],
+  "labels": [
+    "reference_A",
+    "alternate_gate",
+    "amx_alternate_gate",
+    "amx_core",
+    "reference_B"
+  ],
+  "orders": [
+    [
+      {
+        "case": "M_B4_equal",
+        "rep": 0,
+        "label": "reference_A"
+      },
+      {
+        "case": "M_B4_equal",
+        "rep": 0,
+        "label": "alternate_gate"
+      },
+      {
+        "case": "M_B4_equal",
+        "rep": 0,
+        "label": "amx_alternate_gate"
+      },
+      {
+        "case": "M_B4_equal",
+        "rep": 0,
+        "label": "amx_core"
+      },
+      {
+        "case": "M_B4_equal",
+        "rep": 0,
+        "label": "reference_B"
+      },
+      {
+        "case": "M_B1",
+        "rep": 0,
+        "label": "reference_A"
+      },
+      {
+        "case": "M_B1",
+        "rep": 0,
+        "label": "alternate_gate"
+      },
+      {
+        "case": "M_B1",
+        "rep": 0,
+        "label": "amx_alternate_gate"
+      },
+      {
+        "case": "M_B1",
+        "rep": 0,
+        "label": "amx_core"
+      },
+      {
+        "case": "M_B1",
+        "rep": 0,
+        "label": "reference_B"
+      }
+    ],
+    [
+      {
+        "case": "M_B1",
+        "rep": 1,
+        "label": "reference_B"
+      },
+      {
+        "case": "M_B1",
+        "rep": 1,
+        "label": "amx_core"
+      },
+      {
+        "case": "M_B1",
+        "rep": 1,
+        "label": "alternate_gate"
+      },
+      {
+        "case": "M_B1",
+        "rep": 1,
+        "label": "amx_alternate_gate"
+      },
+      {
+        "case": "M_B1",
+        "rep": 1,
+        "label": "reference_A"
+      },
+      {
+        "case": "M_B4_equal",
+        "rep": 1,
+        "label": "reference_B"
+      },
+      {
+        "case": "M_B4_equal",
+        "rep": 1,
+        "label": "amx_core"
+      },
+      {
+        "case": "M_B4_equal",
+        "rep": 1,
+        "label": "alternate_gate"
+      },
+      {
+        "case": "M_B4_equal",
+        "rep": 1,
+        "label": "amx_alternate_gate"
+      },
+      {
+        "case": "M_B4_equal",
+        "rep": 1,
+        "label": "reference_A"
+      }
+    ],
+    [
+      {
+        "case": "M_B4_equal",
+        "rep": 2,
+        "label": "reference_A"
+      },
+      {
+        "case": "M_B4_equal",
+        "rep": 2,
+        "label": "amx_alternate_gate"
+      },
+      {
+        "case": "M_B4_equal",
+        "rep": 2,
+        "label": "amx_core"
+      },
+      {
+        "case": "M_B4_equal",
+        "rep": 2,
+        "label": "alternate_gate"
+      },
+      {
+        "case": "M_B4_equal",
+        "rep": 2,
+        "label": "reference_B"
+      },
+      {
+        "case": "M_B1",
+        "rep": 2,
+        "label": "reference_A"
+      },
+      {
+        "case": "M_B1",
+        "rep": 2,
+        "label": "amx_alternate_gate"
+      },
+      {
+        "case": "M_B1",
+        "rep": 2,
+        "label": "amx_core"
+      },
+      {
+        "case": "M_B1",
+        "rep": 2,
+        "label": "alternate_gate"
+      },
+      {
+        "case": "M_B1",
+        "rep": 2,
+        "label": "reference_B"
+      }
+    ]
+  ],
+  "warmup_request": "pilot_L1024_O32_B1_r0",
+  "expected_cohorts": 30,
+  "expected_requests": 171,
+  "controlled_output_tokens": 128,
+  "submission": "Single batch HTTP with nested input_ids, atomically dispatched as BatchTokenizedGenerateReqInput by the existing SGLang tokenizer manager; compare exact actual prefill/decode geometry across all three arms",
+  "common_repairs": [
+    "paused project standby",
+    "cleared LD_PRELOAD",
+    "verified actual worker affinity",
+    "resident_bridge_v3:CM convolution and adaptive norm",
+    "unchanged BF16/model/AMX settings"
+  ],
+  "only_measured_difference": "Reference A/B: parameter-tuned competent GPU-flow CPU port plus common direct W4/v5 convolution and diagnostic-selected gate policy: original for M_B1, owned-storage prefill for M_B4_equal, original for all decode. amx_core changes only recurrence. alternate_gate and amx_alternate_gate use the opposite prefill gate policy for engineering ablation.",
+  "original_command": [
+    "/opt/.venv/bin/python",
+    "-m",
+    "sglang.launch_server",
+    "--model-path",
+    "/workspace/models/Kimi-Linear-48B-A3B-Instruct",
+    "--served-model-name",
+    "kimi-linear-48b-a3b",
+    "--device",
+    "cpu",
+    "--attention-backend",
+    "intel_amx",
+    "--dtype",
+    "bfloat16",
+    "--tp",
+    "1",
+    "--random-seed",
+    "20261108",
+    "--disable-overlap-schedule",
+    "--cuda-graph-backend-decode",
+    "disabled",
+    "--cuda-graph-backend-prefill",
+    "disabled",
+    "--disable-radix-cache",
+    "--mamba-radix-cache-strategy",
+    "no_buffer",
+    "--context-length",
+    "262144",
+    "--chunked-prefill-size",
+    "4096",
+    "--max-prefill-tokens",
+    "4096",
+    "--max-total-tokens",
+    "266240",
+    "--max-running-requests",
+    "8",
+    "--mem-fraction-static",
+    "0.85",
+    "--watchdog-timeout",
+    "1800",
+    "--trust-remote-code",
+    "--host",
+    "0.0.0.0",
+    "--port",
+    "30000"
+  ],
+  "sglang_source_sha256": {
+    "__init__.py": "0c6bd1b5bc75da013d49d26f7799ca36d682779293405dce1adc193b97a0e6bd",
+    "srt/models/kimi_linear.py": "f5e2532aaf3a4ff504fa896e9801f84f5be2deb755821e97bf3b33cdd522b029",
+    "srt/layers/attention/intel_amx_backend.py": "eeaa4b6833659eb5f01cc00875c92a970bc570ecbc45e9290eacb7dd8a148efd",
+    "srt/managers/scheduler.py": "ab23556739fc4a1a089da5d33f8cb925c14b7c68ae564294b5ed13d96b427c36",
+    "srt/entrypoints/http_server.py": "a89d20bb2fa8a86c511ab4d9d054f74d707423ab220f733ff25e62fcc0e49979",
+    "srt/managers/tokenizer_manager.py": "c4300627da6161c7ec52998a4bf7ae13d19acf7bf3d075ed9de991097a73f355"
+  },
+  "model_revision": "e1df551a447157d4658b573f9a695d57658590e9",
+  "hashes": {
+    "research/kda_system/serving_layer_ablation_20261126/prepare_serving.py": "4a0126971781fbaca5892e6d29cc9b0a11c09739ef74dab97a1d6b94b7655e09",
+    "research/kda_system/serving_layer_ablation_20261126/campaign_serving.py": "7be785c851ede0c2d64b7220e65b3241a86c89f25870e67790ac953a22caa187",
+    "research/kda_system/serving_layer_ablation_20261126/analyze_serving.py": "8cec4b63a07f728124233138b90c40ca0c954d17bd5d3e76cb19f6ff79675474",
+    "research/kda_system/serving_layer_ablation_20261126/kda_runtime.py": "42fe3aae73b131f76d6fc29b87175e40e9dc184047e1c6fa616d13236acbd937",
+    "research/kda_system/serving_layer_ablation_20261126/full_revalidation_runtime.py": "35a4275a4c1f578fec5c7fccecc2b2e0ff1c5b33156ca6fa0469fd8f92f8e19d",
+    "research/kda_system/serving_layer_ablation_20261126/run_serving.sh": "d3dece104f1c94ffa7870583a40dc4f84780ac2c3555351bf4c5a2c68d18ac15",
+    "research/kda_system/balanced_affinity.py": "0914af42097aeac857bb8f0d67b6214618a3c05551398b41db488079cfffb7e3",
+    "research/kda_system/gpu_naive_port_v5_20261111/sglang_runtime_v2.py": "18d51d1ce443affff91a95d3099a727cd7c1ad7a962780742fef2d625a2db0fd",
+    "research/kda_system/gpu_parameter_tuning_20261112/sglang_adapter_tuned.py": "d80eced3d7b55a698571a50e65433f59e6809374073bb9055e69f9b147eb9c01",
+    "research/kda_system/cache_tuning_20261111/kda_cache.cpp": "7e243d25cc2ba55673c8f7e4ddcc0d04fb75ee56b3c7cb172c24fbf7069fe07e",
+    "research/kda_system/gpu_parameter_tuning_20261112/kda_gpu_tuned_pad.cpp": "bb59336431d34cde1413f407fa7702d561e191c7d4945d39e2b84388b881f7e2",
+    ".cache/torch_extensions/kda_gpu_tuned_pad_20261112/kda_gpu_tuned_pad.so": "68e73624eca1e14d5cda617ff4d42998ffca8c82b080af994ae19d0e9d6079f6",
+    ".cache/torch_extensions/kda_cache_20261111/kda_cache.so": "e2e8ee20ca64c0fc09f5bd1015ecaaf4ec628524fbf61529f513427e4cc31bee",
+    "reports/kda_system/gpu_parameter_tuning_20261112/SELECTED_PARAMETERS.json": "e6a935386ccdc9ad84b7a49353eb2cc68e2a76ff9c6f8a0e0e3a2f39f03f1683",
+    "reports/kda_system/serving_layer_ablation_20261126/a3b_e2e_v2/payload.json": "f554658b889dafeee885ddfd799bdc6f7828be25f54c2d9dcd5996b12b06f6d2",
+    "reports/kda_system/serving_layer_ablation_20261126/a3b_e2e_v2/plugin/kda_runtime.py": "42fe3aae73b131f76d6fc29b87175e40e9dc184047e1c6fa616d13236acbd937",
+    "reports/kda_system/serving_layer_ablation_20261126/a3b_e2e_v2/plugin/resident_bridge_v3.py": "dc2ef6591fe40d374cfdf41c9c21242db0542df2ff286000753e850cbb270499",
+    "reports/kda_system/serving_layer_ablation_20261126/a3b_e2e_v2/plugin/fp32_conv.py": "dd97b844071d00f094bed97b7d429d86cb6442a88d0c99e876d66557e2546e14",
+    "reports/kda_system/serving_layer_ablation_20261126/a3b_e2e_v2/plugin/full_revalidation_runtime.py": "35a4275a4c1f578fec5c7fccecc2b2e0ff1c5b33156ca6fa0469fd8f92f8e19d",
+    "reports/kda_system/serving_layer_ablation_20261126/a3b_e2e_v2/plugin/sitecustomize.py": "6a29845bee9cca8708a82e87b80f5f3d9e041905a73eb9860bd6b77af72529ef"
+  },
+  "scope": "Complete trained Kimi-Linear-48B-A3B-Instruct SGLang CPU serving on six retained ServeGen-derived token geometries. Three independent model loads, rotated paired baseline A/A and final AMX candidate, fixed 128 generated tokens, exact actual execution-plan and output-ID checks. In-situ selected-layer clocks are not standalone layer calls. No native image input.",
+  "predecessor_plan_sha256": "9d2dc41582ea4026f3bd70d7f0cc831c74f9861f1265a895fa39788d54bf7dd6",
+  "selected_layer": "Kimi-Linear-48B-A3B-Instruct decoder layer1",
+  "source_plan_sha256": "ce7a15514f9e7e34543675c89da6dd8497d05d02282def8e4656f01bb970386b",
+  "case_shape_warmup_output_tokens": 8,
+  "expected_case_shape_warmups": 30
+}

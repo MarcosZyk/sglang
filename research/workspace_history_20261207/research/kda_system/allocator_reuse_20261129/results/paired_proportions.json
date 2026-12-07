@@ -1,0 +1,175 @@
+{
+  "run": "/workspace/reports/kda_system/a3b_allocator_pool_20261129/pool_sweep_20261129T113255Z",
+  "lengths": {
+    "1024": {
+      "layer_ms": 18.908192,
+      "attention_pct": 45.73232596749599,
+      "moe_pct": 52.877683916050785,
+      "operator_pct": 28.50249510899826,
+      "recurrence_pct": 19.708613456217048,
+      "gated_norm_ms": 0.40157604217529297,
+      "gated_norm_samples_ms": [
+        0.4025306701660156,
+        0.4130077362060547,
+        0.4006214141845703,
+        0.3932037353515625
+      ],
+      "input_projection_ms": 2.0867389999999997,
+      "output_projection_ms": 0.894232,
+      "stages_ms": {
+        "short_conv": 0.8872509002685547,
+        "gate_beta": 0.3254280090332031,
+        "recurrence": 3.7265424728393555,
+        "gated_norm": 0.40157604217529297
+      },
+      "layer_faults": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pool_misses": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "1536": {
+      "layer_ms": 24.6975935,
+      "attention_pct": 47.8922855378602,
+      "moe_pct": 50.96288632331729,
+      "operator_pct": 29.913114814202448,
+      "recurrence_pct": 19.618320265586426,
+      "gated_norm_ms": 0.8680591583251953,
+      "gated_norm_samples_ms": [
+        0.8517971038818359,
+        0.8843212127685547,
+        0.8884983062744141,
+        0.8338165283203125
+      ],
+      "input_projection_ms": 2.817722,
+      "output_projection_ms": 1.36797,
+      "stages_ms": {
+        "short_conv": 1.1943597793579102,
+        "gate_beta": 0.4395322799682617,
+        "recurrence": 4.845252990722656,
+        "gated_norm": 0.8680591583251953
+      },
+      "layer_faults": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pool_misses": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "2048": {
+      "layer_ms": 30.3022725,
+      "attention_pct": 49.42143365650217,
+      "moe_pct": 49.59188291901209,
+      "operator_pct": 30.986634748268465,
+      "recurrence_pct": 21.97315167025665,
+      "gated_norm_ms": 0.6480789184570312,
+      "gated_norm_samples_ms": [
+        0.6655788421630859,
+        0.6428756713867188,
+        0.6323795318603516,
+        0.6532821655273438
+      ],
+      "input_projection_ms": 3.601374,
+      "output_projection_ms": 1.7840669999999998,
+      "stages_ms": {
+        "short_conv": 1.4935741424560547,
+        "gate_beta": 0.5253047943115234,
+        "recurrence": 6.658364295959473,
+        "gated_norm": 0.6480789184570312
+      },
+      "layer_faults": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "pool_misses": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "3072": {
+      "layer_ms": 42.2322855,
+      "attention_pct": 55.10815179538412,
+      "moe_pct": 44.05726041040331,
+      "operator_pct": 36.61827395062481,
+      "recurrence_pct": 25.819864306205442,
+      "gated_norm_ms": 1.4320087432861328,
+      "gated_norm_samples_ms": [
+        1.4524269104003906,
+        1.4285259246826172,
+        1.4044628143310547,
+        1.4354915618896484
+      ],
+      "input_projection_ms": 4.9003665000000005,
+      "output_projection_ms": 2.4914465,
+      "stages_ms": {
+        "short_conv": 2.3141860961914062,
+        "gate_beta": 0.7999305725097656,
+        "recurrence": 10.904318809509277,
+        "gated_norm": 1.4320087432861328
+      },
+      "layer_faults": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pool_misses": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "4096": {
+      "layer_ms": 53.8618135,
+      "attention_pct": 54.83038832325985,
+      "moe_pct": 42.199534369558506,
+      "operator_pct": 36.52721236354213,
+      "recurrence_pct": 26.584782594644373,
+      "gated_norm_ms": 1.541579246520996,
+      "gated_norm_samples_ms": [
+        1.6093826293945312,
+        1.473775863647461,
+        1.4667472839355469,
+        1.7978973388671875
+      ],
+      "input_projection_ms": 7.122256,
+      "output_projection_ms": 2.4162454999999996,
+      "stages_ms": {
+        "short_conv": 2.647313117980957,
+        "gate_beta": 1.2515850067138672,
+        "recurrence": 14.319046020507812,
+        "gated_norm": 1.541579246520996
+      },
+      "layer_faults": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "pool_misses": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  }
+}

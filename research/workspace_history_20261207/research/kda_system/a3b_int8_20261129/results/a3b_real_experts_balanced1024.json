@@ -1,0 +1,79 @@
+{
+  "scope": "official A3B layer-1 expert/router weights, synthetic BF16 activations; direct fused_experts_cpu only",
+  "model_path": "/workspace/models/Kimi-Linear-48B-A3B-Instruct",
+  "weight_shard": "model-00001-of-00020.safetensors",
+  "configuration": {
+    "M": 1024,
+    "K": 2304,
+    "N": 1024,
+    "E": 256,
+    "topk": 8,
+    "cores": 64,
+    "warmups": 3,
+    "reps": 8,
+    "weight_quant": "signed INT8 symmetric per output channel, max-abs/127",
+    "activation_quant": "kernel dynamic INT8 per token",
+    "is_vnni": true,
+    "routing": "balanced"
+  },
+  "preparation_s": {
+    "load_and_quantize": 2.593298267573118,
+    "pack": 0.5448853932321072
+  },
+  "weight_storage_bytes": {
+    "bf16": 3623878656,
+    "int8": 1811939328
+  },
+  "routing": {
+    "active_experts": 256,
+    "min_tokens_per_expert": 32,
+    "median_tokens_per_expert": 32.0,
+    "max_tokens_per_expert": 32
+  },
+  "output_error": {
+    "max_abs": 0.1875,
+    "mean_abs": 0.02813209407031536,
+    "rms_relative": 0.026895739138126373,
+    "reference_abs_mean": 1.050598382949829,
+    "candidate_finite": true
+  },
+  "samples_ms": {
+    "bf16": [
+      26.252092,
+      25.70171,
+      24.57212,
+      26.483059,
+      24.79946,
+      25.34435,
+      23.794381,
+      25.869419
+    ],
+    "int8": [
+      23.205265,
+      23.391787,
+      23.835698,
+      23.224186,
+      23.68145,
+      22.163083,
+      22.823192,
+      22.489088
+    ],
+    "bf16_aa": [
+      26.009651,
+      24.677588,
+      25.022852,
+      23.784947,
+      25.949655,
+      23.433721,
+      25.755169,
+      23.676075
+    ]
+  },
+  "median_ms": {
+    "bf16": 25.52303,
+    "int8": 23.2147255,
+    "bf16_aa": 24.85022
+  },
+  "speedup_bf16_over_int8": 1.0994327716689993,
+  "bf16_aa_ratio": 1.0270746093998362
+}

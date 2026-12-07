@@ -1,0 +1,680 @@
+{
+  "complete": true,
+  "started_utc": "2026-11-29T10:05:20.960777+00:00",
+  "layer_id": 1,
+  "core": "gpu_graph_baseline",
+  "shadow": false,
+  "cases": [
+    "M_B1"
+  ],
+  "repetitions": 4,
+  "variants": [
+    "A1",
+    "B",
+    "A2"
+  ],
+  "input_token_limit": 1024,
+  "output_tokens": 1,
+  "warmups": [
+    {
+      "case_id": "M_B1",
+      "phase": "warmup",
+      "rep": 0,
+      "variant": "A1",
+      "output_tokens": 1,
+      "elapsed_ms": 1507.160981,
+      "requests": [
+        {
+          "request": "M_B1_source42290",
+          "output_ids": [
+            11
+          ],
+          "output_sha256": "95bce61a71a78185f4b6f8f25fc6986108043727fe9d9c19dbe44b0081ef928a"
+        }
+      ]
+    },
+    {
+      "case_id": "M_B1",
+      "phase": "warmup",
+      "rep": 0,
+      "variant": "B",
+      "output_tokens": 1,
+      "elapsed_ms": 1208.09818,
+      "requests": [
+        {
+          "request": "M_B1_source42290",
+          "output_ids": [
+            11
+          ],
+          "output_sha256": "95bce61a71a78185f4b6f8f25fc6986108043727fe9d9c19dbe44b0081ef928a"
+        }
+      ]
+    },
+    {
+      "case_id": "M_B1",
+      "phase": "warmup",
+      "rep": 1,
+      "variant": "A1",
+      "output_tokens": 1,
+      "elapsed_ms": 767.78485,
+      "requests": [
+        {
+          "request": "M_B1_source42290",
+          "output_ids": [
+            11
+          ],
+          "output_sha256": "95bce61a71a78185f4b6f8f25fc6986108043727fe9d9c19dbe44b0081ef928a"
+        }
+      ]
+    },
+    {
+      "case_id": "M_B1",
+      "phase": "warmup",
+      "rep": 1,
+      "variant": "B",
+      "output_tokens": 1,
+      "elapsed_ms": 774.808966,
+      "requests": [
+        {
+          "request": "M_B1_source42290",
+          "output_ids": [
+            11
+          ],
+          "output_sha256": "95bce61a71a78185f4b6f8f25fc6986108043727fe9d9c19dbe44b0081ef928a"
+        }
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "case_id": "M_B1",
+      "phase": "measurement",
+      "rep": 0,
+      "variant": "A1",
+      "output_tokens": 1,
+      "elapsed_ms": 767.984807,
+      "requests": [
+        {
+          "request": "M_B1_source42290",
+          "output_ids": [
+            11
+          ],
+          "output_sha256": "95bce61a71a78185f4b6f8f25fc6986108043727fe9d9c19dbe44b0081ef928a"
+        }
+      ]
+    },
+    {
+      "case_id": "M_B1",
+      "phase": "measurement",
+      "rep": 0,
+      "variant": "B",
+      "output_tokens": 1,
+      "elapsed_ms": 761.558015,
+      "requests": [
+        {
+          "request": "M_B1_source42290",
+          "output_ids": [
+            11
+          ],
+          "output_sha256": "95bce61a71a78185f4b6f8f25fc6986108043727fe9d9c19dbe44b0081ef928a"
+        }
+      ]
+    },
+    {
+      "case_id": "M_B1",
+      "phase": "measurement",
+      "rep": 0,
+      "variant": "A2",
+      "output_tokens": 1,
+      "elapsed_ms": 780.160744,
+      "requests": [
+        {
+          "request": "M_B1_source42290",
+          "output_ids": [
+            11
+          ],
+          "output_sha256": "95bce61a71a78185f4b6f8f25fc6986108043727fe9d9c19dbe44b0081ef928a"
+        }
+      ]
+    },
+    {
+      "case_id": "M_B1",
+      "phase": "measurement",
+      "rep": 1,
+      "variant": "A1",
+      "output_tokens": 1,
+      "elapsed_ms": 772.200481,
+      "requests": [
+        {
+          "request": "M_B1_source42290",
+          "output_ids": [
+            11
+          ],
+          "output_sha256": "95bce61a71a78185f4b6f8f25fc6986108043727fe9d9c19dbe44b0081ef928a"
+        }
+      ]
+    },
+    {
+      "case_id": "M_B1",
+      "phase": "measurement",
+      "rep": 1,
+      "variant": "B",
+      "output_tokens": 1,
+      "elapsed_ms": 760.579239,
+      "requests": [
+        {
+          "request": "M_B1_source42290",
+          "output_ids": [
+            11
+          ],
+          "output_sha256": "95bce61a71a78185f4b6f8f25fc6986108043727fe9d9c19dbe44b0081ef928a"
+        }
+      ]
+    },
+    {
+      "case_id": "M_B1",
+      "phase": "measurement",
+      "rep": 1,
+      "variant": "A2",
+      "output_tokens": 1,
+      "elapsed_ms": 771.650881,
+      "requests": [
+        {
+          "request": "M_B1_source42290",
+          "output_ids": [
+            11
+          ],
+          "output_sha256": "95bce61a71a78185f4b6f8f25fc6986108043727fe9d9c19dbe44b0081ef928a"
+        }
+      ]
+    },
+    {
+      "case_id": "M_B1",
+      "phase": "measurement",
+      "rep": 2,
+      "variant": "A1",
+      "output_tokens": 1,
+      "elapsed_ms": 761.461252,
+      "requests": [
+        {
+          "request": "M_B1_source42290",
+          "output_ids": [
+            11
+          ],
+          "output_sha256": "95bce61a71a78185f4b6f8f25fc6986108043727fe9d9c19dbe44b0081ef928a"
+        }
+      ]
+    },
+    {
+      "case_id": "M_B1",
+      "phase": "measurement",
+      "rep": 2,
+      "variant": "B",
+      "output_tokens": 1,
+      "elapsed_ms": 761.799095,
+      "requests": [
+        {
+          "request": "M_B1_source42290",
+          "output_ids": [
+            11
+          ],
+          "output_sha256": "95bce61a71a78185f4b6f8f25fc6986108043727fe9d9c19dbe44b0081ef928a"
+        }
+      ]
+    },
+    {
+      "case_id": "M_B1",
+      "phase": "measurement",
+      "rep": 2,
+      "variant": "A2",
+      "output_tokens": 1,
+      "elapsed_ms": 769.059014,
+      "requests": [
+        {
+          "request": "M_B1_source42290",
+          "output_ids": [
+            11
+          ],
+          "output_sha256": "95bce61a71a78185f4b6f8f25fc6986108043727fe9d9c19dbe44b0081ef928a"
+        }
+      ]
+    },
+    {
+      "case_id": "M_B1",
+      "phase": "measurement",
+      "rep": 3,
+      "variant": "A1",
+      "output_tokens": 1,
+      "elapsed_ms": 781.057886,
+      "requests": [
+        {
+          "request": "M_B1_source42290",
+          "output_ids": [
+            11
+          ],
+          "output_sha256": "95bce61a71a78185f4b6f8f25fc6986108043727fe9d9c19dbe44b0081ef928a"
+        }
+      ]
+    },
+    {
+      "case_id": "M_B1",
+      "phase": "measurement",
+      "rep": 3,
+      "variant": "B",
+      "output_tokens": 1,
+      "elapsed_ms": 792.593085,
+      "requests": [
+        {
+          "request": "M_B1_source42290",
+          "output_ids": [
+            11
+          ],
+          "output_sha256": "95bce61a71a78185f4b6f8f25fc6986108043727fe9d9c19dbe44b0081ef928a"
+        }
+      ]
+    },
+    {
+      "case_id": "M_B1",
+      "phase": "measurement",
+      "rep": 3,
+      "variant": "A2",
+      "output_tokens": 1,
+      "elapsed_ms": 789.250307,
+      "requests": [
+        {
+          "request": "M_B1_source42290",
+          "output_ids": [
+            11
+          ],
+          "output_sha256": "95bce61a71a78185f4b6f8f25fc6986108043727fe9d9c19dbe44b0081ef928a"
+        }
+      ]
+    }
+  ],
+  "trace": {
+    "records": 17,
+    "measured_records": 12,
+    "all_selected_operator_calls_once": true,
+    "outputs_stable_across_repetitions": true,
+    "a1_a2_output_equal": true,
+    "int8_output_equal_to_bf16": true,
+    "output_ids": {
+      "A1": [
+        11
+      ],
+      "B": [
+        11
+      ],
+      "A2": [
+        11
+      ]
+    }
+  },
+  "source_sha256": {
+    "research/kda_system/gpu_graph_cpu_baseline_20261128/kda_gpu_graph_baseline.cpp": "0a9fd981361857ae5959fc307f6744fd1d3cd8410d3c1b4ffd2ce9dd53bb22ef",
+    "research/kda_system/gpu_naive_port_v5_20261111/kda_gpu_port_v5.cpp": "ebf196a798a209f595c90fcf8fb9bfa380408c1e8d407ea3eb71f19be574af67",
+    "research/kda_system/gate_prealloc_20261128/direct_short_conv_fused_v2.cpp": "c468e5ce5c9ab03d493405f5bc2cb7611fdeaefecb54f10beb15bb81cebac8d6",
+    "research/kda_system/gpu_graph_cpu_baseline_20261128/unified_runtime_baseline.py": "770768f942c04d6d5bae785c5d8241ea4d8039590719a8ac11649bfccd780b39",
+    "research/kda_system/gpu_graph_cpu_baseline_20261128/profile_plugin/profile_runtime.py": "acb205f95241a4e9b85447f5ff5a06b31c6e61d508494eb499f8ea2180d0ece0",
+    "research/kda_system/a3b_int8_20261129/plugin_int8/profile_runtime.py": "d81731e39d72c7c1e17b17dab8fd617fad39fc40ff8e151f9955844128272bc2",
+    "research/kda_system/a3b_int8_20261129/plugin_int8/sitecustomize.py": "5f5c20ee70e7353859f04a6a4ceba2e2c8ad186348bf9ad9a306a632e3ccd6fa",
+    "research/kda_system/a3b_int8_20261129/run_layer_int8_ab.py": "b56f301e249587964ef9ef1644c815fea379d6acc1f814ede93f418e981cb887"
+  },
+  "binary_receipt": {
+    "complete": true,
+    "source": "research/kda_system/gpu_graph_cpu_baseline_20261128/kda_gpu_graph_baseline.cpp",
+    "source_sha256": "0a9fd981361857ae5959fc307f6744fd1d3cd8410d3c1b4ffd2ce9dd53bb22ef",
+    "binary": ".cache/torch_extensions/kda_gpu_graph_baseline_20261128/kda_gpu_graph_baseline_20261128.so",
+    "binary_sha256": "9d456b2f5c474d2cd87c98796571a0802717b8686dead5e57566bebc5ed96c30",
+    "gpu_flow_port_sha256": "ebf196a798a209f595c90fcf8fb9bfa380408c1e8d407ea3eb71f19be574af67",
+    "chunk": 64,
+    "port_op": "kda_gpu_port_v5::core",
+    "flags": [
+      "-O3",
+      "-march=native",
+      "-DCPU_CAPABILITY_AVX512",
+      "-fopenmp"
+    ]
+  },
+  "conv_binary_receipt": {
+    "complete": true,
+    "source": "research/kda_system/gate_prealloc_20261128/direct_short_conv_fused_v2.cpp",
+    "source_sha256": "c468e5ce5c9ab03d493405f5bc2cb7611fdeaefecb54f10beb15bb81cebac8d6",
+    "binary": ".cache/torch_extensions/kda_short_conv_fused_v2_20261128/kda_short_conv_fused_v2_20261128.so",
+    "binary_sha256": "d74456353f145933eaf19befff6df5d41b5fc10141892e8d8cc6e40546a6694a",
+    "cflags": [
+      "-O3",
+      "-march=native",
+      "-DCPU_CAPABILITY_AVX512",
+      "-fopenmp"
+    ]
+  },
+  "model_revision": "e1df551a447157d4658b573f9a695d57658590e9",
+  "image_digest": "sha256:803a155b27835721da96406a79bd12be027adb72eefacf7e2262a21239504503",
+  "int8_packed_file": "/workspace/research/kda_system/a3b_int8_20261129/results/a3b_layer1_w8a8_packed.pt",
+  "launch_affinity": {
+    "requested_order": [
+      8,
+      48,
+      88,
+      9,
+      49,
+      89,
+      10,
+      50,
+      90,
+      11,
+      51,
+      91,
+      12,
+      52,
+      92,
+      13,
+      53,
+      93,
+      14,
+      54,
+      94,
+      15,
+      55,
+      95,
+      16,
+      56,
+      96,
+      17,
+      57,
+      97,
+      18,
+      58,
+      98,
+      19,
+      59,
+      99,
+      20,
+      60,
+      100,
+      21,
+      61,
+      101,
+      22,
+      62,
+      102,
+      23,
+      63,
+      103,
+      24,
+      64,
+      104,
+      25,
+      65,
+      105,
+      26,
+      66,
+      106,
+      27,
+      67,
+      107,
+      28,
+      68,
+      108,
+      29
+    ],
+    "worker_cpus": [
+      8,
+      48,
+      88,
+      9,
+      49,
+      89,
+      10,
+      50,
+      90,
+      11,
+      51,
+      91,
+      12,
+      52,
+      92,
+      13,
+      53,
+      93,
+      14,
+      54,
+      94,
+      15,
+      55,
+      95,
+      16,
+      56,
+      96,
+      17,
+      57,
+      97,
+      18,
+      58,
+      98,
+      19,
+      59,
+      99,
+      20,
+      60,
+      100,
+      21,
+      61,
+      101,
+      22,
+      62,
+      102,
+      23,
+      63,
+      103,
+      24,
+      64,
+      104,
+      25,
+      65,
+      105,
+      26,
+      66,
+      106,
+      27,
+      67,
+      107,
+      28,
+      68,
+      108,
+      29
+    ],
+    "worker_affinity_counts": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "domain_counts": [
+      22,
+      21,
+      21
+    ],
+    "physical_domain_basis": "User supplied 0-39/40-79/80-119; one logical OS NUMA node",
+    "omp_proc_bind": "true",
+    "omp_places": "{8},{48},{88},{9},{49},{89},{10},{50},{90},{11},{51},{91},{12},{52},{92},{13},{53},{93},{14},{54},{94},{15},{55},{95},{16},{56},{96},{17},{57},{97},{18},{58},{98},{19},{59},{99},{20},{60},{100},{21},{61},{101},{22},{62},{102},{23},{63},{103},{24},{64},{104},{25},{65},{105},{26},{66},{106},{27},{67},{107},{28},{68},{108},{29}",
+    "omp_wait_policy": "PASSIVE"
+  },
+  "command": [
+    "/opt/.venv/bin/python",
+    "-m",
+    "sglang.launch_server",
+    "--model-path",
+    "/workspace/models/Kimi-Linear-48B-A3B-Instruct",
+    "--served-model-name",
+    "kimi-linear-48b-a3b",
+    "--device",
+    "cpu",
+    "--attention-backend",
+    "intel_amx",
+    "--dtype",
+    "bfloat16",
+    "--tp",
+    "1",
+    "--random-seed",
+    "20261108",
+    "--disable-overlap-schedule",
+    "--cuda-graph-backend-decode",
+    "disabled",
+    "--cuda-graph-backend-prefill",
+    "disabled",
+    "--disable-radix-cache",
+    "--mamba-radix-cache-strategy",
+    "no_buffer",
+    "--context-length",
+    "262144",
+    "--chunked-prefill-size",
+    "4096",
+    "--max-prefill-tokens",
+    "4096",
+    "--max-total-tokens",
+    "266240",
+    "--max-running-requests",
+    "8",
+    "--mem-fraction-static",
+    "0.85",
+    "--watchdog-timeout",
+    "1800",
+    "--trust-remote-code",
+    "--host",
+    "0.0.0.0",
+    "--port",
+    "30000"
+  ],
+  "affinity_cpus": [
+    8,
+    48,
+    88,
+    9,
+    49,
+    89,
+    10,
+    50,
+    90,
+    11,
+    51,
+    91,
+    12,
+    52,
+    92,
+    13,
+    53,
+    93,
+    14,
+    54,
+    94,
+    15,
+    55,
+    95,
+    16,
+    56,
+    96,
+    17,
+    57,
+    97,
+    18,
+    58,
+    98,
+    19,
+    59,
+    99,
+    20,
+    60,
+    100,
+    21,
+    61,
+    101,
+    22,
+    62,
+    102,
+    23,
+    63,
+    103,
+    24,
+    64,
+    104,
+    25,
+    65,
+    105,
+    26,
+    66,
+    106,
+    27,
+    67,
+    107,
+    28,
+    68,
+    108,
+    29
+  ],
+  "server_pid": 33945,
+  "ready_utc": "2026-11-29T10:07:08.372959+00:00",
+  "active": null,
+  "finished_utc": "2026-11-29T10:07:31.917496+00:00"
+}

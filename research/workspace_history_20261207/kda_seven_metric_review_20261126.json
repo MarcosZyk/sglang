@@ -1,0 +1,3638 @@
+{
+  "complete": true,
+  "utc": "2026-11-26T15:34:54.533548+00:00",
+  "metric_order": [
+    "prefill-kernel",
+    "prefill-KDA-layer",
+    "e2e-prefill",
+    "decode-kernel",
+    "decode-KDA-layer",
+    "e2e-decode",
+    "e2e-total"
+  ],
+  "source": {
+    "source_directory": "reports/kda_system/serving_layer_ablation_20261126/a3b_e2e_v2",
+    "plan_sha256": "802ef5e6ac4cdce07a2ebcc2012b126c701304ed11c07d49818a3c54bcde7062",
+    "status_sha256": "afb66dafe78377bd0d889343feeb0d70d1e7c8d2486d702f67cf259318bd96b7",
+    "analysis_sha256": "c46ac21725253e81b64d6839a276c7ae702d1e113dd86a31a70e252023f13b70",
+    "audit_sha256": "b80890f7208b6892862b2c9e5b8500b48c54281ab80bb3ec9d1d24eca1c4817d",
+    "script_sha256": "be8eb38ab0168d3ecce849607a39ca027d6311dc866b57cceadd7682584d6c75",
+    "container_image_digest": "sha256:803a155b27835721da96406a79bd12be027adb72eefacf7e2262a21239504503",
+    "model_revision": "e1df551a447157d4658b573f9a695d57658590e9",
+    "selected_layer": "Kimi-Linear-48B-A3B-Instruct decoder layer1, the first KDA/MoE layer; lightweight in-situ inclusive layer and KDA clocks accompany every actual forward.",
+    "source_complete_pairs": 18,
+    "source_cohorts": 54
+  },
+  "definitions": {
+    "prefill-kernel": "Sum of KDA recurrence core time in selected decoder layer1 for actual mode=1 forward calls in one offered cohort.",
+    "prefill-KDA-layer": "Sum of complete inclusive decoder layer1 time for actual mode=1 forward calls in one offered cohort.",
+    "e2e-prefill": "Submission-to-first-token TTFT for the same request(s) selected by median request E2E within the cohort; middle two requests are averaged for even batch sizes.",
+    "decode-kernel": "Sum of KDA recurrence core time in selected decoder layer1 for actual mode=2 forward calls in one offered cohort.",
+    "decode-KDA-layer": "Sum of complete inclusive decoder layer1 time for actual mode=2 forward calls in one offered cohort.",
+    "e2e-decode": "First-token-to-completion latency of the same median-E2E request(s), including serving overhead.",
+    "e2e-total": "Median request completion latency in the offered cohort; equals e2e-prefill + e2e-decode before cross-process aggregation.",
+    "gain": "For each case and independent process, average fixed_A/fixed_B baseline ms, divide by fixed_optimized ms; geometric mean of ratios across processes.",
+    "reported_ms": "Cross-process medians of paired baseline mean and optimized; independently taken medians need not sum.",
+    "batch_scope": "Kernel and selected layer values are cumulative time across the offered batch. E2E values are median-request latency. Use cohort elapsed and all-KDA core for an Amdahl-style batch wall-clock attribution."
+  },
+  "overall_paired_gm": {
+    "prefill-kernel": 2.069311970370659,
+    "prefill-KDA-layer": 1.0055979404723385,
+    "e2e-prefill": 1.0630799594434341,
+    "decode-kernel": 1.1273716415461037,
+    "decode-KDA-layer": 1.0272356315479836,
+    "e2e-decode": 1.013707983015675,
+    "e2e-total": 1.0271427847998889
+  },
+  "cases": [
+    {
+      "case": "S_B1",
+      "batch_size": 1,
+      "lengths": [
+        326
+      ],
+      "metric_rows": [
+        {
+          "case": "S_B1",
+          "batch_size": 1,
+          "lengths": [
+            326
+          ],
+          "metric": "prefill-kernel",
+          "processes": 3,
+          "baseline_median_ms": 1.324993,
+          "optimized_median_ms": 0.804365,
+          "paired_gm": 1.6452507354831984,
+          "process_gain_min": 1.3101520737934507,
+          "process_gain_max": 2.063545994868725,
+          "baseline_AA_abs_diff_median_ms": 0.01579700000000006
+        },
+        {
+          "case": "S_B1",
+          "batch_size": 1,
+          "lengths": [
+            326
+          ],
+          "metric": "prefill-KDA-layer",
+          "processes": 3,
+          "baseline_median_ms": 12.786551,
+          "optimized_median_ms": 11.936489,
+          "paired_gm": 1.0194073323773338,
+          "process_gain_min": 0.9026806758483602,
+          "process_gain_max": 1.0955502460524087,
+          "baseline_AA_abs_diff_median_ms": 0.1505749999999999
+        },
+        {
+          "case": "S_B1",
+          "batch_size": 1,
+          "lengths": [
+            326
+          ],
+          "metric": "e2e-prefill",
+          "processes": 3,
+          "baseline_median_ms": 311.5547965,
+          "optimized_median_ms": 300.512735,
+          "paired_gm": 1.03890990083098,
+          "process_gain_min": 1.0007419224840954,
+          "process_gain_max": 1.0674093139000016,
+          "baseline_AA_abs_diff_median_ms": 2.061015999999995
+        },
+        {
+          "case": "S_B1",
+          "batch_size": 1,
+          "lengths": [
+            326
+          ],
+          "metric": "decode-kernel",
+          "processes": 3,
+          "baseline_median_ms": 7.16402,
+          "optimized_median_ms": 6.576899,
+          "paired_gm": 1.0827952779924344,
+          "process_gain_min": 1.0616330817222532,
+          "process_gain_max": 1.0976373223963674,
+          "baseline_AA_abs_diff_median_ms": 0.06597400000000064
+        },
+        {
+          "case": "S_B1",
+          "batch_size": 1,
+          "lengths": [
+            326
+          ],
+          "metric": "decode-KDA-layer",
+          "processes": 3,
+          "baseline_median_ms": 246.14867299999997,
+          "optimized_median_ms": 244.014582,
+          "paired_gm": 1.0092126065557407,
+          "process_gain_min": 1.0012036161297433,
+          "process_gain_max": 1.017756470760617,
+          "baseline_AA_abs_diff_median_ms": 7.824999999999989
+        },
+        {
+          "case": "S_B1",
+          "batch_size": 1,
+          "lengths": [
+            326
+          ],
+          "metric": "e2e-decode",
+          "processes": 3,
+          "baseline_median_ms": 6627.4013350000005,
+          "optimized_median_ms": 6646.880874,
+          "paired_gm": 1.0019340635842569,
+          "process_gain_min": 0.9930775424786107,
+          "process_gain_max": 1.0093726203767126,
+          "baseline_AA_abs_diff_median_ms": 26.773330999999416
+        },
+        {
+          "case": "S_B1",
+          "batch_size": 1,
+          "lengths": [
+            326
+          ],
+          "metric": "e2e-total",
+          "processes": 3,
+          "baseline_median_ms": 6938.9561315,
+          "optimized_median_ms": 6952.982933,
+          "paired_gm": 1.0035279606707068,
+          "process_gain_min": 0.9934149634852842,
+          "process_gain_max": 1.0118427799557177,
+          "baseline_AA_abs_diff_median_ms": 45.7767189999995
+        }
+      ]
+    },
+    {
+      "case": "M_B1",
+      "batch_size": 1,
+      "lengths": [
+        1286
+      ],
+      "metric_rows": [
+        {
+          "case": "M_B1",
+          "batch_size": 1,
+          "lengths": [
+            1286
+          ],
+          "metric": "prefill-kernel",
+          "processes": 3,
+          "baseline_median_ms": 4.8475375,
+          "optimized_median_ms": 2.532735,
+          "paired_gm": 1.6970709219437656,
+          "process_gain_min": 1.5080445474686925,
+          "process_gain_max": 1.9139536903781877,
+          "baseline_AA_abs_diff_median_ms": 0.5502699999999998
+        },
+        {
+          "case": "M_B1",
+          "batch_size": 1,
+          "lengths": [
+            1286
+          ],
+          "metric": "prefill-KDA-layer",
+          "processes": 3,
+          "baseline_median_ms": 78.0503335,
+          "optimized_median_ms": 85.534733,
+          "paired_gm": 0.9560795402597234,
+          "process_gain_min": 0.8824674147048857,
+          "process_gain_max": 1.0091853621615912,
+          "baseline_AA_abs_diff_median_ms": 2.9614969999999943
+        },
+        {
+          "case": "M_B1",
+          "batch_size": 1,
+          "lengths": [
+            1286
+          ],
+          "metric": "e2e-prefill",
+          "processes": 3,
+          "baseline_median_ms": 2017.877739,
+          "optimized_median_ms": 1966.296779,
+          "paired_gm": 1.0550077278036116,
+          "process_gain_min": 1.003930969255237,
+          "process_gain_max": 1.13977017765403,
+          "baseline_AA_abs_diff_median_ms": 68.20549000000005
+        },
+        {
+          "case": "M_B1",
+          "batch_size": 1,
+          "lengths": [
+            1286
+          ],
+          "metric": "decode-kernel",
+          "processes": 3,
+          "baseline_median_ms": 7.5477810000000005,
+          "optimized_median_ms": 7.078961,
+          "paired_gm": 1.0761440396965531,
+          "process_gain_min": 1.064291169366173,
+          "process_gain_max": 1.0982494244946466,
+          "baseline_AA_abs_diff_median_ms": 0.1151390000000001
+        },
+        {
+          "case": "M_B1",
+          "batch_size": 1,
+          "lengths": [
+            1286
+          ],
+          "metric": "decode-KDA-layer",
+          "processes": 3,
+          "baseline_median_ms": 255.387431,
+          "optimized_median_ms": 254.966265,
+          "paired_gm": 1.005385460213916,
+          "process_gain_min": 1.001133676213697,
+          "process_gain_max": 1.0134187442119267,
+          "baseline_AA_abs_diff_median_ms": 0.9763969999999915
+        },
+        {
+          "case": "M_B1",
+          "batch_size": 1,
+          "lengths": [
+            1286
+          ],
+          "metric": "e2e-decode",
+          "processes": 3,
+          "baseline_median_ms": 10080.400087499998,
+          "optimized_median_ms": 9917.73145,
+          "paired_gm": 1.0022515686618931,
+          "process_gain_min": 0.9895334424253981,
+          "process_gain_max": 1.0164017989718808,
+          "baseline_AA_abs_diff_median_ms": 21.070158000001356
+        },
+        {
+          "case": "M_B1",
+          "batch_size": 1,
+          "lengths": [
+            1286
+          ],
+          "metric": "e2e-total",
+          "processes": 3,
+          "baseline_median_ms": 12243.416612,
+          "optimized_median_ms": 11815.496953,
+          "paired_gm": 1.0117148846212254,
+          "process_gain_min": 0.9979099572731231,
+          "process_gain_max": 1.036216814299237,
+          "baseline_AA_abs_diff_median_ms": 79.05942600000162
+        }
+      ]
+    },
+    {
+      "case": "L_B1",
+      "batch_size": 1,
+      "lengths": [
+        6843
+      ],
+      "metric_rows": [
+        {
+          "case": "L_B1",
+          "batch_size": 1,
+          "lengths": [
+            6843
+          ],
+          "metric": "prefill-kernel",
+          "processes": 3,
+          "baseline_median_ms": 20.8245065,
+          "optimized_median_ms": 12.004411,
+          "paired_gm": 1.8808773940132257,
+          "process_gain_min": 1.5132579299430362,
+          "process_gain_max": 2.5347471282957623,
+          "baseline_AA_abs_diff_median_ms": 1.6283190000000012
+        },
+        {
+          "case": "L_B1",
+          "batch_size": 1,
+          "lengths": [
+            6843
+          ],
+          "metric": "prefill-KDA-layer",
+          "processes": 3,
+          "baseline_median_ms": 518.3378325,
+          "optimized_median_ms": 497.877009,
+          "paired_gm": 0.979702908919954,
+          "process_gain_min": 0.7927131311993497,
+          "process_gain_max": 1.13940023289679,
+          "baseline_AA_abs_diff_median_ms": 47.91655500000007
+        },
+        {
+          "case": "L_B1",
+          "batch_size": 1,
+          "lengths": [
+            6843
+          ],
+          "metric": "e2e-prefill",
+          "processes": 3,
+          "baseline_median_ms": 11999.8044,
+          "optimized_median_ms": 12242.811919,
+          "paired_gm": 1.0238629427767059,
+          "process_gain_min": 0.9750002248509045,
+          "process_gain_max": 1.057958406507805,
+          "baseline_AA_abs_diff_median_ms": 831.8689540000014
+        },
+        {
+          "case": "L_B1",
+          "batch_size": 1,
+          "lengths": [
+            6843
+          ],
+          "metric": "decode-kernel",
+          "processes": 3,
+          "baseline_median_ms": 7.4337875,
+          "optimized_median_ms": 6.598685,
+          "paired_gm": 1.1088291362802536,
+          "process_gain_min": 1.0489308096992054,
+          "process_gain_max": 1.1483077886503352,
+          "baseline_AA_abs_diff_median_ms": 0.1711999999999998
+        },
+        {
+          "case": "L_B1",
+          "batch_size": 1,
+          "lengths": [
+            6843
+          ],
+          "metric": "decode-KDA-layer",
+          "processes": 3,
+          "baseline_median_ms": 246.31907999999999,
+          "optimized_median_ms": 243.207599,
+          "paired_gm": 1.0214179038489724,
+          "process_gain_min": 0.9919239406660153,
+          "process_gain_max": 1.0366940528871653,
+          "baseline_AA_abs_diff_median_ms": 4.654660000000007
+        },
+        {
+          "case": "L_B1",
+          "batch_size": 1,
+          "lengths": [
+            6843
+          ],
+          "metric": "e2e-decode",
+          "processes": 3,
+          "baseline_median_ms": 6850.186795,
+          "optimized_median_ms": 6832.957016,
+          "paired_gm": 1.0134943568874462,
+          "process_gain_min": 1.0025215699381183,
+          "process_gain_max": 1.0280496734780724,
+          "baseline_AA_abs_diff_median_ms": 101.89040899999782
+        },
+        {
+          "case": "L_B1",
+          "batch_size": 1,
+          "lengths": [
+            6843
+          ],
+          "metric": "e2e-total",
+          "processes": 3,
+          "baseline_median_ms": 19220.0743615,
+          "optimized_median_ms": 19072.509289,
+          "paired_gm": 1.02016533963514,
+          "process_gain_min": 0.9874433599758095,
+          "process_gain_max": 1.038100883454636,
+          "baseline_AA_abs_diff_median_ms": 735.3753259999976
+        }
+      ]
+    },
+    {
+      "case": "M_B4_equal",
+      "batch_size": 4,
+      "lengths": [
+        1286,
+        1286,
+        1286,
+        1286
+      ],
+      "metric_rows": [
+        {
+          "case": "M_B4_equal",
+          "batch_size": 4,
+          "lengths": [
+            1286,
+            1286,
+            1286,
+            1286
+          ],
+          "metric": "prefill-kernel",
+          "processes": 3,
+          "baseline_median_ms": 20.131262,
+          "optimized_median_ms": 8.104203,
+          "paired_gm": 2.474401646059855,
+          "process_gain_min": 2.233253142348811,
+          "process_gain_max": 2.757389406459833,
+          "baseline_AA_abs_diff_median_ms": 0.7355499999999999
+        },
+        {
+          "case": "M_B4_equal",
+          "batch_size": 4,
+          "lengths": [
+            1286,
+            1286,
+            1286,
+            1286
+          ],
+          "metric": "prefill-KDA-layer",
+          "processes": 3,
+          "baseline_median_ms": 439.30395599999997,
+          "optimized_median_ms": 422.180344,
+          "paired_gm": 0.9943921155195778,
+          "process_gain_min": 0.9244297493002818,
+          "process_gain_max": 1.040559946106823,
+          "baseline_AA_abs_diff_median_ms": 13.362565999999958
+        },
+        {
+          "case": "M_B4_equal",
+          "batch_size": 4,
+          "lengths": [
+            1286,
+            1286,
+            1286,
+            1286
+          ],
+          "metric": "e2e-prefill",
+          "processes": 3,
+          "baseline_median_ms": 8433.9387985,
+          "optimized_median_ms": 8209.0357835,
+          "paired_gm": 1.039210636493091,
+          "process_gain_min": 1.0235301217529382,
+          "process_gain_max": 1.0672639126842018,
+          "baseline_AA_abs_diff_median_ms": 111.73845299999994
+        },
+        {
+          "case": "M_B4_equal",
+          "batch_size": 4,
+          "lengths": [
+            1286,
+            1286,
+            1286,
+            1286
+          ],
+          "metric": "decode-kernel",
+          "processes": 3,
+          "baseline_median_ms": 11.879370999999999,
+          "optimized_median_ms": 10.056266,
+          "paired_gm": 1.172904326029667,
+          "process_gain_min": 1.108581716690488,
+          "process_gain_max": 1.219502646409711,
+          "baseline_AA_abs_diff_median_ms": 0.11426800000000092
+        },
+        {
+          "case": "M_B4_equal",
+          "batch_size": 4,
+          "lengths": [
+            1286,
+            1286,
+            1286,
+            1286
+          ],
+          "metric": "decode-KDA-layer",
+          "processes": 3,
+          "baseline_median_ms": 433.5932545,
+          "optimized_median_ms": 400.766633,
+          "paired_gm": 1.0797626451508981,
+          "process_gain_min": 1.0540667553538139,
+          "process_gain_max": 1.0938892160715386,
+          "baseline_AA_abs_diff_median_ms": 7.151656000000003
+        },
+        {
+          "case": "M_B4_equal",
+          "batch_size": 4,
+          "lengths": [
+            1286,
+            1286,
+            1286,
+            1286
+          ],
+          "metric": "e2e-decode",
+          "processes": 3,
+          "baseline_median_ms": 11798.8032795,
+          "optimized_median_ms": 11219.250727999999,
+          "paired_gm": 1.0349485405126289,
+          "process_gain_min": 0.9920131492896292,
+          "process_gain_max": 1.062587576599231,
+          "baseline_AA_abs_diff_median_ms": 38.46684300000015
+        },
+        {
+          "case": "M_B4_equal",
+          "batch_size": 4,
+          "lengths": [
+            1286,
+            1286,
+            1286,
+            1286
+          ],
+          "metric": "e2e-total",
+          "processes": 3,
+          "baseline_median_ms": 20232.742078000003,
+          "optimized_median_ms": 19428.286511500002,
+          "paired_gm": 1.036303616524805,
+          "process_gain_min": 1.0201513125867956,
+          "process_gain_max": 1.0475534772387793,
+          "baseline_AA_abs_diff_median_ms": 144.75028699999893
+        }
+      ]
+    },
+    {
+      "case": "M_B8_equal",
+      "batch_size": 8,
+      "lengths": [
+        1286,
+        1286,
+        1286,
+        1286,
+        1286,
+        1286,
+        1286,
+        1286
+      ],
+      "metric_rows": [
+        {
+          "case": "M_B8_equal",
+          "batch_size": 8,
+          "lengths": [
+            1286,
+            1286,
+            1286,
+            1286,
+            1286,
+            1286,
+            1286,
+            1286
+          ],
+          "metric": "prefill-kernel",
+          "processes": 3,
+          "baseline_median_ms": 37.998463,
+          "optimized_median_ms": 19.567478,
+          "paired_gm": 2.0563020459435966,
+          "process_gain_min": 1.7679280130019819,
+          "process_gain_max": 2.5570456556762418,
+          "baseline_AA_abs_diff_median_ms": 3.2739639999999994
+        },
+        {
+          "case": "M_B8_equal",
+          "batch_size": 8,
+          "lengths": [
+            1286,
+            1286,
+            1286,
+            1286,
+            1286,
+            1286,
+            1286,
+            1286
+          ],
+          "metric": "prefill-KDA-layer",
+          "processes": 3,
+          "baseline_median_ms": 956.8900675,
+          "optimized_median_ms": 895.434465,
+          "paired_gm": 1.0774338564640065,
+          "process_gain_min": 0.9448365520529747,
+          "process_gain_max": 1.3088659913799112,
+          "baseline_AA_abs_diff_median_ms": 18.848622999999975
+        },
+        {
+          "case": "M_B8_equal",
+          "batch_size": 8,
+          "lengths": [
+            1286,
+            1286,
+            1286,
+            1286,
+            1286,
+            1286,
+            1286,
+            1286
+          ],
+          "metric": "e2e-prefill",
+          "processes": 3,
+          "baseline_median_ms": 14199.8640295,
+          "optimized_median_ms": 13700.6074515,
+          "paired_gm": 1.2044423338481487,
+          "process_gain_min": 0.9625417350620068,
+          "process_gain_max": 1.5308395211517356,
+          "baseline_AA_abs_diff_median_ms": 5128.095665999997
+        },
+        {
+          "case": "M_B8_equal",
+          "batch_size": 8,
+          "lengths": [
+            1286,
+            1286,
+            1286,
+            1286,
+            1286,
+            1286,
+            1286,
+            1286
+          ],
+          "metric": "decode-kernel",
+          "processes": 3,
+          "baseline_median_ms": 21.845729,
+          "optimized_median_ms": 19.098084,
+          "paired_gm": 1.1669168571488493,
+          "process_gain_min": 1.142106061529523,
+          "process_gain_max": 1.1963327648271749,
+          "baseline_AA_abs_diff_median_ms": 0.049530999999998215
+        },
+        {
+          "case": "M_B8_equal",
+          "batch_size": 8,
+          "lengths": [
+            1286,
+            1286,
+            1286,
+            1286,
+            1286,
+            1286,
+            1286,
+            1286
+          ],
+          "metric": "decode-KDA-layer",
+          "processes": 3,
+          "baseline_median_ms": 664.8848525,
+          "optimized_median_ms": 647.734399,
+          "paired_gm": 1.0223595360643059,
+          "process_gain_min": 0.9939342498870248,
+          "process_gain_max": 1.0473789063393715,
+          "baseline_AA_abs_diff_median_ms": 10.061196999999993
+        },
+        {
+          "case": "M_B8_equal",
+          "batch_size": 8,
+          "lengths": [
+            1286,
+            1286,
+            1286,
+            1286,
+            1286,
+            1286,
+            1286,
+            1286
+          ],
+          "metric": "e2e-decode",
+          "processes": 3,
+          "baseline_median_ms": 17941.088486,
+          "optimized_median_ms": 15468.247366,
+          "paired_gm": 1.0701311253683998,
+          "process_gain_min": 0.7736298367539393,
+          "process_gain_max": 1.331972429503362,
+          "baseline_AA_abs_diff_median_ms": 5206.084922
+        },
+        {
+          "case": "M_B8_equal",
+          "batch_size": 8,
+          "lengths": [
+            1286,
+            1286,
+            1286,
+            1286,
+            1286,
+            1286,
+            1286,
+            1286
+          ],
+          "metric": "e2e-total",
+          "processes": 3,
+          "baseline_median_ms": 34187.1698275,
+          "optimized_median_ms": 28786.334539,
+          "paired_gm": 1.109790039948041,
+          "process_gain_min": 0.99938293551454,
+          "process_gain_max": 1.1876180269211734,
+          "baseline_AA_abs_diff_median_ms": 152.6681819999976
+        }
+      ]
+    },
+    {
+      "case": "M_B4_ragged",
+      "batch_size": 4,
+      "lengths": [
+        326,
+        624,
+        1286,
+        2908
+      ],
+      "metric_rows": [
+        {
+          "case": "M_B4_ragged",
+          "batch_size": 4,
+          "lengths": [
+            326,
+            624,
+            1286,
+            2908
+          ],
+          "metric": "prefill-kernel",
+          "processes": 3,
+          "baseline_median_ms": 19.227721,
+          "optimized_median_ms": 6.925861,
+          "paired_gm": 2.9383677180243484,
+          "process_gain_min": 2.4621538790239024,
+          "process_gain_max": 3.71149773331157,
+          "baseline_AA_abs_diff_median_ms": 4.278514000000001
+        },
+        {
+          "case": "M_B4_ragged",
+          "batch_size": 4,
+          "lengths": [
+            326,
+            624,
+            1286,
+            2908
+          ],
+          "metric": "prefill-KDA-layer",
+          "processes": 3,
+          "baseline_median_ms": 420.0638845,
+          "optimized_median_ms": 404.932274,
+          "paired_gm": 1.0107919758547115,
+          "process_gain_min": 0.8478103192053028,
+          "process_gain_max": 1.159941894389957,
+          "baseline_AA_abs_diff_median_ms": 33.455682999999965
+        },
+        {
+          "case": "M_B4_ragged",
+          "batch_size": 4,
+          "lengths": [
+            326,
+            624,
+            1286,
+            2908
+          ],
+          "metric": "e2e-prefill",
+          "processes": 3,
+          "baseline_median_ms": 8425.385529,
+          "optimized_median_ms": 8200.3357335,
+          "paired_gm": 1.027615488712283,
+          "process_gain_min": 1.0081318124142014,
+          "process_gain_max": 1.0477235489573569,
+          "baseline_AA_abs_diff_median_ms": 548.8687095000005
+        },
+        {
+          "case": "M_B4_ragged",
+          "batch_size": 4,
+          "lengths": [
+            326,
+            624,
+            1286,
+            2908
+          ],
+          "metric": "decode-kernel",
+          "processes": 3,
+          "baseline_median_ms": 11.8917185,
+          "optimized_median_ms": 10.09585,
+          "paired_gm": 1.1609639871153539,
+          "process_gain_min": 1.1368626217703313,
+          "process_gain_max": 1.200921088947737,
+          "baseline_AA_abs_diff_median_ms": 0.2634129999999999
+        },
+        {
+          "case": "M_B4_ragged",
+          "batch_size": 4,
+          "lengths": [
+            326,
+            624,
+            1286,
+            2908
+          ],
+          "metric": "decode-KDA-layer",
+          "processes": 3,
+          "baseline_median_ms": 428.140973,
+          "optimized_median_ms": 420.658348,
+          "paired_gm": 1.0269984012763391,
+          "process_gain_min": 1.015110470887419,
+          "process_gain_max": 1.0343283666392376,
+          "baseline_AA_abs_diff_median_ms": 3.8753060000000232
+        },
+        {
+          "case": "M_B4_ragged",
+          "batch_size": 4,
+          "lengths": [
+            326,
+            624,
+            1286,
+            2908
+          ],
+          "metric": "e2e-decode",
+          "processes": 3,
+          "baseline_median_ms": 11818.89050775,
+          "optimized_median_ms": 11015.5230205,
+          "paired_gm": 0.9626850461884792,
+          "process_gain_min": 0.7877184251608954,
+          "process_gain_max": 1.07816916886003,
+          "baseline_AA_abs_diff_median_ms": 817.9632500000007
+        },
+        {
+          "case": "M_B4_ragged",
+          "batch_size": 4,
+          "lengths": [
+            326,
+            624,
+            1286,
+            2908
+          ],
+          "metric": "e2e-total",
+          "processes": 3,
+          "baseline_median_ms": 20331.46020375,
+          "optimized_median_ms": 19728.8131915,
+          "paired_gm": 0.9858228968978077,
+          "process_gain_min": 0.8720067814418222,
+          "process_gain_max": 1.0493266039381794,
+          "baseline_AA_abs_diff_median_ms": 997.4666230000003
+        }
+      ]
+    }
+  ],
+  "pairs": [
+    {
+      "case": "L_B1",
+      "rep": 0,
+      "A_B_output_identical": true,
+      "metric_rows": {
+        "prefill-kernel": {
+          "baseline_A_ms": 34.366383,
+          "baseline_B_ms": 22.963904,
+          "baseline_mean_ms": 28.6651435,
+          "optimized_ms": 11.308877,
+          "gain": 2.5347471282957623,
+          "AA_absolute_difference_ms": 11.402479
+        },
+        "prefill-KDA-layer": {
+          "baseline_A_ms": 518.486381,
+          "baseline_B_ms": 470.569826,
+          "baseline_mean_ms": 494.52810350000004,
+          "optimized_ms": 623.842452,
+          "gain": 0.7927131311993497,
+          "AA_absolute_difference_ms": 47.91655500000007
+        },
+        "e2e-prefill": {
+          "baseline_A_ms": 12095.676441,
+          "baseline_B_ms": 11903.932359,
+          "baseline_mean_ms": 11999.8044,
+          "optimized_ms": 12307.488854,
+          "gain": 0.9750002248509045,
+          "AA_absolute_difference_ms": 191.74408199999925
+        },
+        "decode-kernel": {
+          "baseline_A_ms": 7.609098,
+          "baseline_B_ms": 7.258477,
+          "baseline_mean_ms": 7.4337875,
+          "optimized_ms": 6.473689,
+          "gain": 1.1483077886503352,
+          "AA_absolute_difference_ms": 0.3506210000000003
+        },
+        "decode-KDA-layer": {
+          "baseline_A_ms": 245.073551,
+          "baseline_B_ms": 247.564609,
+          "baseline_mean_ms": 246.31907999999999,
+          "optimized_ms": 237.693133,
+          "gain": 1.0362902659034747,
+          "AA_absolute_difference_ms": 2.491057999999981
+        },
+        "e2e-decode": {
+          "baseline_A_ms": 6782.273051,
+          "baseline_B_ms": 6884.163459999998,
+          "baseline_mean_ms": 6833.218255499999,
+          "optimized_ms": 6765.020435000002,
+          "gain": 1.0100809481885913,
+          "AA_absolute_difference_ms": 101.89040899999782
+        },
+        "e2e-total": {
+          "baseline_A_ms": 18877.949492,
+          "baseline_B_ms": 18788.095819,
+          "baseline_mean_ms": 18833.022655499997,
+          "optimized_ms": 19072.509289,
+          "gain": 0.9874433599758095,
+          "AA_absolute_difference_ms": 89.85367300000144
+        }
+      }
+    },
+    {
+      "case": "L_B1",
+      "rep": 1,
+      "A_B_output_identical": true,
+      "metric_rows": {
+        "prefill-kernel": {
+          "baseline_A_ms": 19.31997,
+          "baseline_B_ms": 19.019258,
+          "baseline_mean_ms": 19.169614000000003,
+          "optimized_ms": 12.667777,
+          "gain": 1.5132579299430362,
+          "AA_absolute_difference_ms": 0.30071200000000076
+        },
+        "prefill-KDA-layer": {
+          "baseline_A_ms": 583.343696,
+          "baseline_B_ms": 472.402223,
+          "baseline_mean_ms": 527.8729595,
+          "optimized_ms": 463.290198,
+          "gain": 1.13940023289679,
+          "AA_absolute_difference_ms": 110.94147300000003
+        },
+        "e2e-prefill": {
+          "baseline_A_ms": 12354.519956,
+          "baseline_B_ms": 11520.053382,
+          "baseline_mean_ms": 11937.286669000001,
+          "optimized_ms": 11472.378295,
+          "gain": 1.0405241495743407,
+          "AA_absolute_difference_ms": 834.466574
+        },
+        "decode-kernel": {
+          "baseline_A_ms": 7.690878,
+          "baseline_B_ms": 7.519678,
+          "baseline_mean_ms": 7.605278,
+          "optimized_ms": 6.719336,
+          "gain": 1.13184963514252,
+          "AA_absolute_difference_ms": 0.1711999999999998
+        },
+        "decode-KDA-layer": {
+          "baseline_A_ms": 262.010263,
+          "baseline_B_ms": 252.896403,
+          "baseline_mean_ms": 257.453333,
+          "optimized_ms": 248.340706,
+          "gain": 1.0366940528871653,
+          "AA_absolute_difference_ms": 9.113860000000017
+        },
+        "e2e-decode": {
+          "baseline_A_ms": 7379.609493,
+          "baseline_B_ms": 7185.965891999998,
+          "baseline_mean_ms": 7282.787692499999,
+          "optimized_ms": 7084.081519000001,
+          "gain": 1.0280496734780724,
+          "AA_absolute_difference_ms": 193.64360100000158
+        },
+        "e2e-total": {
+          "baseline_A_ms": 19734.129449,
+          "baseline_B_ms": 18706.019274,
+          "baseline_mean_ms": 19220.0743615,
+          "optimized_ms": 18556.459814,
+          "gain": 1.0357619154812778,
+          "AA_absolute_difference_ms": 1028.1101750000016
+        }
+      }
+    },
+    {
+      "case": "L_B1",
+      "rep": 2,
+      "A_B_output_identical": true,
+      "metric_rows": {
+        "prefill-kernel": {
+          "baseline_A_ms": 20.010347,
+          "baseline_B_ms": 21.638666,
+          "baseline_mean_ms": 20.8245065,
+          "optimized_ms": 12.004411,
+          "gain": 1.7347378809339333,
+          "AA_absolute_difference_ms": 1.6283190000000012
+        },
+        "prefill-KDA-layer": {
+          "baseline_A_ms": 496.529996,
+          "baseline_B_ms": 540.145669,
+          "baseline_mean_ms": 518.3378325,
+          "optimized_ms": 497.877009,
+          "gain": 1.0410961404727166,
+          "AA_absolute_difference_ms": 43.615673000000015
+        },
+        "e2e-prefill": {
+          "baseline_A_ms": 12536.451312,
+          "baseline_B_ms": 13368.320266,
+          "baseline_mean_ms": 12952.385789,
+          "optimized_ms": 12242.811919,
+          "gain": 1.057958406507805,
+          "AA_absolute_difference_ms": 831.8689540000014
+        },
+        "decode-kernel": {
+          "baseline_A_ms": 6.990859,
+          "baseline_B_ms": 6.852269,
+          "baseline_mean_ms": 6.921564,
+          "optimized_ms": 6.598685,
+          "gain": 1.0489308096992054,
+          "AA_absolute_difference_ms": 0.13859000000000066
+        },
+        "decode-KDA-layer": {
+          "baseline_A_ms": 243.57077,
+          "baseline_B_ms": 238.91611,
+          "baseline_mean_ms": 241.24344000000002,
+          "optimized_ms": 243.207599,
+          "gain": 0.9919239406660153,
+          "AA_absolute_difference_ms": 4.654660000000007
+        },
+        "e2e-decode": {
+          "baseline_A_ms": 6898.4336090000015,
+          "baseline_B_ms": 6801.939980999998,
+          "baseline_mean_ms": 6850.186795,
+          "optimized_ms": 6832.957016,
+          "gain": 1.0025215699381183,
+          "AA_absolute_difference_ms": 96.49362800000381
+        },
+        "e2e-total": {
+          "baseline_A_ms": 19434.884921,
+          "baseline_B_ms": 20170.260247,
+          "baseline_mean_ms": 19802.572584,
+          "optimized_ms": 19075.768935,
+          "gain": 1.038100883454636,
+          "AA_absolute_difference_ms": 735.3753259999976
+        }
+      }
+    },
+    {
+      "case": "M_B1",
+      "rep": 0,
+      "A_B_output_identical": true,
+      "metric_rows": {
+        "prefill-kernel": {
+          "baseline_A_ms": 5.267329,
+          "baseline_B_ms": 5.150855,
+          "baseline_mean_ms": 5.209092,
+          "optimized_ms": 3.454203,
+          "gain": 1.5080445474686925,
+          "AA_absolute_difference_ms": 0.11647400000000019
+        },
+        "prefill-KDA-layer": {
+          "baseline_A_ms": 79.835754,
+          "baseline_B_ms": 75.120901,
+          "baseline_mean_ms": 77.4783275,
+          "optimized_ms": 78.952845,
+          "gain": 0.9813240738823282,
+          "AA_absolute_difference_ms": 4.714852999999991
+        },
+        "e2e-prefill": {
+          "baseline_A_ms": 2051.980484,
+          "baseline_B_ms": 1983.774994,
+          "baseline_mean_ms": 2017.877739,
+          "optimized_ms": 1966.296779,
+          "gain": 1.026232540555873,
+          "AA_absolute_difference_ms": 68.20549000000005
+        },
+        "decode-kernel": {
+          "baseline_A_ms": 7.00179,
+          "baseline_B_ms": 7.116929,
+          "baseline_mean_ms": 7.059359499999999,
+          "optimized_ms": 6.427829,
+          "gain": 1.0982494244946466,
+          "AA_absolute_difference_ms": 0.1151390000000001
+        },
+        "decode-KDA-layer": {
+          "baseline_A_ms": 238.471506,
+          "baseline_B_ms": 237.495109,
+          "baseline_mean_ms": 237.98330750000002,
+          "optimized_ms": 237.713817,
+          "gain": 1.001133676213697,
+          "AA_absolute_difference_ms": 0.9763969999999915
+        },
+        "e2e-decode": {
+          "baseline_A_ms": 6589.3708320000005,
+          "baseline_B_ms": 6568.300673999999,
+          "baseline_mean_ms": 6578.835752999999,
+          "optimized_ms": 6648.421843,
+          "gain": 0.9895334424253981,
+          "AA_absolute_difference_ms": 21.070158000001356
+        },
+        "e2e-total": {
+          "baseline_A_ms": 8641.351316,
+          "baseline_B_ms": 8552.075668,
+          "baseline_mean_ms": 8596.713491999999,
+          "optimized_ms": 8614.718622,
+          "gain": 0.9979099572731231,
+          "AA_absolute_difference_ms": 89.27564800000073
+        }
+      }
+    },
+    {
+      "case": "M_B1",
+      "rep": 1,
+      "A_B_output_identical": true,
+      "metric_rows": {
+        "prefill-kernel": {
+          "baseline_A_ms": 4.492279,
+          "baseline_B_ms": 3.942009,
+          "baseline_mean_ms": 4.217144,
+          "optimized_ms": 2.490371,
+          "gain": 1.6933798217213418,
+          "AA_absolute_difference_ms": 0.5502699999999998
+        },
+        "prefill-KDA-layer": {
+          "baseline_A_ms": 76.569585,
+          "baseline_B_ms": 79.531082,
+          "baseline_mean_ms": 78.0503335,
+          "optimized_ms": 88.44557,
+          "gain": 0.8824674147048857,
+          "AA_absolute_difference_ms": 2.9614969999999943
+        },
+        "e2e-prefill": {
+          "baseline_A_ms": 2110.902562,
+          "baseline_B_ms": 2215.130487,
+          "baseline_mean_ms": 2163.0165245,
+          "optimized_ms": 1897.765503,
+          "gain": 1.13977017765403,
+          "AA_absolute_difference_ms": 104.22792499999969
+        },
+        "decode-kernel": {
+          "baseline_A_ms": 7.544914,
+          "baseline_B_ms": 7.653447,
+          "baseline_mean_ms": 7.5991805,
+          "optimized_ms": 7.140133,
+          "gain": 1.064291169366173,
+          "AA_absolute_difference_ms": 0.10853299999999955
+        },
+        "decode-KDA-layer": {
+          "baseline_A_ms": 260.739306,
+          "baseline_B_ms": 264.792108,
+          "baseline_mean_ms": 262.765707,
+          "optimized_ms": 259.286409,
+          "gain": 1.0134187442119267,
+          "AA_absolute_difference_ms": 4.052801999999986
+        },
+        "e2e-decode": {
+          "baseline_A_ms": 10092.984336999998,
+          "baseline_B_ms": 10067.815838,
+          "baseline_mean_ms": 10080.400087499998,
+          "optimized_ms": 9917.73145,
+          "gain": 1.0164017989718808,
+          "AA_absolute_difference_ms": 25.16849899999761
+        },
+        "e2e-total": {
+          "baseline_A_ms": 12203.886899,
+          "baseline_B_ms": 12282.946325,
+          "baseline_mean_ms": 12243.416612,
+          "optimized_ms": 11815.496953,
+          "gain": 1.036216814299237,
+          "AA_absolute_difference_ms": 79.05942600000162
+        }
+      }
+    },
+    {
+      "case": "M_B1",
+      "rep": 2,
+      "A_B_output_identical": true,
+      "metric_rows": {
+        "prefill-kernel": {
+          "baseline_A_ms": 5.218808,
+          "baseline_B_ms": 4.476267,
+          "baseline_mean_ms": 4.8475375,
+          "optimized_ms": 2.532735,
+          "gain": 1.9139536903781877,
+          "AA_absolute_difference_ms": 0.7425410000000001
+        },
+        "prefill-KDA-layer": {
+          "baseline_A_ms": 87.119957,
+          "baseline_B_ms": 85.520844,
+          "baseline_mean_ms": 86.3204005,
+          "optimized_ms": 85.534733,
+          "gain": 1.0091853621615912,
+          "AA_absolute_difference_ms": 1.5991130000000027
+        },
+        "e2e-prefill": {
+          "baseline_A_ms": 2006.424521,
+          "baseline_B_ms": 1965.78546,
+          "baseline_mean_ms": 1986.1049905,
+          "optimized_ms": 1978.328243,
+          "gain": 1.003930969255237,
+          "AA_absolute_difference_ms": 40.639060999999856
+        },
+        "decode-kernel": {
+          "baseline_A_ms": 7.613555,
+          "baseline_B_ms": 7.482007,
+          "baseline_mean_ms": 7.5477810000000005,
+          "optimized_ms": 7.078961,
+          "gain": 1.0662272330642875,
+          "AA_absolute_difference_ms": 0.13154799999999955
+        },
+        "decode-KDA-layer": {
+          "baseline_A_ms": 255.145295,
+          "baseline_B_ms": 255.629567,
+          "baseline_mean_ms": 255.387431,
+          "optimized_ms": 254.966265,
+          "gain": 1.0016518499025744,
+          "AA_absolute_difference_ms": 0.48427200000000425
+        },
+        "e2e-decode": {
+          "baseline_A_ms": 10725.599452999999,
+          "baseline_B_ms": 10727.316777,
+          "baseline_mean_ms": 10726.458115,
+          "optimized_ms": 10715.736077,
+          "gain": 1.0010005880998705,
+          "AA_absolute_difference_ms": 1.7173240000010992
+        },
+        "e2e-total": {
+          "baseline_A_ms": 12732.023974,
+          "baseline_B_ms": 12693.102237,
+          "baseline_mean_ms": 12712.5631055,
+          "optimized_ms": 12694.06432,
+          "gain": 1.0014572783809559,
+          "AA_absolute_difference_ms": 38.921737000000576
+        }
+      }
+    },
+    {
+      "case": "M_B4_equal",
+      "rep": 0,
+      "A_B_output_identical": true,
+      "metric_rows": {
+        "prefill-kernel": {
+          "baseline_A_ms": 19.763487,
+          "baseline_B_ms": 20.499037,
+          "baseline_mean_ms": 20.131262,
+          "optimized_ms": 8.182697,
+          "gain": 2.4602233224571313,
+          "AA_absolute_difference_ms": 0.7355499999999999
+        },
+        "prefill-KDA-layer": {
+          "baseline_A_ms": 435.322519,
+          "baseline_B_ms": 443.285393,
+          "baseline_mean_ms": 439.30395599999997,
+          "optimized_ms": 422.180344,
+          "gain": 1.040559946106823,
+          "AA_absolute_difference_ms": 7.962873999999999
+        },
+        "e2e-prefill": {
+          "baseline_A_ms": 8489.808025,
+          "baseline_B_ms": 8378.069572,
+          "baseline_mean_ms": 8433.9387985,
+          "optimized_ms": 8209.0357835,
+          "gain": 1.0273970075087322,
+          "AA_absolute_difference_ms": 111.73845299999994
+        },
+        "decode-kernel": {
+          "baseline_A_ms": 11.814726,
+          "baseline_B_ms": 11.74395,
+          "baseline_mean_ms": 11.779338,
+          "optimized_ms": 9.869237,
+          "gain": 1.1935408988557068,
+          "AA_absolute_difference_ms": 0.0707760000000004
+        },
+        "decode-KDA-layer": {
+          "baseline_A_ms": 438.556097,
+          "baseline_B_ms": 428.630412,
+          "baseline_mean_ms": 433.5932545,
+          "optimized_ms": 397.135836,
+          "gain": 1.091800878176101,
+          "AA_absolute_difference_ms": 9.925685000000044
+        },
+        "e2e-decode": {
+          "baseline_A_ms": 11815.3091965,
+          "baseline_B_ms": 11782.2973625,
+          "baseline_mean_ms": 11798.8032795,
+          "optimized_ms": 11219.250727999999,
+          "gain": 1.0516569747437416,
+          "AA_absolute_difference_ms": 33.01183400000082
+        },
+        "e2e-total": {
+          "baseline_A_ms": 20305.1172215,
+          "baseline_B_ms": 20160.3669345,
+          "baseline_mean_ms": 20232.742078000003,
+          "optimized_ms": 19428.286511500002,
+          "gain": 1.04140640843565,
+          "AA_absolute_difference_ms": 144.75028699999893
+        }
+      }
+    },
+    {
+      "case": "M_B4_equal",
+      "rep": 1,
+      "A_B_output_identical": true,
+      "metric_rows": {
+        "prefill-kernel": {
+          "baseline_A_ms": 15.606553,
+          "baseline_B_ms": 16.557393,
+          "baseline_mean_ms": 16.081973,
+          "optimized_ms": 7.201142,
+          "gain": 2.233253142348811,
+          "AA_absolute_difference_ms": 0.9508400000000012
+        },
+        "prefill-KDA-layer": {
+          "baseline_A_ms": 342.424729,
+          "baseline_B_ms": 355.787295,
+          "baseline_mean_ms": 349.10601199999996,
+          "optimized_ms": 341.527225,
+          "gain": 1.0221908721918143,
+          "AA_absolute_difference_ms": 13.362565999999958
+        },
+        "e2e-prefill": {
+          "baseline_A_ms": 6968.1391185,
+          "baseline_B_ms": 7006.178802,
+          "baseline_mean_ms": 6987.158960250001,
+          "optimized_ms": 6826.529881,
+          "gain": 1.0235301217529382,
+          "AA_absolute_difference_ms": 38.03968350000014
+        },
+        "decode-kernel": {
+          "baseline_A_ms": 12.328853,
+          "baseline_B_ms": 12.198433,
+          "baseline_mean_ms": 12.263643,
+          "optimized_ms": 10.056266,
+          "gain": 1.219502646409711,
+          "AA_absolute_difference_ms": 0.13042000000000087
+        },
+        "decode-KDA-layer": {
+          "baseline_A_ms": 441.970126,
+          "baseline_B_ms": 434.81847,
+          "baseline_mean_ms": 438.394298,
+          "optimized_ms": 400.766633,
+          "gain": 1.0938892160715386,
+          "AA_absolute_difference_ms": 7.151656000000003
+        },
+        "e2e-decode": {
+          "baseline_A_ms": 11571.7685895,
+          "baseline_B_ms": 11610.2354325,
+          "baseline_mean_ms": 11591.002011,
+          "optimized_ms": 10908.279247999999,
+          "gain": 1.062587576599231,
+          "AA_absolute_difference_ms": 38.46684300000015
+        },
+        "e2e-total": {
+          "baseline_A_ms": 18539.907708,
+          "baseline_B_ms": 18616.4142345,
+          "baseline_mean_ms": 18578.16097125,
+          "optimized_ms": 17734.809129,
+          "gain": 1.0475534772387793,
+          "AA_absolute_difference_ms": 76.5065265000012
+        }
+      }
+    },
+    {
+      "case": "M_B4_equal",
+      "rep": 2,
+      "A_B_output_identical": true,
+      "metric_rows": {
+        "prefill-kernel": {
+          "baseline_A_ms": 22.528376,
+          "baseline_B_ms": 22.164511,
+          "baseline_mean_ms": 22.3464435,
+          "optimized_ms": 8.104203,
+          "gain": 2.757389406459833,
+          "AA_absolute_difference_ms": 0.36386500000000055
+        },
+        "prefill-KDA-layer": {
+          "baseline_A_ms": 492.304776,
+          "baseline_B_ms": 472.161203,
+          "baseline_mean_ms": 482.23298950000003,
+          "optimized_ms": 521.654555,
+          "gain": 0.9244297493002818,
+          "AA_absolute_difference_ms": 20.143573000000004
+        },
+        "e2e-prefill": {
+          "baseline_A_ms": 9660.747865000001,
+          "baseline_B_ms": 10200.478599499998,
+          "baseline_mean_ms": 9930.61323225,
+          "optimized_ms": 9304.7400125,
+          "gain": 1.0672639126842018,
+          "AA_absolute_difference_ms": 539.7307344999972
+        },
+        "decode-kernel": {
+          "baseline_A_ms": 11.822237,
+          "baseline_B_ms": 11.936505,
+          "baseline_mean_ms": 11.879370999999999,
+          "optimized_ms": 10.715828,
+          "gain": 1.108581716690488,
+          "AA_absolute_difference_ms": 0.11426800000000092
+        },
+        "decode-KDA-layer": {
+          "baseline_A_ms": 434.532426,
+          "baseline_B_ms": 430.247684,
+          "baseline_mean_ms": 432.39005499999996,
+          "optimized_ms": 410.211263,
+          "gain": 1.0540667553538139,
+          "AA_absolute_difference_ms": 4.284741999999994
+        },
+        "e2e-decode": {
+          "baseline_A_ms": 15966.560252,
+          "baseline_B_ms": 14943.0119845,
+          "baseline_mean_ms": 15454.78611825,
+          "optimized_ms": 15579.2149825,
+          "gain": 0.9920131492896292,
+          "AA_absolute_difference_ms": 1023.5482674999985
+        },
+        "e2e-total": {
+          "baseline_A_ms": 25627.308117,
+          "baseline_B_ms": 25143.490584,
+          "baseline_mean_ms": 25385.3993505,
+          "optimized_ms": 24883.954995,
+          "gain": 1.0201513125867956,
+          "AA_absolute_difference_ms": 483.8175330000013
+        }
+      }
+    },
+    {
+      "case": "M_B4_ragged",
+      "rep": 0,
+      "A_B_output_identical": true,
+      "metric_rows": {
+        "prefill-kernel": {
+          "baseline_A_ms": 26.219923,
+          "baseline_B_ms": 21.71361,
+          "baseline_mean_ms": 23.9667665,
+          "optimized_ms": 6.457438,
+          "gain": 3.71149773331157,
+          "AA_absolute_difference_ms": 4.506313000000002
+        },
+        "prefill-KDA-layer": {
+          "baseline_A_ms": 436.791726,
+          "baseline_B_ms": 403.336043,
+          "baseline_mean_ms": 420.0638845,
+          "optimized_ms": 495.469181,
+          "gain": 0.8478103192053028,
+          "AA_absolute_difference_ms": 33.455682999999965
+        },
+        "e2e-prefill": {
+          "baseline_A_ms": 8150.364353499999,
+          "baseline_B_ms": 8699.233063,
+          "baseline_mean_ms": 8424.79870825,
+          "optimized_ms": 8200.3357335,
+          "gain": 1.0273724127943962,
+          "AA_absolute_difference_ms": 548.8687095000005
+        },
+        "decode-kernel": {
+          "baseline_A_ms": 11.691246,
+          "baseline_B_ms": 12.092191,
+          "baseline_mean_ms": 11.8917185,
+          "optimized_ms": 10.375543,
+          "gain": 1.146129749546602,
+          "AA_absolute_difference_ms": 0.4009450000000001
+        },
+        "decode-KDA-layer": {
+          "baseline_A_ms": 427.999379,
+          "baseline_B_ms": 428.282567,
+          "baseline_mean_ms": 428.140973,
+          "optimized_ms": 421.767862,
+          "gain": 1.015110470887419,
+          "AA_absolute_difference_ms": 0.28318799999999555
+        },
+        "e2e-decode": {
+          "baseline_A_ms": 12315.6431205,
+          "baseline_B_ms": 11497.6798705,
+          "baseline_mean_ms": 11906.6614955,
+          "optimized_ms": 15115.377671999999,
+          "gain": 0.7877184251608954,
+          "AA_absolute_difference_ms": 817.9632500000007
+        },
+        "e2e-total": {
+          "baseline_A_ms": 20466.007474,
+          "baseline_B_ms": 20196.9129335,
+          "baseline_mean_ms": 20331.46020375,
+          "optimized_ms": 23315.7134055,
+          "gain": 0.8720067814418222,
+          "AA_absolute_difference_ms": 269.0945404999984
+        }
+      }
+    },
+    {
+      "case": "M_B4_ragged",
+      "rep": 1,
+      "A_B_output_identical": true,
+      "metric_rows": {
+        "prefill-kernel": {
+          "baseline_A_ms": 21.366978,
+          "baseline_B_ms": 17.088464,
+          "baseline_mean_ms": 19.227721,
+          "optimized_ms": 6.925861,
+          "gain": 2.776221035911636,
+          "AA_absolute_difference_ms": 4.278514000000001
+        },
+        "prefill-KDA-layer": {
+          "baseline_A_ms": 452.100915,
+          "baseline_B_ms": 352.187024,
+          "baseline_mean_ms": 402.1439695,
+          "optimized_ms": 346.693202,
+          "gain": 1.159941894389957,
+          "AA_absolute_difference_ms": 99.91389099999998
+        },
+        "e2e-prefill": {
+          "baseline_A_ms": 8908.676105999999,
+          "baseline_B_ms": 7942.094952,
+          "baseline_mean_ms": 8425.385529,
+          "optimized_ms": 8041.6112985,
+          "gain": 1.0477235489573569,
+          "AA_absolute_difference_ms": 966.5811539999986
+        },
+        "decode-kernel": {
+          "baseline_A_ms": 11.900241,
+          "baseline_B_ms": 11.978701,
+          "baseline_mean_ms": 11.939471,
+          "optimized_ms": 9.941928,
+          "gain": 1.200921088947737,
+          "AA_absolute_difference_ms": 0.07845999999999975
+        },
+        "decode-KDA-layer": {
+          "baseline_A_ms": 433.161209,
+          "baseline_B_ms": 437.036515,
+          "baseline_mean_ms": 435.098862,
+          "optimized_ms": 420.658348,
+          "gain": 1.0343283666392376,
+          "AA_absolute_difference_ms": 3.8753060000000232
+        },
+        "e2e-decode": {
+          "baseline_A_ms": 11688.5995435,
+          "baseline_B_ms": 11454.945469999999,
+          "baseline_mean_ms": 11571.77250675,
+          "optimized_ms": 11015.5230205,
+          "gain": 1.050496874748009,
+          "AA_absolute_difference_ms": 233.6540735000017
+        },
+        "e2e-total": {
+          "baseline_A_ms": 20597.2756495,
+          "baseline_B_ms": 19397.040422,
+          "baseline_mean_ms": 19997.15803575,
+          "optimized_ms": 19057.134319,
+          "gain": 1.0493266039381794,
+          "AA_absolute_difference_ms": 1200.2352275000012
+        }
+      }
+    },
+    {
+      "case": "M_B4_ragged",
+      "rep": 2,
+      "A_B_output_identical": true,
+      "metric_rows": {
+        "prefill-kernel": {
+          "baseline_A_ms": 17.4727,
+          "baseline_B_ms": 17.191344,
+          "baseline_mean_ms": 17.332022000000002,
+          "optimized_ms": 7.039374,
+          "gain": 2.4621538790239024,
+          "AA_absolute_difference_ms": 0.28135599999999883
+        },
+        "prefill-KDA-layer": {
+          "baseline_A_ms": 414.277799,
+          "baseline_B_ms": 436.199669,
+          "baseline_mean_ms": 425.238734,
+          "optimized_ms": 404.932274,
+          "gain": 1.0501477933566739,
+          "AA_absolute_difference_ms": 21.921869999999956
+        },
+        "e2e-prefill": {
+          "baseline_A_ms": 9008.39297,
+          "baseline_B_ms": 8667.8134265,
+          "baseline_mean_ms": 8838.10319825,
+          "optimized_ms": 8766.813118499998,
+          "gain": 1.0081318124142014,
+          "AA_absolute_difference_ms": 340.5795435
+        },
+        "decode-kernel": {
+          "baseline_A_ms": 11.345888,
+          "baseline_B_ms": 11.609301,
+          "baseline_mean_ms": 11.4775945,
+          "optimized_ms": 10.09585,
+          "gain": 1.1368626217703313,
+          "AA_absolute_difference_ms": 0.2634129999999999
+        },
+        "decode-KDA-layer": {
+          "baseline_A_ms": 421.603445,
+          "baseline_B_ms": 433.967531,
+          "baseline_mean_ms": 427.785488,
+          "optimized_ms": 414.65651,
+          "gain": 1.0316622980307242,
+          "AA_absolute_difference_ms": 12.364085999999986
+        },
+        "e2e-decode": {
+          "baseline_A_ms": 11149.8674245,
+          "baseline_B_ms": 12487.913591,
+          "baseline_mean_ms": 11818.89050775,
+          "optimized_ms": 10962.000073000003,
+          "gain": 1.07816916886003,
+          "AA_absolute_difference_ms": 1338.0461665000003
+        },
+        "e2e-total": {
+          "baseline_A_ms": 20158.2603945,
+          "baseline_B_ms": 21155.7270175,
+          "baseline_mean_ms": 20656.993706,
+          "optimized_ms": 19728.8131915,
+          "gain": 1.0470469513543723,
+          "AA_absolute_difference_ms": 997.4666230000003
+        }
+      }
+    },
+    {
+      "case": "M_B8_equal",
+      "rep": 0,
+      "A_B_output_identical": true,
+      "metric_rows": {
+        "prefill-kernel": {
+          "baseline_A_ms": 38.215062,
+          "baseline_B_ms": 38.301355,
+          "baseline_mean_ms": 38.2582085,
+          "optimized_ms": 19.891474,
+          "gain": 1.9233470832779915,
+          "AA_absolute_difference_ms": 0.08629299999999773
+        },
+        "prefill-KDA-layer": {
+          "baseline_A_ms": 836.614901,
+          "baseline_B_ms": 855.463524,
+          "baseline_mean_ms": 846.0392125000001,
+          "optimized_ms": 895.434465,
+          "gain": 0.9448365520529747,
+          "AA_absolute_difference_ms": 18.848622999999975
+        },
+        "e2e-prefill": {
+          "baseline_A_ms": 17343.401675499998,
+          "baseline_B_ms": 8639.805715499999,
+          "baseline_mean_ms": 12991.603695499998,
+          "optimized_ms": 8486.5875985,
+          "gain": 1.5308395211517356,
+          "AA_absolute_difference_ms": 8703.595959999999
+        },
+        "decode-kernel": {
+          "baseline_A_ms": 21.827975,
+          "baseline_B_ms": 21.863483,
+          "baseline_mean_ms": 21.845729,
+          "optimized_ms": 18.784742,
+          "gain": 1.1629507075476468,
+          "AA_absolute_difference_ms": 0.035508000000000095
+        },
+        "decode-KDA-layer": {
+          "baseline_A_ms": 641.096341,
+          "baseline_B_ms": 644.077211,
+          "baseline_mean_ms": 642.5867760000001,
+          "optimized_ms": 646.508334,
+          "gain": 0.9939342498870248,
+          "AA_absolute_difference_ms": 2.9808699999999817
+        },
+        "e2e-decode": {
+          "baseline_A_ms": 11180.652593,
+          "baseline_B_ms": 19731.580371,
+          "baseline_mean_ms": 15456.116482000001,
+          "optimized_ms": 19978.6974955,
+          "gain": 0.7736298367539393,
+          "AA_absolute_difference_ms": 8550.927778
+        },
+        "e2e-total": {
+          "baseline_A_ms": 28524.0542685,
+          "baseline_B_ms": 28371.386086500002,
+          "baseline_mean_ms": 28447.7201775,
+          "optimized_ms": 28465.285094,
+          "gain": 0.99938293551454,
+          "AA_absolute_difference_ms": 152.6681819999976
+        }
+      }
+    },
+    {
+      "case": "M_B8_equal",
+      "rep": 1,
+      "A_B_output_identical": true,
+      "metric_rows": {
+        "prefill-kernel": {
+          "baseline_A_ms": 39.635445,
+          "baseline_B_ms": 36.361481,
+          "baseline_mean_ms": 37.998463,
+          "optimized_ms": 14.860299,
+          "gain": 2.5570456556762418,
+          "AA_absolute_difference_ms": 3.2739639999999994
+        },
+        "prefill-KDA-layer": {
+          "baseline_A_ms": 986.391609,
+          "baseline_B_ms": 945.44436,
+          "baseline_mean_ms": 965.9179845,
+          "optimized_ms": 737.98081,
+          "gain": 1.3088659913799112,
+          "AA_absolute_difference_ms": 40.947249000000056
+        },
+        "e2e-prefill": {
+          "baseline_A_ms": 13682.0335085,
+          "baseline_B_ms": 18810.129174499998,
+          "baseline_mean_ms": 16246.0813415,
+          "optimized_ms": 13700.6074515,
+          "gain": 1.1857927759050793,
+          "AA_absolute_difference_ms": 5128.095665999997
+        },
+        "decode-kernel": {
+          "baseline_A_ms": 23.338319,
+          "baseline_B_ms": 23.164887,
+          "baseline_mean_ms": 23.251603,
+          "optimized_ms": 19.435732,
+          "gain": 1.1963327648271749,
+          "AA_absolute_difference_ms": 0.17343199999999825
+        },
+        "decode-KDA-layer": {
+          "baseline_A_ms": 693.906252,
+          "baseline_B_ms": 711.684435,
+          "baseline_mean_ms": 702.7953435,
+          "optimized_ms": 671.003912,
+          "gain": 1.0473789063393715,
+          "AA_absolute_difference_ms": 17.778183000000013
+        },
+        "e2e-decode": {
+          "baseline_A_ms": 20544.130947,
+          "baseline_B_ms": 15338.046025000001,
+          "baseline_mean_ms": 17941.088486,
+          "optimized_ms": 15085.7270875,
+          "gain": 1.1892756896593966,
+          "AA_absolute_difference_ms": 5206.084922
+        },
+        "e2e-total": {
+          "baseline_A_ms": 34226.1644555,
+          "baseline_B_ms": 34148.1751995,
+          "baseline_mean_ms": 34187.1698275,
+          "optimized_ms": 28786.334539,
+          "gain": 1.1876180269211734,
+          "AA_absolute_difference_ms": 77.98925600000075
+        }
+      }
+    },
+    {
+      "case": "M_B8_equal",
+      "rep": 2,
+      "A_B_output_identical": true,
+      "metric_rows": {
+        "prefill-kernel": {
+          "baseline_A_ms": 32.795342,
+          "baseline_B_ms": 36.392443,
+          "baseline_mean_ms": 34.593892499999995,
+          "optimized_ms": 19.567478,
+          "gain": 1.7679280130019819,
+          "AA_absolute_difference_ms": 3.597101000000002
+        },
+        "prefill-KDA-layer": {
+          "baseline_A_ms": 947.5644,
+          "baseline_B_ms": 966.215735,
+          "baseline_mean_ms": 956.8900675,
+          "optimized_ms": 946.110933,
+          "gain": 1.011393097916986,
+          "AA_absolute_difference_ms": 18.651335000000017
+        },
+        "e2e-prefill": {
+          "baseline_A_ms": 13870.609176000002,
+          "baseline_B_ms": 14529.118883,
+          "baseline_mean_ms": 14199.8640295,
+          "optimized_ms": 14752.465802,
+          "gain": 0.9625417350620068,
+          "AA_absolute_difference_ms": 658.5097069999974
+        },
+        "decode-kernel": {
+          "baseline_A_ms": 21.836803,
+          "baseline_B_ms": 21.787272,
+          "baseline_mean_ms": 21.812037500000002,
+          "optimized_ms": 19.098084,
+          "gain": 1.142106061529523,
+          "AA_absolute_difference_ms": 0.049530999999998215
+        },
+        "decode-KDA-layer": {
+          "baseline_A_ms": 659.854254,
+          "baseline_B_ms": 669.915451,
+          "baseline_mean_ms": 664.8848525,
+          "optimized_ms": 647.734399,
+          "gain": 1.0264776018171606,
+          "AA_absolute_difference_ms": 10.061196999999993
+        },
+        "e2e-decode": {
+          "baseline_A_ms": 20445.987064999998,
+          "baseline_B_ms": 20760.5709835,
+          "baseline_mean_ms": 20603.279024249998,
+          "optimized_ms": 15468.247366,
+          "gain": 1.331972429503362,
+          "AA_absolute_difference_ms": 314.5839185000041
+        },
+        "e2e-total": {
+          "baseline_A_ms": 34316.596241,
+          "baseline_B_ms": 35289.689866500004,
+          "baseline_mean_ms": 34803.14305375,
+          "optimized_ms": 30220.713168000002,
+          "gain": 1.151632089563069,
+          "AA_absolute_difference_ms": 973.0936255000051
+        }
+      }
+    },
+    {
+      "case": "S_B1",
+      "rep": 0,
+      "A_B_output_identical": true,
+      "metric_rows": {
+        "prefill-kernel": {
+          "baseline_A_ms": 1.417839,
+          "baseline_B_ms": 1.402042,
+          "baseline_mean_ms": 1.4099405,
+          "optimized_ms": 0.683261,
+          "gain": 2.063545994868725,
+          "AA_absolute_difference_ms": 0.01579700000000006
+        },
+        "prefill-KDA-layer": {
+          "baseline_A_ms": 12.922573,
+          "baseline_B_ms": 12.92557,
+          "baseline_mean_ms": 12.9240715,
+          "optimized_ms": 11.796877,
+          "gain": 1.0955502460524087,
+          "AA_absolute_difference_ms": 0.0029970000000005825
+        },
+        "e2e-prefill": {
+          "baseline_A_ms": 312.086986,
+          "baseline_B_ms": 311.022607,
+          "baseline_mean_ms": 311.5547965,
+          "optimized_ms": 291.879406,
+          "gain": 1.0674093139000016,
+          "AA_absolute_difference_ms": 1.0643790000000308
+        },
+        "decode-kernel": {
+          "baseline_A_ms": 7.106732,
+          "baseline_B_ms": 7.131051,
+          "baseline_mean_ms": 7.1188915,
+          "optimized_ms": 6.48565,
+          "gain": 1.0976373223963674,
+          "AA_absolute_difference_ms": 0.0243190000000002
+        },
+        "decode-KDA-layer": {
+          "baseline_A_ms": 241.204403,
+          "baseline_B_ms": 249.029403,
+          "baseline_mean_ms": 245.116903,
+          "optimized_ms": 240.840427,
+          "gain": 1.017756470760617,
+          "AA_absolute_difference_ms": 7.824999999999989
+        },
+        "e2e-decode": {
+          "baseline_A_ms": 6623.133967,
+          "baseline_B_ms": 6631.668703,
+          "baseline_mean_ms": 6627.4013350000005,
+          "optimized_ms": 6565.862003,
+          "gain": 1.0093726203767126,
+          "AA_absolute_difference_ms": 8.534736000000521
+        },
+        "e2e-total": {
+          "baseline_A_ms": 6935.220953,
+          "baseline_B_ms": 6942.69131,
+          "baseline_mean_ms": 6938.9561315,
+          "optimized_ms": 6857.741409,
+          "gain": 1.0118427799557177,
+          "AA_absolute_difference_ms": 7.470357000000149
+        }
+      }
+    },
+    {
+      "case": "S_B1",
+      "rep": 1,
+      "A_B_output_identical": true,
+      "metric_rows": {
+        "prefill-kernel": {
+          "baseline_A_ms": 1.334166,
+          "baseline_B_ms": 1.31582,
+          "baseline_mean_ms": 1.324993,
+          "optimized_ms": 0.804365,
+          "gain": 1.6472534235079848,
+          "AA_absolute_difference_ms": 0.018345999999999973
+        },
+        "prefill-KDA-layer": {
+          "baseline_A_ms": 12.704336,
+          "baseline_B_ms": 12.868766,
+          "baseline_mean_ms": 12.786551,
+          "optimized_ms": 11.936489,
+          "gain": 1.0712154135106227,
+          "AA_absolute_difference_ms": 0.1644300000000012
+        },
+        "e2e-prefill": {
+          "baseline_A_ms": 305.957693,
+          "baseline_B_ms": 324.961081,
+          "baseline_mean_ms": 315.459387,
+          "optimized_ms": 300.512735,
+          "gain": 1.0497371667127517,
+          "AA_absolute_difference_ms": 19.003387999999973
+        },
+        "decode-kernel": {
+          "baseline_A_ms": 7.13219,
+          "baseline_B_ms": 7.198164,
+          "baseline_mean_ms": 7.165177,
+          "optimized_ms": 6.576899,
+          "gain": 1.0894461052237536,
+          "AA_absolute_difference_ms": 0.06597400000000064
+        },
+        "decode-KDA-layer": {
+          "baseline_A_ms": 249.495502,
+          "baseline_B_ms": 242.801844,
+          "baseline_mean_ms": 246.14867299999997,
+          "optimized_ms": 244.014582,
+          "gain": 1.0087457519239567,
+          "AA_absolute_difference_ms": 6.693657999999999
+        },
+        "e2e-decode": {
+          "baseline_A_ms": 6691.145609,
+          "baseline_B_ms": 6717.91894,
+          "baseline_mean_ms": 6704.532274499999,
+          "optimized_ms": 6681.681052999999,
+          "gain": 1.0034199808878546,
+          "AA_absolute_difference_ms": 26.773330999999416
+        },
+        "e2e-total": {
+          "baseline_A_ms": 6997.103302,
+          "baseline_B_ms": 7042.880021,
+          "baseline_mean_ms": 7019.9916615,
+          "optimized_ms": 6982.193788,
+          "gain": 1.005413466690793,
+          "AA_absolute_difference_ms": 45.7767189999995
+        }
+      }
+    },
+    {
+      "case": "S_B1",
+      "rep": 2,
+      "A_B_output_identical": true,
+      "metric_rows": {
+        "prefill-kernel": {
+          "baseline_A_ms": 1.293844,
+          "baseline_B_ms": 1.2909,
+          "baseline_mean_ms": 1.2923719999999999,
+          "optimized_ms": 0.986429,
+          "gain": 1.3101520737934507,
+          "AA_absolute_difference_ms": 0.0029440000000000577
+        },
+        "prefill-KDA-layer": {
+          "baseline_A_ms": 12.313629,
+          "baseline_B_ms": 12.163054,
+          "baseline_mean_ms": 12.2383415,
+          "optimized_ms": 13.557775,
+          "gain": 0.9026806758483602,
+          "AA_absolute_difference_ms": 0.1505749999999999
+        },
+        "e2e-prefill": {
+          "baseline_A_ms": 305.298655,
+          "baseline_B_ms": 307.359671,
+          "baseline_mean_ms": 306.329163,
+          "optimized_ms": 306.102059,
+          "gain": 1.0007419224840954,
+          "AA_absolute_difference_ms": 2.061015999999995
+        },
+        "decode-kernel": {
+          "baseline_A_ms": 6.925494,
+          "baseline_B_ms": 7.402546,
+          "baseline_mean_ms": 7.16402,
+          "optimized_ms": 6.748113,
+          "gain": 1.0616330817222532,
+          "AA_absolute_difference_ms": 0.4770520000000005
+        },
+        "decode-KDA-layer": {
+          "baseline_A_ms": 238.727942,
+          "baseline_B_ms": 256.399541,
+          "baseline_mean_ms": 247.5637415,
+          "optimized_ms": 247.266128,
+          "gain": 1.0012036161297433,
+          "AA_absolute_difference_ms": 17.671598999999986
+        },
+        "e2e-decode": {
+          "baseline_A_ms": 6523.821578,
+          "baseline_B_ms": 6677.914669,
+          "baseline_mean_ms": 6600.8681235,
+          "optimized_ms": 6646.880874,
+          "gain": 0.9930775424786107,
+          "AA_absolute_difference_ms": 154.09309099999973
+        },
+        "e2e-total": {
+          "baseline_A_ms": 6829.120233,
+          "baseline_B_ms": 6985.27434,
+          "baseline_mean_ms": 6907.1972865,
+          "optimized_ms": 6952.982933,
+          "gain": 0.9934149634852842,
+          "AA_absolute_difference_ms": 156.1541070000003
+        }
+      }
+    }
+  ],
+  "arms": [
+    {
+      "case": "M_B1",
+      "rep": 0,
+      "label": "fixed_B",
+      "measurement": "main_M_B1_r0_fixed_B",
+      "offered_batch": 1,
+      "selected_requests": [
+        "M_B1_source42290"
+      ],
+      "metrics_ms": {
+        "prefill-kernel": 5.150855,
+        "prefill-KDA-layer": 75.120901,
+        "e2e-prefill": 1983.774994,
+        "decode-kernel": 7.116929,
+        "decode-KDA-layer": 237.495109,
+        "e2e-decode": 6568.300673999999,
+        "e2e-total": 8552.075668
+      },
+      "supplement_ms": {
+        "all_kda_prefill_core": 99.854316,
+        "all_kda_decode_core": 140.938817,
+        "cohort_elapsed": 8552.075668,
+        "independent_request_ttft_median": 1983.774994
+      },
+      "output_hashes": {
+        "M_B1_source42290": "0b838c3e37602347aa1df3583f85a06a3af1c7b3ecb60549b5a75b874caace13"
+      }
+    },
+    {
+      "case": "M_B1",
+      "rep": 0,
+      "label": "fixed_optimized",
+      "measurement": "main_M_B1_r0_fixed_optimized",
+      "offered_batch": 1,
+      "selected_requests": [
+        "M_B1_source42290"
+      ],
+      "metrics_ms": {
+        "prefill-kernel": 3.454203,
+        "prefill-KDA-layer": 78.952845,
+        "e2e-prefill": 1966.296779,
+        "decode-kernel": 6.427829,
+        "decode-KDA-layer": 237.713817,
+        "e2e-decode": 6648.421843,
+        "e2e-total": 8614.718622
+      },
+      "supplement_ms": {
+        "all_kda_prefill_core": 54.845231,
+        "all_kda_decode_core": 129.749024,
+        "cohort_elapsed": 8614.718622,
+        "independent_request_ttft_median": 1966.296779
+      },
+      "output_hashes": {
+        "M_B1_source42290": "e2daee0d15a63402e7d8510eedc670cb266637447f9c4002452c33edc47baabe"
+      }
+    },
+    {
+      "case": "M_B1",
+      "rep": 0,
+      "label": "fixed_A",
+      "measurement": "main_M_B1_r0_fixed_A",
+      "offered_batch": 1,
+      "selected_requests": [
+        "M_B1_source42290"
+      ],
+      "metrics_ms": {
+        "prefill-kernel": 5.267329,
+        "prefill-KDA-layer": 79.835754,
+        "e2e-prefill": 2051.980484,
+        "decode-kernel": 7.00179,
+        "decode-KDA-layer": 238.471506,
+        "e2e-decode": 6589.3708320000005,
+        "e2e-total": 8641.351316
+      },
+      "supplement_ms": {
+        "all_kda_prefill_core": 103.98964,
+        "all_kda_decode_core": 140.181797,
+        "cohort_elapsed": 8641.351316,
+        "independent_request_ttft_median": 2051.980484
+      },
+      "output_hashes": {
+        "M_B1_source42290": "0b838c3e37602347aa1df3583f85a06a3af1c7b3ecb60549b5a75b874caace13"
+      }
+    },
+    {
+      "case": "S_B1",
+      "rep": 0,
+      "label": "fixed_A",
+      "measurement": "main_S_B1_r0_fixed_A",
+      "offered_batch": 1,
+      "selected_requests": [
+        "S_B1_source74787"
+      ],
+      "metrics_ms": {
+        "prefill-kernel": 1.417839,
+        "prefill-KDA-layer": 12.922573,
+        "e2e-prefill": 312.086986,
+        "decode-kernel": 7.106732,
+        "decode-KDA-layer": 241.204403,
+        "e2e-decode": 6623.133967,
+        "e2e-total": 6935.220953
+      },
+      "supplement_ms": {
+        "all_kda_prefill_core": 29.451457,
+        "all_kda_decode_core": 145.422032,
+        "cohort_elapsed": 6935.220953,
+        "independent_request_ttft_median": 312.086986
+      },
+      "output_hashes": {
+        "S_B1_source74787": "f7bee430f03e47343ddb70222c71b31a47dabb830c1b01df44ac0a65149ac398"
+      }
+    },
+    {
+      "case": "S_B1",
+      "rep": 0,
+      "label": "fixed_B",
+      "measurement": "main_S_B1_r0_fixed_B",
+      "offered_batch": 1,
+      "selected_requests": [
+        "S_B1_source74787"
+      ],
+      "metrics_ms": {
+        "prefill-kernel": 1.402042,
+        "prefill-KDA-layer": 12.92557,
+        "e2e-prefill": 311.022607,
+        "decode-kernel": 7.131051,
+        "decode-KDA-layer": 249.029403,
+        "e2e-decode": 6631.668703,
+        "e2e-total": 6942.69131
+      },
+      "supplement_ms": {
+        "all_kda_prefill_core": 31.093834,
+        "all_kda_decode_core": 138.819477,
+        "cohort_elapsed": 6942.69131,
+        "independent_request_ttft_median": 311.022607
+      },
+      "output_hashes": {
+        "S_B1_source74787": "f7bee430f03e47343ddb70222c71b31a47dabb830c1b01df44ac0a65149ac398"
+      }
+    },
+    {
+      "case": "S_B1",
+      "rep": 0,
+      "label": "fixed_optimized",
+      "measurement": "main_S_B1_r0_fixed_optimized",
+      "offered_batch": 1,
+      "selected_requests": [
+        "S_B1_source74787"
+      ],
+      "metrics_ms": {
+        "prefill-kernel": 0.683261,
+        "prefill-KDA-layer": 11.796877,
+        "e2e-prefill": 291.879406,
+        "decode-kernel": 6.48565,
+        "decode-KDA-layer": 240.840427,
+        "e2e-decode": 6565.862003,
+        "e2e-total": 6857.741409
+      },
+      "supplement_ms": {
+        "all_kda_prefill_core": 14.988501,
+        "all_kda_decode_core": 130.827337,
+        "cohort_elapsed": 6857.741409,
+        "independent_request_ttft_median": 291.879406
+      },
+      "output_hashes": {
+        "S_B1_source74787": "10cb3598875df0d2ca4c00f3c58d8525a0788fd7dc54adb5de99b3ea28f45fb6"
+      }
+    },
+    {
+      "case": "M_B4_ragged",
+      "rep": 0,
+      "label": "fixed_optimized",
+      "measurement": "main_M_B4_ragged_r0_fixed_optimized",
+      "offered_batch": 4,
+      "selected_requests": [
+        "M_B4_ragged_source50685",
+        "M_B4_ragged_source74787"
+      ],
+      "metrics_ms": {
+        "prefill-kernel": 6.457438,
+        "prefill-KDA-layer": 495.469181,
+        "e2e-prefill": 8200.3357335,
+        "decode-kernel": 10.375543,
+        "decode-KDA-layer": 421.767862,
+        "e2e-decode": 15115.377671999999,
+        "e2e-total": 23315.7134055
+      },
+      "supplement_ms": {
+        "all_kda_prefill_core": 185.131814,
+        "all_kda_decode_core": 197.168966,
+        "cohort_elapsed": 23315.761853,
+        "independent_request_ttft_median": 8200.3357335
+      },
+      "output_hashes": {
+        "M_B4_ragged_source74787": "b43e67d2081cdd8c2d35eda1c25b0d1724931aff8b327f37616f4e3dc46902d8",
+        "M_B4_ragged_source76831": "d827b81374c640de34818ef7c067fbaaad6837beb443f6b9024e33ae4596b26e",
+        "M_B4_ragged_source50685": "e2daee0d15a63402e7d8510eedc670cb266637447f9c4002452c33edc47baabe",
+        "M_B4_ragged_source25767": "e2daee0d15a63402e7d8510eedc670cb266637447f9c4002452c33edc47baabe"
+      }
+    },
+    {
+      "case": "M_B4_ragged",
+      "rep": 0,
+      "label": "fixed_A",
+      "measurement": "main_M_B4_ragged_r0_fixed_A",
+      "offered_batch": 4,
+      "selected_requests": [
+        "M_B4_ragged_source74787",
+        "M_B4_ragged_source50685"
+      ],
+      "metrics_ms": {
+        "prefill-kernel": 26.219923,
+        "prefill-KDA-layer": 436.791726,
+        "e2e-prefill": 8150.364353499999,
+        "decode-kernel": 11.691246,
+        "decode-KDA-layer": 427.999379,
+        "e2e-decode": 12315.6431205,
+        "e2e-total": 20466.007474
+      },
+      "supplement_ms": {
+        "all_kda_prefill_core": 588.040122,
+        "all_kda_decode_core": 225.020146,
+        "cohort_elapsed": 20466.043404,
+        "independent_request_ttft_median": 8150.395421499999
+      },
+      "output_hashes": {
+        "M_B4_ragged_source74787": "90ca50c113795748677c121562e9a1649601328b114301c24284cd7050c83cd4",
+        "M_B4_ragged_source76831": "b09338bd84b4d96d19b787c4247d684676636e8c9db9bfd04a08916d1a0f0c22",
+        "M_B4_ragged_source50685": "e2daee0d15a63402e7d8510eedc670cb266637447f9c4002452c33edc47baabe",
+        "M_B4_ragged_source25767": "e2daee0d15a63402e7d8510eedc670cb266637447f9c4002452c33edc47baabe"
+      }
+    },
+    {
+      "case": "M_B4_ragged",
+      "rep": 0,
+      "label": "fixed_B",
+      "measurement": "main_M_B4_ragged_r0_fixed_B",
+      "offered_batch": 4,
+      "selected_requests": [
+        "M_B4_ragged_source50685",
+        "M_B4_ragged_source25767"
+      ],
+      "metrics_ms": {
+        "prefill-kernel": 21.71361,
+        "prefill-KDA-layer": 403.336043,
+        "e2e-prefill": 8699.233063,
+        "decode-kernel": 12.092191,
+        "decode-KDA-layer": 428.282567,
+        "e2e-decode": 11497.6798705,
+        "e2e-total": 20196.9129335
+      },
+      "supplement_ms": {
+        "all_kda_prefill_core": 460.050611,
+        "all_kda_decode_core": 227.628247,
+        "cohort_elapsed": 20196.952824,
+        "independent_request_ttft_median": 7940.0375225
+      },
+      "output_hashes": {
+        "M_B4_ragged_source74787": "90ca50c113795748677c121562e9a1649601328b114301c24284cd7050c83cd4",
+        "M_B4_ragged_source76831": "b09338bd84b4d96d19b787c4247d684676636e8c9db9bfd04a08916d1a0f0c22",
+        "M_B4_ragged_source50685": "e2daee0d15a63402e7d8510eedc670cb266637447f9c4002452c33edc47baabe",
+        "M_B4_ragged_source25767": "e2daee0d15a63402e7d8510eedc670cb266637447f9c4002452c33edc47baabe"
+      }
+    },
+    {
+      "case": "M_B4_equal",
+      "rep": 0,
+      "label": "fixed_A",
+      "measurement": "main_M_B4_equal_r0_fixed_A",
+      "offered_batch": 4,
+      "selected_requests": [
+        "M_B4_equal_source74297",
+        "M_B4_equal_source39616"
+      ],
+      "metrics_ms": {
+        "prefill-kernel": 19.763487,
+        "prefill-KDA-layer": 435.322519,
+        "e2e-prefill": 8489.808025,
+        "decode-kernel": 11.814726,
+        "decode-KDA-layer": 438.556097,
+        "e2e-decode": 11815.3091965,
+        "e2e-total": 20305.1172215
+      },
+      "supplement_ms": {
+        "all_kda_prefill_core": 423.725698,
+        "all_kda_decode_core": 225.361938,
+        "cohort_elapsed": 20305.157616,
+        "independent_request_ttft_median": 8489.833155
+      },
+      "output_hashes": {
+        "M_B4_equal_source48437": "a53ae82749878227839b0467abd517375b133139e22353f1e1596bf9a5565a59",
+        "M_B4_equal_source39616": "94483967b495ee4f872b447a3b35df0159c4a98b8e2a96ee8fde5301fc5716a2",
+        "M_B4_equal_source74297": "f7d22b3adf8e4b443d0071060ad36983d25cca689343b74d2377f7a2872f861f",
+        "M_B4_equal_source64400": "578b8324a49ed56e9230ad774e2150f9b74b10934ab8cea344fcfae3f5149b3d"
+      }
+    },
+    {
+      "case": "M_B4_equal",
+      "rep": 0,
+      "label": "fixed_B",
+      "measurement": "main_M_B4_equal_r0_fixed_B",
+      "offered_batch": 4,
+      "selected_requests": [
+        "M_B4_equal_source48437",
+        "M_B4_equal_source74297"
+      ],
+      "metrics_ms": {
+        "prefill-kernel": 20.499037,
+        "prefill-KDA-layer": 443.285393,
+        "e2e-prefill": 8378.069572,
+        "decode-kernel": 11.74395,
+        "decode-KDA-layer": 428.630412,
+        "e2e-decode": 11782.2973625,
+        "e2e-total": 20160.3669345
+      },
+      "supplement_ms": {
+        "all_kda_prefill_core": 470.561535,
+        "all_kda_decode_core": 219.914586,
+        "cohort_elapsed": 20160.406744,
+        "independent_request_ttft_median": 8378.1029585
+      },
+      "output_hashes": {
+        "M_B4_equal_source48437": "a53ae82749878227839b0467abd517375b133139e22353f1e1596bf9a5565a59",
+        "M_B4_equal_source39616": "94483967b495ee4f872b447a3b35df0159c4a98b8e2a96ee8fde5301fc5716a2",
+        "M_B4_equal_source74297": "f7d22b3adf8e4b443d0071060ad36983d25cca689343b74d2377f7a2872f861f",
+        "M_B4_equal_source64400": "578b8324a49ed56e9230ad774e2150f9b74b10934ab8cea344fcfae3f5149b3d"
+      }
+    },
+    {
+      "case": "M_B4_equal",
+      "rep": 0,
+      "label": "fixed_optimized",
+      "measurement": "main_M_B4_equal_r0_fixed_optimized",
+      "offered_batch": 4,
+      "selected_requests": [
+        "M_B4_equal_source74297",
+        "M_B4_equal_source39616"
+      ],
+      "metrics_ms": {
+        "prefill-kernel": 8.182697,
+        "prefill-KDA-layer": 422.180344,
+        "e2e-prefill": 8209.0357835,
+        "decode-kernel": 9.869237,
+        "decode-KDA-layer": 397.135836,
+        "e2e-decode": 11219.250727999999,
+        "e2e-total": 19428.286511500002
+      },
+      "supplement_ms": {
+        "all_kda_prefill_core": 154.270422,
+        "all_kda_decode_core": 191.672247,
+        "cohort_elapsed": 19428.321739,
+        "independent_request_ttft_median": 8209.0357835
+      },
+      "output_hashes": {
+        "M_B4_equal_source48437": "2ca19d93350bbde25604c3e038f5d6b2e07bf8ae5baf32433ec2bb2e3ddc15fd",
+        "M_B4_equal_source39616": "94483967b495ee4f872b447a3b35df0159c4a98b8e2a96ee8fde5301fc5716a2",
+        "M_B4_equal_source74297": "88c422fc6df433883440b85e278d341a2144ccc773bb71d522d11e396d6f73a8",
+        "M_B4_equal_source64400": "578b8324a49ed56e9230ad774e2150f9b74b10934ab8cea344fcfae3f5149b3d"
+      }
+    },
+    {
+      "case": "M_B8_equal",
+      "rep": 0,
+      "label": "fixed_B",
+      "measurement": "main_M_B8_equal_r0_fixed_B",
+      "offered_batch": 8,
+      "selected_requests": [
+        "M_B8_equal_source39616",
+        "M_B8_equal_source48437"
+      ],
+      "metrics_ms": {
+        "prefill-kernel": 38.301355,
+        "prefill-KDA-layer": 855.463524,
+        "e2e-prefill": 8639.805715499999,
+        "decode-kernel": 21.863483,
+        "decode-KDA-layer": 644.077211,
+        "e2e-decode": 19731.580371,
+        "e2e-total": 28371.386086500002
+      },
+      "supplement_ms": {
+        "all_kda_prefill_core": 835.722819,
+        "all_kda_decode_core": 431.739251,
+        "cohort_elapsed": 37032.427146,
+        "independent_request_ttft_median": 17608.4304005
+      },
+      "output_hashes": {
+        "M_B8_equal_source48437": "e2daee0d15a63402e7d8510eedc670cb266637447f9c4002452c33edc47baabe",
+        "M_B8_equal_source39616": "94483967b495ee4f872b447a3b35df0159c4a98b8e2a96ee8fde5301fc5716a2",
+        "M_B8_equal_source74297": "e2daee0d15a63402e7d8510eedc670cb266637447f9c4002452c33edc47baabe",
+        "M_B8_equal_source64400": "578b8324a49ed56e9230ad774e2150f9b74b10934ab8cea344fcfae3f5149b3d",
+        "M_B8_equal_source54903": "bc132288859b5a1d2271ff45c9aa2aa56fbefdb4ac47163c85336bd14546079d",
+        "M_B8_equal_source49913": "e2daee0d15a63402e7d8510eedc670cb266637447f9c4002452c33edc47baabe",
+        "M_B8_equal_source40115": "b09338bd84b4d96d19b787c4247d684676636e8c9db9bfd04a08916d1a0f0c22",
+        "M_B8_equal_source73359": "384c2389106eb10cdd654a393283fda17ac43fea2a6b989bd11cd9668b7f8450"
+      }
+    },
+    {
+      "case": "M_B8_equal",
+      "rep": 0,
+      "label": "fixed_optimized",
+      "measurement": "main_M_B8_equal_r0_fixed_optimized",
+      "offered_batch": 8,
+      "selected_requests": [
+        "M_B8_equal_source39616",
+        "M_B8_equal_source48437"
+      ],
+      "metrics_ms": {
+        "prefill-kernel": 19.891474,
+        "prefill-KDA-layer": 895.434465,
+        "e2e-prefill": 8486.5875985,
+        "decode-kernel": 18.784742,
+        "decode-KDA-layer": 646.508334,
+        "e2e-decode": 19978.6974955,
+        "e2e-total": 28465.285094
+      },
+      "supplement_ms": {
+        "all_kda_prefill_core": 293.571368,
+        "all_kda_decode_core": 365.247929,
+        "cohort_elapsed": 36995.979033,
+        "independent_request_ttft_median": 17298.2324545
+      },
+      "output_hashes": {
+        "M_B8_equal_source48437": "d29e205cfc49fa81f9546d2330653be72c09e42e167de15a60ed820132656db9",
+        "M_B8_equal_source39616": "fe907f2686575e36e53cd54be59e436893943de15f99a754da3afc851965dc11",
+        "M_B8_equal_source74297": "bc132288859b5a1d2271ff45c9aa2aa56fbefdb4ac47163c85336bd14546079d",
+        "M_B8_equal_source64400": "578b8324a49ed56e9230ad774e2150f9b74b10934ab8cea344fcfae3f5149b3d",
+        "M_B8_equal_source54903": "bc132288859b5a1d2271ff45c9aa2aa56fbefdb4ac47163c85336bd14546079d",
+        "M_B8_equal_source49913": "4ae2d7cf0300c9f96ac3c964e9b4469dc8e5a1fa75851b7911f6235708b71a05",
+        "M_B8_equal_source40115": "b09338bd84b4d96d19b787c4247d684676636e8c9db9bfd04a08916d1a0f0c22",
+        "M_B8_equal_source73359": "e2daee0d15a63402e7d8510eedc670cb266637447f9c4002452c33edc47baabe"
+      }
+    },
+    {
+      "case": "M_B8_equal",
+      "rep": 0,
+      "label": "fixed_A",
+      "measurement": "main_M_B8_equal_r0_fixed_A",
+      "offered_batch": 8,
+      "selected_requests": [
+        "M_B8_equal_source64400",
+        "M_B8_equal_source49913"
+      ],
+      "metrics_ms": {
+        "prefill-kernel": 38.215062,
+        "prefill-KDA-layer": 836.614901,
+        "e2e-prefill": 17343.401675499998,
+        "decode-kernel": 21.827975,
+        "decode-KDA-layer": 641.096341,
+        "e2e-decode": 11180.652593,
+        "e2e-total": 28524.0542685
+      },
+      "supplement_ms": {
+        "all_kda_prefill_core": 823.468811,
+        "all_kda_decode_core": 427.467202,
+        "cohort_elapsed": 37192.571413,
+        "independent_request_ttft_median": 17343.401675499998
+      },
+      "output_hashes": {
+        "M_B8_equal_source48437": "e2daee0d15a63402e7d8510eedc670cb266637447f9c4002452c33edc47baabe",
+        "M_B8_equal_source39616": "94483967b495ee4f872b447a3b35df0159c4a98b8e2a96ee8fde5301fc5716a2",
+        "M_B8_equal_source74297": "e2daee0d15a63402e7d8510eedc670cb266637447f9c4002452c33edc47baabe",
+        "M_B8_equal_source64400": "578b8324a49ed56e9230ad774e2150f9b74b10934ab8cea344fcfae3f5149b3d",
+        "M_B8_equal_source54903": "bc132288859b5a1d2271ff45c9aa2aa56fbefdb4ac47163c85336bd14546079d",
+        "M_B8_equal_source49913": "e2daee0d15a63402e7d8510eedc670cb266637447f9c4002452c33edc47baabe",
+        "M_B8_equal_source40115": "b09338bd84b4d96d19b787c4247d684676636e8c9db9bfd04a08916d1a0f0c22",
+        "M_B8_equal_source73359": "384c2389106eb10cdd654a393283fda17ac43fea2a6b989bd11cd9668b7f8450"
+      }
+    },
+    {
+      "case": "L_B1",
+      "rep": 0,
+      "label": "fixed_optimized",
+      "measurement": "main_L_B1_r0_fixed_optimized",
+      "offered_batch": 1,
+      "selected_requests": [
+        "L_B1_source59002"
+      ],
+      "metrics_ms": {
+        "prefill-kernel": 11.308877,
+        "prefill-KDA-layer": 623.842452,
+        "e2e-prefill": 12307.488854,
+        "decode-kernel": 6.473689,
+        "decode-KDA-layer": 237.693133,
+        "e2e-decode": 6765.020435000002,
+        "e2e-total": 19072.509289
+      },
+      "supplement_ms": {
+        "all_kda_prefill_core": 247.784609,
+        "all_kda_decode_core": 131.353272,
+        "cohort_elapsed": 19072.509289,
+        "independent_request_ttft_median": 12307.488854
+      },
+      "output_hashes": {
+        "L_B1_source59002": "57bccac41175b470bed5a1954bea8aff1c6a728d62cdc2be267509c4496b17a5"
+      }
+    },
+    {
+      "case": "L_B1",
+      "rep": 0,
+      "label": "fixed_A",
+      "measurement": "main_L_B1_r0_fixed_A",
+      "offered_batch": 1,
+      "selected_requests": [
+        "L_B1_source59002"
+      ],
+      "metrics_ms": {
+        "prefill-kernel": 34.366383,
+        "prefill-KDA-layer": 518.486381,
+        "e2e-prefill": 12095.676441,
+        "decode-kernel": 7.609098,
+        "decode-KDA-layer": 245.073551,
+        "e2e-decode": 6782.273051,
+        "e2e-total": 18877.949492
+      },
+      "supplement_ms": {
+        "all_kda_prefill_core": 506.170404,
+        "all_kda_decode_core": 139.248795,
+        "cohort_elapsed": 18877.949492,
+        "independent_request_ttft_median": 12095.676441
+      },
+      "output_hashes": {
+        "L_B1_source59002": "57bccac41175b470bed5a1954bea8aff1c6a728d62cdc2be267509c4496b17a5"
+      }
+    },
+    {
+      "case": "L_B1",
+      "rep": 0,
+      "label": "fixed_B",
+      "measurement": "main_L_B1_r0_fixed_B",
+      "offered_batch": 1,
+      "selected_requests": [
+        "L_B1_source59002"
+      ],
+      "metrics_ms": {
+        "prefill-kernel": 22.963904,
+        "prefill-KDA-layer": 470.569826,
+        "e2e-prefill": 11903.932359,
+        "decode-kernel": 7.258477,
+        "decode-KDA-layer": 247.564609,
+        "e2e-decode": 6884.163459999998,
+        "e2e-total": 18788.095819
+      },
+      "supplement_ms": {
+        "all_kda_prefill_core": 484.834248,
+        "all_kda_decode_core": 141.70268,
+        "cohort_elapsed": 18788.095819,
+        "independent_request_ttft_median": 11903.932359
+      },
+      "output_hashes": {
+        "L_B1_source59002": "57bccac41175b470bed5a1954bea8aff1c6a728d62cdc2be267509c4496b17a5"
+      }
+    },
+    {
+      "case": "S_B1",
+      "rep": 1,
+      "label": "fixed_B",
+      "measurement": "main_S_B1_r1_fixed_B",
+      "offered_batch": 1,
+      "selected_requests": [
+        "S_B1_source74787"
+      ],
+      "metrics_ms": {
+        "prefill-kernel": 1.31582,
+        "prefill-KDA-layer": 12.868766,
+        "e2e-prefill": 324.961081,
+        "decode-kernel": 7.198164,
+        "decode-KDA-layer": 242.801844,
+        "e2e-decode": 6717.91894,
+        "e2e-total": 7042.880021
+      },
+      "supplement_ms": {
+        "all_kda_prefill_core": 29.684943,
+        "all_kda_decode_core": 149.472592,
+        "cohort_elapsed": 7042.880021,
+        "independent_request_ttft_median": 324.961081
+      },
+      "output_hashes": {
+        "S_B1_source74787": "f7bee430f03e47343ddb70222c71b31a47dabb830c1b01df44ac0a65149ac398"
+      }
+    },
+    {
+      "case": "S_B1",
+      "rep": 1,
+      "label": "fixed_optimized",
+      "measurement": "main_S_B1_r1_fixed_optimized",
+      "offered_batch": 1,
+      "selected_requests": [
+        "S_B1_source74787"
+      ],
+      "metrics_ms": {
+        "prefill-kernel": 0.804365,
+        "prefill-KDA-layer": 11.936489,
+        "e2e-prefill": 300.512735,
+        "decode-kernel": 6.576899,
+        "decode-KDA-layer": 244.014582,
+        "e2e-decode": 6681.681052999999,
+        "e2e-total": 6982.193788
+      },
+      "supplement_ms": {
+        "all_kda_prefill_core": 18.388025,
+        "all_kda_decode_core": 132.315643,
+        "cohort_elapsed": 6982.193788,
+        "independent_request_ttft_median": 300.512735
+      },
+      "output_hashes": {
+        "S_B1_source74787": "10cb3598875df0d2ca4c00f3c58d8525a0788fd7dc54adb5de99b3ea28f45fb6"
+      }
+    },
+    {
+      "case": "S_B1",
+      "rep": 1,
+      "label": "fixed_A",
+      "measurement": "main_S_B1_r1_fixed_A",
+      "offered_batch": 1,
+      "selected_requests": [
+        "S_B1_source74787"
+      ],
+      "metrics_ms": {
+        "prefill-kernel": 1.334166,
+        "prefill-KDA-layer": 12.704336,
+        "e2e-prefill": 305.957693,
+        "decode-kernel": 7.13219,
+        "decode-KDA-layer": 249.495502,
+        "e2e-decode": 6691.145609,
+        "e2e-total": 6997.103302
+      },
+      "supplement_ms": {
+        "all_kda_prefill_core": 28.34736,
+        "all_kda_decode_core": 141.17114,
+        "cohort_elapsed": 6997.103302,
+        "independent_request_ttft_median": 305.957693
+      },
+      "output_hashes": {
+        "S_B1_source74787": "f7bee430f03e47343ddb70222c71b31a47dabb830c1b01df44ac0a65149ac398"
+      }
+    },
+    {
+      "case": "M_B1",
+      "rep": 1,
+      "label": "fixed_optimized",
+      "measurement": "main_M_B1_r1_fixed_optimized",
+      "offered_batch": 1,
+      "selected_requests": [
+        "M_B1_source42290"
+      ],
+      "metrics_ms": {
+        "prefill-kernel": 2.490371,
+        "prefill-KDA-layer": 88.44557,
+        "e2e-prefill": 1897.765503,
+        "decode-kernel": 7.140133,
+        "decode-KDA-layer": 259.286409,
+        "e2e-decode": 9917.73145,
+        "e2e-total": 11815.496953
+      },
+      "supplement_ms": {
+        "all_kda_prefill_core": 48.285415,
+        "all_kda_decode_core": 138.689805,
+        "cohort_elapsed": 11815.496953,
+        "independent_request_ttft_median": 1897.765503
+      },
+      "output_hashes": {
+        "M_B1_source42290": "e2daee0d15a63402e7d8510eedc670cb266637447f9c4002452c33edc47baabe"
+      }
+    },
+    {
+      "case": "M_B1",
+      "rep": 1,
+      "label": "fixed_A",
+      "measurement": "main_M_B1_r1_fixed_A",
+      "offered_batch": 1,
+      "selected_requests": [
+        "M_B1_source42290"
+      ],
+      "metrics_ms": {
+        "prefill-kernel": 4.492279,
+        "prefill-KDA-layer": 76.569585,
+        "e2e-prefill": 2110.902562,
+        "decode-kernel": 7.544914,
+        "decode-KDA-layer": 260.739306,
+        "e2e-decode": 10092.984336999998,
+        "e2e-total": 12203.886899
+      },
+      "supplement_ms": {
+        "all_kda_prefill_core": 94.557137,
+        "all_kda_decode_core": 151.455633,
+        "cohort_elapsed": 12203.886899,
+        "independent_request_ttft_median": 2110.902562
+      },
+      "output_hashes": {
+        "M_B1_source42290": "0b838c3e37602347aa1df3583f85a06a3af1c7b3ecb60549b5a75b874caace13"
+      }
+    },
+    {
+      "case": "M_B1",
+      "rep": 1,
+      "label": "fixed_B",
+      "measurement": "main_M_B1_r1_fixed_B",
+      "offered_batch": 1,
+      "selected_requests": [
+        "M_B1_source42290"
+      ],
+      "metrics_ms": {
+        "prefill-kernel": 3.942009,
+        "prefill-KDA-layer": 79.531082,
+        "e2e-prefill": 2215.130487,
+        "decode-kernel": 7.653447,
+        "decode-KDA-layer": 264.792108,
+        "e2e-decode": 10067.815838,
+        "e2e-total": 12282.946325
+      },
+      "supplement_ms": {
+        "all_kda_prefill_core": 85.726557,
+        "all_kda_decode_core": 151.44858,
+        "cohort_elapsed": 12282.946325,
+        "independent_request_ttft_median": 2215.130487
+      },
+      "output_hashes": {
+        "M_B1_source42290": "0b838c3e37602347aa1df3583f85a06a3af1c7b3ecb60549b5a75b874caace13"
+      }
+    },
+    {
+      "case": "M_B4_ragged",
+      "rep": 1,
+      "label": "fixed_A",
+      "measurement": "main_M_B4_ragged_r1_fixed_A",
+      "offered_batch": 4,
+      "selected_requests": [
+        "M_B4_ragged_source74787",
+        "M_B4_ragged_source25767"
+      ],
+      "metrics_ms": {
+        "prefill-kernel": 21.366978,
+        "prefill-KDA-layer": 452.100915,
+        "e2e-prefill": 8908.676105999999,
+        "decode-kernel": 11.900241,
+        "decode-KDA-layer": 433.161209,
+        "e2e-decode": 11688.5995435,
+        "e2e-total": 20597.2756495
+      },
+      "supplement_ms": {
+        "all_kda_prefill_core": 538.817975,
+        "all_kda_decode_core": 232.567508,
+        "cohort_elapsed": 20597.312076,
+        "independent_request_ttft_median": 8008.872383
+      },
+      "output_hashes": {
+        "M_B4_ragged_source74787": "90ca50c113795748677c121562e9a1649601328b114301c24284cd7050c83cd4",
+        "M_B4_ragged_source76831": "b09338bd84b4d96d19b787c4247d684676636e8c9db9bfd04a08916d1a0f0c22",
+        "M_B4_ragged_source50685": "e2daee0d15a63402e7d8510eedc670cb266637447f9c4002452c33edc47baabe",
+        "M_B4_ragged_source25767": "e2daee0d15a63402e7d8510eedc670cb266637447f9c4002452c33edc47baabe"
+      }
+    },
+    {
+      "case": "M_B4_ragged",
+      "rep": 1,
+      "label": "fixed_B",
+      "measurement": "main_M_B4_ragged_r1_fixed_B",
+      "offered_batch": 4,
+      "selected_requests": [
+        "M_B4_ragged_source25767",
+        "M_B4_ragged_source74787"
+      ],
+      "metrics_ms": {
+        "prefill-kernel": 17.088464,
+        "prefill-KDA-layer": 352.187024,
+        "e2e-prefill": 7942.094952,
+        "decode-kernel": 11.978701,
+        "decode-KDA-layer": 437.036515,
+        "e2e-decode": 11454.945469999999,
+        "e2e-total": 19397.040422
+      },
+      "supplement_ms": {
+        "all_kda_prefill_core": 378.337341,
+        "all_kda_decode_core": 227.437038,
+        "cohort_elapsed": 19397.08001,
+        "independent_request_ttft_median": 7315.181255
+      },
+      "output_hashes": {
+        "M_B4_ragged_source74787": "90ca50c113795748677c121562e9a1649601328b114301c24284cd7050c83cd4",
+        "M_B4_ragged_source76831": "b09338bd84b4d96d19b787c4247d684676636e8c9db9bfd04a08916d1a0f0c22",
+        "M_B4_ragged_source50685": "e2daee0d15a63402e7d8510eedc670cb266637447f9c4002452c33edc47baabe",
+        "M_B4_ragged_source25767": "e2daee0d15a63402e7d8510eedc670cb266637447f9c4002452c33edc47baabe"
+      }
+    },
+    {
+      "case": "M_B4_ragged",
+      "rep": 1,
+      "label": "fixed_optimized",
+      "measurement": "main_M_B4_ragged_r1_fixed_optimized",
+      "offered_batch": 4,
+      "selected_requests": [
+        "M_B4_ragged_source25767",
+        "M_B4_ragged_source74787"
+      ],
+      "metrics_ms": {
+        "prefill-kernel": 6.925861,
+        "prefill-KDA-layer": 346.693202,
+        "e2e-prefill": 8041.6112985,
+        "decode-kernel": 9.941928,
+        "decode-KDA-layer": 420.658348,
+        "e2e-decode": 11015.5230205,
+        "e2e-total": 19057.134319
+      },
+      "supplement_ms": {
+        "all_kda_prefill_core": 243.429531,
+        "all_kda_decode_core": 186.047172,
+        "cohort_elapsed": 19057.176222,
+        "independent_request_ttft_median": 7436.565698
+      },
+      "output_hashes": {
+        "M_B4_ragged_source74787": "b43e67d2081cdd8c2d35eda1c25b0d1724931aff8b327f37616f4e3dc46902d8",
+        "M_B4_ragged_source76831": "d827b81374c640de34818ef7c067fbaaad6837beb443f6b9024e33ae4596b26e",
+        "M_B4_ragged_source50685": "e2daee0d15a63402e7d8510eedc670cb266637447f9c4002452c33edc47baabe",
+        "M_B4_ragged_source25767": "e2daee0d15a63402e7d8510eedc670cb266637447f9c4002452c33edc47baabe"
+      }
+    },
+    {
+      "case": "M_B4_equal",
+      "rep": 1,
+      "label": "fixed_B",
+      "measurement": "main_M_B4_equal_r1_fixed_B",
+      "offered_batch": 4,
+      "selected_requests": [
+        "M_B4_equal_source48437",
+        "M_B4_equal_source39616"
+      ],
+      "metrics_ms": {
+        "prefill-kernel": 16.557393,
+        "prefill-KDA-layer": 355.787295,
+        "e2e-prefill": 7006.178802,
+        "decode-kernel": 12.198433,
+        "decode-KDA-layer": 434.81847,
+        "e2e-decode": 11610.2354325,
+        "e2e-total": 18616.4142345
+      },
+      "supplement_ms": {
+        "all_kda_prefill_core": 373.723731,
+        "all_kda_decode_core": 230.394285,
+        "cohort_elapsed": 18616.45073,
+        "independent_request_ttft_median": 7006.203152
+      },
+      "output_hashes": {
+        "M_B4_equal_source48437": "a53ae82749878227839b0467abd517375b133139e22353f1e1596bf9a5565a59",
+        "M_B4_equal_source39616": "94483967b495ee4f872b447a3b35df0159c4a98b8e2a96ee8fde5301fc5716a2",
+        "M_B4_equal_source74297": "f7d22b3adf8e4b443d0071060ad36983d25cca689343b74d2377f7a2872f861f",
+        "M_B4_equal_source64400": "578b8324a49ed56e9230ad774e2150f9b74b10934ab8cea344fcfae3f5149b3d"
+      }
+    },
+    {
+      "case": "M_B4_equal",
+      "rep": 1,
+      "label": "fixed_optimized",
+      "measurement": "main_M_B4_equal_r1_fixed_optimized",
+      "offered_batch": 4,
+      "selected_requests": [
+        "M_B4_equal_source48437",
+        "M_B4_equal_source74297"
+      ],
+      "metrics_ms": {
+        "prefill-kernel": 7.201142,
+        "prefill-KDA-layer": 341.527225,
+        "e2e-prefill": 6826.529881,
+        "decode-kernel": 10.056266,
+        "decode-KDA-layer": 400.766633,
+        "e2e-decode": 10908.279247999999,
+        "e2e-total": 17734.809129
+      },
+      "supplement_ms": {
+        "all_kda_prefill_core": 152.668092,
+        "all_kda_decode_core": 187.841284,
+        "cohort_elapsed": 17734.851359,
+        "independent_request_ttft_median": 6826.5626875
+      },
+      "output_hashes": {
+        "M_B4_equal_source48437": "2ca19d93350bbde25604c3e038f5d6b2e07bf8ae5baf32433ec2bb2e3ddc15fd",
+        "M_B4_equal_source39616": "94483967b495ee4f872b447a3b35df0159c4a98b8e2a96ee8fde5301fc5716a2",
+        "M_B4_equal_source74297": "88c422fc6df433883440b85e278d341a2144ccc773bb71d522d11e396d6f73a8",
+        "M_B4_equal_source64400": "578b8324a49ed56e9230ad774e2150f9b74b10934ab8cea344fcfae3f5149b3d"
+      }
+    },
+    {
+      "case": "M_B4_equal",
+      "rep": 1,
+      "label": "fixed_A",
+      "measurement": "main_M_B4_equal_r1_fixed_A",
+      "offered_batch": 4,
+      "selected_requests": [
+        "M_B4_equal_source39616",
+        "M_B4_equal_source74297"
+      ],
+      "metrics_ms": {
+        "prefill-kernel": 15.606553,
+        "prefill-KDA-layer": 342.424729,
+        "e2e-prefill": 6968.1391185,
+        "decode-kernel": 12.328853,
+        "decode-KDA-layer": 441.970126,
+        "e2e-decode": 11571.7685895,
+        "e2e-total": 18539.907708
+      },
+      "supplement_ms": {
+        "all_kda_prefill_core": 363.497223,
+        "all_kda_decode_core": 226.646848,
+        "cohort_elapsed": 18539.943698,
+        "independent_request_ttft_median": 6968.164452999999
+      },
+      "output_hashes": {
+        "M_B4_equal_source48437": "a53ae82749878227839b0467abd517375b133139e22353f1e1596bf9a5565a59",
+        "M_B4_equal_source39616": "94483967b495ee4f872b447a3b35df0159c4a98b8e2a96ee8fde5301fc5716a2",
+        "M_B4_equal_source74297": "f7d22b3adf8e4b443d0071060ad36983d25cca689343b74d2377f7a2872f861f",
+        "M_B4_equal_source64400": "578b8324a49ed56e9230ad774e2150f9b74b10934ab8cea344fcfae3f5149b3d"
+      }
+    },
+    {
+      "case": "M_B8_equal",
+      "rep": 1,
+      "label": "fixed_optimized",
+      "measurement": "main_M_B8_equal_r1_fixed_optimized",
+      "offered_batch": 8,
+      "selected_requests": [
+        "M_B8_equal_source64400",
+        "M_B8_equal_source49913"
+      ],
+      "metrics_ms": {
+        "prefill-kernel": 14.860299,
+        "prefill-KDA-layer": 737.98081,
+        "e2e-prefill": 13700.6074515,
+        "decode-kernel": 19.435732,
+        "decode-KDA-layer": 671.003912,
+        "e2e-decode": 15085.7270875,
+        "e2e-total": 28786.334539
+      },
+      "supplement_ms": {
+        "all_kda_prefill_core": 301.771889,
+        "all_kda_decode_core": 390.468117,
+        "cohort_elapsed": 40738.811399,
+        "independent_request_ttft_median": 13700.598668999999
+      },
+      "output_hashes": {
+        "M_B8_equal_source48437": "d29e205cfc49fa81f9546d2330653be72c09e42e167de15a60ed820132656db9",
+        "M_B8_equal_source39616": "fe907f2686575e36e53cd54be59e436893943de15f99a754da3afc851965dc11",
+        "M_B8_equal_source74297": "bc132288859b5a1d2271ff45c9aa2aa56fbefdb4ac47163c85336bd14546079d",
+        "M_B8_equal_source64400": "578b8324a49ed56e9230ad774e2150f9b74b10934ab8cea344fcfae3f5149b3d",
+        "M_B8_equal_source54903": "bc132288859b5a1d2271ff45c9aa2aa56fbefdb4ac47163c85336bd14546079d",
+        "M_B8_equal_source49913": "4ae2d7cf0300c9f96ac3c964e9b4469dc8e5a1fa75851b7911f6235708b71a05",
+        "M_B8_equal_source40115": "b09338bd84b4d96d19b787c4247d684676636e8c9db9bfd04a08916d1a0f0c22",
+        "M_B8_equal_source73359": "e2daee0d15a63402e7d8510eedc670cb266637447f9c4002452c33edc47baabe"
+      }
+    },
+    {
+      "case": "M_B8_equal",
+      "rep": 1,
+      "label": "fixed_A",
+      "measurement": "main_M_B8_equal_r1_fixed_A",
+      "offered_batch": 8,
+      "selected_requests": [
+        "M_B8_equal_source39616",
+        "M_B8_equal_source49913"
+      ],
+      "metrics_ms": {
+        "prefill-kernel": 39.635445,
+        "prefill-KDA-layer": 986.391609,
+        "e2e-prefill": 13682.0335085,
+        "decode-kernel": 23.338319,
+        "decode-KDA-layer": 693.906252,
+        "e2e-decode": 20544.130947,
+        "e2e-total": 34226.1644555
+      },
+      "supplement_ms": {
+        "all_kda_prefill_core": 808.928125,
+        "all_kda_decode_core": 484.436475,
+        "cohort_elapsed": 46754.775624,
+        "independent_request_ttft_median": 18342.3376165
+      },
+      "output_hashes": {
+        "M_B8_equal_source48437": "e2daee0d15a63402e7d8510eedc670cb266637447f9c4002452c33edc47baabe",
+        "M_B8_equal_source39616": "94483967b495ee4f872b447a3b35df0159c4a98b8e2a96ee8fde5301fc5716a2",
+        "M_B8_equal_source74297": "e2daee0d15a63402e7d8510eedc670cb266637447f9c4002452c33edc47baabe",
+        "M_B8_equal_source64400": "578b8324a49ed56e9230ad774e2150f9b74b10934ab8cea344fcfae3f5149b3d",
+        "M_B8_equal_source54903": "bc132288859b5a1d2271ff45c9aa2aa56fbefdb4ac47163c85336bd14546079d",
+        "M_B8_equal_source49913": "e2daee0d15a63402e7d8510eedc670cb266637447f9c4002452c33edc47baabe",
+        "M_B8_equal_source40115": "b09338bd84b4d96d19b787c4247d684676636e8c9db9bfd04a08916d1a0f0c22",
+        "M_B8_equal_source73359": "384c2389106eb10cdd654a393283fda17ac43fea2a6b989bd11cd9668b7f8450"
+      }
+    },
+    {
+      "case": "M_B8_equal",
+      "rep": 1,
+      "label": "fixed_B",
+      "measurement": "main_M_B8_equal_r1_fixed_B",
+      "offered_batch": 8,
+      "selected_requests": [
+        "M_B8_equal_source40115",
+        "M_B8_equal_source54903"
+      ],
+      "metrics_ms": {
+        "prefill-kernel": 36.361481,
+        "prefill-KDA-layer": 945.44436,
+        "e2e-prefill": 18810.129174499998,
+        "decode-kernel": 23.164887,
+        "decode-KDA-layer": 711.684435,
+        "e2e-decode": 15338.046025000001,
+        "e2e-total": 34148.1751995
+      },
+      "supplement_ms": {
+        "all_kda_prefill_core": 786.511444,
+        "all_kda_decode_core": 484.232258,
+        "cohort_elapsed": 46707.169115,
+        "independent_request_ttft_median": 18221.095521000003
+      },
+      "output_hashes": {
+        "M_B8_equal_source48437": "e2daee0d15a63402e7d8510eedc670cb266637447f9c4002452c33edc47baabe",
+        "M_B8_equal_source39616": "94483967b495ee4f872b447a3b35df0159c4a98b8e2a96ee8fde5301fc5716a2",
+        "M_B8_equal_source74297": "e2daee0d15a63402e7d8510eedc670cb266637447f9c4002452c33edc47baabe",
+        "M_B8_equal_source64400": "578b8324a49ed56e9230ad774e2150f9b74b10934ab8cea344fcfae3f5149b3d",
+        "M_B8_equal_source54903": "bc132288859b5a1d2271ff45c9aa2aa56fbefdb4ac47163c85336bd14546079d",
+        "M_B8_equal_source49913": "e2daee0d15a63402e7d8510eedc670cb266637447f9c4002452c33edc47baabe",
+        "M_B8_equal_source40115": "b09338bd84b4d96d19b787c4247d684676636e8c9db9bfd04a08916d1a0f0c22",
+        "M_B8_equal_source73359": "384c2389106eb10cdd654a393283fda17ac43fea2a6b989bd11cd9668b7f8450"
+      }
+    },
+    {
+      "case": "L_B1",
+      "rep": 1,
+      "label": "fixed_A",
+      "measurement": "main_L_B1_r1_fixed_A",
+      "offered_batch": 1,
+      "selected_requests": [
+        "L_B1_source59002"
+      ],
+      "metrics_ms": {
+        "prefill-kernel": 19.31997,
+        "prefill-KDA-layer": 583.343696,
+        "e2e-prefill": 12354.519956,
+        "decode-kernel": 7.690878,
+        "decode-KDA-layer": 262.010263,
+        "e2e-decode": 7379.609493,
+        "e2e-total": 19734.129449
+      },
+      "supplement_ms": {
+        "all_kda_prefill_core": 435.737708,
+        "all_kda_decode_core": 158.096545,
+        "cohort_elapsed": 19734.129449,
+        "independent_request_ttft_median": 12354.519956
+      },
+      "output_hashes": {
+        "L_B1_source59002": "57bccac41175b470bed5a1954bea8aff1c6a728d62cdc2be267509c4496b17a5"
+      }
+    },
+    {
+      "case": "L_B1",
+      "rep": 1,
+      "label": "fixed_B",
+      "measurement": "main_L_B1_r1_fixed_B",
+      "offered_batch": 1,
+      "selected_requests": [
+        "L_B1_source59002"
+      ],
+      "metrics_ms": {
+        "prefill-kernel": 19.019258,
+        "prefill-KDA-layer": 472.402223,
+        "e2e-prefill": 11520.053382,
+        "decode-kernel": 7.519678,
+        "decode-KDA-layer": 252.896403,
+        "e2e-decode": 7185.965891999998,
+        "e2e-total": 18706.019274
+      },
+      "supplement_ms": {
+        "all_kda_prefill_core": 425.545458,
+        "all_kda_decode_core": 148.042615,
+        "cohort_elapsed": 18706.019274,
+        "independent_request_ttft_median": 11520.053382
+      },
+      "output_hashes": {
+        "L_B1_source59002": "57bccac41175b470bed5a1954bea8aff1c6a728d62cdc2be267509c4496b17a5"
+      }
+    },
+    {
+      "case": "L_B1",
+      "rep": 1,
+      "label": "fixed_optimized",
+      "measurement": "main_L_B1_r1_fixed_optimized",
+      "offered_batch": 1,
+      "selected_requests": [
+        "L_B1_source59002"
+      ],
+      "metrics_ms": {
+        "prefill-kernel": 12.667777,
+        "prefill-KDA-layer": 463.290198,
+        "e2e-prefill": 11472.378295,
+        "decode-kernel": 6.719336,
+        "decode-KDA-layer": 248.340706,
+        "e2e-decode": 7084.081519000001,
+        "e2e-total": 18556.459814
+      },
+      "supplement_ms": {
+        "all_kda_prefill_core": 254.881193,
+        "all_kda_decode_core": 135.650563,
+        "cohort_elapsed": 18556.459814,
+        "independent_request_ttft_median": 11472.378295
+      },
+      "output_hashes": {
+        "L_B1_source59002": "57bccac41175b470bed5a1954bea8aff1c6a728d62cdc2be267509c4496b17a5"
+      }
+    },
+    {
+      "case": "S_B1",
+      "rep": 2,
+      "label": "fixed_optimized",
+      "measurement": "main_S_B1_r2_fixed_optimized",
+      "offered_batch": 1,
+      "selected_requests": [
+        "S_B1_source74787"
+      ],
+      "metrics_ms": {
+        "prefill-kernel": 0.986429,
+        "prefill-KDA-layer": 13.557775,
+        "e2e-prefill": 306.102059,
+        "decode-kernel": 6.748113,
+        "decode-KDA-layer": 247.266128,
+        "e2e-decode": 6646.880874,
+        "e2e-total": 6952.982933
+      },
+      "supplement_ms": {
+        "all_kda_prefill_core": 20.382797,
+        "all_kda_decode_core": 129.997388,
+        "cohort_elapsed": 6952.982933,
+        "independent_request_ttft_median": 306.102059
+      },
+      "output_hashes": {
+        "S_B1_source74787": "10cb3598875df0d2ca4c00f3c58d8525a0788fd7dc54adb5de99b3ea28f45fb6"
+      }
+    },
+    {
+      "case": "S_B1",
+      "rep": 2,
+      "label": "fixed_A",
+      "measurement": "main_S_B1_r2_fixed_A",
+      "offered_batch": 1,
+      "selected_requests": [
+        "S_B1_source74787"
+      ],
+      "metrics_ms": {
+        "prefill-kernel": 1.293844,
+        "prefill-KDA-layer": 12.313629,
+        "e2e-prefill": 305.298655,
+        "decode-kernel": 6.925494,
+        "decode-KDA-layer": 238.727942,
+        "e2e-decode": 6523.821578,
+        "e2e-total": 6829.120233
+      },
+      "supplement_ms": {
+        "all_kda_prefill_core": 32.44576,
+        "all_kda_decode_core": 135.549977,
+        "cohort_elapsed": 6829.120233,
+        "independent_request_ttft_median": 305.298655
+      },
+      "output_hashes": {
+        "S_B1_source74787": "f7bee430f03e47343ddb70222c71b31a47dabb830c1b01df44ac0a65149ac398"
+      }
+    },
+    {
+      "case": "S_B1",
+      "rep": 2,
+      "label": "fixed_B",
+      "measurement": "main_S_B1_r2_fixed_B",
+      "offered_batch": 1,
+      "selected_requests": [
+        "S_B1_source74787"
+      ],
+      "metrics_ms": {
+        "prefill-kernel": 1.2909,
+        "prefill-KDA-layer": 12.163054,
+        "e2e-prefill": 307.359671,
+        "decode-kernel": 7.402546,
+        "decode-KDA-layer": 256.399541,
+        "e2e-decode": 6677.914669,
+        "e2e-total": 6985.27434
+      },
+      "supplement_ms": {
+        "all_kda_prefill_core": 28.156024,
+        "all_kda_decode_core": 137.768244,
+        "cohort_elapsed": 6985.27434,
+        "independent_request_ttft_median": 307.359671
+      },
+      "output_hashes": {
+        "S_B1_source74787": "f7bee430f03e47343ddb70222c71b31a47dabb830c1b01df44ac0a65149ac398"
+      }
+    },
+    {
+      "case": "M_B4_equal",
+      "rep": 2,
+      "label": "fixed_optimized",
+      "measurement": "main_M_B4_equal_r2_fixed_optimized",
+      "offered_batch": 4,
+      "selected_requests": [
+        "M_B4_equal_source48437",
+        "M_B4_equal_source39616"
+      ],
+      "metrics_ms": {
+        "prefill-kernel": 8.104203,
+        "prefill-KDA-layer": 521.654555,
+        "e2e-prefill": 9304.7400125,
+        "decode-kernel": 10.715828,
+        "decode-KDA-layer": 410.211263,
+        "e2e-decode": 15579.2149825,
+        "e2e-total": 24883.954995
+      },
+      "supplement_ms": {
+        "all_kda_prefill_core": 196.006062,
+        "all_kda_decode_core": 203.018534,
+        "cohort_elapsed": 24883.993811,
+        "independent_request_ttft_median": 9304.7400125
+      },
+      "output_hashes": {
+        "M_B4_equal_source48437": "2ca19d93350bbde25604c3e038f5d6b2e07bf8ae5baf32433ec2bb2e3ddc15fd",
+        "M_B4_equal_source39616": "94483967b495ee4f872b447a3b35df0159c4a98b8e2a96ee8fde5301fc5716a2",
+        "M_B4_equal_source74297": "88c422fc6df433883440b85e278d341a2144ccc773bb71d522d11e396d6f73a8",
+        "M_B4_equal_source64400": "578b8324a49ed56e9230ad774e2150f9b74b10934ab8cea344fcfae3f5149b3d"
+      }
+    },
+    {
+      "case": "M_B4_equal",
+      "rep": 2,
+      "label": "fixed_A",
+      "measurement": "main_M_B4_equal_r2_fixed_A",
+      "offered_batch": 4,
+      "selected_requests": [
+        "M_B4_equal_source48437",
+        "M_B4_equal_source39616"
+      ],
+      "metrics_ms": {
+        "prefill-kernel": 22.528376,
+        "prefill-KDA-layer": 492.304776,
+        "e2e-prefill": 9660.747865000001,
+        "decode-kernel": 11.822237,
+        "decode-KDA-layer": 434.532426,
+        "e2e-decode": 15966.560252,
+        "e2e-total": 25627.308117
+      },
+      "supplement_ms": {
+        "all_kda_prefill_core": 580.776705,
+        "all_kda_decode_core": 234.33327,
+        "cohort_elapsed": 25627.345399,
+        "independent_request_ttft_median": 9660.779209
+      },
+      "output_hashes": {
+        "M_B4_equal_source48437": "a53ae82749878227839b0467abd517375b133139e22353f1e1596bf9a5565a59",
+        "M_B4_equal_source39616": "94483967b495ee4f872b447a3b35df0159c4a98b8e2a96ee8fde5301fc5716a2",
+        "M_B4_equal_source74297": "f7d22b3adf8e4b443d0071060ad36983d25cca689343b74d2377f7a2872f861f",
+        "M_B4_equal_source64400": "578b8324a49ed56e9230ad774e2150f9b74b10934ab8cea344fcfae3f5149b3d"
+      }
+    },
+    {
+      "case": "M_B4_equal",
+      "rep": 2,
+      "label": "fixed_B",
+      "measurement": "main_M_B4_equal_r2_fixed_B",
+      "offered_batch": 4,
+      "selected_requests": [
+        "M_B4_equal_source74297",
+        "M_B4_equal_source64400"
+      ],
+      "metrics_ms": {
+        "prefill-kernel": 22.164511,
+        "prefill-KDA-layer": 472.161203,
+        "e2e-prefill": 10200.478599499998,
+        "decode-kernel": 11.936505,
+        "decode-KDA-layer": 430.247684,
+        "e2e-decode": 14943.0119845,
+        "e2e-total": 25143.490584
+      },
+      "supplement_ms": {
+        "all_kda_prefill_core": 420.743653,
+        "all_kda_decode_core": 233.939726,
+        "cohort_elapsed": 25143.529658,
+        "independent_request_ttft_median": 9343.0310015
+      },
+      "output_hashes": {
+        "M_B4_equal_source48437": "a53ae82749878227839b0467abd517375b133139e22353f1e1596bf9a5565a59",
+        "M_B4_equal_source39616": "94483967b495ee4f872b447a3b35df0159c4a98b8e2a96ee8fde5301fc5716a2",
+        "M_B4_equal_source74297": "f7d22b3adf8e4b443d0071060ad36983d25cca689343b74d2377f7a2872f861f",
+        "M_B4_equal_source64400": "578b8324a49ed56e9230ad774e2150f9b74b10934ab8cea344fcfae3f5149b3d"
+      }
+    },
+    {
+      "case": "L_B1",
+      "rep": 2,
+      "label": "fixed_B",
+      "measurement": "main_L_B1_r2_fixed_B",
+      "offered_batch": 1,
+      "selected_requests": [
+        "L_B1_source59002"
+      ],
+      "metrics_ms": {
+        "prefill-kernel": 21.638666,
+        "prefill-KDA-layer": 540.145669,
+        "e2e-prefill": 13368.320266,
+        "decode-kernel": 6.852269,
+        "decode-KDA-layer": 238.91611,
+        "e2e-decode": 6801.939980999998,
+        "e2e-total": 20170.260247
+      },
+      "supplement_ms": {
+        "all_kda_prefill_core": 491.12524,
+        "all_kda_decode_core": 149.452949,
+        "cohort_elapsed": 20170.260247,
+        "independent_request_ttft_median": 13368.320266
+      },
+      "output_hashes": {
+        "L_B1_source59002": "57bccac41175b470bed5a1954bea8aff1c6a728d62cdc2be267509c4496b17a5"
+      }
+    },
+    {
+      "case": "L_B1",
+      "rep": 2,
+      "label": "fixed_optimized",
+      "measurement": "main_L_B1_r2_fixed_optimized",
+      "offered_batch": 1,
+      "selected_requests": [
+        "L_B1_source59002"
+      ],
+      "metrics_ms": {
+        "prefill-kernel": 12.004411,
+        "prefill-KDA-layer": 497.877009,
+        "e2e-prefill": 12242.811919,
+        "decode-kernel": 6.598685,
+        "decode-KDA-layer": 243.207599,
+        "e2e-decode": 6832.957016,
+        "e2e-total": 19075.768935
+      },
+      "supplement_ms": {
+        "all_kda_prefill_core": 243.339861,
+        "all_kda_decode_core": 131.073114,
+        "cohort_elapsed": 19075.768935,
+        "independent_request_ttft_median": 12242.811919
+      },
+      "output_hashes": {
+        "L_B1_source59002": "57bccac41175b470bed5a1954bea8aff1c6a728d62cdc2be267509c4496b17a5"
+      }
+    },
+    {
+      "case": "L_B1",
+      "rep": 2,
+      "label": "fixed_A",
+      "measurement": "main_L_B1_r2_fixed_A",
+      "offered_batch": 1,
+      "selected_requests": [
+        "L_B1_source59002"
+      ],
+      "metrics_ms": {
+        "prefill-kernel": 20.010347,
+        "prefill-KDA-layer": 496.529996,
+        "e2e-prefill": 12536.451312,
+        "decode-kernel": 6.990859,
+        "decode-KDA-layer": 243.57077,
+        "e2e-decode": 6898.4336090000015,
+        "e2e-total": 19434.884921
+      },
+      "supplement_ms": {
+        "all_kda_prefill_core": 403.859393,
+        "all_kda_decode_core": 139.489501,
+        "cohort_elapsed": 19434.884921,
+        "independent_request_ttft_median": 12536.451312
+      },
+      "output_hashes": {
+        "L_B1_source59002": "57bccac41175b470bed5a1954bea8aff1c6a728d62cdc2be267509c4496b17a5"
+      }
+    },
+    {
+      "case": "M_B8_equal",
+      "rep": 2,
+      "label": "fixed_A",
+      "measurement": "main_M_B8_equal_r2_fixed_A",
+      "offered_batch": 8,
+      "selected_requests": [
+        "M_B8_equal_source39616",
+        "M_B8_equal_source49913"
+      ],
+      "metrics_ms": {
+        "prefill-kernel": 32.795342,
+        "prefill-KDA-layer": 947.5644,
+        "e2e-prefill": 13870.609176000002,
+        "decode-kernel": 21.836803,
+        "decode-KDA-layer": 659.854254,
+        "e2e-decode": 20445.987064999998,
+        "e2e-total": 34316.596241
+      },
+      "supplement_ms": {
+        "all_kda_prefill_core": 686.698432,
+        "all_kda_decode_core": 452.639781,
+        "cohort_elapsed": 47117.781612,
+        "independent_request_ttft_median": 18648.595618
+      },
+      "output_hashes": {
+        "M_B8_equal_source48437": "e2daee0d15a63402e7d8510eedc670cb266637447f9c4002452c33edc47baabe",
+        "M_B8_equal_source39616": "94483967b495ee4f872b447a3b35df0159c4a98b8e2a96ee8fde5301fc5716a2",
+        "M_B8_equal_source74297": "e2daee0d15a63402e7d8510eedc670cb266637447f9c4002452c33edc47baabe",
+        "M_B8_equal_source64400": "578b8324a49ed56e9230ad774e2150f9b74b10934ab8cea344fcfae3f5149b3d",
+        "M_B8_equal_source54903": "bc132288859b5a1d2271ff45c9aa2aa56fbefdb4ac47163c85336bd14546079d",
+        "M_B8_equal_source49913": "e2daee0d15a63402e7d8510eedc670cb266637447f9c4002452c33edc47baabe",
+        "M_B8_equal_source40115": "b09338bd84b4d96d19b787c4247d684676636e8c9db9bfd04a08916d1a0f0c22",
+        "M_B8_equal_source73359": "384c2389106eb10cdd654a393283fda17ac43fea2a6b989bd11cd9668b7f8450"
+      }
+    },
+    {
+      "case": "M_B8_equal",
+      "rep": 2,
+      "label": "fixed_B",
+      "measurement": "main_M_B8_equal_r2_fixed_B",
+      "offered_batch": 8,
+      "selected_requests": [
+        "M_B8_equal_source48437",
+        "M_B8_equal_source54903"
+      ],
+      "metrics_ms": {
+        "prefill-kernel": 36.392443,
+        "prefill-KDA-layer": 966.215735,
+        "e2e-prefill": 14529.118883,
+        "decode-kernel": 21.787272,
+        "decode-KDA-layer": 669.915451,
+        "e2e-decode": 20760.5709835,
+        "e2e-total": 35289.689866500004
+      },
+      "supplement_ms": {
+        "all_kda_prefill_core": 809.510138,
+        "all_kda_decode_core": 449.777345,
+        "cohort_elapsed": 47875.79141,
+        "independent_request_ttft_median": 19480.261787
+      },
+      "output_hashes": {
+        "M_B8_equal_source48437": "e2daee0d15a63402e7d8510eedc670cb266637447f9c4002452c33edc47baabe",
+        "M_B8_equal_source39616": "94483967b495ee4f872b447a3b35df0159c4a98b8e2a96ee8fde5301fc5716a2",
+        "M_B8_equal_source74297": "e2daee0d15a63402e7d8510eedc670cb266637447f9c4002452c33edc47baabe",
+        "M_B8_equal_source64400": "578b8324a49ed56e9230ad774e2150f9b74b10934ab8cea344fcfae3f5149b3d",
+        "M_B8_equal_source54903": "bc132288859b5a1d2271ff45c9aa2aa56fbefdb4ac47163c85336bd14546079d",
+        "M_B8_equal_source49913": "e2daee0d15a63402e7d8510eedc670cb266637447f9c4002452c33edc47baabe",
+        "M_B8_equal_source40115": "b09338bd84b4d96d19b787c4247d684676636e8c9db9bfd04a08916d1a0f0c22",
+        "M_B8_equal_source73359": "384c2389106eb10cdd654a393283fda17ac43fea2a6b989bd11cd9668b7f8450"
+      }
+    },
+    {
+      "case": "M_B8_equal",
+      "rep": 2,
+      "label": "fixed_optimized",
+      "measurement": "main_M_B8_equal_r2_fixed_optimized",
+      "offered_batch": 8,
+      "selected_requests": [
+        "M_B8_equal_source40115",
+        "M_B8_equal_source39616"
+      ],
+      "metrics_ms": {
+        "prefill-kernel": 19.567478,
+        "prefill-KDA-layer": 946.110933,
+        "e2e-prefill": 14752.465802,
+        "decode-kernel": 19.098084,
+        "decode-KDA-layer": 647.734399,
+        "e2e-decode": 15468.247366,
+        "e2e-total": 30220.713168000002
+      },
+      "supplement_ms": {
+        "all_kda_prefill_core": 395.398252,
+        "all_kda_decode_core": 373.251213,
+        "cohort_elapsed": 42862.877135,
+        "independent_request_ttft_median": 18993.2207175
+      },
+      "output_hashes": {
+        "M_B8_equal_source48437": "d29e205cfc49fa81f9546d2330653be72c09e42e167de15a60ed820132656db9",
+        "M_B8_equal_source39616": "fe907f2686575e36e53cd54be59e436893943de15f99a754da3afc851965dc11",
+        "M_B8_equal_source74297": "bc132288859b5a1d2271ff45c9aa2aa56fbefdb4ac47163c85336bd14546079d",
+        "M_B8_equal_source64400": "578b8324a49ed56e9230ad774e2150f9b74b10934ab8cea344fcfae3f5149b3d",
+        "M_B8_equal_source54903": "bc132288859b5a1d2271ff45c9aa2aa56fbefdb4ac47163c85336bd14546079d",
+        "M_B8_equal_source49913": "4ae2d7cf0300c9f96ac3c964e9b4469dc8e5a1fa75851b7911f6235708b71a05",
+        "M_B8_equal_source40115": "b09338bd84b4d96d19b787c4247d684676636e8c9db9bfd04a08916d1a0f0c22",
+        "M_B8_equal_source73359": "e2daee0d15a63402e7d8510eedc670cb266637447f9c4002452c33edc47baabe"
+      }
+    },
+    {
+      "case": "M_B1",
+      "rep": 2,
+      "label": "fixed_A",
+      "measurement": "main_M_B1_r2_fixed_A",
+      "offered_batch": 1,
+      "selected_requests": [
+        "M_B1_source42290"
+      ],
+      "metrics_ms": {
+        "prefill-kernel": 5.218808,
+        "prefill-KDA-layer": 87.119957,
+        "e2e-prefill": 2006.424521,
+        "decode-kernel": 7.613555,
+        "decode-KDA-layer": 255.145295,
+        "e2e-decode": 10725.599452999999,
+        "e2e-total": 12732.023974
+      },
+      "supplement_ms": {
+        "all_kda_prefill_core": 88.578652,
+        "all_kda_decode_core": 152.111861,
+        "cohort_elapsed": 12732.023974,
+        "independent_request_ttft_median": 2006.424521
+      },
+      "output_hashes": {
+        "M_B1_source42290": "0b838c3e37602347aa1df3583f85a06a3af1c7b3ecb60549b5a75b874caace13"
+      }
+    },
+    {
+      "case": "M_B1",
+      "rep": 2,
+      "label": "fixed_B",
+      "measurement": "main_M_B1_r2_fixed_B",
+      "offered_batch": 1,
+      "selected_requests": [
+        "M_B1_source42290"
+      ],
+      "metrics_ms": {
+        "prefill-kernel": 4.476267,
+        "prefill-KDA-layer": 85.520844,
+        "e2e-prefill": 1965.78546,
+        "decode-kernel": 7.482007,
+        "decode-KDA-layer": 255.629567,
+        "e2e-decode": 10727.316777,
+        "e2e-total": 12693.102237
+      },
+      "supplement_ms": {
+        "all_kda_prefill_core": 84.637082,
+        "all_kda_decode_core": 152.542281,
+        "cohort_elapsed": 12693.102237,
+        "independent_request_ttft_median": 1965.78546
+      },
+      "output_hashes": {
+        "M_B1_source42290": "0b838c3e37602347aa1df3583f85a06a3af1c7b3ecb60549b5a75b874caace13"
+      }
+    },
+    {
+      "case": "M_B1",
+      "rep": 2,
+      "label": "fixed_optimized",
+      "measurement": "main_M_B1_r2_fixed_optimized",
+      "offered_batch": 1,
+      "selected_requests": [
+        "M_B1_source42290"
+      ],
+      "metrics_ms": {
+        "prefill-kernel": 2.532735,
+        "prefill-KDA-layer": 85.534733,
+        "e2e-prefill": 1978.328243,
+        "decode-kernel": 7.078961,
+        "decode-KDA-layer": 254.966265,
+        "e2e-decode": 10715.736077,
+        "e2e-total": 12694.06432
+      },
+      "supplement_ms": {
+        "all_kda_prefill_core": 51.554958,
+        "all_kda_decode_core": 145.520069,
+        "cohort_elapsed": 12694.06432,
+        "independent_request_ttft_median": 1978.328243
+      },
+      "output_hashes": {
+        "M_B1_source42290": "e2daee0d15a63402e7d8510eedc670cb266637447f9c4002452c33edc47baabe"
+      }
+    },
+    {
+      "case": "M_B4_ragged",
+      "rep": 2,
+      "label": "fixed_B",
+      "measurement": "main_M_B4_ragged_r2_fixed_B",
+      "offered_batch": 4,
+      "selected_requests": [
+        "M_B4_ragged_source50685",
+        "M_B4_ragged_source76831"
+      ],
+      "metrics_ms": {
+        "prefill-kernel": 17.191344,
+        "prefill-KDA-layer": 436.199669,
+        "e2e-prefill": 8667.8134265,
+        "decode-kernel": 11.609301,
+        "decode-KDA-layer": 433.967531,
+        "e2e-decode": 12487.913591,
+        "e2e-total": 21155.7270175
+      },
+      "supplement_ms": {
+        "all_kda_prefill_core": 399.591822,
+        "all_kda_decode_core": 225.797798,
+        "cohort_elapsed": 21155.774332,
+        "independent_request_ttft_median": 8667.8134265
+      },
+      "output_hashes": {
+        "M_B4_ragged_source74787": "90ca50c113795748677c121562e9a1649601328b114301c24284cd7050c83cd4",
+        "M_B4_ragged_source76831": "b09338bd84b4d96d19b787c4247d684676636e8c9db9bfd04a08916d1a0f0c22",
+        "M_B4_ragged_source50685": "e2daee0d15a63402e7d8510eedc670cb266637447f9c4002452c33edc47baabe",
+        "M_B4_ragged_source25767": "e2daee0d15a63402e7d8510eedc670cb266637447f9c4002452c33edc47baabe"
+      }
+    },
+    {
+      "case": "M_B4_ragged",
+      "rep": 2,
+      "label": "fixed_optimized",
+      "measurement": "main_M_B4_ragged_r2_fixed_optimized",
+      "offered_batch": 4,
+      "selected_requests": [
+        "M_B4_ragged_source25767",
+        "M_B4_ragged_source74787"
+      ],
+      "metrics_ms": {
+        "prefill-kernel": 7.039374,
+        "prefill-KDA-layer": 404.932274,
+        "e2e-prefill": 8766.813118499998,
+        "decode-kernel": 10.09585,
+        "decode-KDA-layer": 414.65651,
+        "e2e-decode": 10962.000073000003,
+        "e2e-total": 19728.8131915
+      },
+      "supplement_ms": {
+        "all_kda_prefill_core": 135.980065,
+        "all_kda_decode_core": 187.047264,
+        "cohort_elapsed": 19728.853166,
+        "independent_request_ttft_median": 8204.628884999998
+      },
+      "output_hashes": {
+        "M_B4_ragged_source74787": "b43e67d2081cdd8c2d35eda1c25b0d1724931aff8b327f37616f4e3dc46902d8",
+        "M_B4_ragged_source76831": "d827b81374c640de34818ef7c067fbaaad6837beb443f6b9024e33ae4596b26e",
+        "M_B4_ragged_source50685": "e2daee0d15a63402e7d8510eedc670cb266637447f9c4002452c33edc47baabe",
+        "M_B4_ragged_source25767": "e2daee0d15a63402e7d8510eedc670cb266637447f9c4002452c33edc47baabe"
+      }
+    },
+    {
+      "case": "M_B4_ragged",
+      "rep": 2,
+      "label": "fixed_A",
+      "measurement": "main_M_B4_ragged_r2_fixed_A",
+      "offered_batch": 4,
+      "selected_requests": [
+        "M_B4_ragged_source25767",
+        "M_B4_ragged_source76831"
+      ],
+      "metrics_ms": {
+        "prefill-kernel": 17.4727,
+        "prefill-KDA-layer": 414.277799,
+        "e2e-prefill": 9008.39297,
+        "decode-kernel": 11.345888,
+        "decode-KDA-layer": 421.603445,
+        "e2e-decode": 11149.8674245,
+        "e2e-total": 20158.2603945
+      },
+      "supplement_ms": {
+        "all_kda_prefill_core": 384.357587,
+        "all_kda_decode_core": 219.504748,
+        "cohort_elapsed": 20158.301488,
+        "independent_request_ttft_median": 8425.371073499999
+      },
+      "output_hashes": {
+        "M_B4_ragged_source74787": "90ca50c113795748677c121562e9a1649601328b114301c24284cd7050c83cd4",
+        "M_B4_ragged_source76831": "b09338bd84b4d96d19b787c4247d684676636e8c9db9bfd04a08916d1a0f0c22",
+        "M_B4_ragged_source50685": "e2daee0d15a63402e7d8510eedc670cb266637447f9c4002452c33edc47baabe",
+        "M_B4_ragged_source25767": "e2daee0d15a63402e7d8510eedc670cb266637447f9c4002452c33edc47baabe"
+      }
+    }
+  ],
+  "original_reference": {
+    "legacy_TTFT_GM": 1.0437750767377938,
+    "legacy_TPOT_GM": 1.0257861286913559,
+    "legacy_e2e_total_GM": 1.0271427847998889,
+    "all_KDA_prefill_core_GM": 2.1064020676934,
+    "all_KDA_decode_core_GM": 1.1366557133139312
+  }
+}

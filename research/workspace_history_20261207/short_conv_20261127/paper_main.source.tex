@@ -1,0 +1,63 @@
+\documentclass{article}
+\usepackage{microtype,graphicx,booktabs,amsmath,amssymb,mathtools,algorithm,algorithmic}
+\usepackage{hyperref}
+\usepackage{xurl,placeins}
+\providecommand{\theHalgorithm}{\arabic{algorithm}}
+\usepackage[preprint]{icml2026}
+\makeatletter
+\gdef\icmlcorrespondingauthor@text{the project maintainers}
+\renewcommand{\Notice@String}{Working manuscript.}
+\makeatother
+\hypersetup{pdfsubject={Architecture-aware KDA execution on AMX}}
+\usepackage[capitalize,noabbrev]{cleveref}
+\setlength{\textfloatsep}{11pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{11pt plus 2pt minus 2pt}
+\setlength{\floatsep}{9pt plus 2pt minus 2pt}
+\setlength{\dblfloatsep}{9pt plus 2pt minus 2pt}
+\icmltitlerunning{Kimi Delta Attention on AMX CPUs}
+\input{generated/cache_results_macros}
+\input{generated/parameter_results_macros}
+\input{generated/serving_layer_ablation_20261126_macros}
+\input{generated/short_conv_20261127_macros}
+\begin{document}
+\twocolumn[
+\icmltitle{Kimi Delta Attention beyond GPUs:\\ Architecture-Aware AMX Execution}
+\begin{icmlauthorlist}
+\icmlauthor{Anonymous Authors}{anonymous}
+\end{icmlauthorlist}
+\icmlaffiliation{anonymous}{Working research manuscript}
+\icmlkeywords{inference systems, recurrent attention, AMX, CPU kernels}
+\vskip 0.3in
+]
+\printAffiliationsAndNotice{}
+\begin{abstract}
+\input{abstract.source}
+\end{abstract}
+\input{introduction.source}
+\input{background_motivation.source}
+\input{mechanism_model.source}
+\input{amx_design.source}
+\input{implementation.source}
+\input{evaluation_setup.source}
+\input{evaluation_results.source}
+\input{serving_layer_ablation_20261126.source}
+\FloatBarrier
+\input{short_conv_20261127.source}
+\FloatBarrier
+\input{related_work.source}
+\section{Conclusion}
+\label{sec:conclusion}
+KDA's GPU dataflow exposes sequence parallelism through state-independent chunk transformations. On AMX, request/head ownership, direct state-conditioned solving, and register/cache-aware operand lifetimes reduce the work on the critical owner. Our GPU/CPU models connect this choice to program capacity, inverse work, operand preparation, and load balance. A \ParamPrefillGM{}$\times$ geometric-mean complete-prefill gain over a tuned GPU-flow CPU port and fixed-chunk complete-call ablations support the architectural redesign. The trained Kimi-K3 layer has a \NewKThreeLayerGM{}$\times$ complete-layer ratio despite a \NewKThreeCoreGM{}$\times$ KDA-core ratio; complete A3B serving has a \NewServingEndToEndGM{}$\times$ end-to-end ratio. These results establish the operator benefit and show how surrounding model work, output-path differences, and serving variability govern its system effect. The short-convolution factorial in \cref{sec:short-conv-redesign} records a \ShortConvOnlyPrefillLayerGM{}$\times$ complete A3B KDA prefill-layer ratio on \ShortConvMatchedConv{}/\ShortConvCellTotal{} matched case/load cells. Its all-cell as-served E2E ratio is \ShortConvAsServedOnlyEndToEndGM{}$\times$, including changes in serving geometry.
+\FloatBarrier
+\clearpage
+\section*{Impact Statement}
+This work makes established attention models execute more efficiently on CPU hardware, expanding the resources available for inference. Its downstream impact is determined primarily by the models and serving applications that adopt these execution techniques.
+\bibliography{references}
+\bibliographystyle{style/icml2026}
+\newpage
+\appendix
+\onecolumn
+\input{compact_appendix.source}
+\input{serving_layer_ablation_20261126_appendix.source}
+\input{generated/short_conv_20261127_appendix}
+\end{document}

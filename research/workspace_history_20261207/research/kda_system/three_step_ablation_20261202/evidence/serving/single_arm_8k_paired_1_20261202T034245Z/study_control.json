@@ -1,0 +1,7 @@
+{
+  "variant": "S2",
+  "case": "L8192",
+  "phase": "main",
+  "arm": "r2_S2_to_S3_base1",
+  "detail": false
+}

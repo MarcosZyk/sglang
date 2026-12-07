@@ -1,0 +1,359 @@
+{
+  "complete": true,
+  "rows": [
+    {
+      "case": "prefill_B1_small",
+      "reserved_bytes": 34952,
+      "core_variant": 0,
+      "width": 4,
+      "lengths": [
+        17
+      ],
+      "H": 2,
+      "lower_bound": null,
+      "decode": false,
+      "output": {
+        "bitwise": true,
+        "max_abs": 0.0,
+        "normalized_rms": 0.0
+      },
+      "conv_state": {
+        "bitwise": true,
+        "max_abs": 0.0,
+        "normalized_rms": 0.0
+      },
+      "kda_state": {
+        "bitwise": true,
+        "max_abs": 0.0,
+        "normalized_rms": 0.0
+      },
+      "phase_ms": [
+        0.03828239440917969,
+        0.06630706787109375,
+        0.04170417785644531,
+        0.2520732879638672,
+        0.11436653137207031
+      ],
+      "unprofiled_match": true
+    },
+    {
+      "case": "prefill_B2_prefix_safe",
+      "reserved_bytes": 201488,
+      "core_variant": 0,
+      "width": 4,
+      "lengths": [
+        65,
+        33
+      ],
+      "H": 2,
+      "lower_bound": -5.0,
+      "decode": false,
+      "output": {
+        "bitwise": true,
+        "max_abs": 0.0,
+        "normalized_rms": 0.0
+      },
+      "conv_state": {
+        "bitwise": true,
+        "max_abs": 0.0,
+        "normalized_rms": 0.0
+      },
+      "kda_state": {
+        "bitwise": true,
+        "max_abs": 0.0,
+        "normalized_rms": 0.0
+      },
+      "phase_ms": [
+        0.01367950439453125,
+        0.10379600524902344,
+        0.04928398132324219,
+        0.44060325622558594,
+        0.09413337707519531
+      ]
+    },
+    {
+      "case": "prefill_A3B_B1",
+      "reserved_bytes": 42304256,
+      "core_variant": 0,
+      "width": 4,
+      "lengths": [
+        1286
+      ],
+      "H": 32,
+      "lower_bound": null,
+      "decode": false,
+      "output": {
+        "bitwise": true,
+        "max_abs": 0.0,
+        "normalized_rms": 0.0
+      },
+      "conv_state": {
+        "bitwise": true,
+        "max_abs": 0.0,
+        "normalized_rms": 0.0
+      },
+      "kda_state": {
+        "bitwise": true,
+        "max_abs": 0.0,
+        "normalized_rms": 0.0
+      },
+      "phase_ms": [
+        0.13059234619140625,
+        1.9129276275634766,
+        2.6996116638183594,
+        12.595438003540039,
+        1.3610305786132812
+      ]
+    },
+    {
+      "case": "prefill_A3B_B4_first",
+      "reserved_bytes": 134742016,
+      "core_variant": 0,
+      "width": 4,
+      "lengths": [
+        1286,
+        1286,
+        1286,
+        238
+      ],
+      "H": 32,
+      "lower_bound": null,
+      "decode": false,
+      "output": {
+        "bitwise": true,
+        "max_abs": 0.0,
+        "normalized_rms": 0.0
+      },
+      "conv_state": {
+        "bitwise": true,
+        "max_abs": 0.0,
+        "normalized_rms": 0.0
+      },
+      "kda_state": {
+        "bitwise": true,
+        "max_abs": 0.0,
+        "normalized_rms": 0.0
+      },
+      "phase_ms": [
+        0.13322830200195312,
+        39.36894226074219,
+        16.2646427154541,
+        43.73369026184082,
+        6.260231018066406
+      ]
+    },
+    {
+      "case": "prefill_W3_prefix",
+      "reserved_bytes": 134742016,
+      "core_variant": 0,
+      "width": 3,
+      "lengths": [
+        9,
+        7
+      ],
+      "H": 2,
+      "lower_bound": null,
+      "decode": false,
+      "output": {
+        "bitwise": true,
+        "max_abs": 0.0,
+        "normalized_rms": 0.0
+      },
+      "conv_state": {
+        "bitwise": true,
+        "max_abs": 0.0,
+        "normalized_rms": 0.0
+      },
+      "kda_state": {
+        "bitwise": true,
+        "max_abs": 0.0,
+        "normalized_rms": 0.0
+      },
+      "phase_ms": [
+        0.011487960815429688,
+        0.04616546630859375,
+        0.025087356567382812,
+        0.1698894500732422,
+        0.05382537841796875
+      ]
+    },
+    {
+      "case": "prefill_B1_small",
+      "reserved_bytes": 134742016,
+      "core_variant": 1,
+      "width": 4,
+      "lengths": [
+        17
+      ],
+      "H": 2,
+      "lower_bound": null,
+      "decode": false,
+      "output": {
+        "bitwise": true,
+        "max_abs": 0.0,
+        "normalized_rms": 0.0
+      },
+      "conv_state": {
+        "bitwise": true,
+        "max_abs": 0.0,
+        "normalized_rms": 0.0
+      },
+      "kda_state": {
+        "bitwise": true,
+        "max_abs": 0.0,
+        "normalized_rms": 0.0
+      },
+      "phase_ms": [
+        0.022962570190429688,
+        0.0476531982421875,
+        0.03584480285644531,
+        0.060878753662109375,
+        0.05245399475097656
+      ],
+      "unprofiled_match": true
+    },
+    {
+      "case": "prefill_B2_prefix_safe",
+      "reserved_bytes": 134742016,
+      "core_variant": 1,
+      "width": 4,
+      "lengths": [
+        65,
+        33
+      ],
+      "H": 2,
+      "lower_bound": -5.0,
+      "decode": false,
+      "output": {
+        "bitwise": true,
+        "max_abs": 0.0,
+        "normalized_rms": 0.0
+      },
+      "conv_state": {
+        "bitwise": true,
+        "max_abs": 0.0,
+        "normalized_rms": 0.0
+      },
+      "kda_state": {
+        "bitwise": true,
+        "max_abs": 0.0,
+        "normalized_rms": 0.0
+      },
+      "phase_ms": [
+        0.013067245483398438,
+        0.09575843811035156,
+        0.05586051940917969,
+        0.1464405059814453,
+        0.09490776062011719
+      ]
+    },
+    {
+      "case": "prefill_A3B_B1",
+      "reserved_bytes": 134742016,
+      "core_variant": 1,
+      "width": 4,
+      "lengths": [
+        1286
+      ],
+      "H": 32,
+      "lower_bound": null,
+      "decode": false,
+      "output": {
+        "bitwise": true,
+        "max_abs": 0.0,
+        "normalized_rms": 0.0
+      },
+      "conv_state": {
+        "bitwise": true,
+        "max_abs": 0.0,
+        "normalized_rms": 0.0
+      },
+      "kda_state": {
+        "bitwise": true,
+        "max_abs": 0.0,
+        "normalized_rms": 0.0
+      },
+      "phase_ms": [
+        0.13878822326660156,
+        1.6933040618896484,
+        1.0857276916503906,
+        3.9469566345214844,
+        1.1552696228027344
+      ]
+    },
+    {
+      "case": "prefill_A3B_B4_first",
+      "reserved_bytes": 134742016,
+      "core_variant": 1,
+      "width": 4,
+      "lengths": [
+        1286,
+        1286,
+        1286,
+        238
+      ],
+      "H": 32,
+      "lower_bound": null,
+      "decode": false,
+      "output": {
+        "bitwise": true,
+        "max_abs": 0.0,
+        "normalized_rms": 0.0
+      },
+      "conv_state": {
+        "bitwise": true,
+        "max_abs": 0.0,
+        "normalized_rms": 0.0
+      },
+      "kda_state": {
+        "bitwise": true,
+        "max_abs": 0.0,
+        "normalized_rms": 0.0
+      },
+      "phase_ms": [
+        0.11935806274414062,
+        36.54609489440918,
+        16.86457061767578,
+        16.36748504638672,
+        7.030572891235352
+      ]
+    },
+    {
+      "case": "prefill_W3_prefix",
+      "reserved_bytes": 134742016,
+      "core_variant": 1,
+      "width": 3,
+      "lengths": [
+        9,
+        7
+      ],
+      "H": 2,
+      "lower_bound": null,
+      "decode": false,
+      "output": {
+        "bitwise": true,
+        "max_abs": 0.0,
+        "normalized_rms": 0.0
+      },
+      "conv_state": {
+        "bitwise": true,
+        "max_abs": 0.0,
+        "normalized_rms": 0.0
+      },
+      "kda_state": {
+        "bitwise": true,
+        "max_abs": 0.0,
+        "normalized_rms": 0.0
+      },
+      "phase_ms": [
+        0.015081405639648438,
+        0.05932807922363281,
+        0.0304718017578125,
+        0.05394554138183594,
+        0.06425285339355469
+      ]
+    }
+  ],
+  "source_sha256": "65cb8cfea362a23375e264169518d3e7854fd6d5f22b5410f6513e1998cb0c5b",
+  "binary_sha256": "9e1f1803792e72399595252dec1c186f9e3d3945793b4231719bb970e797b3e5"
+}

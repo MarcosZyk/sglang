@@ -1,0 +1,1689 @@
+{
+  "complete": true,
+  "utc": "2026-11-26T15:24:26.434048+00:00",
+  "sources": {
+    "kernel_layer_summary_sha256": "6e4faccc5dd25bcaafec5c9a01a1b9146318f48225e55ade97ce3a2f0af4ffca",
+    "serving_analysis_sha256": "c46ac21725253e81b64d6839a276c7ae702d1e113dd86a31a70e252023f13b70",
+    "serving_status_sha256": "afb66dafe78377bd0d889343feeb0d70d1e7c8d2486d702f67cf259318bd96b7",
+    "profile_status_sha256": "9a562979d7788be6403ba7f4a2de27d62407511a3972cf4d1f19974336141868",
+    "profile_script_sha256": "9cc4677df26c8a05bb50503ef8bb056f3560b433a7c8394a007a55fef9037275"
+  },
+  "reproducibility": {
+    "benchmark_container_image_digest": "sha256:803a155b27835721da96406a79bd12be027adb72eefacf7e2262a21239504503",
+    "benchmark_container_cpuset": "8-39,48-79,88-119",
+    "sglang_version": "0.5.22",
+    "sglang_source_sha256": {
+      "__init__.py": "0c6bd1b5bc75da013d49d26f7799ca36d682779293405dce1adc193b97a0e6bd",
+      "srt/models/kimi_linear.py": "f5e2532aaf3a4ff504fa896e9801f84f5be2deb755821e97bf3b33cdd522b029",
+      "srt/layers/attention/intel_amx_backend.py": "eeaa4b6833659eb5f01cc00875c92a970bc570ecbc45e9290eacb7dd8a148efd",
+      "srt/managers/scheduler.py": "ab23556739fc4a1a089da5d33f8cb925c14b7c68ae564294b5ed13d96b427c36",
+      "srt/entrypoints/http_server.py": "a89d20bb2fa8a86c511ab4d9d054f74d707423ab220f733ff25e62fcc0e49979",
+      "srt/managers/tokenizer_manager.py": "c4300627da6161c7ec52998a4bf7ae13d19acf7bf3d075ed9de991097a73f355"
+    },
+    "model_revision": "e1df551a447157d4658b573f9a695d57658590e9",
+    "servegen_source_revision": "d70c8b2d5bc45f4b60a146fbc43dc5523f871c8b",
+    "launch_command": [
+      "/opt/.venv/bin/python",
+      "-m",
+      "sglang.launch_server",
+      "--model-path",
+      "/workspace/models/Kimi-Linear-48B-A3B-Instruct",
+      "--served-model-name",
+      "kimi-linear-48b-a3b",
+      "--device",
+      "cpu",
+      "--attention-backend",
+      "intel_amx",
+      "--dtype",
+      "bfloat16",
+      "--tp",
+      "1",
+      "--random-seed",
+      "20261108",
+      "--disable-overlap-schedule",
+      "--cuda-graph-backend-decode",
+      "disabled",
+      "--cuda-graph-backend-prefill",
+      "disabled",
+      "--disable-radix-cache",
+      "--mamba-radix-cache-strategy",
+      "no_buffer",
+      "--context-length",
+      "262144",
+      "--chunked-prefill-size",
+      "4096",
+      "--max-prefill-tokens",
+      "4096",
+      "--max-total-tokens",
+      "266240",
+      "--max-running-requests",
+      "8",
+      "--mem-fraction-static",
+      "0.85",
+      "--watchdog-timeout",
+      "1800",
+      "--trust-remote-code",
+      "--host",
+      "0.0.0.0",
+      "--port",
+      "30000"
+    ],
+    "launch_env": {
+      "LD_PRELOAD": "",
+      "PYTHONPATH": "/workspace/reports/kda_system/serving_layer_ablation_20261126/timing_breakdown_20261126/profile_diag_v1/plugin",
+      "AMX_KIMI_CPU_PLUGIN": "1",
+      "AMX_KIMI_KDA_VARIANT": "baseline",
+      "SGLANG_CPU_OMP_THREADS_BIND": "8,48,88,9,49,89,10,50,90,11,51,91,12,52,92,13,53,93,14,54,94,15,55,95,16,56,96,17,57,97,18,58,98,19,59,99,20,60,100,21,61,101,22,62,102,23,63,103,24,64,104,25,65,105,26,66,106,27,67,107,28,68,108,29",
+      "AMX_DIAG_CONTROL": "/workspace/reports/kda_system/serving_layer_ablation_20261126/timing_breakdown_20261126/profile_diag_v1/control.json",
+      "AMX_DIAG_PROFILE": "/workspace/reports/kda_system/serving_layer_ablation_20261126/timing_breakdown_20261126/profile_diag_v1/profile.jsonl",
+      "AMX_REVALIDATION_GEOMETRY": "/workspace/reports/kda_system/serving_layer_ablation_20261126/timing_breakdown_20261126/profile_diag_v1/geometry.jsonl"
+    },
+    "affinity": {
+      "complete": true,
+      "worker_count": 64,
+      "one_cpu_per_worker": true
+    },
+    "validation": {
+      "profile_status_complete": true,
+      "profile_forward_records": 780,
+      "same_baseline_output_hashes_matched": true
+    }
+  },
+  "method": {
+    "k3": "Published per-metric medians and paired process GM; phase medians need not sum exactly.",
+    "serving": "All KDA core clocks summed per whole cohort, divided by cohort completion wall time; three process-local baseline A/B averages paired with final AMX, then geometric mean.",
+    "core_only_prediction": "T_baseline / (T_baseline - (KDA_core_baseline - KDA_core_final)), holding all other measured time fixed.",
+    "profile": "Separate opt-in stage-clock diagnosis. Nested hooks are flattened by subtraction into six disjoint wall-clock categories. Do not use its elapsed time as the unprofiled latency headline."
+  },
+  "k3": [
+    {
+      "case": "chat_square",
+      "baseline_ms": {
+        "layer_ms": 156.413008,
+        "prepare_ms": 20.6182795,
+        "core_ms": 4.636474,
+        "finish_ms": 130.21756125
+      },
+      "optimized_ms": {
+        "layer_ms": 151.45651800000002,
+        "prepare_ms": 20.82915925,
+        "core_ms": 1.35340025,
+        "finish_ms": 129.43215175
+      },
+      "baseline_core_share": 0.029642509016897113,
+      "core_only_predicted_gain": 1.0214397907638362,
+      "core_elimination_ceiling": 1.03054802924937,
+      "observed_layer_paired_gm": 1.0349600728969797,
+      "observed_core_paired_gm": 3.4442956777333764,
+      "accepted_reps": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "case": "large_observation",
+      "baseline_ms": {
+        "layer_ms": 882.17698875,
+        "prepare_ms": 323.139025,
+        "core_ms": 12.4664735,
+        "finish_ms": 548.023639
+      },
+      "optimized_ms": {
+        "layer_ms": 865.663515,
+        "prepare_ms": 320.04437525000003,
+        "core_ms": 4.6211027499999995,
+        "finish_ms": 544.801458
+      },
+      "baseline_core_share": 0.014131487965543468,
+      "core_only_predicted_gain": 1.0089729921559352,
+      "core_elimination_ceiling": 1.014334049412311,
+      "observed_layer_paired_gm": 1.010927014998492,
+      "observed_core_paired_gm": 2.707327401970271,
+      "accepted_reps": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "case": "ragged_batch",
+      "baseline_ms": {
+        "layer_ms": 353.784038,
+        "prepare_ms": 121.4347275,
+        "core_ms": 11.49765825,
+        "finish_ms": 220.23114625
+      },
+      "optimized_ms": {
+        "layer_ms": 345.672824,
+        "prepare_ms": 123.17611425000001,
+        "core_ms": 3.391936,
+        "finish_ms": 219.4754225
+      },
+      "baseline_core_share": 0.0324990870560418,
+      "core_only_predicted_gain": 1.0234487437617064,
+      "core_elimination_ceiling": 1.0335907559582056,
+      "observed_layer_paired_gm": 1.0236534490762101,
+      "observed_core_paired_gm": 3.3581341366833413,
+      "accepted_reps": [
+        0,
+        1,
+        2
+      ]
+    },
+    {
+      "case": "replayed_decode_b4",
+      "baseline_ms": {
+        "layer_ms": 31.3719075,
+        "prepare_ms": 15.50286925,
+        "core_ms": 0.39887575,
+        "finish_ms": 15.97008175
+      },
+      "optimized_ms": {
+        "layer_ms": 31.306058,
+        "prepare_ms": 15.69032125,
+        "core_ms": 0.35425874999999996,
+        "finish_ms": 15.626837
+      },
+      "baseline_core_share": 0.012714424521365173,
+      "core_only_predicted_gain": 1.0014242214787135,
+      "core_elimination_ceiling": 1.0128781629521946,
+      "observed_layer_paired_gm": 1.0022652275101678,
+      "observed_core_paired_gm": 1.1279647061821705,
+      "accepted_reps": [
+        1,
+        4,
+        6
+      ]
+    }
+  ],
+  "serving": [
+    {
+      "case": "S_B1",
+      "input_lengths": [
+        326
+      ],
+      "batch_size": 1,
+      "baseline_cohort_median_ms": 6938.9561315,
+      "optimized_cohort_median_ms": 6952.982933,
+      "baseline_core_median_ms": 172.3934,
+      "optimized_core_median_ms": 150.380185,
+      "baseline_core_share_median": 0.024844284461953154,
+      "core_only_predicted_paired_gm": 1.0032095410512627,
+      "core_elimination_ceiling_paired_gm": 1.0252382314946364,
+      "observed_cohort_paired_gm": 1.0035279606707068,
+      "observed_request_e2e_paired_gm": 1.0035279606707068,
+      "prefill_core_paired_gm": 1.679562531527057,
+      "decode_core_paired_gm": 1.078435677043964,
+      "total_core_paired_gm": 1.1493933541041619,
+      "layer1": {
+        "prefill": {
+          "baseline_median_ms": 12.786551,
+          "baseline_core_median_ms": 1.324993,
+          "optimized_core_median_ms": 0.804365,
+          "baseline_core_share_median": 0.10362395613954069,
+          "core_only_predicted_paired_gm": 1.042461737280701,
+          "observed_layer1_paired_gm": 1.0194073323773338
+        },
+        "decode": {
+          "baseline_median_ms": 246.14867299999997,
+          "baseline_core_median_ms": 7.16402,
+          "optimized_core_median_ms": 6.576899,
+          "baseline_core_share_median": 0.02910444290715311,
+          "core_only_predicted_paired_gm": 1.002222790668058,
+          "observed_layer1_paired_gm": 1.0092126065557407
+        }
+      },
+      "pairs": [
+        {
+          "rep": 0,
+          "baseline_cohort_ms": 6938.9561315,
+          "optimized_cohort_ms": 6857.741409,
+          "baseline_core_ms": 172.39339999999999,
+          "optimized_core_ms": 145.815838,
+          "baseline_core_share": 0.02484428446195315,
+          "core_saved_ms": 26.577561999999972,
+          "core_only_predicted_gain": 1.0038449228051933,
+          "core_elimination_ceiling": 1.0254772484702561,
+          "observed_cohort_gain": 1.0118427799557177,
+          "phases": {
+            "prefill": {
+              "baseline_layer1_ms": 12.9240715,
+              "optimized_layer1_ms": 11.796877,
+              "baseline_layer1_core_ms": 1.4099405,
+              "optimized_layer1_core_ms": 0.683261,
+              "baseline_layer1_core_share": 0.10909414266239552,
+              "core_only_predicted_gain": 1.05957662916794,
+              "observed_layer1_gain": 1.0955502460524087
+            },
+            "decode": {
+              "baseline_layer1_ms": 245.116903,
+              "optimized_layer1_ms": 240.840427,
+              "baseline_layer1_core_ms": 7.1188915,
+              "optimized_layer1_core_ms": 6.48565,
+              "baseline_layer1_core_share": 0.029042842059733433,
+              "core_only_predicted_gain": 1.0025901178676515,
+              "observed_layer1_gain": 1.017756470760617
+            }
+          }
+        },
+        {
+          "rep": 1,
+          "baseline_cohort_ms": 7019.9916615,
+          "optimized_cohort_ms": 6982.193788,
+          "baseline_core_ms": 174.33801749999998,
+          "optimized_core_ms": 150.703668,
+          "baseline_core_share": 0.0248345049262848,
+          "core_saved_ms": 23.634349499999985,
+          "core_only_predicted_gain": 1.0033780935486905,
+          "core_elimination_ceiling": 1.0254669643786027,
+          "observed_cohort_gain": 1.005413466690793,
+          "phases": {
+            "prefill": {
+              "baseline_layer1_ms": 12.786551,
+              "optimized_layer1_ms": 11.936489,
+              "baseline_layer1_core_ms": 1.324993,
+              "optimized_layer1_core_ms": 0.804365,
+              "baseline_layer1_core_share": 0.10362395613954069,
+              "core_only_predicted_gain": 1.0424450732325645,
+              "observed_layer1_gain": 1.0712154135106227
+            },
+            "decode": {
+              "baseline_layer1_ms": 246.14867299999997,
+              "optimized_layer1_ms": 244.014582,
+              "baseline_layer1_core_ms": 7.165177,
+              "optimized_layer1_core_ms": 6.576899,
+              "baseline_layer1_core_share": 0.029109143318436663,
+              "core_only_predicted_gain": 1.002395655048527,
+              "observed_layer1_gain": 1.0087457519239567
+            }
+          }
+        },
+        {
+          "rep": 2,
+          "baseline_cohort_ms": 6907.1972865,
+          "optimized_cohort_ms": 6952.982933,
+          "baseline_core_ms": 166.9600025,
+          "optimized_core_ms": 150.380185,
+          "baseline_core_share": 0.024171888477301857,
+          "core_saved_ms": 16.57981749999999,
+          "core_only_predicted_gain": 1.0024061439449499,
+          "core_elimination_ceiling": 1.024770641665143,
+          "observed_cohort_gain": 0.9934149634852842,
+          "phases": {
+            "prefill": {
+              "baseline_layer1_ms": 12.2383415,
+              "optimized_layer1_ms": 13.557775,
+              "baseline_layer1_core_ms": 1.2923719999999999,
+              "optimized_layer1_core_ms": 0.986429,
+              "baseline_layer1_core_share": 0.1056002563746076,
+              "core_only_predicted_gain": 1.0256396901260045,
+              "observed_layer1_gain": 0.9026806758483602
+            },
+            "decode": {
+              "baseline_layer1_ms": 247.5637415,
+              "optimized_layer1_ms": 247.266128,
+              "baseline_layer1_core_ms": 7.16402,
+              "optimized_layer1_core_ms": 6.748113,
+              "baseline_layer1_core_share": 0.028938082598820313,
+              "core_only_predicted_gain": 1.0016828268021907,
+              "observed_layer1_gain": 1.0012036161297433
+            }
+          }
+        }
+      ]
+    },
+    {
+      "case": "M_B1",
+      "input_lengths": [
+        1286
+      ],
+      "batch_size": 1,
+      "baseline_cohort_median_ms": 12243.416612,
+      "optimized_cohort_median_ms": 11815.496953,
+      "baseline_core_median_ms": 241.5939535,
+      "optimized_core_median_ms": 186.97522,
+      "baseline_core_share_median": 0.01973256004890083,
+      "core_only_predicted_paired_gm": 1.0048536728377,
+      "core_elimination_ceiling_paired_gm": 1.022760399969577,
+      "observed_cohort_paired_gm": 1.0117148846212254,
+      "observed_request_e2e_paired_gm": 1.0117148846212254,
+      "prefill_core_paired_gm": 1.799597803076763,
+      "decode_core_paired_gm": 1.073860478234456,
+      "total_core_paired_gm": 1.2719517455968912,
+      "layer1": {
+        "prefill": {
+          "baseline_median_ms": 78.0503335,
+          "baseline_core_median_ms": 4.8475375,
+          "optimized_core_median_ms": 2.532735,
+          "baseline_core_share_median": 0.06210783839892241,
+          "core_only_predicted_paired_gm": 1.0244491903923962,
+          "observed_layer1_paired_gm": 0.9560795402597234
+        },
+        "decode": {
+          "baseline_median_ms": 255.387431,
+          "baseline_core_median_ms": 7.5477810000000005,
+          "optimized_core_median_ms": 7.078961,
+          "baseline_core_share_median": 0.029554238321149017,
+          "core_only_predicted_paired_gm": 1.0020832076646682,
+          "observed_layer1_paired_gm": 1.005385460213916
+        }
+      },
+      "pairs": [
+        {
+          "rep": 0,
+          "baseline_cohort_ms": 8596.713491999999,
+          "optimized_cohort_ms": 8614.718622,
+          "baseline_core_ms": 242.482285,
+          "optimized_core_ms": 184.594255,
+          "baseline_core_share": 0.028206393667260306,
+          "core_saved_ms": 57.888029999999986,
+          "core_only_predicted_gain": 1.0067793902402171,
+          "core_elimination_ceiling": 1.0290250866886261,
+          "observed_cohort_gain": 0.9979099572731231,
+          "phases": {
+            "prefill": {
+              "baseline_layer1_ms": 77.4783275,
+              "optimized_layer1_ms": 78.952845,
+              "baseline_layer1_core_ms": 5.209092,
+              "optimized_layer1_core_ms": 3.454203,
+              "baseline_layer1_core_share": 0.06723289167541723,
+              "core_only_predicted_gain": 1.0231749777184245,
+              "observed_layer1_gain": 0.9813240738823282
+            },
+            "decode": {
+              "baseline_layer1_ms": 237.98330750000002,
+              "optimized_layer1_ms": 237.713817,
+              "baseline_layer1_core_ms": 7.059359499999999,
+              "optimized_layer1_core_ms": 6.427829,
+              "baseline_layer1_core_share": 0.02966325484824182,
+              "core_only_predicted_gain": 1.0026607363466253,
+              "observed_layer1_gain": 1.001133676213697
+            }
+          }
+        },
+        {
+          "rep": 1,
+          "baseline_cohort_ms": 12243.416612,
+          "optimized_cohort_ms": 11815.496953,
+          "baseline_core_ms": 241.5939535,
+          "optimized_core_ms": 186.97522,
+          "baseline_core_share": 0.01973256004890083,
+          "core_saved_ms": 54.61873349999999,
+          "core_only_predicted_gain": 1.004481059907995,
+          "core_elimination_ceiling": 1.0201297719833327,
+          "observed_cohort_gain": 1.036216814299237,
+          "phases": {
+            "prefill": {
+              "baseline_layer1_ms": 78.0503335,
+              "optimized_layer1_ms": 88.44557,
+              "baseline_layer1_core_ms": 4.217144,
+              "optimized_layer1_core_ms": 2.490371,
+              "baseline_layer1_core_share": 0.05403108239121106,
+              "core_only_predicted_gain": 1.0226243769117664,
+              "observed_layer1_gain": 0.8824674147048857
+            },
+            "decode": {
+              "baseline_layer1_ms": 262.765707,
+              "optimized_layer1_ms": 259.286409,
+              "baseline_layer1_core_ms": 7.5991805,
+              "optimized_layer1_core_ms": 7.140133,
+              "baseline_layer1_core_share": 0.028919985742279525,
+              "core_only_predicted_gain": 1.0017500413480733,
+              "observed_layer1_gain": 1.0134187442119267
+            }
+          }
+        },
+        {
+          "rep": 2,
+          "baseline_cohort_ms": 12712.5631055,
+          "optimized_cohort_ms": 12694.06432,
+          "baseline_core_ms": 238.934938,
+          "optimized_core_ms": 197.075027,
+          "baseline_core_share": 0.01879518205865397,
+          "core_saved_ms": 41.85991099999998,
+          "core_only_predicted_gain": 1.0033036770222958,
+          "core_elimination_ceiling": 1.0191552076742632,
+          "observed_cohort_gain": 1.0014572783809559,
+          "phases": {
+            "prefill": {
+              "baseline_layer1_ms": 86.3204005,
+              "optimized_layer1_ms": 85.534733,
+              "baseline_layer1_core_ms": 4.8475375,
+              "optimized_layer1_core_ms": 2.532735,
+              "baseline_layer1_core_share": 0.05615749546945162,
+              "core_only_predicted_gain": 1.0275553362527101,
+              "observed_layer1_gain": 1.0091853621615912
+            },
+            "decode": {
+              "baseline_layer1_ms": 255.387431,
+              "optimized_layer1_ms": 254.966265,
+              "baseline_layer1_core_ms": 7.5477810000000005,
+              "optimized_layer1_core_ms": 7.078961,
+              "baseline_layer1_core_share": 0.029554238321149017,
+              "core_only_predicted_gain": 1.001839096793133,
+              "observed_layer1_gain": 1.0016518499025744
+            }
+          }
+        }
+      ]
+    },
+    {
+      "case": "L_B1",
+      "input_lengths": [
+        6843
+      ],
+      "batch_size": 1,
+      "baseline_cohort_median_ms": 19220.0743615,
+      "optimized_cohort_median_ms": 19072.509289,
+      "baseline_core_median_ms": 591.9635415,
+      "optimized_core_median_ms": 379.137881,
+      "baseline_core_share_median": 0.030799232633863815,
+      "core_only_predicted_paired_gm": 1.0116945669427024,
+      "core_elimination_ceiling_paired_gm": 1.0323600322412332,
+      "observed_cohort_paired_gm": 1.02016533963514,
+      "observed_request_e2e_paired_gm": 1.02016533963514,
+      "prefill_core_paired_gm": 1.8384025902802617,
+      "decode_core_paired_gm": 1.0997614300636318,
+      "total_core_paired_gm": 1.582620877392665,
+      "layer1": {
+        "prefill": {
+          "baseline_median_ms": 518.3378325,
+          "baseline_core_median_ms": 20.8245065,
+          "optimized_core_median_ms": 12.004411,
+          "baseline_core_share_median": 0.04017554805822513,
+          "core_only_predicted_paired_gm": 1.021999631615496,
+          "observed_layer1_paired_gm": 0.979702908919954
+        },
+        "decode": {
+          "baseline_median_ms": 246.31907999999999,
+          "baseline_core_median_ms": 7.4337875,
+          "optimized_core_median_ms": 6.598685,
+          "baseline_core_share_median": 0.030179503349882602,
+          "core_only_predicted_paired_gm": 1.0029014680790849,
+          "observed_layer1_paired_gm": 1.0214179038489724
+        }
+      },
+      "pairs": [
+        {
+          "rep": 0,
+          "baseline_cohort_ms": 18833.022655499997,
+          "optimized_cohort_ms": 19072.509289,
+          "baseline_core_ms": 635.9780635,
+          "optimized_core_ms": 379.137881,
+          "baseline_core_share": 0.03376930379862676,
+          "core_saved_ms": 256.84018249999997,
+          "core_only_predicted_gain": 1.0138263167296784,
+          "core_elimination_ceiling": 1.034949524923382,
+          "observed_cohort_gain": 0.9874433599758095,
+          "phases": {
+            "prefill": {
+              "baseline_layer1_ms": 494.52810350000004,
+              "optimized_layer1_ms": 623.842452,
+              "baseline_layer1_core_ms": 28.6651435,
+              "optimized_layer1_core_ms": 11.308877,
+              "baseline_layer1_core_share": 0.05796464002171718,
+              "core_only_predicted_gain": 1.036373199661404,
+              "observed_layer1_gain": 0.7927131311993497
+            },
+            "decode": {
+              "baseline_layer1_ms": 246.31907999999999,
+              "optimized_layer1_ms": 237.693133,
+              "baseline_layer1_core_ms": 7.4337875,
+              "optimized_layer1_core_ms": 6.473689,
+              "baseline_layer1_core_share": 0.030179503349882602,
+              "core_only_predicted_gain": 1.0039130358877855,
+              "observed_layer1_gain": 1.0362902659034747
+            }
+          }
+        },
+        {
+          "rep": 1,
+          "baseline_cohort_ms": 19220.0743615,
+          "optimized_cohort_ms": 18556.459814,
+          "baseline_core_ms": 583.7111629999999,
+          "optimized_core_ms": 390.531756,
+          "baseline_core_share": 0.030369870169141486,
+          "core_saved_ms": 193.17940699999997,
+          "core_only_predicted_gain": 1.0101529654450692,
+          "core_elimination_ceiling": 1.0313210875310148,
+          "observed_cohort_gain": 1.0357619154812778,
+          "phases": {
+            "prefill": {
+              "baseline_layer1_ms": 527.8729595,
+              "optimized_layer1_ms": 463.290198,
+              "baseline_layer1_core_ms": 19.169614000000003,
+              "optimized_layer1_core_ms": 12.667777,
+              "baseline_layer1_core_share": 0.03631482472251925,
+              "core_only_predicted_gain": 1.0124706504050769,
+              "observed_layer1_gain": 1.13940023289679
+            },
+            "decode": {
+              "baseline_layer1_ms": 257.453333,
+              "optimized_layer1_ms": 248.340706,
+              "baseline_layer1_core_ms": 7.605278,
+              "optimized_layer1_core_ms": 6.719336,
+              "baseline_layer1_core_share": 0.029540413834922077,
+              "core_only_predicted_gain": 1.0034530576802725,
+              "observed_layer1_gain": 1.0366940528871653
+            }
+          }
+        },
+        {
+          "rep": 2,
+          "baseline_cohort_ms": 19802.572584,
+          "optimized_cohort_ms": 19075.768935,
+          "baseline_core_ms": 591.9635415,
+          "optimized_core_ms": 374.412975,
+          "baseline_core_share": 0.02989326457403278,
+          "core_saved_ms": 217.5505665,
+          "core_only_predicted_gain": 1.0111080072468444,
+          "core_elimination_ceiling": 1.0308144078196786,
+          "observed_cohort_gain": 1.038100883454636,
+          "phases": {
+            "prefill": {
+              "baseline_layer1_ms": 518.3378325,
+              "optimized_layer1_ms": 497.877009,
+              "baseline_layer1_core_ms": 20.8245065,
+              "optimized_layer1_core_ms": 12.004411,
+              "baseline_layer1_core_share": 0.04017554805822513,
+              "core_only_predicted_gain": 1.0173106741129996,
+              "observed_layer1_gain": 1.0410961404727166
+            },
+            "decode": {
+              "baseline_layer1_ms": 241.24344000000002,
+              "optimized_layer1_ms": 243.207599,
+              "baseline_layer1_core_ms": 6.921564,
+              "optimized_layer1_core_ms": 6.598685,
+              "baseline_layer1_core_share": 0.028691200888198244,
+              "core_only_predicted_gain": 1.001340188644173,
+              "observed_layer1_gain": 0.9919239406660153
+            }
+          }
+        }
+      ]
+    },
+    {
+      "case": "M_B4_equal",
+      "input_lengths": [
+        1286,
+        1286,
+        1286,
+        1286
+      ],
+      "batch_size": 4,
+      "baseline_cohort_median_ms": 20232.782180000002,
+      "optimized_cohort_median_ms": 19428.321739,
+      "baseline_core_median_ms": 669.7818785,
+      "optimized_core_median_ms": 345.942669,
+      "baseline_core_share_median": 0.03310379524384322,
+      "core_only_predicted_paired_gm": 1.0145595357792352,
+      "core_elimination_ceiling_paired_gm": 1.032417818709413,
+      "observed_cohort_paired_gm": 1.0363035068549449,
+      "observed_request_e2e_paired_gm": 1.036303616524805,
+      "prefill_core_paired_gm": 2.6148574359694536,
+      "decode_core_paired_gm": 1.1768002388106291,
+      "total_core_paired_gm": 1.8423217719580804,
+      "layer1": {
+        "prefill": {
+          "baseline_median_ms": 439.30395599999997,
+          "baseline_core_median_ms": 20.131262,
+          "optimized_core_median_ms": 8.104203,
+          "baseline_core_share_median": 0.04582536015223136,
+          "core_only_predicted_paired_gm": 1.028163423824655,
+          "observed_layer1_paired_gm": 0.9943921155195778
+        },
+        "decode": {
+          "baseline_median_ms": 433.5932545,
+          "baseline_core_median_ms": 11.879370999999999,
+          "optimized_core_median_ms": 10.056266,
+          "baseline_core_share_median": 0.02739749956142364,
+          "core_only_predicted_paired_gm": 1.0040607086563333,
+          "observed_layer1_paired_gm": 1.0797626451508981
+        }
+      },
+      "pairs": [
+        {
+          "rep": 0,
+          "baseline_cohort_ms": 20232.782180000002,
+          "optimized_cohort_ms": 19428.321739,
+          "baseline_core_ms": 669.7818785,
+          "optimized_core_ms": 345.942669,
+          "baseline_core_share": 0.03310379524384322,
+          "core_saved_ms": 323.8392094999999,
+          "core_only_predicted_gain": 1.0162660172355633,
+          "core_elimination_ceiling": 1.034237175697873,
+          "observed_cohort_gain": 1.0414065842540143,
+          "phases": {
+            "prefill": {
+              "baseline_layer1_ms": 439.30395599999997,
+              "optimized_layer1_ms": 422.180344,
+              "baseline_layer1_core_ms": 20.131262,
+              "optimized_layer1_core_ms": 8.182697,
+              "baseline_layer1_core_share": 0.04582536015223136,
+              "core_only_predicted_gain": 1.0279593173542065,
+              "observed_layer1_gain": 1.040559946106823
+            },
+            "decode": {
+              "baseline_layer1_ms": 433.5932545,
+              "optimized_layer1_ms": 397.135836,
+              "baseline_layer1_core_ms": 11.779338,
+              "optimized_layer1_core_ms": 9.869237,
+              "baseline_layer1_core_share": 0.02716679255903876,
+              "core_only_predicted_gain": 1.0044247754041669,
+              "observed_layer1_gain": 1.091800878176101
+            }
+          }
+        },
+        {
+          "rep": 1,
+          "baseline_cohort_ms": 18578.197214,
+          "optimized_cohort_ms": 17734.851359,
+          "baseline_core_ms": 597.1310435,
+          "optimized_core_ms": 340.509376,
+          "baseline_core_share": 0.032141495572563905,
+          "core_saved_ms": 256.62166750000006,
+          "core_only_predicted_gain": 1.0140065283604403,
+          "core_elimination_ceiling": 1.033208878596958,
+          "observed_cohort_gain": 1.0475530264070707,
+          "phases": {
+            "prefill": {
+              "baseline_layer1_ms": 349.10601199999996,
+              "optimized_layer1_ms": 341.527225,
+              "baseline_layer1_core_ms": 16.081973,
+              "optimized_layer1_core_ms": 7.201142,
+              "baseline_layer1_core_share": 0.04606615883773438,
+              "core_only_predicted_gain": 1.0261028033665738,
+              "observed_layer1_gain": 1.0221908721918143
+            },
+            "decode": {
+              "baseline_layer1_ms": 438.394298,
+              "optimized_layer1_ms": 400.766633,
+              "baseline_layer1_core_ms": 12.263643,
+              "optimized_layer1_core_ms": 10.056266,
+              "baseline_layer1_core_share": 0.027974002070619997,
+              "core_only_predicted_gain": 1.0050606217053446,
+              "observed_layer1_gain": 1.0938892160715386
+            }
+          }
+        },
+        {
+          "rep": 2,
+          "baseline_cohort_ms": 25385.4375285,
+          "optimized_cohort_ms": 24883.993811,
+          "baseline_core_ms": 734.896677,
+          "optimized_core_ms": 399.024596,
+          "baseline_core_share": 0.02894953755179276,
+          "core_saved_ms": 335.872081,
+          "core_only_predicted_gain": 1.0134082997049965,
+          "core_elimination_ceiling": 1.0298125984913342,
+          "observed_cohort_gain": 1.0201512555142307,
+          "phases": {
+            "prefill": {
+              "baseline_layer1_ms": 482.23298950000003,
+              "optimized_layer1_ms": 521.654555,
+              "baseline_layer1_core_ms": 22.3464435,
+              "optimized_layer1_core_ms": 8.104203,
+              "baseline_layer1_core_share": 0.04633951634700429,
+              "core_only_predicted_gain": 1.0304327393873336,
+              "observed_layer1_gain": 0.9244297493002818
+            },
+            "decode": {
+              "baseline_layer1_ms": 432.39005499999996,
+              "optimized_layer1_ms": 410.211263,
+              "baseline_layer1_core_ms": 11.879370999999999,
+              "optimized_layer1_core_ms": 10.715828,
+              "baseline_layer1_core_share": 0.02747373780370596,
+              "core_only_predicted_gain": 1.0026982176828683,
+              "observed_layer1_gain": 1.0540667553538139
+            }
+          }
+        }
+      ]
+    },
+    {
+      "case": "M_B8_equal",
+      "input_lengths": [
+        1286,
+        1286,
+        1286,
+        1286,
+        1286,
+        1286,
+        1286,
+        1286
+      ],
+      "batch_size": 8,
+      "baseline_cohort_median_ms": 46730.9723695,
+      "optimized_cohort_median_ms": 40738.811399,
+      "baseline_core_median_ms": 1259.1990415,
+      "optimized_core_median_ms": 692.240006,
+      "baseline_core_share_median": 0.02694570597725983,
+      "core_only_predicted_paired_gm": 1.0127877229609992,
+      "core_elimination_ceiling_paired_gm": 1.0297372467138006,
+      "observed_cohort_paired_gm": 1.0843804601314957,
+      "observed_request_e2e_paired_gm": 1.109790039948041,
+      "prefill_core_paired_gm": 2.417782770195095,
+      "decode_core_paired_gm": 1.208199157368777,
+      "total_core_paired_gm": 1.7676406007578818,
+      "layer1": {
+        "prefill": {
+          "baseline_median_ms": 956.8900675,
+          "baseline_core_median_ms": 37.998463,
+          "optimized_core_median_ms": 19.567478,
+          "baseline_core_share_median": 0.039710374567139085,
+          "core_only_predicted_paired_gm": 1.0208893042436644,
+          "observed_layer1_paired_gm": 1.0774338564640065
+        },
+        "decode": {
+          "baseline_median_ms": 664.8848525,
+          "baseline_core_median_ms": 21.845729,
+          "optimized_core_median_ms": 19.098084,
+          "baseline_core_share_median": 0.032856409523933316,
+          "core_only_predicted_paired_gm": 1.0047812169372363,
+          "observed_layer1_paired_gm": 1.0223595360643059
+        }
+      },
+      "pairs": [
+        {
+          "rep": 0,
+          "baseline_cohort_ms": 37112.4992795,
+          "optimized_cohort_ms": 36995.979033,
+          "baseline_core_ms": 1259.1990415,
+          "optimized_core_ms": 658.819297,
+          "baseline_core_share": 0.033929243946002566,
+          "core_saved_ms": 600.3797445,
+          "core_only_predicted_gain": 1.016443300256083,
+          "core_elimination_ceiling": 1.0351208684595625,
+          "observed_cohort_gain": 1.0031495381267261,
+          "phases": {
+            "prefill": {
+              "baseline_layer1_ms": 846.0392125000001,
+              "optimized_layer1_ms": 895.434465,
+              "baseline_layer1_core_ms": 38.2582085,
+              "optimized_layer1_core_ms": 19.891474,
+              "baseline_layer1_core_share": 0.045220372690467935,
+              "core_only_predicted_gain": 1.022190824255002,
+              "observed_layer1_gain": 0.9448365520529747
+            },
+            "decode": {
+              "baseline_layer1_ms": 642.5867760000001,
+              "optimized_layer1_ms": 646.508334,
+              "baseline_layer1_core_ms": 21.845729,
+              "optimized_layer1_core_ms": 18.784742,
+              "baseline_layer1_core_share": 0.033996543059890166,
+              "core_only_predicted_gain": 1.0047863386475568,
+              "observed_layer1_gain": 0.9939342498870248
+            }
+          }
+        },
+        {
+          "rep": 1,
+          "baseline_cohort_ms": 46730.9723695,
+          "optimized_cohort_ms": 40738.811399,
+          "baseline_core_ms": 1282.054151,
+          "optimized_core_ms": 692.240006,
+          "baseline_core_share": 0.02743478438374548,
+          "core_saved_ms": 589.814145,
+          "core_only_predicted_gain": 1.0127828205380163,
+          "core_elimination_ceiling": 1.028208683534257,
+          "observed_cohort_gain": 1.1470872802795393,
+          "phases": {
+            "prefill": {
+              "baseline_layer1_ms": 965.9179845,
+              "optimized_layer1_ms": 737.98081,
+              "baseline_layer1_core_ms": 37.998463,
+              "optimized_layer1_core_ms": 14.860299,
+              "baseline_layer1_core_share": 0.03933922300832778,
+              "core_only_predicted_gain": 1.024542489663948,
+              "observed_layer1_gain": 1.3088659913799112
+            },
+            "decode": {
+              "baseline_layer1_ms": 702.7953435,
+              "optimized_layer1_ms": 671.003912,
+              "baseline_layer1_core_ms": 23.251603,
+              "optimized_layer1_core_ms": 19.435732,
+              "baseline_layer1_core_share": 0.033084457964966583,
+              "core_only_predicted_gain": 1.0054592032386187,
+              "observed_layer1_gain": 1.0473789063393715
+            }
+          }
+        },
+        {
+          "rep": 2,
+          "baseline_cohort_ms": 47496.786511,
+          "optimized_cohort_ms": 42862.877135,
+          "baseline_core_ms": 1199.312848,
+          "optimized_core_ms": 768.649465,
+          "baseline_core_share": 0.025250399786988655,
+          "core_saved_ms": 430.66338300000007,
+          "core_only_predicted_gain": 1.0091501775455092,
+          "core_elimination_ceiling": 1.0259044987363635,
+          "observed_cohort_gain": 1.1081100869968465,
+          "phases": {
+            "prefill": {
+              "baseline_layer1_ms": 956.8900675,
+              "optimized_layer1_ms": 946.110933,
+              "baseline_layer1_core_ms": 34.593892499999995,
+              "optimized_layer1_core_ms": 19.567478,
+              "baseline_layer1_core_share": 0.03615242092582385,
+              "core_only_predicted_gain": 1.0159539169519263,
+              "observed_layer1_gain": 1.011393097916986
+            },
+            "decode": {
+              "baseline_layer1_ms": 664.8848525,
+              "optimized_layer1_ms": 647.734399,
+              "baseline_layer1_core_ms": 21.812037500000002,
+              "optimized_layer1_core_ms": 19.098084,
+              "baseline_layer1_core_share": 0.03280573683997411,
+              "core_only_predicted_gain": 1.0040985695748614,
+              "observed_layer1_gain": 1.0264776018171606
+            }
+          }
+        }
+      ]
+    },
+    {
+      "case": "M_B4_ragged",
+      "input_lengths": [
+        326,
+        624,
+        1286,
+        2908
+      ],
+      "batch_size": 4,
+      "baseline_cohort_median_ms": 20331.498114,
+      "optimized_cohort_median_ms": 19728.853166,
+      "baseline_core_median_ms": 688.579931,
+      "optimized_core_median_ms": 382.30078000000003,
+      "baseline_core_share_median": 0.03386764355184692,
+      "core_only_predicted_paired_gm": 1.0152916286102098,
+      "core_elimination_ceiling_paired_gm": 1.0348781723024243,
+      "observed_cohort_paired_gm": 0.9858227661941102,
+      "observed_request_e2e_paired_gm": 0.9858228968978077,
+      "prefill_core_paired_gm": 2.486394778773865,
+      "decode_core_paired_gm": 1.190945173242105,
+      "total_core_paired_gm": 1.8158730109085455,
+      "layer1": {
+        "prefill": {
+          "baseline_median_ms": 420.0638845,
+          "baseline_core_median_ms": 19.227721,
+          "optimized_core_median_ms": 6.925861,
+          "baseline_core_share_median": 0.04577332569993886,
+          "core_only_predicted_paired_gm": 1.0332565919882335,
+          "observed_layer1_paired_gm": 1.0107919758547115
+        },
+        "decode": {
+          "baseline_median_ms": 428.140973,
+          "baseline_core_median_ms": 11.8917185,
+          "optimized_core_median_ms": 10.09585,
+          "baseline_core_share_median": 0.02777524051639879,
+          "core_only_predicted_paired_gm": 1.0038020050296044,
+          "observed_layer1_paired_gm": 1.0269984012763391
+        }
+      },
+      "pairs": [
+        {
+          "rep": 0,
+          "baseline_cohort_ms": 20331.498114,
+          "optimized_cohort_ms": 23315.761853,
+          "baseline_core_ms": 750.369563,
+          "optimized_core_ms": 382.30078,
+          "baseline_core_share": 0.03690675221238642,
+          "core_saved_ms": 368.068783,
+          "core_only_predicted_gain": 1.0184371520993363,
+          "core_elimination_ceiling": 1.0383210580046818,
+          "observed_cohort_gain": 0.8720065954604002,
+          "phases": {
+            "prefill": {
+              "baseline_layer1_ms": 420.0638845,
+              "optimized_layer1_ms": 495.469181,
+              "baseline_layer1_core_ms": 23.9667665,
+              "optimized_layer1_core_ms": 6.457438,
+              "baseline_layer1_core_share": 0.05705505134898118,
+              "core_only_predicted_gain": 1.043495541757078,
+              "observed_layer1_gain": 0.8478103192053028
+            },
+            "decode": {
+              "baseline_layer1_ms": 428.140973,
+              "optimized_layer1_ms": 421.767862,
+              "baseline_layer1_core_ms": 11.8917185,
+              "optimized_layer1_core_ms": 10.375543,
+              "baseline_layer1_core_share": 0.02777524051639879,
+              "core_only_predicted_gain": 1.0035538850739214,
+              "observed_layer1_gain": 1.015110470887419
+            }
+          }
+        },
+        {
+          "rep": 1,
+          "baseline_cohort_ms": 19997.196043,
+          "optimized_cohort_ms": 19057.176222,
+          "baseline_core_ms": 688.579931,
+          "optimized_core_ms": 429.476703,
+          "baseline_core_share": 0.03443382409810583,
+          "core_saved_ms": 259.103228,
+          "core_only_predicted_gain": 1.0131270650324986,
+          "core_elimination_ceiling": 1.035661796112465,
+          "observed_cohort_gain": 1.0493262910543286,
+          "phases": {
+            "prefill": {
+              "baseline_layer1_ms": 402.1439695,
+              "optimized_layer1_ms": 346.693202,
+              "baseline_layer1_core_ms": 19.227721,
+              "optimized_layer1_core_ms": 6.925861,
+              "baseline_layer1_core_share": 0.04781302831398047,
+              "core_only_predicted_gain": 1.0315560061374025,
+              "observed_layer1_gain": 1.159941894389957
+            },
+            "decode": {
+              "baseline_layer1_ms": 435.098862,
+              "optimized_layer1_ms": 420.658348,
+              "baseline_layer1_core_ms": 11.939471,
+              "optimized_layer1_core_ms": 9.941928,
+              "baseline_layer1_core_share": 0.027440823322585475,
+              "core_only_predicted_gain": 1.0046121840603308,
+              "observed_layer1_gain": 1.0343283666392376
+            }
+          }
+        },
+        {
+          "rep": 2,
+          "baseline_cohort_ms": 20657.03791,
+          "optimized_cohort_ms": 19728.853166,
+          "baseline_core_ms": 614.6259775000001,
+          "optimized_core_ms": 323.027329,
+          "baseline_core_share": 0.029753829187797627,
+          "core_saved_ms": 291.5986485000001,
+          "core_only_predicted_gain": 1.0143183088150352,
+          "core_elimination_ceiling": 1.0306662680903862,
+          "observed_cohort_gain": 1.0470470704095258,
+          "phases": {
+            "prefill": {
+              "baseline_layer1_ms": 425.238734,
+              "optimized_layer1_ms": 404.932274,
+              "baseline_layer1_core_ms": 17.332022000000002,
+              "optimized_layer1_core_ms": 7.039374,
+              "baseline_layer1_core_share": 0.04075833317667624,
+              "core_only_predicted_gain": 1.024804783915952,
+              "observed_layer1_gain": 1.0501477933566739
+            },
+            "decode": {
+              "baseline_layer1_ms": 427.785488,
+              "optimized_layer1_ms": 414.65651,
+              "baseline_layer1_core_ms": 11.4775945,
+              "optimized_layer1_core_ms": 10.09585,
+              "baseline_layer1_core_share": 0.026830256803849317,
+              "core_only_predicted_gain": 1.0032404605284617,
+              "observed_layer1_gain": 1.0316622980307242
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "profile": {
+    "source": "reports/kda_system/serving_layer_ablation_20261126/timing_breakdown_20261126/profile_diag_v1",
+    "profile_forward_records": 780,
+    "raw_arms": [
+      {
+        "case": "M_B1",
+        "label": "fixed_A",
+        "arm": "fixed_A",
+        "measurement": "diag_M_B1_fixed_A",
+        "cohort_elapsed_ms": 14096.838032,
+        "forward_count": 128,
+        "mode_counts": {
+          "1": 1,
+          "2": 127
+        },
+        "model_forward_ms": 13744.999719,
+        "model_body_ms": 13509.523229,
+        "decoder_layers_ms": 13328.348265,
+        "moe_ms": 3213.336635,
+        "moe_router_ms": 112.645274,
+        "moe_topk_ms": 176.515441,
+        "moe_routed_ms": 2052.824472,
+        "moe_shared_ms": 456.003365,
+        "kda_attention_ms": 4862.103175,
+        "kda_core_ms": 276.282572,
+        "kda_prepare_ms": 406.294302,
+        "conv_prefill_ms": 810.872628,
+        "conv_decode_ms": 1053.055015,
+        "kda_output_norm_ms": 274.189962,
+        "kda_projections_ms": 283.16894,
+        "convolutions_ms": 1863.927643,
+        "outside_model_forward_ms": 351.8383130000002,
+        "non_decoder_model_ms": 416.6514539999989,
+        "other_decoder_ms": 5252.908455000001,
+        "kda_attention_noncore_ms": 4585.820603,
+        "kda_attention_other_ms": 1758.2397560000006,
+        "moe_other_ms": 415.3480830000003,
+        "phases": {
+          "prefill": {
+            "forwards": 1,
+            "model_forward_ms": 2466.640241,
+            "model_body_ms": 2464.758358,
+            "decoder_layers_ms": 2462.58245,
+            "moe_ms": 660.446813,
+            "moe_router_ms": 3.166635,
+            "moe_topk_ms": 3.715271,
+            "moe_routed_ms": 617.785334,
+            "moe_shared_ms": 24.984327,
+            "kda_attention_ms": 1546.685892,
+            "kda_core_ms": 112.328918,
+            "kda_prepare_ms": 172.984662,
+            "conv_prefill_ms": 810.872628,
+            "conv_decode_ms": 0.0,
+            "kda_output_norm_ms": 71.798793
+          },
+          "decode": {
+            "forwards": 127,
+            "model_forward_ms": 11278.359478,
+            "model_body_ms": 11044.764871,
+            "decoder_layers_ms": 10865.765815,
+            "moe_ms": 2552.889822,
+            "moe_router_ms": 109.478639,
+            "moe_topk_ms": 172.80017,
+            "moe_routed_ms": 1435.039138,
+            "moe_shared_ms": 431.019038,
+            "kda_attention_ms": 3315.417283,
+            "kda_core_ms": 163.953654,
+            "kda_prepare_ms": 233.30964,
+            "conv_prefill_ms": 0.0,
+            "conv_decode_ms": 1053.055015,
+            "kda_output_norm_ms": 202.391169
+          }
+        }
+      },
+      {
+        "case": "M_B1",
+        "label": "fixed_optimized",
+        "arm": "fixed_optimized",
+        "measurement": "diag_M_B1_fixed_optimized",
+        "cohort_elapsed_ms": 13695.614966,
+        "forward_count": 128,
+        "mode_counts": {
+          "1": 1,
+          "2": 127
+        },
+        "model_forward_ms": 13330.905408,
+        "model_body_ms": 13098.634212,
+        "decoder_layers_ms": 12913.934796,
+        "moe_ms": 3175.104035,
+        "moe_router_ms": 110.490411,
+        "moe_topk_ms": 176.287459,
+        "moe_routed_ms": 2030.20729,
+        "moe_shared_ms": 448.926142,
+        "kda_attention_ms": 4584.303807,
+        "kda_core_ms": 199.795076,
+        "kda_prepare_ms": 403.68885,
+        "conv_prefill_ms": 713.792797,
+        "conv_decode_ms": 1036.933005,
+        "kda_output_norm_ms": 228.344849,
+        "kda_projections_ms": 282.102189,
+        "convolutions_ms": 1750.725802,
+        "outside_model_forward_ms": 364.70955799999865,
+        "non_decoder_model_ms": 416.970612000001,
+        "other_decoder_ms": 5154.526953999999,
+        "kda_attention_noncore_ms": 4384.508731,
+        "kda_attention_other_ms": 1719.6470409999997,
+        "moe_other_ms": 409.19273299999986,
+        "phases": {
+          "prefill": {
+            "forwards": 1,
+            "model_forward_ms": 2196.571985,
+            "model_body_ms": 2194.620438,
+            "decoder_layers_ms": 2187.226161,
+            "moe_ms": 651.868042,
+            "moe_router_ms": 3.102712,
+            "moe_topk_ms": 3.510183,
+            "moe_routed_ms": 608.936817,
+            "moe_shared_ms": 24.743028,
+            "kda_attention_ms": 1343.457641,
+            "kda_core_ms": 59.879545,
+            "kda_prepare_ms": 171.300709,
+            "conv_prefill_ms": 713.792797,
+            "conv_decode_ms": 0.0,
+            "kda_output_norm_ms": 25.585653
+          },
+          "decode": {
+            "forwards": 127,
+            "model_forward_ms": 11134.333423,
+            "model_body_ms": 10904.013774,
+            "decoder_layers_ms": 10726.708635,
+            "moe_ms": 2523.235993,
+            "moe_router_ms": 107.387699,
+            "moe_topk_ms": 172.777276,
+            "moe_routed_ms": 1421.270473,
+            "moe_shared_ms": 424.183114,
+            "kda_attention_ms": 3240.846166,
+            "kda_core_ms": 139.915531,
+            "kda_prepare_ms": 232.388141,
+            "conv_prefill_ms": 0.0,
+            "conv_decode_ms": 1036.933005,
+            "kda_output_norm_ms": 202.759196
+          }
+        }
+      },
+      {
+        "case": "M_B1",
+        "label": "fixed_B",
+        "arm": "fixed_B",
+        "measurement": "diag_M_B1_fixed_B",
+        "cohort_elapsed_ms": 14252.649411,
+        "forward_count": 128,
+        "mode_counts": {
+          "1": 1,
+          "2": 127
+        },
+        "model_forward_ms": 13904.369197,
+        "model_body_ms": 13657.807839,
+        "decoder_layers_ms": 13471.91175,
+        "moe_ms": 3268.041303,
+        "moe_router_ms": 114.360743,
+        "moe_topk_ms": 181.734174,
+        "moe_routed_ms": 2080.383249,
+        "moe_shared_ms": 468.664993,
+        "kda_attention_ms": 4967.493104,
+        "kda_core_ms": 264.57091,
+        "kda_prepare_ms": 420.822595,
+        "conv_prefill_ms": 761.107164,
+        "conv_decode_ms": 1063.544959,
+        "kda_output_norm_ms": 227.828288,
+        "kda_projections_ms": 289.938392,
+        "convolutions_ms": 1824.652123,
+        "outside_model_forward_ms": 348.28021400000034,
+        "non_decoder_model_ms": 432.4574470000007,
+        "other_decoder_ms": 5236.377342999999,
+        "kda_attention_noncore_ms": 4702.922194,
+        "kda_attention_other_ms": 1939.6807959999999,
+        "moe_other_ms": 422.89814400000023,
+        "phases": {
+          "prefill": {
+            "forwards": 1,
+            "model_forward_ms": 2499.761614,
+            "model_body_ms": 2497.79598,
+            "decoder_layers_ms": 2495.641884,
+            "moe_ms": 674.009827,
+            "moe_router_ms": 3.324575,
+            "moe_topk_ms": 3.669036,
+            "moe_routed_ms": 628.480414,
+            "moe_shared_ms": 25.584558,
+            "kda_attention_ms": 1628.985764,
+            "kda_core_ms": 105.200719,
+            "kda_prepare_ms": 184.992845,
+            "conv_prefill_ms": 761.107164,
+            "conv_decode_ms": 0.0,
+            "kda_output_norm_ms": 24.72892
+          },
+          "decode": {
+            "forwards": 127,
+            "model_forward_ms": 11404.607583,
+            "model_body_ms": 11160.011859,
+            "decoder_layers_ms": 10976.269866,
+            "moe_ms": 2594.031476,
+            "moe_router_ms": 111.036168,
+            "moe_topk_ms": 178.065138,
+            "moe_routed_ms": 1451.902835,
+            "moe_shared_ms": 443.080435,
+            "kda_attention_ms": 3338.50734,
+            "kda_core_ms": 159.370191,
+            "kda_prepare_ms": 235.82975,
+            "conv_prefill_ms": 0.0,
+            "conv_decode_ms": 1063.544959,
+            "kda_output_norm_ms": 203.099368
+          }
+        }
+      },
+      {
+        "case": "M_B8_equal",
+        "label": "fixed_A",
+        "arm": "fixed_A",
+        "measurement": "diag_M_B8_equal_fixed_A",
+        "cohort_elapsed_ms": 39695.170085,
+        "forward_count": 132,
+        "mode_counts": {
+          "1": 4,
+          "2": 128
+        },
+        "model_forward_ms": 39243.218619,
+        "model_body_ms": 39002.591939,
+        "decoder_layers_ms": 38804.338819,
+        "moe_ms": 9423.20538,
+        "moe_router_ms": 129.512989,
+        "moe_topk_ms": 224.363477,
+        "moe_routed_ms": 7901.354024,
+        "moe_shared_ms": 608.695545,
+        "kda_attention_ms": 20790.733121,
+        "kda_core_ms": 1197.754411,
+        "kda_prepare_ms": 2145.746464,
+        "conv_prefill_ms": 9650.12836,
+        "conv_decode_ms": 1637.541559,
+        "kda_output_norm_ms": 1008.825387,
+        "kda_projections_ms": 419.507776,
+        "convolutions_ms": 11287.669919,
+        "outside_model_forward_ms": 451.9514659999986,
+        "non_decoder_model_ms": 438.87980000000243,
+        "other_decoder_ms": 8590.400317999996,
+        "kda_attention_noncore_ms": 19592.978710000003,
+        "kda_attention_other_ms": 4731.229164000005,
+        "moe_other_ms": 559.279344999999,
+        "phases": {
+          "prefill": {
+            "forwards": 4,
+            "model_forward_ms": 22823.384044,
+            "model_body_ms": 22813.728304,
+            "decoder_layers_ms": 22804.061539,
+            "moe_ms": 4322.777314,
+            "moe_router_ms": 16.906068,
+            "moe_topk_ms": 18.210118,
+            "moe_routed_ms": 4078.208304,
+            "moe_shared_ms": 146.278021,
+            "kda_attention_ms": 16004.848046,
+            "kda_core_ms": 841.339148,
+            "kda_prepare_ms": 1681.893944,
+            "conv_prefill_ms": 9650.12836,
+            "conv_decode_ms": 0.0,
+            "kda_output_norm_ms": 459.344807
+          },
+          "decode": {
+            "forwards": 128,
+            "model_forward_ms": 16419.834575,
+            "model_body_ms": 16188.863635,
+            "decoder_layers_ms": 16000.27728,
+            "moe_ms": 5100.428066,
+            "moe_router_ms": 112.606921,
+            "moe_topk_ms": 206.153359,
+            "moe_routed_ms": 3823.14572,
+            "moe_shared_ms": 462.417524,
+            "kda_attention_ms": 4785.885075,
+            "kda_core_ms": 356.415263,
+            "kda_prepare_ms": 463.85252,
+            "conv_prefill_ms": 0.0,
+            "conv_decode_ms": 1637.541559,
+            "kda_output_norm_ms": 549.48058
+          }
+        }
+      },
+      {
+        "case": "M_B8_equal",
+        "label": "fixed_optimized",
+        "arm": "fixed_optimized",
+        "measurement": "diag_M_B8_equal_fixed_optimized",
+        "cohort_elapsed_ms": 33570.589054,
+        "forward_count": 132,
+        "mode_counts": {
+          "1": 4,
+          "2": 128
+        },
+        "model_forward_ms": 33135.214386,
+        "model_body_ms": 32922.195739,
+        "decoder_layers_ms": 32735.360044,
+        "moe_ms": 8882.138259,
+        "moe_router_ms": 125.448541,
+        "moe_topk_ms": 212.015981,
+        "moe_routed_ms": 7446.843358,
+        "moe_shared_ms": 578.909552,
+        "kda_attention_ms": 19643.190421,
+        "kda_core_ms": 659.182861,
+        "kda_prepare_ms": 2147.342616,
+        "conv_prefill_ms": 9324.911794,
+        "conv_decode_ms": 1520.123602,
+        "kda_output_norm_ms": 946.569801,
+        "kda_projections_ms": 405.905517,
+        "convolutions_ms": 10845.035396,
+        "outside_model_forward_ms": 435.37466799999675,
+        "non_decoder_model_ms": 399.8543419999987,
+        "other_decoder_ms": 4210.031364000002,
+        "kda_attention_noncore_ms": 18984.00756,
+        "kda_attention_other_ms": 4639.15423,
+        "moe_other_ms": 518.9208269999999,
+        "phases": {
+          "prefill": {
+            "forwards": 4,
+            "model_forward_ms": 21851.758692,
+            "model_body_ms": 21841.942036,
+            "decoder_layers_ms": 21832.413146,
+            "moe_ms": 4076.603859,
+            "moe_router_ms": 16.735518,
+            "moe_topk_ms": 17.701721,
+            "moe_routed_ms": 3857.410438,
+            "moe_shared_ms": 142.295619,
+            "kda_attention_ms": 15185.972312,
+            "kda_core_ms": 407.298737,
+            "kda_prepare_ms": 1671.193202,
+            "conv_prefill_ms": 9324.911794,
+            "conv_decode_ms": 0.0,
+            "kda_output_norm_ms": 419.107855
+          },
+          "decode": {
+            "forwards": 128,
+            "model_forward_ms": 11283.455694,
+            "model_body_ms": 11080.253703,
+            "decoder_layers_ms": 10902.946898,
+            "moe_ms": 4805.5344,
+            "moe_router_ms": 108.713023,
+            "moe_topk_ms": 194.31426,
+            "moe_routed_ms": 3589.43292,
+            "moe_shared_ms": 436.613933,
+            "kda_attention_ms": 4457.218109,
+            "kda_core_ms": 251.884124,
+            "kda_prepare_ms": 476.149414,
+            "conv_prefill_ms": 0.0,
+            "conv_decode_ms": 1520.123602,
+            "kda_output_norm_ms": 527.461946
+          }
+        }
+      },
+      {
+        "case": "M_B8_equal",
+        "label": "fixed_B",
+        "arm": "fixed_B",
+        "measurement": "diag_M_B8_equal_fixed_B",
+        "cohort_elapsed_ms": 32975.903661,
+        "forward_count": 132,
+        "mode_counts": {
+          "1": 4,
+          "2": 128
+        },
+        "model_forward_ms": 32565.021919,
+        "model_body_ms": 32348.474741,
+        "decoder_layers_ms": 32162.105933,
+        "moe_ms": 8895.163345,
+        "moe_router_ms": 124.741995,
+        "moe_topk_ms": 212.197319,
+        "moe_routed_ms": 7464.387117,
+        "moe_shared_ms": 575.313469,
+        "kda_attention_ms": 19389.172022,
+        "kda_core_ms": 1056.875515,
+        "kda_prepare_ms": 2125.27054,
+        "conv_prefill_ms": 8763.667175,
+        "conv_decode_ms": 1507.881244,
+        "kda_output_norm_ms": 900.488984,
+        "kda_projections_ms": 392.305116,
+        "convolutions_ms": 10271.548419,
+        "outside_model_forward_ms": 410.88174199999776,
+        "non_decoder_model_ms": 402.915986,
+        "other_decoder_ms": 3877.7705659999992,
+        "kda_attention_noncore_ms": 18332.296507,
+        "kda_attention_other_ms": 4642.683448,
+        "moe_other_ms": 518.5234450000007,
+        "phases": {
+          "prefill": {
+            "forwards": 4,
+            "model_forward_ms": 21216.133048,
+            "model_body_ms": 21206.989726,
+            "decoder_layers_ms": 21197.550103,
+            "moe_ms": 4080.358941,
+            "moe_router_ms": 16.929488,
+            "moe_topk_ms": 18.126109,
+            "moe_routed_ms": 3860.153534,
+            "moe_shared_ms": 142.767512,
+            "kda_attention_ms": 14874.720969,
+            "kda_core_ms": 726.443483,
+            "kda_prepare_ms": 1653.261456,
+            "conv_prefill_ms": 8763.667175,
+            "conv_decode_ms": 0.0,
+            "kda_output_norm_ms": 377.587389
+          },
+          "decode": {
+            "forwards": 128,
+            "model_forward_ms": 11348.888871,
+            "model_body_ms": 11141.485015,
+            "decoder_layers_ms": 10964.55583,
+            "moe_ms": 4814.804404,
+            "moe_router_ms": 107.812507,
+            "moe_topk_ms": 194.07121,
+            "moe_routed_ms": 3604.233583,
+            "moe_shared_ms": 432.545957,
+            "kda_attention_ms": 4514.451053,
+            "kda_core_ms": 330.432032,
+            "kda_prepare_ms": 472.009084,
+            "conv_prefill_ms": 0.0,
+            "conv_decode_ms": 1507.881244,
+            "kda_output_norm_ms": 522.901595
+          }
+        }
+      }
+    ],
+    "baseline_candidate_summary": [
+      {
+        "case": "M_B1",
+        "arm": "baseline_A_B_mean",
+        "cohort_elapsed_ms": 14174.743721499999,
+        "model_forward_ms": 13824.684458,
+        "outside_model_forward_ms": 350.05926350000027,
+        "non_decoder_model_ms": 424.5544504999998,
+        "decoder_layers_ms": 13400.1300075,
+        "other_decoder_ms": 5244.642899,
+        "moe_ms": 3240.688969,
+        "kda_attention_ms": 4914.798139500001,
+        "kda_attention_noncore_ms": 4644.3713984999995,
+        "kda_core_ms": 270.426741,
+        "kda_prepare_ms": 413.5584485,
+        "kda_projections_ms": 286.553666,
+        "convolutions_ms": 1844.289883,
+        "kda_output_norm_ms": 251.00912499999998,
+        "kda_attention_other_ms": 1848.9602760000002,
+        "moe_router_ms": 113.50300849999999,
+        "moe_topk_ms": 179.1248075,
+        "moe_routed_ms": 2066.6038605,
+        "moe_shared_ms": 462.33417899999995,
+        "moe_other_ms": 419.1231135000003,
+        "prefill": {
+          "forwards": 1,
+          "model_forward_ms": 2483.2009275,
+          "model_body_ms": 2481.277169,
+          "decoder_layers_ms": 2479.112167,
+          "moe_ms": 667.2283199999999,
+          "moe_router_ms": 3.245605,
+          "moe_topk_ms": 3.6921535,
+          "moe_routed_ms": 623.132874,
+          "moe_shared_ms": 25.2844425,
+          "kda_attention_ms": 1587.835828,
+          "kda_core_ms": 108.7648185,
+          "kda_prepare_ms": 178.98875349999997,
+          "conv_prefill_ms": 785.989896,
+          "conv_decode_ms": 0.0,
+          "kda_output_norm_ms": 48.2638565
+        },
+        "decode": {
+          "forwards": 127,
+          "model_forward_ms": 11341.483530500002,
+          "model_body_ms": 11102.388364999999,
+          "decoder_layers_ms": 10921.0178405,
+          "moe_ms": 2573.460649,
+          "moe_router_ms": 110.25740350000001,
+          "moe_topk_ms": 175.432654,
+          "moe_routed_ms": 1443.4709865,
+          "moe_shared_ms": 437.0497365,
+          "kda_attention_ms": 3326.9623115000004,
+          "kda_core_ms": 161.6619225,
+          "kda_prepare_ms": 234.569695,
+          "conv_prefill_ms": 0.0,
+          "conv_decode_ms": 1058.2999869999999,
+          "kda_output_norm_ms": 202.7452685
+        },
+        "aa_cohort_relative_difference": 0.010992183143577316,
+        "aa_model_forward_relative_difference": 0.011527892624542138
+      },
+      {
+        "case": "M_B1",
+        "arm": "final_AMX",
+        "cohort_elapsed_ms": 13695.614966,
+        "model_forward_ms": 13330.905408,
+        "outside_model_forward_ms": 364.70955799999865,
+        "non_decoder_model_ms": 416.970612000001,
+        "decoder_layers_ms": 12913.934796,
+        "other_decoder_ms": 5154.526953999999,
+        "moe_ms": 3175.104035,
+        "kda_attention_ms": 4584.303807,
+        "kda_attention_noncore_ms": 4384.508731,
+        "kda_core_ms": 199.795076,
+        "kda_prepare_ms": 403.68885,
+        "kda_projections_ms": 282.102189,
+        "convolutions_ms": 1750.725802,
+        "kda_output_norm_ms": 228.344849,
+        "kda_attention_other_ms": 1719.6470409999997,
+        "moe_router_ms": 110.490411,
+        "moe_topk_ms": 176.287459,
+        "moe_routed_ms": 2030.20729,
+        "moe_shared_ms": 448.926142,
+        "moe_other_ms": 409.19273299999986,
+        "prefill": {
+          "forwards": 1,
+          "model_forward_ms": 2196.571985,
+          "model_body_ms": 2194.620438,
+          "decoder_layers_ms": 2187.226161,
+          "moe_ms": 651.868042,
+          "moe_router_ms": 3.102712,
+          "moe_topk_ms": 3.510183,
+          "moe_routed_ms": 608.936817,
+          "moe_shared_ms": 24.743028,
+          "kda_attention_ms": 1343.457641,
+          "kda_core_ms": 59.879545,
+          "kda_prepare_ms": 171.300709,
+          "conv_prefill_ms": 713.792797,
+          "conv_decode_ms": 0.0,
+          "kda_output_norm_ms": 25.585653
+        },
+        "decode": {
+          "forwards": 127,
+          "model_forward_ms": 11134.333423,
+          "model_body_ms": 10904.013774,
+          "decoder_layers_ms": 10726.708635,
+          "moe_ms": 2523.235993,
+          "moe_router_ms": 107.387699,
+          "moe_topk_ms": 172.777276,
+          "moe_routed_ms": 1421.270473,
+          "moe_shared_ms": 424.183114,
+          "kda_attention_ms": 3240.846166,
+          "kda_core_ms": 139.915531,
+          "kda_prepare_ms": 232.388141,
+          "conv_prefill_ms": 0.0,
+          "conv_decode_ms": 1036.933005,
+          "kda_output_norm_ms": 202.759196
+        }
+      },
+      {
+        "case": "M_B8_equal",
+        "arm": "baseline_A_B_mean",
+        "cohort_elapsed_ms": 36335.536873,
+        "model_forward_ms": 35904.120269,
+        "outside_model_forward_ms": 431.4166039999982,
+        "non_decoder_model_ms": 420.8978930000012,
+        "decoder_layers_ms": 35483.222376,
+        "other_decoder_ms": 6234.085441999998,
+        "moe_ms": 9159.1843625,
+        "kda_attention_ms": 20089.952571499998,
+        "kda_attention_noncore_ms": 18962.6376085,
+        "kda_core_ms": 1127.3149629999998,
+        "kda_prepare_ms": 2135.5085019999997,
+        "kda_projections_ms": 405.90644599999996,
+        "convolutions_ms": 10779.609169,
+        "kda_output_norm_ms": 954.6571855,
+        "kda_attention_other_ms": 4686.956306000002,
+        "moe_router_ms": 127.127492,
+        "moe_topk_ms": 218.280398,
+        "moe_routed_ms": 7682.8705705,
+        "moe_shared_ms": 592.0045070000001,
+        "moe_other_ms": 538.9013949999999,
+        "prefill": {
+          "forwards": 4,
+          "model_forward_ms": 22019.758545999997,
+          "model_body_ms": 22010.359015,
+          "decoder_layers_ms": 22000.805821,
+          "moe_ms": 4201.5681275,
+          "moe_router_ms": 16.917778,
+          "moe_topk_ms": 18.1681135,
+          "moe_routed_ms": 3969.1809190000004,
+          "moe_shared_ms": 144.5227665,
+          "kda_attention_ms": 15439.7845075,
+          "kda_core_ms": 783.8913155,
+          "kda_prepare_ms": 1667.5776999999998,
+          "conv_prefill_ms": 9206.8977675,
+          "conv_decode_ms": 0.0,
+          "kda_output_norm_ms": 418.466098
+        },
+        "decode": {
+          "forwards": 128,
+          "model_forward_ms": 13884.361723,
+          "model_body_ms": 13665.174325,
+          "decoder_layers_ms": 13482.416555,
+          "moe_ms": 4957.616235,
+          "moe_router_ms": 110.20971399999999,
+          "moe_topk_ms": 200.1122845,
+          "moe_routed_ms": 3713.6896515,
+          "moe_shared_ms": 447.4817405,
+          "kda_attention_ms": 4650.1680639999995,
+          "kda_core_ms": 343.4236475,
+          "kda_prepare_ms": 467.93080199999997,
+          "conv_prefill_ms": 0.0,
+          "conv_decode_ms": 1572.7114015,
+          "kda_output_norm_ms": 536.1910875000001
+        },
+        "aa_cohort_relative_difference": 0.1849227231039736,
+        "aa_model_forward_relative_difference": 0.18600084474889717
+      },
+      {
+        "case": "M_B8_equal",
+        "arm": "final_AMX",
+        "cohort_elapsed_ms": 33570.589054,
+        "model_forward_ms": 33135.214386,
+        "outside_model_forward_ms": 435.37466799999675,
+        "non_decoder_model_ms": 399.8543419999987,
+        "decoder_layers_ms": 32735.360044,
+        "other_decoder_ms": 4210.031364000002,
+        "moe_ms": 8882.138259,
+        "kda_attention_ms": 19643.190421,
+        "kda_attention_noncore_ms": 18984.00756,
+        "kda_core_ms": 659.182861,
+        "kda_prepare_ms": 2147.342616,
+        "kda_projections_ms": 405.905517,
+        "convolutions_ms": 10845.035396,
+        "kda_output_norm_ms": 946.569801,
+        "kda_attention_other_ms": 4639.15423,
+        "moe_router_ms": 125.448541,
+        "moe_topk_ms": 212.015981,
+        "moe_routed_ms": 7446.843358,
+        "moe_shared_ms": 578.909552,
+        "moe_other_ms": 518.9208269999999,
+        "prefill": {
+          "forwards": 4,
+          "model_forward_ms": 21851.758692,
+          "model_body_ms": 21841.942036,
+          "decoder_layers_ms": 21832.413146,
+          "moe_ms": 4076.603859,
+          "moe_router_ms": 16.735518,
+          "moe_topk_ms": 17.701721,
+          "moe_routed_ms": 3857.410438,
+          "moe_shared_ms": 142.295619,
+          "kda_attention_ms": 15185.972312,
+          "kda_core_ms": 407.298737,
+          "kda_prepare_ms": 1671.193202,
+          "conv_prefill_ms": 9324.911794,
+          "conv_decode_ms": 0.0,
+          "kda_output_norm_ms": 419.107855
+        },
+        "decode": {
+          "forwards": 128,
+          "model_forward_ms": 11283.455694,
+          "model_body_ms": 11080.253703,
+          "decoder_layers_ms": 10902.946898,
+          "moe_ms": 4805.5344,
+          "moe_router_ms": 108.713023,
+          "moe_topk_ms": 194.31426,
+          "moe_routed_ms": 3589.43292,
+          "moe_shared_ms": 436.613933,
+          "kda_attention_ms": 4457.218109,
+          "kda_core_ms": 251.884124,
+          "kda_prepare_ms": 476.149414,
+          "conv_prefill_ms": 0.0,
+          "conv_decode_ms": 1520.123602,
+          "kda_output_norm_ms": 527.461946
+        }
+      }
+    ]
+  }
+}

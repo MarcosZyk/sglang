@@ -1,0 +1,1152 @@
+{
+  "complete": true,
+  "started_utc": "2026-11-29T08:52:51.102054+00:00",
+  "repo": "inclusionAI/Ling-3.0-tiny-fp8",
+  "revision": "2eaebc694fb57008b7a865d144dd3d5c8f943ed9",
+  "model_dir": "/workspace/research/kda_system/small_models_20261129/ling_layer1_model",
+  "model_config_sha256": "2817bd92130a936ab24b8b98787846e277d168ebaa43a7c70521e8a9df7c5839",
+  "source_config_sha256": "954f290dbe9901eef325a13b118c0715eee4414144eea529fe69b1ea707fe55b",
+  "model_scope": "four-layer real-weight prefix; target layer 1 matches full model",
+  "image_digest": "sha256:803a155b27835721da96406a79bd12be027adb72eefacf7e2262a21239504503",
+  "source_sha256": {
+    "research/kda_system/small_models_20261129/ling_profile_runtime.py": "e70ae8e90280ab285698da43db429c423f54dc24d0658d5b749a402a28bf9545",
+    "research/kda_system/small_models_20261129/run_ling_layer.py": "5a5d6ce8cc286e39f5df75b66ba4923e2cbb912112f5738a4cb5e48cb0ae81d5",
+    "research/kda_system/small_models_20261129/ling_plugin/sitecustomize.py": "79a40655861968b310cc03654d4a3b9c473bc6c6f278956da2165ac4c2dfccae"
+  },
+  "input_tokens": 1024,
+  "input_kind": "natural text tokenized with pinned model tokenizer",
+  "warmups_requested": 0,
+  "repetitions_requested": 1,
+  "target_layer_id": 1,
+  "affinity": {
+    "requested_order": [
+      8,
+      48,
+      88,
+      9,
+      49,
+      89,
+      10,
+      50,
+      90,
+      11,
+      51,
+      91,
+      12,
+      52,
+      92,
+      13,
+      53,
+      93,
+      14,
+      54,
+      94,
+      15,
+      55,
+      95,
+      16,
+      56,
+      96,
+      17,
+      57,
+      97,
+      18,
+      58,
+      98,
+      19,
+      59,
+      99,
+      20,
+      60,
+      100,
+      21,
+      61,
+      101,
+      22,
+      62,
+      102,
+      23,
+      63,
+      103,
+      24,
+      64,
+      104,
+      25,
+      65,
+      105,
+      26,
+      66,
+      106,
+      27,
+      67,
+      107,
+      28,
+      68,
+      108,
+      29
+    ],
+    "worker_cpus": [
+      8,
+      48,
+      88,
+      9,
+      49,
+      89,
+      10,
+      50,
+      90,
+      11,
+      51,
+      91,
+      12,
+      52,
+      92,
+      13,
+      53,
+      93,
+      14,
+      54,
+      94,
+      15,
+      55,
+      95,
+      16,
+      56,
+      96,
+      17,
+      57,
+      97,
+      18,
+      58,
+      98,
+      19,
+      59,
+      99,
+      20,
+      60,
+      100,
+      21,
+      61,
+      101,
+      22,
+      62,
+      102,
+      23,
+      63,
+      103,
+      24,
+      64,
+      104,
+      25,
+      65,
+      105,
+      26,
+      66,
+      106,
+      27,
+      67,
+      107,
+      28,
+      68,
+      108,
+      29
+    ],
+    "worker_affinity_counts": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "domain_counts": [
+      22,
+      21,
+      21
+    ],
+    "physical_domain_basis": "User supplied 0-39/40-79/80-119; one logical OS NUMA node",
+    "omp_proc_bind": "true",
+    "omp_places": "{8},{48},{88},{9},{49},{89},{10},{50},{90},{11},{51},{91},{12},{52},{92},{13},{53},{93},{14},{54},{94},{15},{55},{95},{16},{56},{96},{17},{57},{97},{18},{58},{98},{19},{59},{99},{20},{60},{100},{21},{61},{101},{22},{62},{102},{23},{63},{103},{24},{64},{104},{25},{65},{105},{26},{66},{106},{27},{67},{107},{28},{68},{108},{29}",
+    "omp_wait_policy": "PASSIVE"
+  },
+  "warmup_rows": [],
+  "measurement_rows": [
+    {
+      "phase": "measurement",
+      "rep": 0,
+      "output_ids": [
+        12344
+      ],
+      "elapsed_ms": 7953.304474,
+      "layer_trace": {
+        "layer_id": 1,
+        "mode": "EXTEND",
+        "tokens": 1024,
+        "hidden_dim": 1536,
+        "attention_type": 0,
+        "is_sparse": true,
+        "operator_calls": 1,
+        "mlp_class": "BailingMoE",
+        "diag": {
+          "snapshots": [
+            {
+              "label": "outer_entry",
+              "pid": 31136,
+              "torch_threads": 64,
+              "main_affinity": [
+                8
+              ],
+              "thread_affinity_widths": {
+                "1": 97,
+                "64": 63
+              },
+              "unique_pinned_cpus": 32,
+              "top_pinned_cpus": [
+                [
+                  8,
+                  66
+                ],
+                [
+                  9,
+                  1
+                ],
+                [
+                  10,
+                  1
+                ],
+                [
+                  11,
+                  1
+                ],
+                [
+                  12,
+                  1
+                ]
+              ],
+              "top_pin_examples": {
+                "8": [
+                  [
+                    31136,
+                    "sglang::schedul"
+                  ],
+                  [
+                    31274,
+                    "pt_tcpstore_uv"
+                  ],
+                  [
+                    31275,
+                    "gloo_tcp_loop"
+                  ],
+                  [
+                    31276,
+                    "pt_gloo_runloop"
+                  ],
+                  [
+                    31277,
+                    "pt_gloo_runloop"
+                  ]
+                ],
+                "9": [
+                  [
+                    31208,
+                    "sglang::schedul"
+                  ]
+                ],
+                "10": [
+                  [
+                    31209,
+                    "sglang::schedul"
+                  ]
+                ],
+                "11": [
+                  [
+                    31210,
+                    "sglang::schedul"
+                  ]
+                ],
+                "12": [
+                  [
+                    31211,
+                    "sglang::schedul"
+                  ]
+                ]
+              }
+            },
+            {
+              "label": "outer_after_reserve",
+              "pid": 31136,
+              "torch_threads": 64,
+              "main_affinity": [
+                8
+              ],
+              "thread_affinity_widths": {
+                "1": 97,
+                "64": 63
+              },
+              "unique_pinned_cpus": 32,
+              "top_pinned_cpus": [
+                [
+                  8,
+                  66
+                ],
+                [
+                  9,
+                  1
+                ],
+                [
+                  10,
+                  1
+                ],
+                [
+                  11,
+                  1
+                ],
+                [
+                  12,
+                  1
+                ]
+              ],
+              "top_pin_examples": {
+                "8": [
+                  [
+                    31136,
+                    "sglang::schedul"
+                  ],
+                  [
+                    31274,
+                    "pt_tcpstore_uv"
+                  ],
+                  [
+                    31275,
+                    "gloo_tcp_loop"
+                  ],
+                  [
+                    31276,
+                    "pt_gloo_runloop"
+                  ],
+                  [
+                    31277,
+                    "pt_gloo_runloop"
+                  ]
+                ],
+                "9": [
+                  [
+                    31208,
+                    "sglang::schedul"
+                  ]
+                ],
+                "10": [
+                  [
+                    31209,
+                    "sglang::schedul"
+                  ]
+                ],
+                "11": [
+                  [
+                    31210,
+                    "sglang::schedul"
+                  ]
+                ],
+                "12": [
+                  [
+                    31211,
+                    "sglang::schedul"
+                  ]
+                ]
+              }
+            },
+            {
+              "label": "outer_after_rebind",
+              "pid": 31136,
+              "torch_threads": 64,
+              "main_affinity": [
+                8
+              ],
+              "thread_affinity_widths": {
+                "1": 97,
+                "64": 63
+              },
+              "unique_pinned_cpus": 64,
+              "top_pinned_cpus": [
+                [
+                  8,
+                  34
+                ],
+                [
+                  9,
+                  1
+                ],
+                [
+                  10,
+                  1
+                ],
+                [
+                  11,
+                  1
+                ],
+                [
+                  12,
+                  1
+                ]
+              ],
+              "top_pin_examples": {
+                "8": [
+                  [
+                    31136,
+                    "sglang::schedul"
+                  ],
+                  [
+                    31274,
+                    "pt_tcpstore_uv"
+                  ],
+                  [
+                    31275,
+                    "gloo_tcp_loop"
+                  ],
+                  [
+                    31276,
+                    "pt_gloo_runloop"
+                  ],
+                  [
+                    31277,
+                    "pt_gloo_runloop"
+                  ]
+                ],
+                "9": [
+                  [
+                    31208,
+                    "sglang::schedul"
+                  ]
+                ],
+                "10": [
+                  [
+                    31209,
+                    "sglang::schedul"
+                  ]
+                ],
+                "11": [
+                  [
+                    31210,
+                    "sglang::schedul"
+                  ]
+                ],
+                "12": [
+                  [
+                    31211,
+                    "sglang::schedul"
+                  ]
+                ]
+              }
+            },
+            {
+              "label": "layer0_entry",
+              "pid": 31136,
+              "torch_threads": 64,
+              "main_affinity": [
+                8
+              ],
+              "thread_affinity_widths": {
+                "1": 97,
+                "64": 63
+              },
+              "unique_pinned_cpus": 64,
+              "top_pinned_cpus": [
+                [
+                  8,
+                  34
+                ],
+                [
+                  9,
+                  1
+                ],
+                [
+                  10,
+                  1
+                ],
+                [
+                  11,
+                  1
+                ],
+                [
+                  12,
+                  1
+                ]
+              ],
+              "top_pin_examples": {
+                "8": [
+                  [
+                    31136,
+                    "sglang::schedul"
+                  ],
+                  [
+                    31274,
+                    "pt_tcpstore_uv"
+                  ],
+                  [
+                    31275,
+                    "gloo_tcp_loop"
+                  ],
+                  [
+                    31276,
+                    "pt_gloo_runloop"
+                  ],
+                  [
+                    31277,
+                    "pt_gloo_runloop"
+                  ]
+                ],
+                "9": [
+                  [
+                    31208,
+                    "sglang::schedul"
+                  ]
+                ],
+                "10": [
+                  [
+                    31209,
+                    "sglang::schedul"
+                  ]
+                ],
+                "11": [
+                  [
+                    31210,
+                    "sglang::schedul"
+                  ]
+                ],
+                "12": [
+                  [
+                    31211,
+                    "sglang::schedul"
+                  ]
+                ]
+              }
+            },
+            {
+              "label": "layer0_exit",
+              "pid": 31136,
+              "torch_threads": 64,
+              "main_affinity": [
+                8
+              ],
+              "thread_affinity_widths": {
+                "1": 97,
+                "64": 63
+              },
+              "unique_pinned_cpus": 64,
+              "top_pinned_cpus": [
+                [
+                  8,
+                  34
+                ],
+                [
+                  9,
+                  1
+                ],
+                [
+                  10,
+                  1
+                ],
+                [
+                  11,
+                  1
+                ],
+                [
+                  12,
+                  1
+                ]
+              ],
+              "top_pin_examples": {
+                "8": [
+                  [
+                    31136,
+                    "sglang::schedul"
+                  ],
+                  [
+                    31274,
+                    "pt_tcpstore_uv"
+                  ],
+                  [
+                    31275,
+                    "gloo_tcp_loop"
+                  ],
+                  [
+                    31276,
+                    "pt_gloo_runloop"
+                  ],
+                  [
+                    31277,
+                    "pt_gloo_runloop"
+                  ]
+                ],
+                "9": [
+                  [
+                    31208,
+                    "sglang::schedul"
+                  ]
+                ],
+                "10": [
+                  [
+                    31209,
+                    "sglang::schedul"
+                  ]
+                ],
+                "11": [
+                  [
+                    31210,
+                    "sglang::schedul"
+                  ]
+                ],
+                "12": [
+                  [
+                    31211,
+                    "sglang::schedul"
+                  ]
+                ]
+              }
+            },
+            {
+              "label": "layer1_entry",
+              "pid": 31136,
+              "torch_threads": 64,
+              "main_affinity": [
+                8
+              ],
+              "thread_affinity_widths": {
+                "1": 97,
+                "64": 63
+              },
+              "unique_pinned_cpus": 64,
+              "top_pinned_cpus": [
+                [
+                  8,
+                  34
+                ],
+                [
+                  9,
+                  1
+                ],
+                [
+                  10,
+                  1
+                ],
+                [
+                  11,
+                  1
+                ],
+                [
+                  12,
+                  1
+                ]
+              ],
+              "top_pin_examples": {
+                "8": [
+                  [
+                    31136,
+                    "sglang::schedul"
+                  ],
+                  [
+                    31274,
+                    "pt_tcpstore_uv"
+                  ],
+                  [
+                    31275,
+                    "gloo_tcp_loop"
+                  ],
+                  [
+                    31276,
+                    "pt_gloo_runloop"
+                  ],
+                  [
+                    31277,
+                    "pt_gloo_runloop"
+                  ]
+                ],
+                "9": [
+                  [
+                    31208,
+                    "sglang::schedul"
+                  ]
+                ],
+                "10": [
+                  [
+                    31209,
+                    "sglang::schedul"
+                  ]
+                ],
+                "11": [
+                  [
+                    31210,
+                    "sglang::schedul"
+                  ]
+                ],
+                "12": [
+                  [
+                    31211,
+                    "sglang::schedul"
+                  ]
+                ]
+              }
+            },
+            {
+              "label": "layer1_exit",
+              "pid": 31136,
+              "torch_threads": 64,
+              "main_affinity": [
+                8
+              ],
+              "thread_affinity_widths": {
+                "1": 97,
+                "64": 63
+              },
+              "unique_pinned_cpus": 64,
+              "top_pinned_cpus": [
+                [
+                  8,
+                  34
+                ],
+                [
+                  9,
+                  1
+                ],
+                [
+                  10,
+                  1
+                ],
+                [
+                  11,
+                  1
+                ],
+                [
+                  12,
+                  1
+                ]
+              ],
+              "top_pin_examples": {
+                "8": [
+                  [
+                    31136,
+                    "sglang::schedul"
+                  ],
+                  [
+                    31274,
+                    "pt_tcpstore_uv"
+                  ],
+                  [
+                    31275,
+                    "gloo_tcp_loop"
+                  ],
+                  [
+                    31276,
+                    "pt_gloo_runloop"
+                  ],
+                  [
+                    31277,
+                    "pt_gloo_runloop"
+                  ]
+                ],
+                "9": [
+                  [
+                    31208,
+                    "sglang::schedul"
+                  ]
+                ],
+                "10": [
+                  [
+                    31209,
+                    "sglang::schedul"
+                  ]
+                ],
+                "11": [
+                  [
+                    31210,
+                    "sglang::schedul"
+                  ]
+                ],
+                "12": [
+                  [
+                    31211,
+                    "sglang::schedul"
+                  ]
+                ]
+              }
+            }
+          ],
+          "torch_threads": 64,
+          "torch_interop_threads": 1,
+          "main_affinity": [
+            8
+          ],
+          "experts_quant_method": "Fp8MoEMethod",
+          "expert_w13_dtype": "torch.float8_e4m3fn",
+          "expert_w2_dtype": "torch.float8_e4m3fn",
+          "thread_affinity_widths": {
+            "1": 97,
+            "64": 63
+          },
+          "fp32_sigmoid_ms": [
+            0.058772,
+            0.039934,
+            0.045812,
+            0.04152
+          ]
+        },
+        "operator_inputs": [
+          {
+            "shape": [
+              1024,
+              6144
+            ],
+            "dtype": "torch.bfloat16",
+            "stride": [
+              10240,
+              1
+            ]
+          },
+          {
+            "shape": [
+              1024,
+              2048
+            ],
+            "dtype": "torch.bfloat16",
+            "stride": [
+              10240,
+              1
+            ]
+          },
+          {
+            "shape": [
+              1024,
+              16
+            ],
+            "dtype": "torch.bfloat16",
+            "stride": [
+              16,
+              1
+            ]
+          },
+          {
+            "shape": [
+              1024,
+              2048
+            ],
+            "dtype": "torch.bfloat16",
+            "stride": [
+              10240,
+              1
+            ]
+          },
+          {
+            "shape": [
+              6144,
+              4
+            ],
+            "dtype": "torch.float32",
+            "stride": [
+              4,
+              1
+            ]
+          },
+          null,
+          {
+            "shape": [
+              1,
+              1,
+              16,
+              1
+            ],
+            "dtype": "torch.float32",
+            "stride": [
+              16,
+              16,
+              1,
+              1
+            ]
+          },
+          {
+            "shape": [
+              2048
+            ],
+            "dtype": "torch.float32",
+            "stride": [
+              1
+            ]
+          },
+          {
+            "shape": [
+              128
+            ],
+            "dtype": "torch.bfloat16",
+            "stride": [
+              1
+            ]
+          },
+          null,
+          {
+            "shape": [
+              3,
+              6144,
+              3
+            ],
+            "dtype": "torch.bfloat16",
+            "stride": [
+              18432,
+              3,
+              1
+            ]
+          },
+          {
+            "shape": [
+              3,
+              16,
+              128,
+              128
+            ],
+            "dtype": "torch.float32",
+            "stride": [
+              262144,
+              16384,
+              128,
+              1
+            ]
+          }
+        ],
+        "operator_ms": 7.722846,
+        "operator_phases_ms": [
+          0.0225830078125,
+          0.6913967132568359,
+          0.2700347900390625,
+          6.240444183349609,
+          0.4556922912597656
+        ],
+        "layer_ms": 95.783099,
+        "stage_ms": {
+          "attention_prepare": 0.26949,
+          "input_norm": 0.183107,
+          "attention": 16.730729,
+          "input_projection_unfused": 0.0,
+          "input_projection_fused": 3.780009,
+          "output_projection": 4.893678,
+          "attention_finish": 0.043638,
+          "ffn_prepare": 0.131103,
+          "post_norm": 0.074289,
+          "mlp": 78.339784,
+          "ffn_finish": 0.157955,
+          "shared_experts": 2.88807,
+          "router_projection": 4.165358,
+          "routing_topk": 0.19035,
+          "routed_experts": 70.777638
+        },
+        "output_shape": [
+          1024,
+          1536
+        ],
+        "output_dtype": "torch.bfloat16"
+      }
+    }
+  ],
+  "command": [
+    "/opt/.venv/bin/python",
+    "-m",
+    "sglang.launch_server",
+    "--model-path",
+    "/workspace/research/kda_system/small_models_20261129/ling_layer1_model",
+    "--served-model-name",
+    "ling-tiny-fp8",
+    "--device",
+    "cpu",
+    "--attention-backend",
+    "intel_amx",
+    "--dtype",
+    "bfloat16",
+    "--tp",
+    "1",
+    "--load-format",
+    "auto",
+    "--random-seed",
+    "20261108",
+    "--disable-overlap-schedule",
+    "--cuda-graph-backend-decode",
+    "disabled",
+    "--cuda-graph-backend-prefill",
+    "disabled",
+    "--disable-radix-cache",
+    "--mamba-radix-cache-strategy",
+    "no_buffer",
+    "--context-length",
+    "4096",
+    "--chunked-prefill-size",
+    "2048",
+    "--max-prefill-tokens",
+    "2048",
+    "--max-total-tokens",
+    "8192",
+    "--max-running-requests",
+    "2",
+    "--mem-fraction-static",
+    "0.8",
+    "--watchdog-timeout",
+    "1800",
+    "--trust-remote-code",
+    "--host",
+    "127.0.0.1",
+    "--port",
+    "30002"
+  ],
+  "server_pid": 31121,
+  "model_info": {
+    "model_path": "/workspace/research/kda_system/small_models_20261129/ling_layer1_model",
+    "served_model_name": "ling-tiny-fp8",
+    "tokenizer_path": "/workspace/research/kda_system/small_models_20261129/ling_layer1_model",
+    "is_generation": true,
+    "preferred_sampling_params": null,
+    "weight_version": "default",
+    "load_format": "auto",
+    "reasoning_parser": null,
+    "tool_call_parser": null,
+    "disaggregation_mode": "null",
+    "has_image_understanding": false,
+    "has_audio_understanding": false,
+    "model_type": "bailing_hybrid",
+    "architectures": [
+      "BailingMoeV3ForCausalLM"
+    ],
+    "embedding": {
+      "family": "none",
+      "task": "none",
+      "execution": "none",
+      "attention": "none",
+      "pooling": "model_defined",
+      "normalize": false,
+      "postprocessor": "none",
+      "tokenizer_special_tokens": "model_default",
+      "supports_dimensions": false,
+      "supports_token_embeddings": false,
+      "supports_multimodal": false,
+      "requires_embedding_flag": false,
+      "auto_enable_embedding": false,
+      "bcg_eligibility": "disabled",
+      "safe_disable_kv_cache": false,
+      "safe_disable_radix_cache": false,
+      "safe_disable_chunked_prefill": false,
+      "enabled": false,
+      "matryoshka_dimensions": [],
+      "bcg": {
+        "prefill_backend": "disabled",
+        "enabled": false,
+        "capture_token_budget": 2048,
+        "capture_batch_sizes": [
+          4,
+          8,
+          12,
+          16,
+          20,
+          24,
+          28,
+          32,
+          48,
+          64,
+          80,
+          96,
+          112,
+          128,
+          144,
+          160,
+          176,
+          192,
+          208,
+          224,
+          240,
+          256,
+          288,
+          320,
+          352,
+          384,
+          416,
+          448,
+          480,
+          512,
+          576,
+          640,
+          704,
+          768,
+          832,
+          896,
+          960,
+          1024,
+          1280,
+          1536,
+          1792,
+          2048
+        ]
+      },
+      "cache": {
+        "kv_cache_disabled": false,
+        "radix_cache_disabled": true,
+        "chunked_prefill_disabled": false
+      }
+    }
+  },
+  "ready_utc": "2026-11-29T08:53:38.454576+00:00",
+  "output_ids": [
+    12344
+  ],
+  "finished_utc": "2026-11-29T08:53:56.409622+00:00"
+}
