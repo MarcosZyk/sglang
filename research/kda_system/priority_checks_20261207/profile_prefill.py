@@ -47,7 +47,7 @@ try:
   T=x.size(0);H=initial.size(1);D=128;C=3*H*D
   # Match graph.cpp convolution_stage and activated gate_stage exactly.
   packed=cw.T.contiguous();bias=cb.float().contiguous() if cb is not None else torch.empty(0,dtype=torch.float32)
-  grain=max(1,T/min(P,64))
+  grain=1 if x.T.stride(1)>C and T<=2048 else max(1,T//min(P,64))
   qkv=torch.ops.kda_short_conv_fused_v2.prefill(x.T,packed,bias,cs.clone(),prefix.gt(0),idx,cu,int(grain)).T
   q,k,v=[qkv[:,j*H*D:(j+1)*H*D].view(T,H,D) for j in range(3)]
   gate=rawg.float().reshape(T,H,D).clone();gate.add_(dt.float().reshape(1,H,D))
@@ -115,6 +115,7 @@ try:
    assert sum(r["prepare_chunks"] for r in fields)==prep_expected and sum(r["consume_chunks"] for r in fields)==consume_expected
    rows.append({"capture":path_string,"length":T,"variant":name,"rep":rep,"start_ns":start,"end_ns":end,
     "unprofiled_ms":(end-start)/1e6,"profiled_ms":(pe-ps)/1e6,"profile_overhead_ratio":(pe-ps)/(end-start),
+    "convolution_grain":grain,"input_strides":{"projected_qkv":list(x.stride()),"Q":list(q.stride()),"K":list(k.stride()),"V":list(v.stride()),"activated_gate":list(gate.stride()),"beta":list(beta.stride())},
     "worker_ms":fields,"cross_cpu40_group_teams":cross_group_teams,"live_teams":len(teams),
     "team_scope":"CPU/40 topology grouping, not OS NUMA or measured cache-hop latency.",
     "pmu_bracket":pmu_record,"profile_bitwise":True,"prep_calls":prep_expected,"consume_calls":consume_expected})
