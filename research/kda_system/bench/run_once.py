@@ -238,7 +238,15 @@ finally:
 
  try:
   status["server_exited"]=server is None or server.poll() is not None
-  if "cleanup" in globals():status["ipc_cleanup_after"]=cleanup()
+  if "cleanup" in globals():
+   status["ipc_cleanup_after_attempts"]=[]
+   # Owned service teardown can briefly make /proc maps unreadable.
+   cleanup_deadline=time.monotonic()+15
+   while True:
+    status["ipc_cleanup_after"]=cleanup()
+    status["ipc_cleanup_after_attempts"].append(status["ipc_cleanup_after"])
+    if not status["ipc_cleanup_after"].get("deferred_unreadable_pids") or time.monotonic()>=cleanup_deadline:break
+    time.sleep(.25)
   watch.check()
   status["complete"]=bool(status.get("sampling_complete")) and status["server_exited"] and not status.get("ipc_cleanup_after",{}).get("deferred_unreadable_pids")
  finally:
