@@ -80,3 +80,18 @@ if os.environ.get("AMX_PAPER_CLEAN")=="1":
         assert helper.bind_ordered(array,len(ids))==0
         return result
     torch.ops.sgl_kernel.init_cpu_threads_env=_clean_bind
+
+if os.environ.get("AMX_PAPER_CLEAN")=="1":
+    from sglang.srt.models import kimi_linear as _clean_model
+    _clean_init=_clean_model.KimiLinearForCausalLM.__init__
+    @functools.wraps(_clean_init)
+    def _clean_reserve_init(self,config,*args,**kwargs):
+        _clean_init(self,config,*args,**kwargs)
+        heads=int(config.linear_attn_config["num_heads"])
+        assert heads==32
+        tokens=int(os.environ["AMX_COOP_MAX_PREFILL_TOKENS"])
+        anchor=torch.empty(1,dtype=torch.uint8)
+        self._kda_norm_workspace_heads=heads
+        self._clean_graph_workspace_bytes=torch.ops.kda_paper_clean.reserve_forward_workspace(anchor,tokens,heads)
+        print("CLEAN_GRAPH_WORKSPACE_RESERVED",tokens,self._clean_graph_workspace_bytes,flush=True)
+    _clean_model.KimiLinearForCausalLM.__init__=_clean_reserve_init

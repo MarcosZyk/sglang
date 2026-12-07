@@ -142,6 +142,9 @@ def install():
   finally:
    r["model_ms"]=(time.perf_counter_ns()-start)/1e6;_MODEL.reset(token)
    r["counters_after"]=counts(self)
+   if r["counters_after"]["pool_misses"]>r["counters_before"]["pool_misses"]:
+    import pool_runtime
+    r["pool_diagnostic"]=dict(pool_runtime.POOL.stats())
    if sys.exc_info()[0] is None:assert r["kda_calls"]==20 and len(r["layers"])==1,r
    for item in r.pop("layers"):append(TRACE,item)
    append(MTRACE,r)
