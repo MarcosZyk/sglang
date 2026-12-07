@@ -67,6 +67,15 @@ if plan["triggered"]:
  write("runtime_diagnostics.json",{"complete":True,"diagnostic_only":True,"rows":runtime,
   "source_runs":[f"runtime_p{P}_v1" for P in (32,48,64,80)],
   "limits":"Runtime-only controls; no AVX/AMX arithmetic. Explicit persistent barriers, minimal static workshare and full-team-resize controls are different scopes; not the exact serving barrier cost."})
+team_layout=[]
+for name in ("S1","S2","S3","Shared","T8"):
+ rs=[r for r in prof["rows"] if r["variant"]==name]
+ counts={r["cross_cpu40_group_teams"] for r in rs};live={r["live_teams"] for r in rs}
+ assert len(counts)==len(live)==1
+ team_layout.append({"variant":name,"live_teams":next(iter(live)),
+  "cross_cpu40_group_teams":next(iter(counts)),
+  "scope":"Observed CPU mapping plus native profile team/rank (S3/T8) or frozen policy lane assignment (Shared/S1/S2); CPU/40 groups are not OS NUMA."})
+csvfile("prefill_team_layout.csv",team_layout)
 # Preserve coarse per-session hardware frequency data. Whole isolated sessions
 # include model loading/warm-up, ACTIVE spinning and both B1/B4; not kernel-only.
 freq=[]
@@ -90,7 +99,9 @@ lines=["# 优先实验的结果与问题诊断","",
  "## P64统一方案与Shared机制","",
  f"六长度同进程S3→Shared裁决支持继续保留S3作为P64统一方案：2K/4K直接kernel比例为{edge(adj,2048,'S3','Shared')['paired_gm']:.4f}×/{edge(adj,4096,'S3','Shared')['paired_gm']:.4f}×；16K/32K为{edge(adj,16384,'S3','Shared')['paired_gm']:.4f}×/{edge(adj,32768,'S3','Shared')['paired_gm']:.4f}×。短输入的退化不能用长输入优势覆盖。",
  "policy4在P64下每head两成员，各prepare四个chunk，各consume全部八chunk的64-row分片；准备和消费均用64个计算worker。每窗口一次per-head准备屏障，双槽允许相邻窗口重叠并安全复用。旧T8 scope0同样已有per-team屏障和双槽，还带head结束同步；不是naive global-barrier。所需8K/16K S3→T8已独立直接配对，见s3_t8.csv。",
- "Shared同时消除重复preparation算术与源输入读取。本轮不是只去读取的控制实验，不能把Shared的全部收益归因于DDR带宽。","",
+ "Shared同时消除重复preparation算术与源输入读取。本轮不是只去读取的控制实验，不能把Shared的全部收益归因于DDR带宽。",
+ table(team_layout,[("variant","实现"),("live_teams","有效head teams"),("cross_cpu40_group_teams","跨CPU/40组的teams")]),
+ "S3/T8按实际CPU/40组及CPU号排序组队；P64下31/32组在同一CPU/40分组，只有边界1组跨组。Shared按交错tid直接分配相邻两lane，32/32组跨CPU/40分组。全体计算核集合和总体22/21/21分布一致，但head内成员布局不同；因此Shared相对S3既改变准备共享/同步，也改变组内布局。CPU/40组不是OS NUMA，也没有测得组间缓存访问延迟。没有完成同team布局的纯共享消融，不能把差额全部当作重复读取成本。","",
  "## 32K趋势与定位","",
  ("最新三长度直接G→S3结果仍有超过2%的32K回落。" if fall else "最新三长度直接G→S3结果没有超过2%的32K回落，旧异常不能继续当作当前结论。"),
  table(norm,[("length","L"),("G_us_per_token","G µs/token"),("S3_us_per_token","S3 µs/token"),("direct_G_S3_gm","直接G→S3 ×"),("load_min","load min"),("load_max","load max")])]
@@ -153,7 +164,7 @@ lines += ["", "decode_session_frequency.csv保留每会话前32核的硬件频�
 write("diagnosis.json",{"complete":True,"scope":"Priority studies and conditional causes only, full matrix incomplete",
  "source_sha256":hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),"prefill_32k_gt_2pct_drop":fall,
  "normalization":norm,"phase":phase,"phase_16k_32k_changes":phase_changes,
- "model_accounting":amd,"decode_cap_trigger":plan,"runtime_diagnostics":runtime,
+ "model_accounting":amd,"team_layout":team_layout,"decode_cap_trigger":plan,"runtime_diagnostics":runtime,
  "limitations":["No measured DRAM read/write bandwidth","Phase instrumentation scopes differ","PMU brackets include ACTIVE/RPC overhang",
  "Coarse decode frequency covers full mixed session","Cross-core scaling is same-block separate-process"]})
 # Export the same seven metric contract for the additional cap/T8 controls too.

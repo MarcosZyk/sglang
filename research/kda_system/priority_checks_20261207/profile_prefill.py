@@ -88,12 +88,31 @@ try:
    else:
     fields=[{"cpu":int(r[0]),"affinity_count":int(r[8]),"prepare_chunks":int(r[13]),"consume_chunks":int(r[14]),
      "prep_ms":r[4],"consume_ms":r[5],"wait_ms":r[6],"loop_ms":r[7],"prep_cpu_ms":r[10],"consume_cpu_ms":r[11],"wait_cpu_ms":r[12],"prepared_slot_bytes":int(r[15])} for r in m]
-   assert set(r["cpu"] for r in fields)==set(cpus) and all(r["affinity_count"]==1 for r in fields)
+   for tid,w in enumerate(fields):
+    w["worker_tid"]=tid;w["cpu40_group"]=w["cpu"]//40
+    if name in ("S3","T8"):
+     w["team"]=int(m[tid][2]);w["rank"]=int(m[tid][3])
+     w["team_assignment_evidence"]="Explicit native profile team/rank."
+    elif name=="Shared":
+     w["team"]=tid//2;w["rank"]=tid%2
+     w["team_assignment_evidence"]="Frozen policy4 lane=2*head+rank, task=tid with P64/H32; source-derived using observed tid CPU."
+    else:
+     w["team"]=tid if w["consume_chunks"] else -1;w["rank"]=0 if w["consume_chunks"] else -1
+     w["team_assignment_evidence"]="Policy1 one lane per head, task=tid; source-derived using observed tid CPU."
+   assert [r["cpu"] for r in fields]==cpus and all(r["affinity_count"]==1 for r in fields)
+   teams={}
+   for w in fields:
+    if w["consume_chunks"]:teams.setdefault(w["team"],[]).append(w)
+   if name in ("S3","Shared","T8"):
+    assert len(teams)==H and all(sorted(w["rank"] for w in members)==[0,1] for members in teams.values())
+   cross_group_teams=sum(len({w["cpu40_group"] for w in members})>1 for members in teams.values())
    prep_expected=H*T//32*(2 if name=="S3" else 1);consume_expected=H*T//32*(2 if name in ("S3","Shared","T8") else 1)
    assert sum(r["prepare_chunks"] for r in fields)==prep_expected and sum(r["consume_chunks"] for r in fields)==consume_expected
    rows.append({"capture":path_string,"length":T,"variant":name,"rep":rep,"start_ns":start,"end_ns":end,
     "unprofiled_ms":(end-start)/1e6,"profiled_ms":(pe-ps)/1e6,"profile_overhead_ratio":(pe-ps)/(end-start),
-    "worker_ms":fields,"pmu_bracket":pmu_record,"profile_bitwise":True,"prep_calls":prep_expected,"consume_calls":consume_expected})
+    "worker_ms":fields,"cross_cpu40_group_teams":cross_group_teams,"live_teams":len(teams),
+    "team_scope":"CPU/40 topology grouping, not OS NUMA or measured cache-hop latency.",
+    "pmu_bracket":pmu_record,"profile_bitwise":True,"prep_calls":prep_expected,"consume_calls":consume_expected})
   # All current CPU variants implement the same arithmetic, including shared prep.
   refs=[]
   for name in ("S1","S2","S3","Shared","T8"):
