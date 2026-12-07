@@ -264,7 +264,22 @@ try:
  api("POST",f"/containers/{a.bench_name}/update",{"CpusetCpus":compact(RES)})
  constrain_groups();failures=constrain_threads();irq_failures=constrain_irq()
  set_group(bench_parent,RES)
- (CG/bench_parent/"cpuset.cpu_exclusive").write_text("1\n")
+ # Runtime-created root cgroups can appear between the full inventory and
+ # acquiring exclusivity. Retry only this setup step, never measured samples.
+ for attempt in range(5):
+  try:
+   (CG/bench_parent/"cpuset.cpu_exclusive").write_text("1\n");break
+  except OSError as e:
+   if e.errno!=errno.EINVAL or attempt==4:raise
+   conflicts=[]
+   for path in CG.iterdir():
+    cpu_file=path/"cpuset.cpus"
+    if path.is_dir() and path.name!=bench_parent and cpu_file.exists():
+     overlap=expand(cpu_file.read_text())&RES
+     if overlap:conflicts.append({"group":path.name,"overlap":compact(overlap)})
+   event("exclusive_setup_retry",attempt=attempt,conflicts=conflicts)
+   capture_groups();capture_threads();write("snapshot.json",snapshot)
+   constrain_groups();constrain_threads()
  (CG/bench_group/"cpuset.cpu_exclusive").write_text("1\n")
  write("snapshot.json",snapshot)
  initial=audit();assert not initial["outside_userspace_overlap"],initial["outside_userspace_overlap"]
