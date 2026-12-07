@@ -5,6 +5,10 @@ mode=${1:?smoke, warm or stage}; run=${2:?unique run}; cores=${3:?physical cores
 config=${4:-adjudication}; loads=${5:-3}; start_load=${6:-0}
 out=reports/kda_system/priority_checks_20261207/$run
 mkdir -p "$out"
+if [ -e "$out/isolation/snapshot.json" ] || [ -e "$out/campaign.json" ]; then
+ echo "run directory already contains evidence; use a new suffix" >&2; exit 77
+fi
+cp research/kda_system/priority_checks_20261207/run_isolated.sh "$out/runner_wrapper.sh"
 exec 9>reports/servegen_evaluation/.pipeline.lock
 flock -n 9 || { echo 'benchmark pipeline already running' >&2; exit 73; }
 case "$cores" in
