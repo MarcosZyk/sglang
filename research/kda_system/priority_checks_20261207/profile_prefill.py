@@ -1,0 +1,97 @@
+"""Exact current S1/S2/S3/Shared replay diagnostics; separate from serving timing."""
+from pathlib import Path
+import argparse,ctypes,json,math,os,random,shutil,statistics,sys,threading,time
+assert Path("/.dockerenv").exists()
+HERE=Path(__file__).resolve().parent;ROOT=Path("/workspace")
+p=argparse.ArgumentParser();p.add_argument("--captures",nargs="+",required=True);p.add_argument("--out",required=True);p.add_argument("--reps",type=int,default=15);a=p.parse_args()
+P=64;domains=[range(8,40),range(48,80),range(88,120)];cpus=[domains[i%3][i//3] for i in range(P)]
+os.sched_setaffinity(0,cpus);os.environ.update(OMP_NUM_THREADS=str(P),OMP_THREAD_LIMIT=str(P),OMP_PROC_BIND="true",
+ OMP_PLACES=",".join("{"+str(c)+"}" for c in cpus),OMP_WAIT_POLICY="ACTIVE",MKL_NUM_THREADS=str(P))
+_numa=ctypes.CDLL("libnuma.so.1")
+import torch,sgl_kernel
+torch.set_grad_enabled(False);torch.set_num_threads(P);torch.set_num_interop_threads(1)
+os.sched_setaffinity(0,cpus);torch.ops.sgl_kernel.init_cpu_threads_env(",".join(map(str,cpus)))
+bind=ctypes.CDLL(str(ROOT/".cache/torch_extensions/kda_paper_clean_20261207/affinity.so"));assert bind.bind_ordered((ctypes.c_int*P)(*cpus),P)==0
+os.environ["AMX_KDA_AB_CONTROL"]="/tmp/priority_profile_unused"
+sys.path.insert(0,str(ROOT/"research/kda_system/gpu_graph_ab_v2_20261201"));import runtime_ab;runtime_ab.load()
+for rel in ("kda_head_reuse_20261202/kda_head_reuse_20261202.so","kda_budget_team_20261204/kda_budget_team_20261204.so"):
+ torch.ops.load_library(str(ROOT/".cache/torch_extensions"/rel))
+frequency=[];stop=threading.Event()
+def sample_freq():
+ os.sched_setaffinity(0,{118})
+ while not stop.is_set():
+  values={}
+  for c in cpus:
+   f=Path(f"/sys/devices/system/cpu/cpu{c}/cpufreq/scaling_cur_freq")
+   if f.exists():values[c]=int(f.read_text())
+  frequency.append({"perf_ns":time.perf_counter_ns(),"khz":values})
+  stop.wait(.1)
+monitor=threading.Thread(target=sample_freq,daemon=True);monitor.start()
+rows=[]
+try:
+ for path_string in a.captures:
+  path=Path(path_string);original=torch.load(path,map_location="cpu",weights_only=False)["args"]
+  x,rawg,rawb,ng,cw,cb,al,dt,nw,nb,cs,initial,idx,cu,prefix,lower,eps,decode=original[:18]
+  assert not decode and cu.numel()==2 and x.size(0) in (8192,16384,32768)
+  T=x.size(0);H=initial.size(1);D=128;C=3*H*D
+  # Match graph.cpp convolution_stage and activated gate_stage exactly.
+  packed=cw.T.contiguous();bias=cb.float().contiguous() if cb is not None else torch.empty(0,dtype=torch.float32)
+  grain=max(1,T/min(P,64))
+  qkv=torch.ops.kda_short_conv_fused_v2.prefill(x.T,packed,bias,cs.clone(),prefix.gt(0),idx,cu,int(grain)).T
+  q,k,v=[qkv[:,j*H*D:(j+1)*H*D].view(T,H,D) for j in range(3)]
+  gate=rawg.float().reshape(T,H,D).clone();gate.add_(dt.float().reshape(1,H,D))
+  factor=al.float().reshape(1,H,1).exp()
+  if math.isnan(lower):
+   gate.copy_(torch.nn.functional.softplus(gate));gate.mul_(-factor)
+  else:gate.mul_(factor).sigmoid_().mul_(lower)
+  beta=rawb.float().reshape(T,H).sigmoid().contiguous();gate=gate.contiguous()
+  state=initial.clone()
+  def call(name,profile):
+   if name=="Shared":return torch.ops.kda_budget_team.forward(q,k,v,gate,beta,state,idx,cu,4,8,profile)
+   pv=2 if name=="S3" else 1;W=1 if name=="S1" else 8;mode=1 if W==1 else 2
+   op=torch.ops.kda_head_reuse.profile_prefill if profile else torch.ops.kda_head_reuse.prefill
+   result=op(q,k,v,gate,beta,state,idx,cu,32,pv,W,0,mode,0,True)
+   return result if profile else (*result,None)
+  for name in ("S1","S2","S3","Shared"):
+   for _ in range(2):state.copy_(initial);call(name,False)
+  schedule=[(name,rep) for rep in range(a.reps) for name in ("S1","S2","S3","Shared")]
+  random.Random(20261207+T).shuffle(schedule)
+  for name,rep in schedule:
+   state.copy_(initial);start=time.perf_counter_ns();un=call(name,False);end=time.perf_counter_ns()
+   out=un[0].clone();final=state.clone()
+   state.copy_(initial);ps=time.perf_counter_ns();got=call(name,True);pe=time.perf_counter_ns()
+   assert torch.equal(got[0],out) and torch.equal(state,final),(name,T,"profile correctness")
+   m=got[2].tolist()
+   if name=="Shared":
+    fields=[{"cpu":int(r[0]),"affinity_count":int(r[1]),"prepare_chunks":int(r[2]),"consume_chunks":int(r[3]),
+     "prep_ms":r[8],"consume_ms":r[9],"wait_ms":r[7]*1e-6,"loop_ms":r[10]} for r in m]
+   else:
+    fields=[{"cpu":int(r[0]),"affinity_count":int(r[8]),"prepare_chunks":int(r[13]),"consume_chunks":int(r[14]),
+     "prep_ms":r[4],"consume_ms":r[5],"wait_ms":r[6],"loop_ms":r[7],"prep_cpu_ms":r[10],"consume_cpu_ms":r[11],"wait_cpu_ms":r[12],"prepared_slot_bytes":int(r[15])} for r in m]
+   assert set(r["cpu"] for r in fields)==set(cpus) and all(r["affinity_count"]==1 for r in fields)
+   prep_expected=H*T//32*(2 if name=="S3" else 1);consume_expected=H*T//32*(2 if name in ("S3","Shared") else 1)
+   assert sum(r["prepare_chunks"] for r in fields)==prep_expected and sum(r["consume_chunks"] for r in fields)==consume_expected
+   rows.append({"capture":path_string,"length":T,"variant":name,"rep":rep,"start_ns":start,"end_ns":end,
+    "unprofiled_ms":(end-start)/1e6,"profiled_ms":(pe-ps)/1e6,"profile_overhead_ratio":(pe-ps)/(end-start),
+    "worker_ms":fields,"profile_bitwise":True,"prep_calls":prep_expected,"consume_calls":consume_expected})
+  # All current CPU variants implement the same arithmetic, including shared prep.
+  refs=[]
+  for name in ("S1","S2","S3","Shared"):
+   state.copy_(initial);got=call(name,False);refs.append((got[0].clone(),state.clone()))
+  assert all(torch.equal(o,refs[0][0]) and torch.equal(s,refs[0][1]) for o,s in refs)
+  print("PRIORITY_PREFILL_PROFILE_CAPTURE",T,path_string,flush=True)
+finally:stop.set();monitor.join()
+summary=[]
+for T,name in sorted({(r["length"],r["variant"]) for r in rows}):
+ rs=[r for r in rows if (r["length"],r["variant"])==(T,name)]
+ summary.append({"length":T,"variant":name,"samples":len(rs),"unprofiled_ms":statistics.median(r["unprofiled_ms"] for r in rs),
+  "profile_overhead_ratio":statistics.median(r["profile_overhead_ratio"] for r in rs),
+  "mean_worker_prep_ms":statistics.median(statistics.mean(w["prep_ms"] for w in r["worker_ms"]) for r in rs),
+  "mean_worker_consume_ms":statistics.median(statistics.mean(w["consume_ms"] for w in r["worker_ms"]) for r in rs),
+  "mean_worker_wait_ms":statistics.median(statistics.mean(w["wait_ms"] for w in r["worker_ms"]) for r in rs)})
+result={"complete":True,"diagnostic_only":True,"publication_accepted":False,"cores":P,"rows":rows,"summary":summary,"frequency":frequency,
+ "frequency_scope":"scaling_cur_freq snapshots; not APERF/MPERF residency or a direct thermal-throttling detector.",
+ "perf_available":shutil.which("perf") is not None,"timing_scope":"Standalone Layer1 capture replay, states reset outside timing; does not replace serving results.",
+ "phase_scope":"S1/S2/S3 instrument each chunk with wall and thread CPU clocks. Shared instruments each W8 window with wall clocks. Per-worker sums cannot be added across workers as wall latency."}
+Path(a.out).write_text(json.dumps(result,indent=2)+"\n")
+print("PRIORITY_PREFILL_PROFILE_COMPLETE",len(rows),flush=True)

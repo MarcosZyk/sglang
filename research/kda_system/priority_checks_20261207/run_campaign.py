@@ -9,7 +9,7 @@ ROOT=Path(a.dest);config=json.loads(Path(a.config).read_text())
 assert (ROOT/"isolation/ready.json").exists()
 from analyze_priority import analyze
 state={"complete":False,"config":config,"started_unix":time.time(),"requested_loads":a.loads,
- "start_load":a.start_load,"loads":[],"source_sha256":{x.name:hashlib.sha256(x.read_bytes()).hexdigest() for x in HERE.glob("*.py")},
+ "start_load":a.start_load,"loads":[],"source_sha256":{name:hashlib.sha256((HERE/name).read_bytes()).hexdigest() for name in ("run_campaign.py","run_serving_priority.py","analyze_priority.py","isolation_control.py","exempt_exit_guard.py")},
  "clean_native_receipt":json.loads((CLEAN/"build_receipt.json").read_text()),
  "config_sha256":hashlib.sha256(Path(a.config).read_bytes()).hexdigest(),"aa_auto_abort":False}
 def save():(ROOT/"campaign.json").write_text(json.dumps(state,indent=2)+"\n")
