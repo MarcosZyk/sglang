@@ -54,7 +54,8 @@ status={"complete":False,"main_executed":not args.warm_only,"load":args.load,"co
  "input_sha256":{},"output_sha256":{},"started_unix":time.time(),"host_before":host_check()}
 expected={};sample_count=0;captured_geometry=set()
 for path in (TRACE,MTRACE,RAW):path.write_text("")
-set_control({"variant":"G","case":"startup","phase":"startup","arm":"startup","sample":"startup"})
+set_control({"variant":"Base","prefill_variant":CFG.get("fixed_prefill","S3"),
+ "case":"startup","phase":"startup","arm":"startup","sample":"startup"})
 import fcntl
 lock=Path("/dev/shm/amx-kda-bench.lock").open("a")
 fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
