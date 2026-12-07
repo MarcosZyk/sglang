@@ -16,9 +16,19 @@ case "$cores" in
 esac
 helper=amx-isolation-control
 monitor_pid=
+msr_pid=
 helper_started=false
 cleanup() {
  if [ "$helper_started" != true ]; then return; fi
+ if [ -n "$msr_pid" ]; then
+  touch "$out/MSR_STOP" 2>/dev/null || true
+  for n in $(seq 1 30); do
+   if ! kill -0 "$msr_pid" 2>/dev/null; then break; fi
+   sleep 0.1
+  done
+  kill "$msr_pid" 2>/dev/null || true
+  wait "$msr_pid" 2>/dev/null || true
+ fi
  touch "$out/isolation/STOP" 2>/dev/null || true
  if [ -n "$monitor_pid" ]; then kill "$monitor_pid" 2>/dev/null || true; wait "$monitor_pid" 2>/dev/null || true; fi
  for n in $(seq 1 120); do
@@ -60,6 +70,13 @@ for n in $(seq 1 180); do
  sleep 1
 done
 test -f "$out/isolation/ready.json"
+if [ "$mode" = profile ] || [ "$config" = prefill_trend ] || [[ "$config" = decode_scaling* ]]; then
+ msr_interval=1
+ if [ "$mode" = profile ]; then msr_interval=0.1; fi
+ sudo -n docker exec -e LD_PRELOAD= "$helper" python /workspace/research/kda_system/priority_checks_20261207/msr_sample.py \
+  --out "/workspace/$out" --cores "$cores" --interval "$msr_interval" >"$out/msr_sampler.log" 2>&1 &
+ msr_pid=$!
+fi
 if [ "$mode" = smoke ]; then
  for n in $(seq 1 180); do
   if [ -f "$out/isolation/restored.json" ]; then cat "$out/isolation/restored.json"; exit 0; fi
