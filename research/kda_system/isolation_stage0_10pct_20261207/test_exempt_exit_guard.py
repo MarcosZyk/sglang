@@ -31,6 +31,9 @@ class ExitRaceTest(unittest.TestCase):
  def test_tid_reuse_is_never_exempted(self):
   g,r,e,c=self.make(["reused"],[""]);g.observe(r,"experiment")
   self.assertIsNone(g.verify(r,""));self.assertEqual(e,[])
+ def test_only_terminal_states_are_nonrunnable(self):
+  for state in ("Z","X","x"):self.assertTrue(ExemptExitGuard.nonrunnable({"state":state}))
+  for state in ("R","S","D","T","I"):self.assertFalse(ExemptExitGuard.nonrunnable({"state":state}))
  def test_membership_is_revalidated(self):
   g,r,e,c=self.make(["R"],["experiment"]);g.observe(r,"experiment")
   self.assertEqual(g.verify(r,"")["verified_reason"],"membership_revalidated")

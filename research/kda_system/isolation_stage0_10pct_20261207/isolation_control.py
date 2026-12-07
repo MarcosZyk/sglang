@@ -76,7 +76,7 @@ assert bench_parent=="amxexperiment.slice","Experiment must use a separate root 
 snapshot={"started_unix":time.time(),"reserve":compact(RES),"housekeeping":compact(HK),"bench_group":bench_group,
  "helper_group":helper_group,"irq_changed":[],"containers":{n:{"id":v["Id"],"cpuset":v["HostConfig"]["CpusetCpus"],"paused":v["State"]["Paused"],"image":v["Image"]}
  for n,v in {a.bench_name:BENCH,**OTHERS}.items()},"groups":{},"threads":{},"irqs":{},"irqbalance_stopped":[],
- "exempt_thread_provenance":{},
+ "exempt_thread_provenance":{},"nonrunnable_userspace":{},
  "experiment_groups":{name:{"cpus":(CG/name/"cpuset.cpus").read_text().strip(),
  "exclusive":(CG/name/"cpuset.cpu_exclusive").read_text().strip()} for name in (bench_parent,bench_group)}}
 def capture_groups():
@@ -97,6 +97,11 @@ def capture_threads():
   try:
    r=info(tid);path=group(tid)
    if exempt(path):changed=exit_guard.observe(r,path) or changed;continue
+   if not r["kernel"] and exit_guard.nonrunnable(r):
+    key=exit_guard.key(r)
+    if key not in snapshot["nonrunnable_userspace"]:
+     snapshot["nonrunnable_userspace"][key]={**r,"group":path};changed=True
+    continue
    if exit_guard.verify(r,path):continue
    key=f"{tid}:{r['start']}"
    if key in snapshot["threads"]:continue
@@ -155,8 +160,11 @@ def constrain_threads():
    os.sched_setaffinity(r["tid"],desired)
   except (FileNotFoundError,ProcessLookupError):continue
   except OSError as e:
-   failures.append({"tid":r["tid"],"comm":r["comm"],"kernel":r["kernel"],"errno":e.errno})
- nonkernel=[r for r in failures if not r["kernel"]]
+   terminal=False
+   try:terminal=exit_guard.nonrunnable(info(r["tid"]))
+   except (FileNotFoundError,ProcessLookupError):continue
+   failures.append({"tid":r["tid"],"comm":r["comm"],"kernel":r["kernel"],"errno":e.errno,"nonrunnable":terminal})
+ nonkernel=[r for r in failures if not r["kernel"] and not r["nonrunnable"]]
  if nonkernel:raise RuntimeError(("userspace affinity could not be isolated",nonkernel))
  return failures
 def constrain_irq():
@@ -178,11 +186,12 @@ def constrain_irq():
   except OSError as e:failures.append({"irq":name,"errno":e.errno})
  return failures
 def audit():
- external=[];kernel=[];verified=[]
+ external=[];kernel=[];verified=[];nonrunnable=[]
  for tid in tids():
   try:
    r=info(tid);path=group(tid)
    if exempt(path):exit_guard.observe(r,path);continue
+   if not r["kernel"] and exit_guard.nonrunnable(r):nonrunnable.append({**r,"group":path});continue
    mask=set(os.sched_getaffinity(tid));overlap=mask&RES
    if overlap and not r["kernel"]:
     transition=exit_guard.verify(r,path)
@@ -190,7 +199,7 @@ def audit():
    if overlap:(kernel if r["kernel"] else external).append({**r,"group":path,"overlap":compact(overlap)})
   except (FileNotFoundError,ProcessLookupError):continue
  return {"unix":time.time(),"outside_userspace_overlap":external,"kernel_overlap":kernel,
-         "verified_exempt_exit_transitions":verified,
+         "verified_exempt_exit_transitions":verified,"nonrunnable_userspace":nonrunnable,
          "bench_cpuset":api("GET",f"/containers/{a.bench_name}/json")["HostConfig"]["CpusetCpus"],
          "parent_cpuset":(CG/bench_parent/"cpuset.cpus").read_text().strip(),
          "parent_cpu_exclusive":(CG/bench_parent/"cpuset.cpu_exclusive").read_text().strip(),
@@ -211,13 +220,18 @@ def restore():
  for name in reversed(names):
   try:set_group(name,expand(snapshot["groups"][name]["cpus"]))
   except OSError as e:errors.append({"kind":"group_restore","group":name,"error":repr(e)})
- restored=gone=0
+ restored=gone=terminal=0
  for r in snapshot["threads"].values():
   try:
-   if info(r["tid"])["start"]!=r["start"]:gone+=1;continue
+   current=info(r["tid"])
+   if current["start"]!=r["start"]:gone+=1;continue
+   if exit_guard.nonrunnable(current):terminal+=1;continue
    os.sched_setaffinity(r["tid"],set(r.get("restore_affinity",r["affinity"])));restored+=1
   except (FileNotFoundError,ProcessLookupError):gone+=1
   except OSError as e:
+   try:
+    if exit_guard.nonrunnable(info(r["tid"])):terminal+=1;continue
+   except (FileNotFoundError,ProcessLookupError):gone+=1;continue
    if not r["kernel"]:errors.append({"kind":"thread_restore","tid":r["tid"],"error":repr(e)})
  for name in snapshot["irq_changed"]:
   try:
@@ -240,11 +254,12 @@ def restore():
  for r in snapshot["threads"].values():
   if r["kernel"]:continue
   try:
-   if info(r["tid"])["start"]==r["start"] and set(os.sched_getaffinity(r["tid"]))!=set(r.get("restore_affinity",r["affinity"])):
+   current=info(r["tid"])
+   if current["start"]==r["start"] and not exit_guard.nonrunnable(current) and set(os.sched_getaffinity(r["tid"]))!=set(r.get("restore_affinity",r["affinity"])):
     mismatch.append(r["tid"])
   except (FileNotFoundError,ProcessLookupError):pass
  write("restored.json",{"complete":not errors and not mismatch,"errors":errors,"affinity_mismatches":mismatch,
-       "restored_threads":restored,"exited_or_reused_threads":gone,
+       "restored_threads":restored,"exited_or_reused_threads":gone,"terminal_threads_skipped":terminal,
        "new_thread_inherited_masks_released":sum(not r.get("original_affinity_observed",True) for r in snapshot["threads"].values()),
        "ended_unix":time.time(),
        "containers":{n:api("GET",f"/containers/{n}/json")["HostConfig"]["CpusetCpus"] for n in snapshot["containers"]}})
@@ -310,4 +325,5 @@ except BaseException as e:
  write("session_error.json",{"error":repr(e),"traceback":traceback.format_exc()})
  if not isinstance(e,SystemExit):raise
 finally:
+ write("snapshot.json",snapshot)
  restore();event("isolation_restored")

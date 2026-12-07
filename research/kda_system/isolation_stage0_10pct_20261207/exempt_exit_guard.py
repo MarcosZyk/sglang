@@ -6,6 +6,8 @@ class ExemptExitGuard:
   self.read_info=read_info;self.read_group=read_group;self.exempt=exempt
   self.provenance=provenance;self.emit=emit;self.sleep=sleep;self.logged=set()
  @staticmethod
+ def nonrunnable(r):return r["state"] in ("Z","X","x")
+ @staticmethod
  def key(r):return f"{r['tid']}:{r['start']}"
  def observe(self,r,path):
   key=self.key(r)
@@ -24,7 +26,7 @@ class ExemptExitGuard:
     if now["start"]!=r["start"]:return None  # Never exempt a reused TID.
     current=self.read_group(r["tid"])
     if self.exempt(current):reason="membership_revalidated";break
-    if now["state"] in ("Z","X","x"):reason="nonrunnable_exit";break
+    if self.nonrunnable(now):reason="nonrunnable_exit";break
    except (FileNotFoundError,ProcessLookupError):reason="exited";break
    if attempt<10:self.sleep(.01)
   if reason is None:return None
