@@ -1,8 +1,8 @@
 # KDA on AMX CPU 论文全量实验数据需求与 Conduction 修复清单
 
-- **适用论文版本**：`amx-inflation/KDA/paper/`（`00_abstract.tex`、`01_introduction.tex`、`02_background_and_model.tex`、`03_inefficiency_analysis.tex` [§3]、`03_design.tex` [§4]、`04_evaluation.tex` [§5]、`06_conclusion.tex`、`99_appendix.tex`）
+- **适用论文版本**：`amx-inflation/KDA/paper/`（`00_abstract.tex`、`01_introduction.tex`、`02_background_and_model.tex`、`03_inefficiency_analysis.tex` [§3]、`03_design.tex` [§4]、`04_evaluation.tex` [§5]、`06_conclusion.tex`；`99_appendix.tex` 仅含算法推导与微内核实现细节，**无需补充任何 Appendix 实验**）
 - **对应实验代码分支**：`marcoszyk/research/amx-kda-graph-ab-20261130`（基准提交 `28aab5b196`）；参考探索分支 `marcoszyk/research/amx-kda-adaptive-core-20261204`（`c4e4244ebc`）
-- **文档目的**：从当前论文框架中完整抽取 **§3、§5（及 §1/§2/§4/Appendix）所需的全部实验数据项**，并将此前审计出的已有实验（`prefill_paper_20261203`、`decode_paper_20261203`、`core_scaling_20261204`、`gpu_graph_cpu_baseline_v6_20261130`、`adaptive_core_20261204`）中的 **Conduction 漏洞与修复规范** 一一绑定，供实验侧逐项修补、产出可直接入稿的干净数据。
+- **文档目的**：从当前论文框架中完整抽取 **§3、§5（及 §1/§4/§6 对应引用）所需的全部实验数据项**，并将此前审计出的已有实验（`prefill_paper_20261203`、`decode_paper_20261203`、`core_scaling_20261204`、`gpu_graph_cpu_baseline_v6_20261130`、`adaptive_core_20261204`）中的 **Conduction 漏洞与修复规范** 一一绑定，供实验侧逐项修补、产出可直接入稿的干净数据。
 
 ---
 
@@ -15,7 +15,6 @@
 | **EXP-3** | §4.2, §5.3 (`fig:prefill-ablation`) | 64 核 `B=1`, `L∈{1K..32K}` 机制消融：`G→S2 (+Chunk-Serial)`、`S2→Final (+Value-Split)`，以及 `G→S64`、`S64→S1`、`S1→S2`、`S3 vs shared_team` | ① **缺少直接配对 `G→S2`**（论文引用了未直接配对数字）；② **Private (`S3`) vs Shared (`policy=4`) 存在直接矛盾**（§5.3 称 private 赢 `1.09×`，但 `adaptive_core` 中 shared 赢 `S3` 达 `1.288×`）；③ 子消融 A/A 噪声高达 `119.3%` | **P0** |
 | **EXP-4** | §1 L10, §3.3 L117, §5.4 (`fig:decode-speedup`) | 64 核 `B∈{1,2,4,8,16}` 纯 Decode `Base → FuseRow1`（完整 KDA decode 算子、Layer 1、占比）+ 冷缓存 `ACTIVE/PASSIVE`、`B=1 Team64`、L1 内循环诊断 | ① **`[SOURCE]*B` 致命漏洞**：B 个完全相同 prompt + `temperature=0` 导致 MoE 专家塌缩、`layer ms` 人为偏低、KDA 占比虚高；② `B=4 > B=8` 层耗时倒挂；③ **10/10 单元 A/A 失败**（`14.3%–23.0%`）；④ `OMP_WAIT_POLICY=unset` | **P0** |
 | **EXP-5** | §5.5 (`fig:core-scaling`) | `P∈{32,48,64,80}` 核扩展：(a) 16K Prefill KDA kernel (+ Layer/Model)，(b) Decode 完整算子 (+ Layer) | ① Prefill 32 核硬跑静态 `S3 (pv=2)` 造成 **1.58× 人为劣化**（`34.98 ms` vs `pv=1` 的 `23.18 ms`），虚抬 `32→64` 扩展比；② Decode 仅测 `B=1`（32 任务），48–80 核全负扩展；③ **17/20 单元 A/A 失败**（最高 `29.0%`）；④ 拓扑核分布漂移 | **P0** |
-| **EXP-6** | §5.1, Appendix (`99_appendix.tex`) | 数值/状态验证总表、完整 A/A 与 3-load 范围表、AMX `tdpbf16ps` 与物理核参与审计、SGLang 版本口径核实 | Appendix §D–F 仍残留旧稿 Kimi-K3 / short-conv / 旧 1286-6843 微基准表；§5.1 写 SGLang v0.5.23 而实际运行环境为 SGLang CPU 0.5.22 + v0.5.23 GPU 内核移植 | **P1** |
 
 ---
 
@@ -70,7 +69,7 @@
 
 ---
 
-## 三、分实验包详细需求与修复细则（EXP-1 ~ EXP-6）
+## 三、分实验包详细需求与修复细则（EXP-1 ~ EXP-5）
 
 ### EXP-1：§1 & §3 — 8K Prefill V7 Unchunked 同口径分阶段分解
 - **支撑论文位置**：`01_introduction.tex` (L10)、`03_inefficiency_analysis.tex` (§3.1 L58, §3.2 L79/L88)。
@@ -174,15 +173,6 @@
 
 ---
 
-### EXP-6：§5.1 & Appendix (`99_appendix.tex`) — 配套审计与旧表清理说明
-- **当前问题**：`99_appendix.tex` 中 §B (`app:impl`) 和 §C (`app:cost-terms`) 与新主文一致，但 **§D–F (`app:contract`, `app:short-conv`, `app:factorial-tables`) 仍残留旧版论文表格**（1286/6843 旧微基准、short-conv 独立加速表、Kimi-K3 表格、S/M/L 3-arm factorial 表），既不被新版 §5 引用，也与新版主数据脱节。
-- **实验侧需要配合输出的 Appendix 支撑材料（无需重跑旧 Kimi-K3 或旧 short-conv 表）**：
-  1. **数值与状态正确性汇总表**：汇总新版 EXP-2/3（Prefill 1K–32K）与 EXP-4（Decode 64-step, normal/safe gate, FP32/BF16 conv history）的最大输出 NRMS、最大状态 NRMS、同算法逐位一致核查、以及全部主请求的 100% 输出 token-ID parity 记录。
-  2. **完整统计稳定性附表**：导出 EXP-2 / EXP-3 / EXP-4 / EXP-5 所有单元格的 `median A/A`、`max A/A`、`passed_pairs`、`3-load min–max` 与 `OMP_WAIT_POLICY` / `worker_cpus` 审计记录，支撑审稿人对可复现性的核查。
-  3. **AMX ISA 与 Worker 参与审计表**：直接复用 `core_worker_audit_20261204` 的干净结果（3 个 BRGEMM shape `(64,64,128)`, `(32,64,32)`, `(64,128,32)` 汇编均含 `tdpbf16ps`；核参与计数审计；若采用方案 A 自适应策略，补核一次 80 核 `RV48/RV32` BRGEMM shape 的 `tdpbf16ps` JIT 汇编确认）。
-
----
-
 ## 四、推荐执行顺序与工期控制（避免无效重跑）
 
 为避免在噪声未收敛或方案未定案前浪费大量机器时间，请严格按以下 5 步推进：
@@ -199,8 +189,8 @@
    - 跑 **EXP-4**（真实多样化 16 条 ServeGen prompts 的 64 核 Decode `B=1..16` + 干净冷缓存 `ACTIVE/PASSIVE` / `Team64` / `D2`）→ 直接定稿 §3.3 & §5.4。
 4. **Stage 3 — EXP-2 + EXP-3 Step 3B（约 1 天）**
    - 在同一轮加载或紧凑批次内完成 64 核 `1K–32K` 主扫描 + 完整直接配对消融矩阵（**务必包含直接配对 `G → S2`**！）→ 直接定稿 §5.2 & §5.3。
-5. **Stage 4 — EXP-5 + EXP-6 汇总（约半天）**
-   - 跑 `32/48/64/80` 核扩展（Prefill 16K + Decode `B=1` 与 `B=4/8`）及 Appendix 汇总表（若采用方案 A，顺手核验 `RV48/RV32` 的 `tdpbf16ps` 汇编）→ 直接定稿 §5.5 & Appendix。
+5. **Stage 4 — EXP-5（约半天）**
+   - 跑 `32/48/64/80` 核扩展（Prefill 16K + Decode `B=1` 与 `B=4/8`）→ 直接定稿 §5.5。
 
 ---
 
