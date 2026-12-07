@@ -99,7 +99,7 @@ CoreResult invoke_core(
   }
   auto op=c10::Dispatcher::singleton().findSchemaOrThrow(name,"");
   op.callBoxed(&args);
-  TORCH_CHECK(args.size()==(!is_decode && (variant==0 || variant>=5) && q.size(0)>16?3:2),"KDA core return contract");
+  TORCH_CHECK(args.size()==(!is_decode && (variant==0 || (variant>=5 && q.size(0)>16))?3:2),"KDA core return contract");
   return {args[0].toTensor(),args[1].toTensor()};
 }
 at::Tensor convolution_stage(const at::Tensor& mixed,const at::Tensor& packed_weight,

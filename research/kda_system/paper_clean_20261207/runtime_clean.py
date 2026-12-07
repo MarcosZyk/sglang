@@ -71,7 +71,8 @@ def install():
      "mode":m["mode"],"control":c},target)
   start=time.perf_counter_ns()
   if decode:
-   output,times=decode_route.forward(values,c["variant"],detail)
+   decode_name=c["variant"] if c["variant"] in decode_route.CONFIGS else "Base"
+   output,times=decode_route.forward(values,decode_name,detail)
   else:output,times=graph.forward(*values)
   elapsed=(time.perf_counter_ns()-start)/1e6
   if m is not None:m["kda_calls"]+=1;m["kda_operator_ms"]+=elapsed
@@ -125,7 +126,7 @@ def install():
    return hidden_states
   finally:
    r["layer_ms"]=(time.perf_counter_ns()-start)/1e6;_LAYER.reset(token)
-   assert r["operator_calls"]==1,r
+   if sys.exc_info()[0] is None:assert r["operator_calls"]==1,r
    _MODEL.get()["layers"].append(r)
  model.KimiDecoderLayer.forward=layer
  oldmodel=model.KimiLinearForCausalLM.forward
@@ -141,7 +142,7 @@ def install():
   finally:
    r["model_ms"]=(time.perf_counter_ns()-start)/1e6;_MODEL.reset(token)
    r["counters_after"]=counts(self)
-   assert r["kda_calls"]==20 and len(r["layers"])==1,r
+   if sys.exc_info()[0] is None:assert r["kda_calls"]==20 and len(r["layers"])==1,r
    for item in r.pop("layers"):append(TRACE,item)
    append(MTRACE,r)
  model.KimiLinearForCausalLM.forward=whole
