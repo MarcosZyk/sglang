@@ -63,8 +63,8 @@ def audit(root,config,expected_loads=3):
  assert sha(Path(receipt["binary"]).parent/"kda_paper_gpu_v7_audit.so")==receipt["gpu_audit_binary_sha256"]
  assert sha(Path(receipt["binary"]).parent/"affinity.so")==receipt["affinity_binary_sha256"]
  for rel,h in receipt["dependencies"].items():assert sha(Path("/workspace/.cache/torch_extensions")/rel)==h
- for name in ("run_campaign.py","run_serving_priority.py","analyze_priority.py","isolation_control.py","exempt_exit_guard.py"):
-  assert sha(HERE/name)==campaign["source_sha256"][name]
+ for name,expected in campaign["source_sha256"].items():
+  assert sha(HERE/name)==expected
  statuses=[];images=set();revisions=set()
  for folder in sorted(root.glob("load[0-9]*")):
   s=json.loads((folder/"status.json").read_text());statuses.append(s)

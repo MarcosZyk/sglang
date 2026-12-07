@@ -48,13 +48,13 @@ try:
   state=initial.clone()
   def call(name,profile):
    if name=="Shared":return torch.ops.kda_budget_team.forward(q,k,v,gate,beta,state,idx,cu,4,8,profile)
-   pv=2 if name=="S3" else 1;W=1 if name=="S1" else 8;mode=1 if W==1 else 2
+   pv=2 if name in ("S3","T8") else 1;W=1 if name=="S1" else 8;mode=0 if name=="T8" else (1 if W==1 else 2)
    op=torch.ops.kda_head_reuse.profile_prefill if profile else torch.ops.kda_head_reuse.prefill
    result=op(q,k,v,gate,beta,state,idx,cu,32,pv,W,0,mode,0,True)
    return result if profile else (*result,None)
-  for name in ("S1","S2","S3","Shared"):
+  for name in ("S1","S2","S3","Shared","T8"):
    for _ in range(2):state.copy_(initial);call(name,False)
-  schedule=[(name,rep) for rep in range(a.reps) for name in ("S1","S2","S3","Shared")]
+  schedule=[(name,rep) for rep in range(a.reps) for name in ("S1","S2","S3","Shared","T8")]
   random.Random(20261207+T).shuffle(schedule)
   for name,rep in schedule:
    state.copy_(initial);start=time.perf_counter_ns();un=call(name,False);end=time.perf_counter_ns()
@@ -69,14 +69,14 @@ try:
     fields=[{"cpu":int(r[0]),"affinity_count":int(r[8]),"prepare_chunks":int(r[13]),"consume_chunks":int(r[14]),
      "prep_ms":r[4],"consume_ms":r[5],"wait_ms":r[6],"loop_ms":r[7],"prep_cpu_ms":r[10],"consume_cpu_ms":r[11],"wait_cpu_ms":r[12],"prepared_slot_bytes":int(r[15])} for r in m]
    assert set(r["cpu"] for r in fields)==set(cpus) and all(r["affinity_count"]==1 for r in fields)
-   prep_expected=H*T//32*(2 if name=="S3" else 1);consume_expected=H*T//32*(2 if name in ("S3","Shared") else 1)
+   prep_expected=H*T//32*(2 if name=="S3" else 1);consume_expected=H*T//32*(2 if name in ("S3","Shared","T8") else 1)
    assert sum(r["prepare_chunks"] for r in fields)==prep_expected and sum(r["consume_chunks"] for r in fields)==consume_expected
    rows.append({"capture":path_string,"length":T,"variant":name,"rep":rep,"start_ns":start,"end_ns":end,
     "unprofiled_ms":(end-start)/1e6,"profiled_ms":(pe-ps)/1e6,"profile_overhead_ratio":(pe-ps)/(end-start),
     "worker_ms":fields,"profile_bitwise":True,"prep_calls":prep_expected,"consume_calls":consume_expected})
   # All current CPU variants implement the same arithmetic, including shared prep.
   refs=[]
-  for name in ("S1","S2","S3","Shared"):
+  for name in ("S1","S2","S3","Shared","T8"):
    state.copy_(initial);got=call(name,False);refs.append((got[0].clone(),state.clone()))
   assert all(torch.equal(o,refs[0][0]) and torch.equal(s,refs[0][1]) for o,s in refs)
   print("PRIORITY_PREFILL_PROFILE_CAPTURE",T,path_string,flush=True)
