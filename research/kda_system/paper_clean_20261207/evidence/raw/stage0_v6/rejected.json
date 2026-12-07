@@ -1,4 +1,0 @@
-{
-  "publication_pass": false,
-  "reason": "Completed prefill round2 has kernel A/A 12.531%, layer A/A 6.195%. Container support processes are isolated, CFS throttle counters are zero, but host SMT siblings remain online and shared. Stop this failed run; retain every recorded sample. Further main measurements require physical-core isolation."
-}

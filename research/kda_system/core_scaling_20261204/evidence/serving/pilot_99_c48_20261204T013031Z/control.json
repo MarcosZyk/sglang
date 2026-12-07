@@ -1,9 +1,0 @@
-{
-  "workload": "prefill",
-  "cores": 48,
-  "variant": "S3",
-  "case": "prefill",
-  "phase": "startup",
-  "arm": "startup",
-  "capture": false
-}

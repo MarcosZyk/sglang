@@ -1,8 +1,0 @@
-{
-  "variant": "S1",
-  "case": "L1024",
-  "length": 1024,
-  "phase": "main",
-  "arm": "L1024_r2_S1_to_S2_b",
-  "capture": false
-}

@@ -1,0 +1,17 @@
+{
+  "scope": "T256 H32 prefill, B1 H32 decode and frozen outputs from previous verified binaries; no model load",
+  "fixtures": {
+    "decode.pt": {
+      "sha256": "f1f62318018474a4987b631355ecc79c7549f7f82d8775e747968e0fca75da0f",
+      "bytes": 2429225
+    },
+    "prefill.pt": {
+      "sha256": "0bc916a423c54be1d49e393a526356ac8d11716235c74a4b9b1c474081cc6099",
+      "bytes": 44396860
+    },
+    "reference_outputs.pt": {
+      "sha256": "2bcd26a0878bccde40f8841857d0a8fcdada8d725a2765d77622c850caeb4370",
+      "bytes": 29974279
+    }
+  }
+}

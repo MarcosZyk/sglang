@@ -1,0 +1,10 @@
+.experiment.lock
+!inputs/
+!inputs/*.json
+build/
+runs/
+__pycache__/
+*.pyc
+*.so
+*.o
+*.pt

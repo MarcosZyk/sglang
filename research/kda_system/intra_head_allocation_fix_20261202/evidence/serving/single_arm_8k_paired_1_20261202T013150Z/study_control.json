@@ -1,7 +1,0 @@
-{
-  "variant": "head_value_only",
-  "case": "L8192",
-  "phase": "main",
-  "arm": "r3_head_value_only_to_head_team_base1",
-  "detail": false
-}

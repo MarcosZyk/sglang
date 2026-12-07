@@ -1,0 +1,142 @@
+[
+  {
+    "name": "SOURCE_SHA256.txt",
+    "files": 1
+  },
+  {
+    "name": "cache_tuning_20261111",
+    "files": 6
+  },
+  {
+    "name": "decode_paper_20261203",
+    "files": 75
+  },
+  {
+    "name": "moe_workspace_20261129",
+    "files": 28
+  },
+  {
+    "name": "state_io_cw_study_20261202",
+    "files": 16
+  },
+  {
+    "name": "intra_head_allocation_fix_20261202",
+    "files": 71
+  },
+  {
+    "name": "gpu_graph_ab_v1_20261130",
+    "files": 61
+  },
+  {
+    "name": "intra_head_diagnosis_20261201",
+    "files": 83
+  },
+  {
+    "name": "core_scaling_20261204",
+    "files": 261
+  },
+  {
+    "name": "PAPER_EXPERIMENT_REQUIREMENTS_AND_FIXES_CN.md",
+    "files": 1
+  },
+  {
+    "name": "allocator_reuse_20261129",
+    "files": 25
+  },
+  {
+    "name": "CHANGELOG.md",
+    "files": 1
+  },
+  {
+    "name": "paper_clean_20261207",
+    "files": 289
+  },
+  {
+    "name": "core_occupancy_20261201",
+    "files": 7
+  },
+  {
+    "name": "head_split_2core_20261130",
+    "files": 45
+  },
+  {
+    "name": "gpu_graph_cpu_baseline_20261128",
+    "files": 19
+  },
+  {
+    "name": "priority_checks_20261207",
+    "files": 365
+  },
+  {
+    "name": "decode_custom_20261202",
+    "files": 120
+  },
+  {
+    "name": "gpu_naive_port_v5_20261111",
+    "files": 21
+  },
+  {
+    "name": "three_step_ablation_20261202",
+    "files": 84
+  },
+  {
+    "name": "core_worker_audit_20261204",
+    "files": 57
+  },
+  {
+    "name": "head_graph_ablation_20261201",
+    "files": 13
+  },
+  {
+    "name": "motivation_20261201",
+    "files": 28
+  },
+  {
+    "name": "gate_prealloc_20261128",
+    "files": 27
+  },
+  {
+    "name": "prefill_paper_20261203",
+    "files": 159
+  },
+  {
+    "name": "avx_norm_v1_20261201",
+    "files": 7
+  },
+  {
+    "name": "short_conv_20261127",
+    "files": 14
+  },
+  {
+    "name": "pipeline_origin_audit_20261202",
+    "files": 14
+  },
+  {
+    "name": "gpu_graph_cpu_baseline_v7_20261201",
+    "files": 10
+  },
+  {
+    "name": "isolation_stage0_10pct_20261207",
+    "files": 140
+  },
+  {
+    "name": "consumption_size_study_20261202",
+    "files": 15
+  },
+  {
+    "name": "gpu_graph_ab_v2_20261201",
+    "files": 23
+  },
+  {
+    "name": "cooperative_head_20261130",
+    "files": 104
+  },
+  {
+    "name": "gpu_cost_detail_20261130",
+    "files": 9
+  },
+  {
+    "name": "gpu_graph_cpu_baseline_v6_20261130",
+    "files": 22
+  }
+]

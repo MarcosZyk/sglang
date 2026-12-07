@@ -1,0 +1,2093 @@
+{
+  "complete": true,
+  "archive_commit": "f5f1a0c713",
+  "removed": [
+    {
+      "path": ".cache/kda_artifact_report_check_v2",
+      "files": 3489,
+      "bytes": 155638827
+    },
+    {
+      "path": ".cache/prune_remote_cleanup.py",
+      "files": 1,
+      "bytes": 3067
+    },
+    {
+      "path": ".cache/prefill_paper_plot_deps",
+      "files": 3199,
+      "bytes": 148227228
+    },
+    {
+      "path": ".cache/final_cleanup_check.py",
+      "files": 1,
+      "bytes": 2653
+    },
+    {
+      "path": ".cache/kda-isolation-watch-v9nb3da9",
+      "files": 7,
+      "bytes": 448
+    },
+    {
+      "path": ".cache/paper_clean_20261207",
+      "files": 4,
+      "bytes": 676197905
+    },
+    {
+      "path": ".cache/moe_phase_profile_20261129",
+      "files": 23,
+      "bytes": 3299801
+    },
+    {
+      "path": ".cache/experiment_build",
+      "files": 20,
+      "bytes": 5164493
+    },
+    {
+      "path": ".cache/kda_trained",
+      "files": 24,
+      "bytes": 5878754001
+    },
+    {
+      "path": ".cache/moe_workspace_20261129",
+      "files": 23,
+      "bytes": 3277235
+    },
+    {
+      "path": ".cache/kda-isolation-watch-_zflccj6",
+      "files": 7,
+      "bytes": 448
+    },
+    {
+      "path": ".cache/mpl_final_mechanism_cache",
+      "files": 1,
+      "bytes": 51325
+    },
+    {
+      "path": ".cache/moe_workspace_breakdown_20261129",
+      "files": 23,
+      "bytes": 3306002
+    },
+    {
+      "path": ".cache/mpl_cache_tuning",
+      "files": 1,
+      "bytes": 51325
+    },
+    {
+      "path": ".cache/mpl_capacity_confirmation",
+      "files": 1,
+      "bytes": 51325
+    },
+    {
+      "path": ".cache/mpl_paper_clarity",
+      "files": 1,
+      "bytes": 51325
+    },
+    {
+      "path": ".cache/kda_artifact_delivery_check",
+      "files": 414,
+      "bytes": 18182645
+    },
+    {
+      "path": ".cache/bootstrap_cleanup.py",
+      "files": 1,
+      "bytes": 2756
+    },
+    {
+      "path": ".cache/mpl_paper_explainer",
+      "files": 1,
+      "bytes": 51325
+    },
+    {
+      "path": ".cache/mpl_tuned_amx_breakdown",
+      "files": 1,
+      "bytes": 51325
+    },
+    {
+      "path": ".cache/make_cleanup_reference.py",
+      "files": 1,
+      "bytes": 2762
+    },
+    {
+      "path": ".cache/mpl_gpu_naive_port_v5",
+      "files": 1,
+      "bytes": 51325
+    },
+    {
+      "path": ".cache/mpl_final_mechanism_micro",
+      "files": 1,
+      "bytes": 51325
+    },
+    {
+      "path": ".cache/affinity_probe",
+      "files": 2,
+      "bytes": 16437
+    },
+    {
+      "path": ".cache/kda_artifact_report_check",
+      "files": 413,
+      "bytes": 18150186
+    },
+    {
+      "path": ".cache/mpl_parameter_baseline",
+      "files": 1,
+      "bytes": 51325
+    },
+    {
+      "path": ".cache/artifact_balanced_verify",
+      "files": 731,
+      "bytes": 40992261
+    },
+    {
+      "path": ".cache/moe_chunk_tune_20261129",
+      "files": 23,
+      "bytes": 3317860
+    },
+    {
+      "path": ".cache/kda_artifact_check",
+      "files": 425,
+      "bytes": 18852432
+    },
+    {
+      "path": "reports/kda_system/amx_kda_icml_artifact.pre_architecture.tar.gz",
+      "files": 1,
+      "bytes": 3025430
+    },
+    {
+      "path": "reports/kda_system/bridge_model_v2_20261109",
+      "files": 19,
+      "bytes": 7402842
+    },
+    {
+      "path": "reports/kda_system/gpu_naive_port_v5_sglang_frontend_20261111.log",
+      "files": 1,
+      "bytes": 38
+    },
+    {
+      "path": "reports/kda_system/bridge_diagnosis_20261109",
+      "files": 190,
+      "bytes": 88283832
+    },
+    {
+      "path": "reports/kda_system/controls16_default_t64_r0.json",
+      "files": 1,
+      "bytes": 66478
+    },
+    {
+      "path": "reports/kda_system/native_default_t16_r1.json",
+      "files": 1,
+      "bytes": 147434
+    },
+    {
+      "path": "reports/kda_system/latency_audit.json",
+      "files": 1,
+      "bytes": 6021
+    },
+    {
+      "path": "reports/kda_system/v9_guard_test_94678116416e454fb1626aa47bbd991f",
+      "files": 10,
+      "bytes": 6417
+    },
+    {
+      "path": "reports/kda_system/matched_negative_20261109",
+      "files": 27,
+      "bytes": 9127292
+    },
+    {
+      "path": "reports/kda_system/balanced_finish_5.log",
+      "files": 1,
+      "bytes": 93
+    },
+    {
+      "path": "reports/kda_system/amx_kda_icml_artifact.pre_optimality.tar.gz",
+      "files": 1,
+      "bytes": 13553319
+    },
+    {
+      "path": "reports/kda_system/preparation_softplus_materialization_20261110",
+      "files": 20,
+      "bytes": 723549
+    },
+    {
+      "path": "reports/kda_system/controls16_avx512_t64_r0.json",
+      "files": 1,
+      "bytes": 80526
+    },
+    {
+      "path": "reports/kda_system/balanced_finish_1.log",
+      "files": 1,
+      "bytes": 4530
+    },
+    {
+      "path": "reports/kda_system/source_measured.cpp",
+      "files": 1,
+      "bytes": 26984
+    },
+    {
+      "path": "reports/kda_system/amx_kda_icml_artifact.pre_presentation.tar.gz",
+      "files": 1,
+      "bytes": 5388157
+    },
+    {
+      "path": "reports/kda_system/flow_model_v3_20261110",
+      "files": 20,
+      "bytes": 237258
+    },
+    {
+      "path": "reports/kda_system/scaling_default_t1_r2.log",
+      "files": 1,
+      "bytes": 904
+    },
+    {
+      "path": "reports/kda_system/native_avx512_t16_r0.json",
+      "files": 1,
+      "bytes": 147657
+    },
+    {
+      "path": "reports/kda_system/trial_avx512_t64_r2.log",
+      "files": 1,
+      "bytes": 14658
+    },
+    {
+      "path": "reports/kda_system/native_avx512_t16_r2.log",
+      "files": 1,
+      "bytes": 6012
+    },
+    {
+      "path": "reports/kda_system/controls16_avx512_t64_r2.log",
+      "files": 1,
+      "bytes": 0
+    },
+    {
+      "path": "reports/kda_system/flow_model_20261110",
+      "files": 20,
+      "bytes": 238127
+    },
+    {
+      "path": "reports/kda_system/controls16_default_t16_r2.log",
+      "files": 1,
+      "bytes": 0
+    },
+    {
+      "path": "reports/kda_system/download_source_initial.py",
+      "files": 1,
+      "bytes": 3659
+    },
+    {
+      "path": "reports/kda_system/flow_launch_diag_20261110",
+      "files": 8,
+      "bytes": 28300
+    },
+    {
+      "path": "reports/kda_system/cache_tuning_20261111",
+      "files": 299,
+      "bytes": 51540104
+    },
+    {
+      "path": "reports/kda_system/balanced_finish_7.log",
+      "files": 1,
+      "bytes": 102
+    },
+    {
+      "path": "reports/kda_system/gemm_throughput.json",
+      "files": 1,
+      "bytes": 2388
+    },
+    {
+      "path": "reports/kda_system/flow_model_v8_20261110_SOURCE_STATIC.json",
+      "files": 1,
+      "bytes": 1392
+    },
+    {
+      "path": "reports/kda_system/scaling_diagnostic_run.log",
+      "files": 1,
+      "bytes": 2370
+    },
+    {
+      "path": "reports/kda_system/pipeline_origin_audit_20261202",
+      "files": 12,
+      "bytes": 291235
+    },
+    {
+      "path": "reports/kda_system/gpu_graph_cpu_baseline_v6_20261130",
+      "files": 10,
+      "bytes": 189847
+    },
+    {
+      "path": "reports/kda_system/artifact_hashes.json",
+      "files": 1,
+      "bytes": 144763
+    },
+    {
+      "path": "reports/kda_system/gpu_naive_port_v4_20261111",
+      "files": 4,
+      "bytes": 20794
+    },
+    {
+      "path": "reports/kda_system/gate_prealloc_20261128",
+      "files": 19,
+      "bytes": 205499
+    },
+    {
+      "path": "reports/kda_system/design_sweep.log",
+      "files": 1,
+      "bytes": 984
+    },
+    {
+      "path": "reports/kda_system/gpu_naive_port_v2_confirmation_analysis_20261111.log",
+      "files": 1,
+      "bytes": 7195
+    },
+    {
+      "path": "reports/kda_system/architecture_characterization.png",
+      "files": 1,
+      "bytes": 57367
+    },
+    {
+      "path": "reports/kda_system/a3b_length_sweep_20261129",
+      "files": 7,
+      "bytes": 364776
+    },
+    {
+      "path": "reports/kda_system/environment.json",
+      "files": 1,
+      "bytes": 5972
+    },
+    {
+      "path": "reports/kda_system/controls16_avx512_t64_r2.json",
+      "files": 1,
+      "bytes": 80555
+    },
+    {
+      "path": "reports/kda_system/clean_report_tex.log",
+      "files": 1,
+      "bytes": 28222
+    },
+    {
+      "path": "reports/kda_system/controls16_default_t64_r0.log",
+      "files": 1,
+      "bytes": 0
+    },
+    {
+      "path": "reports/kda_system/native_default_t64_r1.json",
+      "files": 1,
+      "bytes": 147150
+    },
+    {
+      "path": "reports/kda_system/paper_clean_20261207",
+      "files": 253,
+      "bytes": 3848450943
+    },
+    {
+      "path": "reports/kda_system/native_avx512_t16_r1.json",
+      "files": 1,
+      "bytes": 147676
+    },
+    {
+      "path": "reports/kda_system/amx_kda_icml_artifact.pre_tp.tar.gz",
+      "files": 1,
+      "bytes": 3295366
+    },
+    {
+      "path": "reports/kda_system/trial_default_t16_r1.log",
+      "files": 1,
+      "bytes": 14705
+    },
+    {
+      "path": "reports/kda_system/probe_default.log",
+      "files": 1,
+      "bytes": 247926
+    },
+    {
+      "path": "reports/kda_system/EVALUATION_GUIDE.md",
+      "files": 1,
+      "bytes": 3530
+    },
+    {
+      "path": "reports/kda_system/balanced_summary.json",
+      "files": 1,
+      "bytes": 299564
+    },
+    {
+      "path": "reports/kda_system/serving_semantics.log",
+      "files": 1,
+      "bytes": 28
+    },
+    {
+      "path": "reports/kda_system/latency_compile.log",
+      "files": 1,
+      "bytes": 24613
+    },
+    {
+      "path": "reports/kda_system/final_audit.json",
+      "files": 1,
+      "bytes": 2241326
+    },
+    {
+      "path": "reports/kda_system/long_history.json",
+      "files": 1,
+      "bytes": 65032
+    },
+    {
+      "path": "reports/kda_system/controls16_avx512_t16_r1.json",
+      "files": 1,
+      "bytes": 80893
+    },
+    {
+      "path": "reports/kda_system/native_default_t1_r0.json",
+      "files": 1,
+      "bytes": 21728
+    },
+    {
+      "path": "reports/kda_system/caller_participation_20261110",
+      "files": 23,
+      "bytes": 2261504
+    },
+    {
+      "path": "reports/kda_system/build_canonical.log",
+      "files": 1,
+      "bytes": 1054
+    },
+    {
+      "path": "reports/kda_system/trial_default_t16_r0.json",
+      "files": 1,
+      "bytes": 305226
+    },
+    {
+      "path": "reports/kda_system/system_evaluation.json",
+      "files": 1,
+      "bytes": 541810
+    },
+    {
+      "path": "reports/kda_system/gpu_naive_port_validation_final_20261111.log",
+      "files": 1,
+      "bytes": 65
+    },
+    {
+      "path": "reports/kda_system/scaling_default_t1_r0.log",
+      "files": 1,
+      "bytes": 899
+    },
+    {
+      "path": "reports/kda_system/controls16_default_t64_r2.json",
+      "files": 1,
+      "bytes": 66486
+    },
+    {
+      "path": "reports/kda_system/controls16_avx512_t64_r1.json",
+      "files": 1,
+      "bytes": 80530
+    },
+    {
+      "path": "reports/kda_system/gpu_naive_port_primitive_matched_20261111.log",
+      "files": 1,
+      "bytes": 406
+    },
+    {
+      "path": "reports/kda_system/writing_review_20261106",
+      "files": 17,
+      "bytes": 3589603
+    },
+    {
+      "path": "reports/kda_system/controls16_avx512_t16_r1.log",
+      "files": 1,
+      "bytes": 0
+    },
+    {
+      "path": "reports/kda_system/flow_model_ipc_20261110",
+      "files": 6,
+      "bytes": 205249
+    },
+    {
+      "path": "reports/kda_system/moe_phase_profile_20261129",
+      "files": 10,
+      "bytes": 128498
+    },
+    {
+      "path": "reports/kda_system/amx_kda_icml_artifact.pre_architecture.tar.gz.sha256",
+      "files": 1,
+      "bytes": 112
+    },
+    {
+      "path": "reports/kda_system/head_split_2core_20261130",
+      "files": 22,
+      "bytes": 9626450
+    },
+    {
+      "path": "reports/kda_system/motivation_20261201",
+      "files": 14,
+      "bytes": 424640
+    },
+    {
+      "path": "reports/kda_system/matched_long_context_20261109",
+      "files": 26,
+      "bytes": 22428007
+    },
+    {
+      "path": "reports/kda_system/gpu_naive_port_v3_build_20261111.log",
+      "files": 1,
+      "bytes": 1826
+    },
+    {
+      "path": "reports/kda_system/scaling_diagnostic",
+      "files": 67,
+      "bytes": 25198999
+    },
+    {
+      "path": "reports/kda_system/trial_avx512_t64_r1.json",
+      "files": 1,
+      "bytes": 305009
+    },
+    {
+      "path": "reports/kda_system/paper_build.log",
+      "files": 1,
+      "bytes": 9560
+    },
+    {
+      "path": "reports/kda_system/fused_gate_v2_20261110",
+      "files": 3,
+      "bytes": 17755
+    },
+    {
+      "path": "reports/kda_system/gated_norm_prealloc_20261128",
+      "files": 21,
+      "bytes": 171559
+    },
+    {
+      "path": "reports/kda_system/decode_custom_20261202",
+      "files": 95,
+      "bytes": 11665934
+    },
+    {
+      "path": "reports/kda_system/phase_profile.log",
+      "files": 1,
+      "bytes": 0
+    },
+    {
+      "path": "reports/kda_system/reproduction_report.json",
+      "files": 1,
+      "bytes": 917
+    },
+    {
+      "path": "reports/kda_system/long_history.log",
+      "files": 1,
+      "bytes": 188
+    },
+    {
+      "path": "reports/kda_system/cpu_license_fixed.log",
+      "files": 1,
+      "bytes": 40
+    },
+    {
+      "path": "reports/kda_system/prior_balanced_artifact_receipt.json",
+      "files": 1,
+      "bytes": 283
+    },
+    {
+      "path": "reports/kda_system/cooperative_head_20261130",
+      "files": 121,
+      "bytes": 443996138
+    },
+    {
+      "path": "reports/kda_system/native_avx512_t32_r1.json",
+      "files": 1,
+      "bytes": 21354
+    },
+    {
+      "path": "reports/kda_system/core_occupancy_20261201",
+      "files": 3,
+      "bytes": 3455845
+    },
+    {
+      "path": "reports/kda_system/plan_pilot.json",
+      "files": 1,
+      "bytes": 5642
+    },
+    {
+      "path": "reports/kda_system/prior_latency_artifact_receipt.json",
+      "files": 1,
+      "bytes": 520
+    },
+    {
+      "path": "reports/kda_system/gpu_naive_port_primitive_20261111.log",
+      "files": 1,
+      "bytes": 1708
+    },
+    {
+      "path": "reports/kda_system/cpu_resources_20261109",
+      "files": 38,
+      "bytes": 1898759
+    },
+    {
+      "path": "reports/kda_system/flow_model_v9_20261110_SOURCE_CHECKS.json",
+      "files": 1,
+      "bytes": 7387
+    },
+    {
+      "path": "reports/kda_system/controls16_default_t16_r0.json",
+      "files": 1,
+      "bytes": 66777
+    },
+    {
+      "path": "reports/kda_system/download_weights.log",
+      "files": 1,
+      "bytes": 461
+    },
+    {
+      "path": "reports/kda_system/native_avx512_t4_r0.json",
+      "files": 1,
+      "bytes": 21578
+    },
+    {
+      "path": "reports/kda_system/algorithm_gpu_review_20261110",
+      "files": 28,
+      "bytes": 562923
+    },
+    {
+      "path": "reports/kda_system/amx_kda_icml_artifact.tar.gz",
+      "files": 1,
+      "bytes": 23629350
+    },
+    {
+      "path": "reports/kda_system/claim_ledger.pre_balanced.json",
+      "files": 1,
+      "bytes": 2796
+    },
+    {
+      "path": "reports/kda_system/native_avx512_t64_r1.log",
+      "files": 1,
+      "bytes": 5942
+    },
+    {
+      "path": "reports/kda_system/balanced_finish_2.log",
+      "files": 1,
+      "bytes": 164
+    },
+    {
+      "path": "reports/kda_system/apt_update.log",
+      "files": 1,
+      "bytes": 883
+    },
+    {
+      "path": "reports/kda_system/scaling_default_t32_r2.log",
+      "files": 1,
+      "bytes": 857
+    },
+    {
+      "path": "reports/kda_system/clean_report_attempt1_python.log",
+      "files": 1,
+      "bytes": 209
+    },
+    {
+      "path": "reports/kda_system/gpu_graph_cpu_baseline_20261128",
+      "files": 26,
+      "bytes": 324896
+    },
+    {
+      "path": "reports/kda_system/source_before_canonical.cpp",
+      "files": 1,
+      "bytes": 23805
+    },
+    {
+      "path": "reports/kda_system/build.json",
+      "files": 1,
+      "bytes": 254
+    },
+    {
+      "path": "reports/kda_system/trial_default_t64_r0.log",
+      "files": 1,
+      "bytes": 14638
+    },
+    {
+      "path": "reports/kda_system/preparation_fused_v3_comparison_20261110",
+      "files": 5,
+      "bytes": 14953
+    },
+    {
+      "path": "reports/kda_system/native_avx512_t64_r1.json",
+      "files": 1,
+      "bytes": 147154
+    },
+    {
+      "path": "reports/kda_system/scaling_summary.json",
+      "files": 1,
+      "bytes": 12883
+    },
+    {
+      "path": "reports/kda_system/clean_diagnosis_20261109",
+      "files": 242,
+      "bytes": 228374471
+    },
+    {
+      "path": "reports/kda_system/docker_environment.json",
+      "files": 1,
+      "bytes": 653
+    },
+    {
+      "path": "reports/kda_system/architecture_characterization.json",
+      "files": 1,
+      "bytes": 7534
+    },
+    {
+      "path": "reports/kda_system/intra_head_diagnosis_20261201",
+      "files": 69,
+      "bytes": 5259517
+    },
+    {
+      "path": "reports/kda_system/gpu_naive_port_build_v2c_20261111.log",
+      "files": 1,
+      "bytes": 1787
+    },
+    {
+      "path": "reports/kda_system/amx_kda_icml_artifact.pre_design_review.tar.gz",
+      "files": 1,
+      "bytes": 7726698
+    },
+    {
+      "path": "reports/kda_system/prior_presentation_artifact_receipt.json",
+      "files": 1,
+      "bytes": 520
+    },
+    {
+      "path": "reports/kda_system/balanced_finish_0.log",
+      "files": 1,
+      "bytes": 3371
+    },
+    {
+      "path": "reports/kda_system/canonical_design_sweep.json",
+      "files": 1,
+      "bytes": 18482
+    },
+    {
+      "path": "reports/kda_system/gpu_naive_port_v5_preflight_20261111.log",
+      "files": 1,
+      "bytes": 130
+    },
+    {
+      "path": "reports/kda_system/decode_paper_20261203",
+      "files": 48,
+      "bytes": 14522395
+    },
+    {
+      "path": "reports/kda_system/flow_model_v2_20261110",
+      "files": 24,
+      "bytes": 497528
+    },
+    {
+      "path": "reports/kda_system/native_default_t1_r2.json",
+      "files": 1,
+      "bytes": 21739
+    },
+    {
+      "path": "reports/kda_system/plan.json",
+      "files": 1,
+      "bytes": 6036
+    },
+    {
+      "path": "reports/kda_system/trial_avx512_t16_r0.json",
+      "files": 1,
+      "bytes": 305456
+    },
+    {
+      "path": "reports/kda_system/serving_layer_ablation_20261126",
+      "files": 121,
+      "bytes": 15326302
+    },
+    {
+      "path": "reports/kda_system/flow_model_v8_20261110_SOURCE_CHECKS.json",
+      "files": 1,
+      "bytes": 7140
+    },
+    {
+      "path": "reports/kda_system/gpu_graph_ab_v2_20261201",
+      "files": 10,
+      "bytes": 473661
+    },
+    {
+      "path": "reports/kda_system/trial_default_t64_r0.json",
+      "files": 1,
+      "bytes": 304975
+    },
+    {
+      "path": "reports/kda_system/native_default_t16_r1.log",
+      "files": 1,
+      "bytes": 5977
+    },
+    {
+      "path": "reports/kda_system/presentation_audit.json",
+      "files": 1,
+      "bytes": 136452
+    },
+    {
+      "path": "reports/kda_system/isolation_stage0_10pct_20261207",
+      "files": 148,
+      "bytes": 3677646628
+    },
+    {
+      "path": "reports/kda_system/amx_kda_icml_artifact.pre_design_figure.tar.gz",
+      "files": 1,
+      "bytes": 10889106
+    },
+    {
+      "path": "reports/kda_system/small_models_20261129",
+      "files": 44,
+      "bytes": 878188
+    },
+    {
+      "path": "reports/kda_system/gpu_naive_port_v3_validation_20261111.log",
+      "files": 1,
+      "bytes": 65
+    },
+    {
+      "path": "reports/kda_system/a3b_scale_audit_20261129",
+      "files": 16,
+      "bytes": 697890
+    },
+    {
+      "path": "reports/kda_system/presentation_compile.log",
+      "files": 1,
+      "bytes": 24364
+    },
+    {
+      "path": "reports/kda_system/writing_revision",
+      "files": 6,
+      "bytes": 1346080
+    },
+    {
+      "path": "reports/kda_system/scaling_avx512_t1_r2.log",
+      "files": 1,
+      "bytes": 904
+    },
+    {
+      "path": "reports/kda_system/architecture_review",
+      "files": 19,
+      "bytes": 8705080
+    },
+    {
+      "path": "reports/kda_system/native_default_t32_r0.json",
+      "files": 1,
+      "bytes": 21360
+    },
+    {
+      "path": "reports/kda_system/gpu_parameter_tuning_20261112",
+      "files": 229,
+      "bytes": 41567428
+    },
+    {
+      "path": "reports/kda_system/flow_model_v2_posthoc_20261110",
+      "files": 7,
+      "bytes": 43906
+    },
+    {
+      "path": "reports/kda_system/flow_model_v9_20261110_SOURCE_STATIC.json",
+      "files": 1,
+      "bytes": 1639
+    },
+    {
+      "path": "reports/kda_system/controls16_default_t64_r1.json",
+      "files": 1,
+      "bytes": 66454
+    },
+    {
+      "path": "reports/kda_system/native_avx512_t64_r2.log",
+      "files": 1,
+      "bytes": 5937
+    },
+    {
+      "path": "reports/kda_system/moe_workspace_20261129",
+      "files": 39,
+      "bytes": 789809
+    },
+    {
+      "path": "reports/kda_system/apt_tex.log",
+      "files": 1,
+      "bytes": 20657
+    },
+    {
+      "path": "reports/kda_system/primary_latency_medians.csv",
+      "files": 1,
+      "bytes": 1430884
+    },
+    {
+      "path": "reports/kda_system/controls16_avx512_t64_r0.log",
+      "files": 1,
+      "bytes": 0
+    },
+    {
+      "path": "reports/kda_system/servegen_minimal_20261110",
+      "files": 29,
+      "bytes": 1386287
+    },
+    {
+      "path": "reports/kda_system/cpu_license.log",
+      "files": 1,
+      "bytes": 501
+    },
+    {
+      "path": "reports/kda_system/native_traces.json",
+      "files": 1,
+      "bytes": 13628
+    },
+    {
+      "path": "reports/kda_system/phase_profile.json",
+      "files": 1,
+      "bytes": 5534
+    },
+    {
+      "path": "reports/kda_system/gpu_naive_port_v3_dtype_validation_20261111.log",
+      "files": 1,
+      "bytes": 34
+    },
+    {
+      "path": "reports/kda_system/trial_avx512_t16_r2.log",
+      "files": 1,
+      "bytes": 14751
+    },
+    {
+      "path": "reports/kda_system/trial_avx512_t16_r1.log",
+      "files": 1,
+      "bytes": 14750
+    },
+    {
+      "path": "reports/kda_system/post_manifest.json",
+      "files": 1,
+      "bytes": 4676
+    },
+    {
+      "path": "reports/kda_system/amx_kda_icml_artifact.tar.gz.sha256",
+      "files": 1,
+      "bytes": 95
+    },
+    {
+      "path": "reports/kda_system/intra_head_allocation_fix_20261202",
+      "files": 49,
+      "bytes": 7559014
+    },
+    {
+      "path": "reports/kda_system/gpu_naive_port_verify_benchmark_20261111.log",
+      "files": 1,
+      "bytes": 5175
+    },
+    {
+      "path": "reports/kda_system/state_io_cw_study_20261202",
+      "files": 9,
+      "bytes": 19281270
+    },
+    {
+      "path": "reports/kda_system/synthetic_speedup.png",
+      "files": 1,
+      "bytes": 67586
+    },
+    {
+      "path": "reports/kda_system/native_avx512_t64_r2.json",
+      "files": 1,
+      "bytes": 147132
+    },
+    {
+      "path": "reports/kda_system/gpu_naive_port_v4_validation_20261111.log",
+      "files": 1,
+      "bytes": 65
+    },
+    {
+      "path": "reports/kda_system/capacity_chunk_tuning_20261112",
+      "files": 293,
+      "bytes": 16804089
+    },
+    {
+      "path": "reports/kda_system/scaling_avx512_t4_r1.log",
+      "files": 1,
+      "bytes": 886
+    },
+    {
+      "path": "reports/kda_system/scaling_avx512_t1_r0.log",
+      "files": 1,
+      "bytes": 905
+    },
+    {
+      "path": "reports/kda_system/apt_poppler.log",
+      "files": 1,
+      "bytes": 9782
+    },
+    {
+      "path": "reports/kda_system/optimality_build.log",
+      "files": 1,
+      "bytes": 1107
+    },
+    {
+      "path": "reports/kda_system/controls16_default_t64_r1.log",
+      "files": 1,
+      "bytes": 0
+    },
+    {
+      "path": "reports/kda_system/native_avx512_t4_r1.json",
+      "files": 1,
+      "bytes": 21585
+    },
+    {
+      "path": "reports/kda_system/amx_kda_icml_artifact.pre_tp.tar.gz.sha256",
+      "files": 1,
+      "bytes": 102
+    },
+    {
+      "path": "reports/kda_system/trial_avx512_t64_r0.json",
+      "files": 1,
+      "bytes": 305012
+    },
+    {
+      "path": "reports/kda_system/flow_exploration_20261110",
+      "files": 152,
+      "bytes": 24172626
+    },
+    {
+      "path": "reports/kda_system/final_mechanism_micro_20261116",
+      "files": 156,
+      "bytes": 79320937
+    },
+    {
+      "path": "reports/kda_system/correctness_initial.json",
+      "files": 1,
+      "bytes": 59011
+    },
+    {
+      "path": "reports/kda_system/native_default_t32_r1.json",
+      "files": 1,
+      "bytes": 21342
+    },
+    {
+      "path": "reports/kda_system/sglang_v0524_cpu_kda_20261111",
+      "files": 34,
+      "bytes": 8312532
+    },
+    {
+      "path": "reports/kda_system/flow_model_v10_20261110",
+      "files": 47,
+      "bytes": 28691435
+    },
+    {
+      "path": "reports/kda_system/fused_gate_20261110",
+      "files": 3,
+      "bytes": 24685
+    },
+    {
+      "path": "reports/kda_system/preparation_fused_v3_confirm_20261110",
+      "files": 13,
+      "bytes": 817349
+    },
+    {
+      "path": "reports/kda_system/gpu_naive_port_validation_20261111.log",
+      "files": 1,
+      "bytes": 475
+    },
+    {
+      "path": "reports/kda_system/native_avx512_t1_r1.json",
+      "files": 1,
+      "bytes": 21732
+    },
+    {
+      "path": "reports/kda_system/scaling_default_t4_r2.log",
+      "files": 1,
+      "bytes": 880
+    },
+    {
+      "path": "reports/kda_system/gpu_naive_port_v5_final_audit_20261111.log",
+      "files": 1,
+      "bytes": 1702
+    },
+    {
+      "path": "reports/kda_system/native_default_t16_r2.log",
+      "files": 1,
+      "bytes": 5979
+    },
+    {
+      "path": "reports/kda_system/native_default_t64_r2.log",
+      "files": 1,
+      "bytes": 5938
+    },
+    {
+      "path": "reports/kda_system/controls16_default_t64_r2.log",
+      "files": 1,
+      "bytes": 0
+    },
+    {
+      "path": "reports/kda_system/flow_model_v4_20261110",
+      "files": 41,
+      "bytes": 2329344
+    },
+    {
+      "path": "reports/kda_system/native_default_t1_r1.json",
+      "files": 1,
+      "bytes": 21733
+    },
+    {
+      "path": "reports/kda_system/scaling_avx512_t4_r0.log",
+      "files": 1,
+      "bytes": 883
+    },
+    {
+      "path": "reports/kda_system/native_default_t16_r2.json",
+      "files": 1,
+      "bytes": 147441
+    },
+    {
+      "path": "reports/kda_system/gpu_graph_cpu_baseline_v7_20261201",
+      "files": 4,
+      "bytes": 57940
+    },
+    {
+      "path": "reports/kda_system/trial_default_t64_r1.log",
+      "files": 1,
+      "bytes": 14629
+    },
+    {
+      "path": "reports/kda_system/scaling_avx512_t1_r1.log",
+      "files": 1,
+      "bytes": 902
+    },
+    {
+      "path": "reports/kda_system/scaling_default_t32_r1.log",
+      "files": 1,
+      "bytes": 849
+    },
+    {
+      "path": "reports/kda_system/balanced_finish_runner.log",
+      "files": 1,
+      "bytes": 45
+    },
+    {
+      "path": "reports/kda_system/package_receipt.json",
+      "files": 1,
+      "bytes": 523
+    },
+    {
+      "path": "reports/kda_system/three_step_ablation_20261202",
+      "files": 28,
+      "bytes": 4011271
+    },
+    {
+      "path": "reports/kda_system/native_default_t4_r1.json",
+      "files": 1,
+      "bytes": 21579
+    },
+    {
+      "path": "reports/kda_system/validate_canonical.log",
+      "files": 1,
+      "bytes": 18
+    },
+    {
+      "path": "reports/kda_system/head_graph_ablation_20261201",
+      "files": 329,
+      "bytes": 13907336
+    },
+    {
+      "path": "reports/kda_system/run.log",
+      "files": 1,
+      "bytes": 432
+    },
+    {
+      "path": "reports/kda_system/clean_report_check.json",
+      "files": 1,
+      "bytes": 1666
+    },
+    {
+      "path": "reports/kda_system/native_default_t64_r1.log",
+      "files": 1,
+      "bytes": 5931
+    },
+    {
+      "path": "reports/kda_system/scaling_avx512_t32_r1.log",
+      "files": 1,
+      "bytes": 854
+    },
+    {
+      "path": "reports/kda_system/metrics.json",
+      "files": 1,
+      "bytes": 957
+    },
+    {
+      "path": "reports/kda_system/build_profile.log",
+      "files": 1,
+      "bytes": 1060
+    },
+    {
+      "path": "reports/kda_system/core_worker_audit_20261204",
+      "files": 55,
+      "bytes": 2834932
+    },
+    {
+      "path": "reports/kda_system/gpu_cost_detail_20261130",
+      "files": 3,
+      "bytes": 3707935
+    },
+    {
+      "path": "reports/kda_system/gpu_naive_port_plot_dependencies_20261111.log",
+      "files": 1,
+      "bytes": 115
+    },
+    {
+      "path": "reports/kda_system/reproduction_report_02.log",
+      "files": 1,
+      "bytes": 38
+    },
+    {
+      "path": "reports/kda_system/source_equivalence.json",
+      "files": 1,
+      "bytes": 554
+    },
+    {
+      "path": "reports/kda_system/publication_20261202",
+      "files": 285,
+      "bytes": 39686295
+    },
+    {
+      "path": "reports/kda_system/serving_semantics.json",
+      "files": 1,
+      "bytes": 9895
+    },
+    {
+      "path": "reports/kda_system/narrative_literature_20261106",
+      "files": 110,
+      "bytes": 44319421
+    },
+    {
+      "path": "reports/kda_system/trial_avx512_t64_r0.log",
+      "files": 1,
+      "bytes": 14645
+    },
+    {
+      "path": "reports/kda_system/trial_default_t64_r2.log",
+      "files": 1,
+      "bytes": 14646
+    },
+    {
+      "path": "reports/kda_system/core_alloc_audit_20261130",
+      "files": 14,
+      "bytes": 439736
+    },
+    {
+      "path": "reports/kda_system/trial_avx512_t16_r2.json",
+      "files": 1,
+      "bytes": 305432
+    },
+    {
+      "path": "reports/kda_system/gpu_naive_port_build_20261111.log",
+      "files": 1,
+      "bytes": 1721
+    },
+    {
+      "path": "reports/kda_system/a3b_int8_20261129",
+      "files": 8,
+      "bytes": 124707
+    },
+    {
+      "path": "reports/kda_system/consumption_size_study_20261202",
+      "files": 8,
+      "bytes": 1206523
+    },
+    {
+      "path": "reports/kda_system/gpu_naive_port_20261111",
+      "files": 79,
+      "bytes": 16030537
+    },
+    {
+      "path": "reports/kda_system/controls16_avx512_t16_r0.log",
+      "files": 1,
+      "bytes": 0
+    },
+    {
+      "path": "reports/kda_system/scaling_avx512_t32_r0.log",
+      "files": 1,
+      "bytes": 854
+    },
+    {
+      "path": "reports/kda_system/short_conv_support_20261127",
+      "files": 341,
+      "bytes": 38392014
+    },
+    {
+      "path": "reports/kda_system/scaling_avx512_t32_r2.log",
+      "files": 1,
+      "bytes": 855
+    },
+    {
+      "path": "reports/kda_system/isa_avx512",
+      "files": 33,
+      "bytes": 470101
+    },
+    {
+      "path": "reports/kda_system/flow_model_v6_20261110",
+      "files": 52,
+      "bytes": 350745583
+    },
+    {
+      "path": "reports/kda_system/flow_model_v9_20261110",
+      "files": 33,
+      "bytes": 4295272
+    },
+    {
+      "path": "reports/kda_system/preparation_materialization_20261110",
+      "files": 17,
+      "bytes": 593726
+    },
+    {
+      "path": "reports/kda_system/gpu_naive_port_benchmark_20261111.log",
+      "files": 1,
+      "bytes": 7101
+    },
+    {
+      "path": "reports/kda_system/head_shape",
+      "files": 73,
+      "bytes": 7708190
+    },
+    {
+      "path": "reports/kda_system/native_avx512_t64_r0.json",
+      "files": 1,
+      "bytes": 147189
+    },
+    {
+      "path": "reports/kda_system/native_avx512_t4_r2.json",
+      "files": 1,
+      "bytes": 21574
+    },
+    {
+      "path": "reports/kda_system/native_run_manifest.json",
+      "files": 1,
+      "bytes": 4250
+    },
+    {
+      "path": "reports/kda_system/scaling_default_t1_r1.log",
+      "files": 1,
+      "bytes": 905
+    },
+    {
+      "path": "reports/kda_system/flow_model_v7_20261110",
+      "files": 1,
+      "bytes": 5477
+    },
+    {
+      "path": "reports/kda_system/background_architecture",
+      "files": 9,
+      "bytes": 1810341
+    },
+    {
+      "path": "reports/kda_system/gpu_naive_port_v5_analysis_20261111.log",
+      "files": 1,
+      "bytes": 11748
+    },
+    {
+      "path": "reports/kda_system/trial_avx512_t16_r0.log",
+      "files": 1,
+      "bytes": 14752
+    },
+    {
+      "path": "reports/kda_system/gpu_naive_port_adapter_validation_20261111.log",
+      "files": 1,
+      "bytes": 32
+    },
+    {
+      "path": "reports/kda_system/native_default_t16_r0.json",
+      "files": 1,
+      "bytes": 147450
+    },
+    {
+      "path": "reports/kda_system/post_queue.log",
+      "files": 1,
+      "bytes": 941
+    },
+    {
+      "path": "reports/kda_system/causal_diagnosis_20261109",
+      "files": 101,
+      "bytes": 85481358
+    },
+    {
+      "path": "reports/kda_system/native_avx512_t1_r0.json",
+      "files": 1,
+      "bytes": 21741
+    },
+    {
+      "path": "reports/kda_system/pilot.log",
+      "files": 1,
+      "bytes": 2582
+    },
+    {
+      "path": "reports/kda_system/design_comparison",
+      "files": 32,
+      "bytes": 5335469
+    },
+    {
+      "path": "reports/kda_system/native_avx512_t32_r0.json",
+      "files": 1,
+      "bytes": 21349
+    },
+    {
+      "path": "reports/kda_system/a3b_allocator_pool_20261129",
+      "files": 32,
+      "bytes": 827017
+    },
+    {
+      "path": "reports/kda_system/gpu_naive_port_v5_benchmark_20261111.log",
+      "files": 1,
+      "bytes": 6115
+    },
+    {
+      "path": "reports/kda_system/scaling_manifest.json",
+      "files": 1,
+      "bytes": 6712
+    },
+    {
+      "path": "reports/kda_system/primary_latency_windows.csv",
+      "files": 1,
+      "bytes": 8850131
+    },
+    {
+      "path": "reports/kda_system/results.md",
+      "files": 1,
+      "bytes": 4813
+    },
+    {
+      "path": "reports/kda_system/balanced_finish_3.log",
+      "files": 1,
+      "bytes": 44
+    },
+    {
+      "path": "reports/kda_system/gpu_naive_port_build_v2_20261111.log",
+      "files": 1,
+      "bytes": 1787
+    },
+    {
+      "path": "reports/kda_system/history_setup.log",
+      "files": 1,
+      "bytes": 0
+    },
+    {
+      "path": "reports/kda_system/isa_default",
+      "files": 37,
+      "bytes": 1944950
+    },
+    {
+      "path": "reports/kda_system/scaling_default_t4_r1.log",
+      "files": 1,
+      "bytes": 882
+    },
+    {
+      "path": "reports/kda_system/balanced_finish.json",
+      "files": 1,
+      "bytes": 1569
+    },
+    {
+      "path": "reports/kda_system/gpu_naive_port_build_v2b_20261111.log",
+      "files": 1,
+      "bytes": 1787
+    },
+    {
+      "path": "reports/kda_system/balanced_finish_6.log",
+      "files": 1,
+      "bytes": 96
+    },
+    {
+      "path": "reports/kda_system/system_evaluation_cells.csv",
+      "files": 1,
+      "bytes": 92558
+    },
+    {
+      "path": "reports/kda_system/gpu_naive_port_v3_20261111",
+      "files": 4,
+      "bytes": 18494
+    },
+    {
+      "path": "reports/kda_system/gated_norm_diagnosis_20261128",
+      "files": 14,
+      "bytes": 195932
+    },
+    {
+      "path": "reports/kda_system/native_default_t32_r2.json",
+      "files": 1,
+      "bytes": 21362
+    },
+    {
+      "path": "reports/kda_system/tuned_amx_breakdown_20261116",
+      "files": 188,
+      "bytes": 171516325
+    },
+    {
+      "path": "reports/kda_system/avx_norm_v1_20261201",
+      "files": 3,
+      "bytes": 84068
+    },
+    {
+      "path": "reports/kda_system/fused_gate_v3_20261110",
+      "files": 5,
+      "bytes": 21703
+    },
+    {
+      "path": "reports/kda_system/placement64_20261110",
+      "files": 18,
+      "bytes": 1081227
+    },
+    {
+      "path": "reports/kda_system/core_scaling_20261204",
+      "files": 217,
+      "bytes": 765323973
+    },
+    {
+      "path": "reports/kda_system/run_manifest.json",
+      "files": 1,
+      "bytes": 4620
+    },
+    {
+      "path": "reports/kda_system/clean_report_apt.log",
+      "files": 1,
+      "bytes": 29823
+    },
+    {
+      "path": "reports/kda_system/prepare_native.log",
+      "files": 1,
+      "bytes": 2508
+    },
+    {
+      "path": "reports/kda_system/native_queue.log",
+      "files": 1,
+      "bytes": 838
+    },
+    {
+      "path": "reports/kda_system/gpu_naive_port_v4_stock_validation_20261111.log",
+      "files": 1,
+      "bytes": 38
+    },
+    {
+      "path": "reports/kda_system/complete_layer",
+      "files": 84,
+      "bytes": 633210
+    },
+    {
+      "path": "reports/kda_system/flow_model_v10_20261110_SOURCE_CHECKS.json",
+      "files": 1,
+      "bytes": 13364
+    },
+    {
+      "path": "reports/kda_system/native_default_t64_r2.json",
+      "files": 1,
+      "bytes": 147162
+    },
+    {
+      "path": "reports/kda_system/amx_kda_icml_artifact.pre_balanced.tar.gz",
+      "files": 1,
+      "bytes": 3295366
+    },
+    {
+      "path": "reports/kda_system/native_default_t4_r0.json",
+      "files": 1,
+      "bytes": 21564
+    },
+    {
+      "path": "reports/kda_system/native_avx512_t16_r1.log",
+      "files": 1,
+      "bytes": 6012
+    },
+    {
+      "path": "reports/kda_system/optimality",
+      "files": 241,
+      "bytes": 52541413
+    },
+    {
+      "path": "reports/kda_system/native_avx512_t1_r2.json",
+      "files": 1,
+      "bytes": 21744
+    },
+    {
+      "path": "reports/kda_system/gpu_graph_ab_v1_20261130",
+      "files": 43,
+      "bytes": 1690517
+    },
+    {
+      "path": "reports/kda_system/bridge_model_v3_20261109",
+      "files": 19,
+      "bytes": 4616174
+    },
+    {
+      "path": "reports/kda_system/experiment_followup_20261106",
+      "files": 62,
+      "bytes": 1194837
+    },
+    {
+      "path": "reports/kda_system/controls16_default_t16_r2.json",
+      "files": 1,
+      "bytes": 66798
+    },
+    {
+      "path": "reports/kda_system/native_default_t64_r0.log",
+      "files": 1,
+      "bytes": 5940
+    },
+    {
+      "path": "reports/kda_system/summary.json",
+      "files": 1,
+      "bytes": 131487
+    },
+    {
+      "path": "reports/kda_system/native_default_t4_r2.json",
+      "files": 1,
+      "bytes": 21573
+    },
+    {
+      "path": "reports/kda_system/trial_default_t16_r2.json",
+      "files": 1,
+      "bytes": 305202
+    },
+    {
+      "path": "reports/kda_system/manuscript_text.txt",
+      "files": 1,
+      "bytes": 58796
+    },
+    {
+      "path": "reports/kda_system/scaling_diagnostic_summary.log",
+      "files": 1,
+      "bytes": 3371
+    },
+    {
+      "path": "reports/kda_system/matched_environment_20261109",
+      "files": 24,
+      "bytes": 661940
+    },
+    {
+      "path": "reports/kda_system/trial_default_t64_r1.json",
+      "files": 1,
+      "bytes": 304973
+    },
+    {
+      "path": "reports/kda_system/amx_kda_icml_artifact.pre_background_architecture.tar.gz",
+      "files": 1,
+      "bytes": 13336843
+    },
+    {
+      "path": "reports/kda_system/controls16_avx512_t16_r2.json",
+      "files": 1,
+      "bytes": 80919
+    },
+    {
+      "path": "reports/kda_system/canonical_design_sweep.log",
+      "files": 1,
+      "bytes": 983
+    },
+    {
+      "path": "reports/kda_system/paper_layout.log",
+      "files": 1,
+      "bytes": 39882
+    },
+    {
+      "path": "reports/kda_system/pilot_default_t16.json",
+      "files": 1,
+      "bytes": 37769
+    },
+    {
+      "path": "reports/kda_system/gpu_naive_port_validation_v2_20261111.log",
+      "files": 1,
+      "bytes": 65
+    },
+    {
+      "path": "reports/kda_system/flow_model_v8_20261110",
+      "files": 7,
+      "bytes": 141380
+    },
+    {
+      "path": "reports/kda_system/trial_default_t64_r2.json",
+      "files": 1,
+      "bytes": 304989
+    },
+    {
+      "path": "reports/kda_system/native_plan.json",
+      "files": 1,
+      "bytes": 1208
+    },
+    {
+      "path": "reports/kda_system/scaling_default_t4_r0.log",
+      "files": 1,
+      "bytes": 879
+    },
+    {
+      "path": "reports/kda_system/gpu_naive_port_analysis_20261111.log",
+      "files": 1,
+      "bytes": 7432
+    },
+    {
+      "path": "reports/kda_system/sglang_cpu_gpu_source_audit_20261111",
+      "files": 8,
+      "bytes": 63144
+    },
+    {
+      "path": "reports/kda_system/tp",
+      "files": 90,
+      "bytes": 9112024
+    },
+    {
+      "path": "reports/kda_system/amx_kda_icml_artifact.pre_mechanism_models.tar.gz",
+      "files": 1,
+      "bytes": 9615276
+    },
+    {
+      "path": "reports/kda_system/controls16_default_t16_r1.json",
+      "files": 1,
+      "bytes": 66810
+    },
+    {
+      "path": "reports/kda_system/servegen_minimal_v2_20261110",
+      "files": 38,
+      "bytes": 6949489
+    },
+    {
+      "path": "reports/kda_system/controls16_avx512_t16_r0.json",
+      "files": 1,
+      "bytes": 80880
+    },
+    {
+      "path": "reports/kda_system/gpu_naive_port_v5_20261111",
+      "files": 48,
+      "bytes": 15963408
+    },
+    {
+      "path": "reports/kda_system/gpu_naive_port_v5_plot_20261111.log",
+      "files": 1,
+      "bytes": 785
+    },
+    {
+      "path": "reports/kda_system/design_sweep.json",
+      "files": 1,
+      "bytes": 18468
+    },
+    {
+      "path": "reports/kda_system/gpu_naive_port_v4_build_20261111.log",
+      "files": 1,
+      "bytes": 1828
+    },
+    {
+      "path": "reports/kda_system/clean_report_python.log",
+      "files": 1,
+      "bytes": 905
+    },
+    {
+      "path": "reports/kda_system/native_avx512_t16_r2.json",
+      "files": 1,
+      "bytes": 147688
+    },
+    {
+      "path": "reports/kda_system/native_default_t16_r0.log",
+      "files": 1,
+      "bytes": 5973
+    },
+    {
+      "path": "reports/kda_system/scaling_avx512_t4_r2.log",
+      "files": 1,
+      "bytes": 882
+    },
+    {
+      "path": "reports/kda_system/trial_avx512_t64_r2.json",
+      "files": 1,
+      "bytes": 305049
+    },
+    {
+      "path": "reports/kda_system/pdf_review",
+      "files": 41,
+      "bytes": 14088885
+    },
+    {
+      "path": "reports/kda_system/probe_avx512.log",
+      "files": 1,
+      "bytes": 246383
+    },
+    {
+      "path": "reports/kda_system/controls16_avx512_t16_r2.log",
+      "files": 1,
+      "bytes": 0
+    },
+    {
+      "path": "reports/kda_system/clean_report_attempt1.json",
+      "files": 1,
+      "bytes": 921
+    },
+    {
+      "path": "reports/kda_system/resource_scaling.png",
+      "files": 1,
+      "bytes": 57459
+    },
+    {
+      "path": "reports/kda_system/compact_evaluation_20261106",
+      "files": 32,
+      "bytes": 3734702
+    },
+    {
+      "path": "reports/kda_system/flow_model_v10_20261110_GUARD_CHECKS.json",
+      "files": 1,
+      "bytes": 2477
+    },
+    {
+      "path": "reports/kda_system/summary.log",
+      "files": 1,
+      "bytes": 558
+    },
+    {
+      "path": "reports/kda_system/clean_reproduction_check.json",
+      "files": 1,
+      "bytes": 1482
+    },
+    {
+      "path": "reports/kda_system/preparation_fused_comparison_20261110",
+      "files": 7,
+      "bytes": 299058
+    },
+    {
+      "path": "reports/kda_system/mechanism_model",
+      "files": 53,
+      "bytes": 2724606
+    },
+    {
+      "path": "reports/kda_system/balanced_audit.json",
+      "files": 1,
+      "bytes": 3657253
+    },
+    {
+      "path": "reports/kda_system/reproduction_report_01.log",
+      "files": 1,
+      "bytes": 277
+    },
+    {
+      "path": "reports/kda_system/balanced_finish_4.log",
+      "files": 1,
+      "bytes": 12311
+    },
+    {
+      "path": "reports/kda_system/prefill_paper_20261203",
+      "files": 73,
+      "bytes": 2774227415
+    },
+    {
+      "path": "reports/kda_system/flow_model_v9_20261110_GUARD_CHECKS.json",
+      "files": 1,
+      "bytes": 2476
+    },
+    {
+      "path": "reports/kda_system/controls16_default_t16_r0.log",
+      "files": 1,
+      "bytes": 0
+    },
+    {
+      "path": "reports/kda_system/controls16_default_t16_r1.log",
+      "files": 1,
+      "bytes": 0
+    },
+    {
+      "path": "reports/kda_system/trial_default_t16_r2.log",
+      "files": 1,
+      "bytes": 14703
+    },
+    {
+      "path": "reports/kda_system/bridge_model_20261109",
+      "files": 26,
+      "bytes": 9415688
+    },
+    {
+      "path": "reports/kda_system/reproduction_report_03.log",
+      "files": 1,
+      "bytes": 10981
+    },
+    {
+      "path": "reports/kda_system/scaling_queue.log",
+      "files": 1,
+      "bytes": 321
+    },
+    {
+      "path": "reports/kda_system/trial_avx512_t16_r1.json",
+      "files": 1,
+      "bytes": 305450
+    },
+    {
+      "path": "reports/kda_system/preparation_profile_20261110",
+      "files": 7,
+      "bytes": 142074
+    },
+    {
+      "path": "reports/kda_system/trial_default_t16_r1.json",
+      "files": 1,
+      "bytes": 305165
+    },
+    {
+      "path": "reports/kda_system/apt_poppler_update.log",
+      "files": 1,
+      "bytes": 285
+    },
+    {
+      "path": "reports/kda_system/amx_kda_icml_artifact.pre_latency.tar.gz",
+      "files": 1,
+      "bytes": 5679557
+    },
+    {
+      "path": "reports/kda_system/flow_model_v10_20261110_SOURCE_STATIC.json",
+      "files": 1,
+      "bytes": 1649
+    },
+    {
+      "path": "reports/kda_system/native_default_t64_r0.json",
+      "files": 1,
+      "bytes": 147147
+    },
+    {
+      "path": "reports/kda_system/v10_guard_test_8cbbe2d69ab34790a37d1af9073a0e86",
+      "files": 10,
+      "bytes": 6432
+    },
+    {
+      "path": "reports/kda_system/claim_ledger.json",
+      "files": 1,
+      "bytes": 3905
+    },
+    {
+      "path": "reports/kda_system/gpu_naive_port_v5_build_20261111.log",
+      "files": 1,
+      "bytes": 1998
+    },
+    {
+      "path": "reports/kda_system/scaling_default_t32_r0.log",
+      "files": 1,
+      "bytes": 854
+    },
+    {
+      "path": "reports/kda_system/full_revalidation_20261110",
+      "files": 32,
+      "bytes": 11418438
+    },
+    {
+      "path": "reports/kda_system/download_weights_coalesced.log",
+      "files": 1,
+      "bytes": 3694
+    },
+    {
+      "path": "reports/kda_system/trial_default_t16_r0.log",
+      "files": 1,
+      "bytes": 14702
+    },
+    {
+      "path": "reports/kda_system/native_avx512_t64_r0.log",
+      "files": 1,
+      "bytes": 5946
+    },
+    {
+      "path": "reports/kda_system/trial_avx512_t64_r1.log",
+      "files": 1,
+      "bytes": 14650
+    },
+    {
+      "path": "reports/kda_system/k3_sglang_layer_20261128",
+      "files": 43,
+      "bytes": 393214842
+    },
+    {
+      "path": "reports/kda_system/controls16_avx512_t64_r1.log",
+      "files": 1,
+      "bytes": 0
+    },
+    {
+      "path": "reports/kda_system/correctness.json",
+      "files": 1,
+      "bytes": 72194
+    },
+    {
+      "path": "reports/kda_system/amx_kda_icml_artifact.pre_fsa_style.tar.gz",
+      "files": 1,
+      "bytes": 11559409
+    },
+    {
+      "path": "reports/kda_system/gemm_throughput.log",
+      "files": 1,
+      "bytes": 0
+    },
+    {
+      "path": "reports/kda_system/reproduction_report_00.log",
+      "files": 1,
+      "bytes": 582
+    },
+    {
+      "path": "reports/kda_system/icml_architecture_revision_20261116",
+      "files": 142,
+      "bytes": 7736739
+    },
+    {
+      "path": "reports/kda_system/native_avx512_t32_r2.json",
+      "files": 1,
+      "bytes": 21358
+    },
+    {
+      "path": "reports/kda_system/short_conv_20261127",
+      "files": 157,
+      "bytes": 17988756
+    },
+    {
+      "path": "reports/kda_system/native_avx512_t16_r0.log",
+      "files": 1,
+      "bytes": 6005
+    },
+    {
+      "path": "reports/kda_system/native_speedup.png",
+      "files": 1,
+      "bytes": 37492
+    },
+    {
+      "path": "reports/kda_system/priority_checks_20261207",
+      "files": 293,
+      "bytes": 26567976697
+    },
+    {
+      "path": "reports/kda_system/adaptive_core_20261204",
+      "files": 73,
+      "bytes": 5733967
+    },
+    {
+      "path": "core-sglang::schedul-109052-1793333174",
+      "files": 1,
+      "bytes": 13425913856
+    },
+    {
+      "path": "core-sglang::schedul-39044-1793931264",
+      "files": 1,
+      "bytes": 679477248
+    },
+    {
+      "path": "core-sglang::schedul-153414-1794218419",
+      "files": 1,
+      "bytes": 685969408
+    },
+    {
+      "path": "archive/2026-11-26-kda-doc-focus",
+      "files": 21,
+      "bytes": 283128
+    },
+    {
+      "path": "research/kda_system/build/invalid_route_check.json",
+      "files": 1,
+      "bytes": 184
+    },
+    {
+      "path": "research/kda_system/build/verification_control.json",
+      "files": 1,
+      "bytes": 16
+    }
+  ],
+  "removed_files": 16209,
+  "removed_bytes": 62084914146,
+  "retained_evidence_files": 113,
+  "retained_models": true,
+  "retained_docker_environment": true,
+  "benchmark_processes_started": 0,
+  "source_layout": [
+    ".gitignore",
+    "AGENTS.md",
+    "EXPERIMENT_STANDARD_CN.md",
+    "LICENSE.kimi-k3-in-c",
+    "METRIC_CONTRACT.md",
+    "NOTICE.kimi-k3-in-c",
+    "PAPER_REQUIREMENTS_CN.md",
+    "README.md",
+    "bench",
+    "build",
+    "inputs",
+    "native",
+    "results",
+    "runtime"
+  ]
+}

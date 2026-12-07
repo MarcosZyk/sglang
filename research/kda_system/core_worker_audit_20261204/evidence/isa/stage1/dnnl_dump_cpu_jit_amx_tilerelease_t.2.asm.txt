@@ -1,9 +1,0 @@
-
-/workspace/reports/kda_system/core_worker_audit_20261204/isa/stage1/dnnl_dump_cpu_jit_amx_tilerelease_t.2.bin:     file format binary
-
-
-Disassembly of section .data:
-
-0000000000000000 <.data>:
-   0:	c4 e2 78 49 c0       	tilerelease
-   5:	c3                   	ret

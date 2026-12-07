@@ -1,0 +1,10 @@
+# 保留结果及使用范围
+
+这些是整理前已有的记录，本次没有新增性能采样。旧文件的原始内容与哈希保留；其中旧三加载/门禁措辞只描述当时协议，不约束未来实验。原路径可按 evidence_manifest.json 和 Git 历史定位。源码快照/旧 runner 在历史提交中恢复，当前结果目录不含旧可执行实验脚本。
+
+- private_shared：已完成的六长度 S3→Shared 直接配对裁决，含原始样本、数值验证和恢复记录。它只支持 private/shared 对照，不能替代 G→S3 主实验。
+- functional：保留已完成的数值、workspace、协议修复记录；旧的阶段性报告、失败运行和 publication_check 已移入 Git 历史。功能通过不表示全套论文性能结果完成。
+- stopped_prefill：用户停止的长输入探索。只有 raw/completed_loads_summary.csv 是两个完整加载的汇总；其余旧 summary.csv/paired.json 含第三加载的部分数据，不能引用为完整矩阵结果。停止详情见 STOPPED_PROGRESS_CN.md。
+旧 prefill/decode/core-scaling 主表已被 review 指出环境、负载或执行口径问题，因此从当前目录移除，仅在清理前的 Git 历史中保留。当前干净结果不足的部分保持待办，不通过改标签补齐。
+
+当前已验证的实现和历史性能结论分开。没有将全部旧数据改标为 publication_accepted；未完成、被否定或仅诊断的数据均按上述范围使用。

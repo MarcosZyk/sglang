@@ -1,5 +1,0 @@
-{
-  "research/kda_system/intra_head_allocation_fix_20261202/cooperative_head_reuse.inc": "82b3c21d188f8098de206be3858afee83c4a69e5d5a1126c8720940a45c10372",
-  ".cache/torch_extensions/kda_head_reuse_20261202/kda_head_reuse_20261202.cpp": "15cac009213a276796461ef5085bc4598e6c97c9b7a2d19b554776dd58aeec20",
-  ".cache/torch_extensions/kda_head_reuse_20261202/receipt.json": "1fb70b6ee20c57f62d8bb0443804136b0002fa4d752fb29609e5025384ecea8b"
-}
