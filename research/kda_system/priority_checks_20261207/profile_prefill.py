@@ -3,7 +3,9 @@ from pathlib import Path
 import argparse,ctypes,json,math,os,random,shutil,statistics,sys,threading,time
 assert Path("/.dockerenv").exists()
 HERE=Path(__file__).resolve().parent;ROOT=Path("/workspace")
-p=argparse.ArgumentParser();p.add_argument("--captures",nargs="+",required=True);p.add_argument("--out",required=True);p.add_argument("--reps",type=int,default=15);a=p.parse_args()
+p=argparse.ArgumentParser();g=p.add_mutually_exclusive_group(required=True);g.add_argument("--captures",nargs="+");g.add_argument("--capture-root");p.add_argument("--out",required=True);p.add_argument("--reps",type=int,default=15);a=p.parse_args()
+if a.capture_root:a.captures=[str(x) for x in sorted(Path(a.capture_root).rglob("prefill.pt"))]
+assert a.captures
 P=64;domains=[range(8,40),range(48,80),range(88,120)];cpus=[domains[i%3][i//3] for i in range(P)]
 os.sched_setaffinity(0,cpus);os.environ.update(OMP_NUM_THREADS=str(P),OMP_THREAD_LIMIT=str(P),OMP_PROC_BIND="true",
  OMP_PLACES=",".join("{"+str(c)+"}" for c in cpus),OMP_WAIT_POLICY="ACTIVE",MKL_NUM_THREADS=str(P))
