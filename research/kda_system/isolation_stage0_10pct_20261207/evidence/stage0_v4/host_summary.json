@@ -1,0 +1,6 @@
+{
+  "intervals": 266,
+  "compute_smt_siblings_mean_busy_pct": 0.00849389097744348,
+  "compute_smt_siblings_peak_cpu_interval_busy_pct": 2.219999999999999,
+  "scope": "100-%idle from host mpstat; includes IRQ/kernel/iowait and is not attributed to a particular timed request."
+}

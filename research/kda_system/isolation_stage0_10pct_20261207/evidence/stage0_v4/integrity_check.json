@@ -1,0 +1,24 @@
+{
+  "complete": true,
+  "archives_verified": 119,
+  "uncompressed_bytes_verified": 625806362,
+  "counts": {
+    "load0": {
+      "main": 225,
+      "warm": 12
+    },
+    "load1": {
+      "main": 225,
+      "warm": 12
+    },
+    "load2": {
+      "main": 225,
+      "warm": 12
+    }
+  },
+  "main_requests": 675,
+  "forward_windows": 29025,
+  "publication_accepted_stage0": true,
+  "original_5pct_2pct_gate_pass": true,
+  "source_sha256": "934fe9586020963ed62b6e309410552a230c7eea05de78d66b16947ea41119f3"
+}
