@@ -73,5 +73,10 @@ if os.environ.get("AMX_PAPER_CLEAN")=="1":
         # libnuma parses against the calling thread's current allowed mask.
         # Restore it before the unchecked native numa_parse_cpustring call.
         os.sched_setaffinity(0,list(map(int,cpu_ids.split(","))))
-        return _clean_native_bind(cpu_ids)
+        result=_clean_native_bind(cpu_ids)
+        ids=list(map(int,cpu_ids.split(",")))
+        helper=ctypes.CDLL("/workspace/.cache/torch_extensions/kda_paper_clean_20261207/affinity.so")
+        array=(ctypes.c_int*len(ids))(*ids)
+        assert helper.bind_ordered(array,len(ids))==0
+        return result
     torch.ops.sgl_kernel.init_cpu_threads_env=_clean_bind

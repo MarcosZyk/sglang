@@ -7,6 +7,10 @@ sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
 NAME="kda_paper_clean_20261207"
 build=ROOT/".cache/torch_extensions"/NAME;build.mkdir(parents=True,exist_ok=True)
 os.environ["MAX_JOBS"]="2"
+import subprocess,torch
+torchlib=Path(torch.__file__).resolve().parent/"lib"
+subprocess.run(["g++","-O2","-fPIC","-shared","-fopenmp",str(HERE/"affinity.cpp"),
+ "-L"+str(torchlib),"-Wl,-rpath,"+str(torchlib),"-o",str(build/"affinity.so")],check=True)
 from torch.utils.cpp_extension import load
 flags=["-O3","-march=native","-DCPU_CAPABILITY_AVX512","-fopenmp"]
 binary=load(name=NAME,sources=[str(HERE/"graph.cpp")],build_directory=str(build),
@@ -17,7 +21,7 @@ paths=["kda_head_reuse_20261202/kda_head_reuse_20261202.so",
 "kda_budget_team_20261204/kda_budget_team_20261204.so",
 "kda_decode_custom_20261202/kda_decode_custom_20261202.so"]
 receipt={"complete":True,"source_sha256":sha(HERE/"graph.cpp"),"builder_sha256":sha(__file__),
-"binary":str(binary),"binary_sha256":sha(binary),"flags":flags,
+"binary":str(binary),"binary_sha256":sha(binary),"affinity_source_sha256":sha(HERE/"affinity.cpp"),"affinity_binary_sha256":sha(build/"affinity.so"),"flags":flags,
 "dependencies":{x:sha(ROOT/".cache/torch_extensions"/x) for x in paths}}
 (HERE/"build_receipt.json").write_text(json.dumps(receipt,indent=2)+"\n")
 print("CLEAN_BUILD_COMPLETE",flush=True)

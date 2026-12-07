@@ -14,6 +14,8 @@ import torch,sgl_kernel
 torch.set_grad_enabled(False);torch.set_num_threads(P);torch.set_num_interop_threads(1)
 os.sched_setaffinity(0,cpus)
 binding=torch.ops.sgl_kernel.init_cpu_threads_env(",".join(map(str,cpus)))
+helper=ctypes.CDLL(str(ROOT/".cache/torch_extensions/kda_paper_clean_20261207/affinity.so"))
+assert helper.bind_ordered((ctypes.c_int*P)(*cpus),P)==0
 os.environ["AMX_KDA_AB_CONTROL"]="/tmp/clean_validation_unused"
 sys.path.insert(0,str(ROOT/"research/kda_system/gpu_graph_ab_v2_20261201"))
 import runtime_ab;runtime_ab.load()
