@@ -69,7 +69,7 @@ def audit(root,config,expected_loads=3):
  for rel,h in receipt["dependencies"].items():assert sha(Path("/workspace/.cache/torch_extensions")/rel)==h
  for name,expected in campaign["source_sha256"].items():
   assert sha(HERE/name)==expected
- statuses=[];images=set();revisions=set();balanced_numeric=[];capped_numeric=[]
+ statuses=[];images=set();revisions=set();balanced_numeric=[];capped_numeric=[];t8_numeric=[]
  for folder in sorted(root.glob("load[0-9]*")):
   s=json.loads((folder/"status.json").read_text());statuses.append(s)
   assert s["complete"] and s["main_executed"] and "error" not in s
@@ -83,6 +83,13 @@ def audit(root,config,expected_loads=3):
    assert len(bn["actual_head_owners"])==2 and all(r["active_cpus"]==worker[:32] and r["domains"]==[11,11,10] for r in bn["actual_head_owners"])
    for name,h in bn["capture_sha256"].items():assert sha(name)==h
    balanced_numeric.append({"load":s["load"],"records":len(bn["records"]),"source_sha256":bn["validation_source_sha256"]})
+  if "t8_native_receipt" in s:
+   tr=s["t8_native_receipt"];assert tr["complete"] and sha(tr["source"])==tr["source_sha256"] and sha(tr["binary"])==tr["binary_sha256"]
+   tn=json.loads((root/f"t8_numeric_load{s['load']}.json").read_text())
+   assert tn["complete"] and tn["native_receipt"]==tr and tn["validation_source_sha256"]==sha(HERE/"validate_t8.py")
+   assert {r["variant"] for r in tn["records"]}=={"S3","T8"} and all(e["bitwise"] and e["finite"] for r in tn["records"] for e in r["errors"])
+   for name,h in tn["capture_sha256"].items():assert sha(name)==h
+   t8_numeric.append({"load":s["load"],"records":len(tn["records"]),"source_sha256":tn["validation_source_sha256"]})
   if "capped_native_receipt" in s:
    cr=s["capped_native_receipt"];assert cr["complete"] and sha(cr["source"])==cr["source_sha256"] and sha(cr["binary"])==cr["binary_sha256"]
    cn=json.loads((root/f"capped_numeric_load{s['load']}.json").read_text())
@@ -119,6 +126,7 @@ def audit(root,config,expected_loads=3):
    "cpu_exclusive":True,"max_kernel_bound_exceptions":kernel,"max_nonrunnable_userspace":nonrunnable,"verified_exit_frames":exit_frames,"verified_pf_exiting_cleanup_records":pf_cleanup_frames,"restore_complete":True},
   "source_and_binary_sha256":{"native":receipt,"measurement":campaign["source_sha256"],"config":campaign["config_sha256"],"image":sorted(images),"model_revision":sorted(revisions)},
   "input_provenance":statuses[0]["input_provenance"],"numeric":data["numeric"],
+  "direct_t8_check":{"enabled":"t8_native_receipt" in statuses[0],"native_receipt":statuses[0].get("t8_native_receipt"),"additional_numeric":t8_numeric},
   "capped_decode_fix":{"enabled":"capped_native_receipt" in statuses[0],"native_receipt":statuses[0].get("capped_native_receipt"),"additional_numeric":capped_numeric},
   "balanced_head_owner_fix":{"enabled":"balanced_native_receipt" in statuses[0],"native_receipt":statuses[0].get("balanced_native_receipt"),"additional_numeric":balanced_numeric,
    "actual_owner_domains":[11,11,10] if "balanced_native_receipt" in statuses[0] else None}}

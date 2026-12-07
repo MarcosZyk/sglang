@@ -103,6 +103,15 @@ elif [ "$mode" = profile ]; then
  --capture-root "/workspace/reports/kda_system/priority_checks_20261207/$capture_run/load0/captures" --out "/workspace/$out/profile.json"
 else
  campaign=run_campaign.py
+ if [ "$config" = s3_t8 ]; then
+  sudo -n docker exec -e LD_PRELOAD= -e OMP_NUM_THREADS=1 -e OMP_THREAD_LIMIT=1 -e OMP_PROC_BIND=false -e MKL_NUM_THREADS=1 \
+   -u 1458538:495 -w /workspace amx-a3b-bench-isolated taskset -c 116-119 \
+   python research/kda_system/priority_checks_20261207/build_t8.py
+  sudo -n docker exec -e LD_PRELOAD= -u 1458538:495 -w /workspace amx-a3b-bench-isolated taskset -c 119 \
+   python research/kda_system/priority_checks_20261207/validate_t8.py \
+   reports/kda_system/priority_checks_20261207/adjudication_v3/load0/captures --output "/workspace/$out/t8_preflight.json" --cores "$cores"
+  campaign=run_campaign_t8.py
+ fi
  if [[ "$config" = decode_capped* ]]; then
   sudo -n docker exec -e LD_PRELOAD= -e OMP_NUM_THREADS=1 -e OMP_THREAD_LIMIT=1 -e OMP_PROC_BIND=false -e MKL_NUM_THREADS=1 \
    -u 1458538:495 -w /workspace amx-a3b-bench-isolated taskset -c 116-119 \

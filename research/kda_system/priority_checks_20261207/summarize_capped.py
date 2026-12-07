@@ -57,4 +57,5 @@ else:
   "此对照测量缩小OpenMP团队的整体效果，包含region调度/同步和可能的频率影响；不把全部差额冒称单次barrier耗时。"]
 lines+=["",f"包含条件诊断后的主cohort总数={check['main_requests']}；forward窗口={check['audited_forward_windows']}。"]
 (OUT/"REPORT_CN.md").write_text(report+"\n".join(lines)+"\n")
+(OUT/"primary_and_capped_done.json").write_text(json.dumps({"complete":True,"main_requests":check["main_requests"]},indent=2)+"\n")
 print("PRIORITY_CAPPED_SUMMARY_COMPLETE",len(studies),check["main_requests"],flush=True)
