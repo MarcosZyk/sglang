@@ -1,0 +1,19 @@
+{
+  "stopped_by_user": true,
+  "experiments_active": false,
+  "queued_studies_cancelled": true,
+  "restoration_complete": true,
+  "decode_scaling_blocks_requested": 1,
+  "no_order_effect_demonstrated": true,
+  "completed_loads": [
+    0,
+    1
+  ],
+  "partial_load": {
+    "load": 2,
+    "completed_pairs": 26,
+    "main_requests": 237
+  },
+  "new_benchmarks_after_stop": 0,
+  "report_sha256": "7b5bf018b40308934bd98be5e5739193447e22cdbb274b059715b46ca594af17"
+}
