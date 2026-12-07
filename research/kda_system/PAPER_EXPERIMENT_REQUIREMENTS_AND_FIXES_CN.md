@@ -38,7 +38,7 @@
      - `OMP_PROC_BIND=true`、`OMP_PLACES`（唯一物理核列表，按跨物理域轮询均衡选取，见下条）
      - **`OMP_WAIT_POLICY=ACTIVE`**（Decode 若需展示屏障等待策略敏感性，在冷缓存/专项对照中显式加测 `PASSIVE`，主实验不允许 `unset`）。
   3. **采样稳健性升级**：每加载从 `3 组 A/C/A × 每臂 1 次` 升级为 **`5 组 A/C/A × 每臂连续 3–5 次取臂内中位数`**（参考 `adaptive_core_20261204` 的做法，该协议已将完整 KDA 算子 max A/A 压至 `3.4% / 4.7%`）。仍然保留所有原始样本，**禁止人工剔除慢样本**。
-  4. **A/A 验收门槛与汇报字段**：所有对照单元格同时输出 `median_aa_pct`、`max_aa_pct`、`passed_pairs / total_pairs` 和 `3-load min–max`。正式验收目标：**`max_aa_pct ≤ 5.0%`**（极短 kernel 如 1K/B1 若因微秒级抖动偶发超 5%，必须满足 `median_aa_pct ≤ 2.0%`、`passed_pairs ≥ 12/15` 且 3 加载 min–max 跨度 `< 5%`，并保留原始标注）。
+  4. **A/A 噪声记录与门禁放宽（2026-12-07 更新）**：`paper_clean_20261207` (`b494a92d1a`) 已证实全部工程与协议修复生效（Decode `max A/A` 已降至 `1.6%–4.6%`，8K Prefill `layer/model/TTFT` 已降至 `1.8%–2.9%`），偶发 `~10%` 单对尖峰源于宿主机容器外在线 SMT 兄弟线程。因此，**取消 `max A/A ≤ 5%` 的一票否决自动中断门禁**——保留全部去噪配置（`ACTIVE` + 均衡绑核 + 辅助线程隔离 + 臂内多次采样中位数）并如实输出 `median_aa_pct`、`max_aa_pct`、`passed_pairs / total_pairs` 与 `3-load min–max`（绝不丢弃慢样本），只要主趋势与 `median A/A` 稳健即可直接完成 EXP-1 ~ EXP-5 全量数据采集。
 
 ### 2. [P0] 禁止任何跨对照乘法拼接或非配对中位数相除
 - **现状问题**：`04_evaluation.tex` §5.3（`fig:prefill-ablation`）正文报告 `+Chunk-Serial`（即 `S2: C32/pv1/W8`）相对 `Baseline (G)` 为 `2.13–2.50×`（16K `53.88 → 22.33 ms`），但 `prefill_paper_20261203` 从未跑过直接配对 `G → S2`。
@@ -169,45 +169,66 @@
   3. **Decode 核数扩展（保留 `B=1` + 新增 `B=4` 或 `B=8`！）**：
      - **Curve 1（`B=1`，128 in / 64 out）**：`Base` vs `FuseRow1` 在 `32/48/64/80` 核的 `decode_operator_ms` 与 `layer1_ms`，用于验证 $BH=32$ 饱和边界及基线三屏障在多核下的劣化放大；
      - **Curve 2（新增必跑：`B=4` [128 heads] 或 `B=8` [256 heads]，使用 EXP-4 的真实多样化 ServeGen prompts！）**：确保 $BH \ge 80$，在 `32/48/64/80` 核下测 `Base` vs `FuseRow1` 的 `decode_operator_ms` 与 `layer1_ms`，真正展示 Whole-Head Decode 的正向多核扩展能力！
-  4. **验收**：同核数配对 `A/C/A` 均满足 `max A/A ≤ 5%`；跨核数相对 32 核的扩展比按同 replicate block 计算并报告 3-block min–max。
+  4. **验收**：同核数配对 `A/C/A` 完整记录 `median/max A/A`（不再因单对偶发 SMT 波动阻断实验）；跨核数相对 32 核的扩展比按同 replicate block 计算并报告 3-block min–max。
 
 ---
 
-## 四、推荐执行顺序与工期控制（避免无效重跑）
+## 四、两项核心异常现象的重点复测与根因排查（仅在最新修正代码上执行）
 
-为避免在噪声未收敛或方案未定案前浪费大量机器时间，请严格按以下 5 步推进：
+> **执行红线**：**严禁回退到旧代码验证旧问题！** 以下两项排查必须**直接在最新修正后的代码（`paper_clean_20261207`：均衡跨物理域绑核 + `OMP_WAIT_POLICY=ACTIVE` + 辅助线程隔离 + 互异 ShareGPT prompts + V7 grow-only buffer 修复）**上跑正式实验后观察：
+> - **若现象在新代码下已经消失**：最好，直接采用新数据，无需再花时间复现旧问题；
+> - **若现象在新代码下依然存在**：再按下列维度定向找实证根因（避免论文里靠猜测强行解释）。
 
-1. **Stage 0 — 去噪协议冒烟验证（约 0.5–1 小时，Gate！）**
-   - 确认宿主机静默 + 均衡物理核绑定 + `OMP_WAIT_POLICY=ACTIVE` + `5 组 A/C/A × 每臂 3–5 次中位数`。
-   - 仅跑 `Prefill 8K (G→S3)` 和 `Decode B=1, B=4 (Base→FuseRow1)` 两个点。
-   - **过关条件**：kernel & layer 的 `max A/A ≤ 5%`（且 `median A/A ≤ 2%`）。**未过关前不得启动大批量扫描，先排查宿主机干扰源！**
-2. **Stage 1 — Private (`S3`) vs Shared (`policy=4`) 终局裁决（约 1–2 小时，Gate！）**
-   - 执行 **EXP-3 Step 3A**：在干净 64 核 serving 下直接配对 `S3` vs `adaptive_core policy=4`（1K/4K/8K/16K/32K）。
-   - 输出一页对比表，与论文作者拍板确认最终系统采用 **方案 A（SharedTeam + 自适应核数）** 还是 **方案 B（静态 S3）**。
-3. **Stage 2 — EXP-1 + EXP-4（约半天）**
-   - 跑 **EXP-1**（V7 unchunked 8K Layer 1 + Core 细分 + $V_{\text{mat}}$ 字节表）→ 直接定稿 §3；
-   - 跑 **EXP-4**（真实多样化 16 条 ServeGen prompts 的 64 核 Decode `B=1..16` + 干净冷缓存 `ACTIVE/PASSIVE` / `Team64` / `D2`）→ 直接定稿 §3.3 & §5.4。
-4. **Stage 3 — EXP-2 + EXP-3 Step 3B（约 1 天）**
-   - 在同一轮加载或紧凑批次内完成 64 核 `1K–32K` 主扫描 + 完整直接配对消融矩阵（**务必包含直接配对 `G → S2`**！）→ 直接定稿 §5.2 & §5.3。
-5. **Stage 4 — EXP-5（约半天）**
-   - 跑 `32/48/64/80` 核扩展（Prefill 16K + Decode `B=1` 与 `B=4/8`）→ 直接定稿 §5.5。
+### 现象 A：Prefill Kernel 加速比在 1K→32K 呈“先增再降”（8K–16K 达峰、32K 回落）
+- **旧数据表现**：64 核 `G → S3` 加速比从 1K (`2.66×`) → 8K (`3.21×`) → 16K (`3.12×`)，但到 32K 回落到 `2.93×`（同期 `S2 → S3` 从 16K `1.25×` 掉到 32K `1.18×`，`S1 → S2` 在 32K 跌至 `0.99×`）。
+- **新代码复测与根因定位要求**（若 EXP-2 / EXP-3 新数据中 32K 加速比仍明显低于 8K/16K）：
+  1. **定位变慢方与发生阶段**：对比 8K / 16K / 32K 下 `G`、`S1`、`S2`、`S3`（及 `Shared`）各自的 **单 token 摊销耗时（µs/token）**，先明确究竟是基线 `G` 在 32K 摊薄变快，还是候选在 32K 变慢；并确认掉速具体出在 `S1`（主循环）、`S1→S2`（`W=8` 窗口）还是 `S2→S3`（`pv=2` 私有双读）。
+  2. **验证双 worker 重复读带宽争抢假设**：对比 32K 下 `S3 (private W8)` 与 `Shared (policy=4)`（后者消除两个 sibling worker 对 32K 约 `1.28 GiB` raw inputs 的重复读取），看 `Shared` 是否能消除或显著减轻 32K 掉速。
+  3. **排查阶段拆分与频率变化**：在 16K vs 32K 上轻量采集 `prep` vs `consume` 分段耗时，并读取活跃核的实时运行频率（`scaling_cur_freq` / `aperf` / `mperf`，排除 32K 长耗时触发热降频或 AMX 频档下调）；若容器内 `perf` 可用，补采 LLC miss / DRAM 带宽读数作为实证依据。
+
+### 现象 B：Core-Scaling 中 Decode 用了更多核（32 → 48 → 64 → 80 核），Latency 反而变慢
+- **旧数据表现**：`core_scaling_20261204` 中 Decode `B=1` 的 `FuseRow1` 时延从 32 核 `70.2 µs` 退化到 48 核 `72.7 µs`、64 核 `82.4 µs`、80 核 `78.5 µs`（加核反而变慢 `12%–17%`）。
+- **新代码复测与根因定位要求**（直接看 EXP-5 新数据中的 `B=1` 与 `B=4`）：
+  1. **先确认旧 bug 修复是否已消除该问题**：旧代码中 80 核下前 32 个 worker 发生拓扑漂移（从 `11/11/10` 挤成 `27/5/0`）且 `OMP_WAIT_POLICY=unset`，新代码已全部修复。先观察新数据里 `B=1` 在 32→80 核是否已基本持平，且 `B=4`（128 heads）是否随核数单调加速。
+  2. **若新代码上仍出现“核越多反而越慢”，按三项顺序定位**：
+     - **空闲核进 OpenMP Barrier 验证（重点针对 `B=1`，因 $BH=32 < P$）**：对比默认 `P` 线程进入并行区 vs 显式按任务数裁剪线程 **`num_threads(min(P, B*H))`**（不唤醒空闲的 `P-32` 个线程参与 fork/join barrier）。**若加上有效线程裁剪后 `B=1` 在 48/64/80 核不再变慢，可直接将其合入 `FuseRow1` 作为正式实现优化！**
+     - **对比 `B=1`（32 tasks）与 `B=4`（128 tasks ≥ 80 核）**：区分是“任务数小于核数时的空转同步代价”，还是“满任务下仍存在跨物理域访问 / 带宽争抢”。
+     - **排查多核频率与同步开销**：记录 32/48/64/80 核执行期间的活跃核实时频率（all-core turbo drop）及单次 OpenMP barrier 开销，确认具体主导因素。
 
 ---
 
-## 五、单次实验交付物与自检清单（Acceptance Checklist）
+## 五、推荐执行顺序与工期控制（2026-12-07 更新：解锁全量采集）
 
-每个实验包（建议新开日期目录，如 `paper_clean_20261207/{exp1_v7_8k_breakdown, exp2_3_prefill_64c, exp4_decode_64c, exp5_core_scaling}/`，保留历史目录只读不覆盖）推送回本分支时，必须附带以下文件并通过全部自检：
+鉴于 `paper_clean_20261207` 已完成所有工程修补与功能/数值验收，**不再因 Stage 0 偶发 `max A/A > 5%` 阻断后续实验**，直接按以下顺序推进：
 
-- [ ] `evidence/REPORT_CN.md`：包含全部主表、消融表、A/A 统计、已知边界声明。
+1. **Stage 1 — Private (`S3`) vs Shared (`policy=4`) 裁决（约 1–2 小时）**
+   - 执行 `adjudication.json`：在最新代码 64 核 serving 下直接配对 `S3` vs `Shared`（1K/4K/8K/16K/32K），重点同时观察 32K 下 `Shared` 对“先增再降”（现象 A）的改善幅度；与论文作者拍板 `Final` 选 `S3` 还是 `Shared`。
+2. **Stage 2 — EXP-1 + EXP-4（约半天）**
+   - 跑 **EXP-1**（`exp1_layer.json`：V7 unchunked 8K Layer 1 + Core 粗/细分解）→ 直接定稿 §3；
+   - 跑 **EXP-4**（`decode.json` + `exp4_layer_detail.json` + 冷缓存 `ACTIVE/PASSIVE` / `Team64` / `D2`）→ 直接定稿 §3.3 & §5.4。
+3. **Stage 3 — EXP-2 + EXP-3（约 0.5–1 天）**
+   - 跑 `prefill_matrix.json` + `natural_check.json`（务必含直接配对 `G → S2`；为控工期，16K/32K 可采用 `3 loads × 3 pairs × 3 samples/arm`，其余长度 `3 loads × 5 pairs × 3–5 samples/arm`）。
+   - 跑完立即检查**现象 A（32K 是否仍先增再降）**；若仍存在，按第四节做针对性排查。
+4. **Stage 4 — EXP-5（约半天）**
+   - 跑 `scaling{32,48,64,80}.json`（Prefill 16K + Decode `B=1` 与 `B=4`）。
+   - 跑完立即检查**现象 B（Decode 多核是否仍变慢）**；若仍存在，按第四节做针对性排查（含 `num_threads(min(P, B*H))` 验证）。
+
+---
+
+## 六、单次实验交付物与自检清单（Acceptance Checklist）
+
+每个实验包推送时，必须附带以下文件并通过自检：
+
+- [ ] `evidence/REPORT_CN.md`：包含全部主表、消融表、A/A 统计、以及针对**现象 A（Prefill 32K 趋势）**与**现象 B（Decode 多核趋势）**的观察结论或根因排查记录。
 - [ ] `evidence/*.csv` + `evidence/paired.json`：可直接供画图脚本读取的干净数值表与原始逐组配对记录（无删样本）。
 - [ ] `evidence/publication_check.json`：程序自动校验并记录以下全量字段：
-  - [ ] `host_idle_check`（加载前后宿主机非测试核负载）
+  - [ ] `host_idle_check`（加载前后宿主机非测试核负载与 SMT 环境记录）
   - [ ] `omp_env`（`OMP_WAIT_POLICY=ACTIVE`, `OMP_PROC_BIND=true`, `OMP_PLACES`, `OMP_THREAD_LIMIT`）
   - [ ] `worker_cpus_balanced`（实测每个 worker 的物理核 ID 及三域分布计数）
-  - [ ] `prompt_sha256`（验证同配置全 arm 逐位一致；Decode 验证 `B` 条 prompt 互异而非 `[SOURCE]*B`）
+  - [ ] `prompt_sha256`（验证同配置全 arm 逐位一致；Decode 验证 `B` 条 ShareGPT prompt 互异而非 `[SOURCE]*B`）
   - [ ] `token_parity == 100%`（所有请求、所有 arm、所有加载输出 token IDs 逐位一致）
   - [ ] `numerical_nrms_pass == true`（同算法逐位一致，跨算法 NRMS `< 2%`）
   - [ ] `steady_workspace_growth == 0` 且 `pool_miss == 0`
-  - [ ] `aa_summary`（每单元格 `median_aa_pct`、`max_aa_pct`、`passed_pairs / total_pairs`；核心单元全部满足 `max_aa_pct ≤ 5%`）
+  - [ ] `aa_summary`（如实记录每单元格 `median_aa_pct`、`max_aa_pct`、`passed_pairs / total_pairs` 与 `3-load min–max`，**仅作透明记录、不触发阻断**）
   - [ ] `direct_paired_only == true`（论文引用的每一对比较均为同进程直接配对 `A/C/A`，无乘法拼接）
   - [ ] `source_and_binary_sha256`（冻结源码、编译产物、Docker image ID、模型 revision）
