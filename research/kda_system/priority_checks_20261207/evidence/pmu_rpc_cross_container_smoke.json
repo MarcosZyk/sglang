@@ -1,0 +1,24 @@
+{
+  "complete": true,
+  "diagnostic_only": true,
+  "normal_benchmark_user_readonly_rpc": true,
+  "snapshot": {
+    "start_ns": 16347975625563674,
+    "end_ns": 16347975625660108,
+    "values": [
+      {
+        "cpu": 8,
+        "before_ns": 16347975625568777,
+        "after_ns": 16347975625648433,
+        "aperf": 7250934009501061,
+        "mperf": 6172332706222284,
+        "time_enabled_ns": 245053286,
+        "time_running_ns": 245053286,
+        "cycles": 695788318,
+        "instructions": 207731611,
+        "cache_references": 10478110,
+        "cache_misses": 2028550
+      }
+    ]
+  }
+}

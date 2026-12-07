@@ -1,0 +1,27 @@
+{
+  "complete": true,
+  "diagnostic_only": true,
+  "publication_accepted": false,
+  "loads": [
+    {
+      "load": 0,
+      "warm_requests": 8,
+      "numeric_records": 23
+    },
+    {
+      "load": 1,
+      "warm_requests": 8,
+      "numeric_records": 23
+    },
+    {
+      "load": 2,
+      "warm_requests": 8,
+      "numeric_records": 23
+    }
+  ],
+  "warm_requests": 24,
+  "main_requests": 0,
+  "numeric_records": 69,
+  "input_and_token_parity": true,
+  "e2e_and_geometry_audited": true
+}

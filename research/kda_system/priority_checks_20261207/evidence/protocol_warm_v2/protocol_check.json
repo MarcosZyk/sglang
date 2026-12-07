@@ -1,0 +1,10 @@
+{
+  "complete": true,
+  "diagnostic_only": true,
+  "publication_accepted": false,
+  "warm_requests": 8,
+  "main_requests": 0,
+  "numeric_records": 23,
+  "input_and_token_parity": true,
+  "e2e_and_geometry_audited": true
+}

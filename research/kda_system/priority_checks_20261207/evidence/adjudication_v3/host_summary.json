@@ -1,0 +1,15 @@
+{
+  "intervals": 522,
+  "interval_seconds": 10,
+  "compute_smt_siblings": {
+    "mean_busy_pct": 0.006062919061302602,
+    "peak_cpu_interval_busy_pct": 2.1099999999999994,
+    "peak_group_mean_busy_pct": 0.04281249999999992
+  },
+  "housekeeping": {
+    "mean_busy_pct": 6.395667182434424,
+    "peak_cpu_interval_busy_pct": 100.0,
+    "peak_group_mean_busy_pct": 13.93951923076923
+  },
+  "scope": "100-%idle; includes IRQ/kernel/iowait. Background DDR/LLC traffic is not directly measured."
+}
