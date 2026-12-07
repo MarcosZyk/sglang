@@ -26,7 +26,7 @@ def get(path):
 def set_control(c):write(CONTROL,c)
 def tail(path,offset):
  with path.open() as f:f.seek(offset);return [json.loads(s) for s in f if s.strip()]
-status={"complete":False,"load":args.load,"config":CFG,"source_sha256":{x:sha(HERE/x) for x in ("run_serving.py","runtime_clean.py","moe_runtime_clean.py","ipc_cleanup.py","plugin/sitecustomize.py")},
+status={"complete":False,"load":args.load,"config":CFG,"source_sha256":{x:sha(HERE/x) for x in ("run_serving.py","service_affinity.py","runtime_clean.py","moe_runtime_clean.py","ipc_cleanup.py","plugin/sitecustomize.py")},
  "config_sha256":sha(args.config),"model_revision":PLAN["model_revision"],"pairs":[],"warmups":[],
  "image_digest":"sha256:803a155b27835721da96406a79bd12be027adb72eefacf7e2262a21239504503",
  "native_receipt":json.loads((HERE/"build_receipt.json").read_text()),"input_provenance":json.loads((HERE/"inputs/provenance.json").read_text()),
@@ -152,7 +152,9 @@ try:
    assert info["device"]=="cpu" and info["disable_radix_cache"] and info["chunked_prefill_size"]==-1,info
    break
   except Exception:time.sleep(3)
- status["server_info"]=info;write(STATUS,status)
+ status["server_info"]=info
+ from service_affinity import isolate
+ status["service_affinity"]=isolate(server.pid,cpus);write(STATUS,status)
  rng=random.Random(20261207+args.load)
  warm_jobs=list(CFG["jobs"]);rng.shuffle(warm_jobs)
  for j in warm_jobs:

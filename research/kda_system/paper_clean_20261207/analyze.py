@@ -12,9 +12,12 @@ for folder in sorted(ROOT.glob("load*")):
  loads.append(s)
  raw=[json.loads(x) for x in (folder/"raw_samples.jsonl").read_text().splitlines()];index={r["sample"]:r for r in raw}
  for r in raw:
-  k=r["case"]
-  parity.setdefault(k,set()).add((r["input_sha256"],r["output_sha256"]))
-  assert r["workers"]["worker_cpus"]==s["server_info"].get("unused",r["workers"]["worker_cpus"])
+  k=r["input_sha256"]
+  parity.setdefault(k,set()).add(r["output_sha256"])
+  requested=list(map(int,s["environment"]["SGLANG_CPU_OMP_THREADS_BIND"].split(",")))
+  assert r["workers"]["worker_cpus"]==requested
+  assert r["workers"]["prefix32_domain_counts"]==[11,11,10]
+  assert all(x==1 for x in r["workers"]["worker_affinity_counts"])
   if r["phase"]=="main":assert all(v==0 for d in r["workspace_delta"] for v in d.values())
  for pair in s["pairs"]:
   selected=[[index[x] for x in a["samples"]] for a in pair["arms"]]
@@ -56,6 +59,8 @@ with (ROOT/"summary.csv").open("w",newline="") as f:
 required=[r for r in rows if r["metric"] in ("prefill_kernel_ms","decode_operator_ms","layer1_ms")]
 quality={"complete_loads":len(loads),"token_parity":True,"workspace_growth_zero":True,
  "stage0":args.stage0,"strict_pass":len(loads)==3 and all(r["strict_gate"] for r in required),
+ "all_metric_noise_pass":len(loads)==3 and all(r["strict_gate"] or (not args.stage0 and r["short_exception"]) for r in rows),
+ "publication_pass":False,
  "gates":required,"all_metrics":rows,"missing_audits":["numeric capture replay","host background analysis","source/image/model receipt reconciliation"]}
 (ROOT/"publication_check.json").write_text(json.dumps(quality,indent=2)+"\n")
 for r in required:print(r["case"],r["metric"],"x",round(r["paired_gm"],4),"AA median/max",round(r["median_aa_pct"],2),round(r["max_aa_pct"],2),"pass",r["strict_gate"],flush=True)

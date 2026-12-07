@@ -9,7 +9,9 @@ hostlog=reports/kda_system/paper_clean_20261207/host/$stamp.txt
 was_paused=$(sudo -n docker inspect -f '{{.State.Paused}}' amx-explore)
 if [ "$was_paused" = false ]; then sudo -n docker pause amx-explore; fi
 monitor_pid=
+process_monitor_pid=
 cleanup() {
+ if [ -n "$process_monitor_pid" ]; then kill "$process_monitor_pid" 2>/dev/null || true; wait "$process_monitor_pid" 2>/dev/null || true; fi
  if [ -n "$monitor_pid" ]; then kill "$monitor_pid" 2>/dev/null || true; wait "$monitor_pid" 2>/dev/null || true; fi
  date -u >>"$hostlog"
  uptime >>"$hostlog"
@@ -26,4 +28,6 @@ if command -v mpstat >/dev/null; then
  mpstat -P ALL 10 >"$hostlog.mpstat" &
  monitor_pid=$!
 fi
+bash research/kda_system/paper_clean_20261207/monitor_host.sh "$hostlog.processes" &
+process_monitor_pid=$!
 sudo -n docker exec -e LD_PRELOAD= -u 1458538:495 -w /workspace amx-a3b-bench taskset -c 119 "$@"

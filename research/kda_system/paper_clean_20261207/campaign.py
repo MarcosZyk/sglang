@@ -21,6 +21,7 @@ for load in range(3):
   subprocess.run([sys.executable,str(HERE/"run_serving.py"),"--config",str(config),"--load",str(load),"--dest",str(folder)],check=True)
   print("LOAD_BOUNDARY_END",a.stage,load,P,flush=True)
   if a.stage=="stage0":
+   subprocess.run([sys.executable,str(HERE/"load_gate.py"),str(folder/("load"+str(load)))],check=True)
    subprocess.run([sys.executable,str(HERE/"validate_captures.py"),str(folder/("load"+str(load))/"captures"),
     "--output",str(folder/("numeric_load"+str(load)+".json")),"--cores",str(P)],check=True)
 folders=[OUT/str(P) for P in (32,48,64,80)] if a.stage=="scaling" else [OUT]
