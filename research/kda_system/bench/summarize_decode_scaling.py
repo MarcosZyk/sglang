@@ -1,6 +1,6 @@
 """Summarize one fixed-batch decode core sweep; Docker only."""
 from pathlib import Path
-import argparse, csv, gzip, hashlib, json, statistics, sys, tarfile
+import argparse, csv, hashlib, json, statistics, sys, tarfile
 assert Path("/.dockerenv").exists()
 PACKAGE = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(PACKAGE))
@@ -27,7 +27,14 @@ for p in CORES:
     restored = json.loads((run/"isolation/restored.json").read_text())
     ready = json.loads((run/"isolation/ready.json").read_text())
     snapshot = json.loads((run/"isolation/snapshot.json").read_text())
-    assert status["complete"] and status["server_exited"] and not status["isolation_failure"]
+    reconciled = None
+    if not status["complete"]:
+        reconciled = json.loads((run/"cleanup_reconciled.json").read_text())
+        assert reconciled["complete"] and not reconciled["performance_resampled"]
+        assert reconciled["original_status_sha256"] == sha(load/"status.json")
+        assert not reconciled["ipc_cleanup"].get("deferred_unreadable_pids")
+        assert not reconciled["ipc_cleanup"].get("retained_in_use")
+    assert status["sampling_complete"] and status["server_exited"] and not status["isolation_failure"]
     assert restored["complete"] and not restored["errors"] and not restored["affinity_mismatches"]
     assert ready["complete"] and not ready["audit"]["outside_userspace_overlap"]
     assert not (run/"isolation/session_error.json").exists()
@@ -83,7 +90,8 @@ for p in CORES:
         model_revision=status["model_revision"], runner_sha256=status["runner_sha256"],
         source_sha256=status["source_sha256"], worker_cpus=worker_cpus,
         environment=status["environment"], status_sha256=sha(load/"status.json"),
-        restored_sha256=sha(run/"isolation/restored.json")))
+        restored_sha256=sha(run/"isolation/restored.json"),
+        cleanup_reconciled=reconciled is not None))
     statuses[p] = status
 assert len(inputs) == len(outputs) == len(receipt_hashes) == 1
 base32, fused32 = rows[0]["baseline_ms"], rows[0]["candidate_ms"]
@@ -127,28 +135,31 @@ for p in CORES:
         checks.append(dict(cores=p,variant=name,output_conv_state_state_bitwise=equal,
                            finite=finite,steady_workspace_growth_zero=True))
 write("numerical_validation.json", {"complete":True,"model_loads":0,"performance_samples":0,
-    "scope":"One captured actual B8 DECODE step, fresh identical mutable state per call, all 4 core counts",
+    "scope":"One captured actual B8 DECODE step, fresh identical mutable state per call, 32/48/64/80 OpenMP threads; functional check, no affinity or performance claim",
+    "allowed_logical_cpus":sorted(__import__("os").sched_getaffinity(0)),
     "reference":"Base at P32", "checks":checks, "capture_path":str(capture),
     "capture_sha256":sha(capture), "capture_bytes":capture.stat().st_size})
 build = PACKAGE/"build/native/kda_decode_custom_20261202/kda_decode_custom_20261202.so"
 write("provenance.json", {"source_commit":args.source_commit, "baseline_commit":"1b490de0ee9547274c160a99165c626b50bcd1ca",
     "decode_cpp_sha256":sha(PACKAGE/"native/decode.cpp"),"decode_binary_sha256":sha(build),
     "decode_runtime_sha256":sha(PACKAGE/"runtime/decode.py"),
+    "summarizer_sha256":sha(Path(__file__)),
     "input_sha256":next(iter(inputs)), "output_sha256":next(iter(outputs)),
     "input_file_sha256":sha(PACKAGE/"inputs/prompts_b16.json"),
     "configurations":identities, "native_receipt":statuses[32]["native_receipt"]})
 # Raw clock, sample, server and isolation records, without large tensor captures.
 rawdir = args.dest/"raw"; rawdir.mkdir(exist_ok=True)
 archives = []
-for p in CORES:
-    run = args.run_root/f"p{p}"
-    archive = rawdir/f"p{p}.tar.gz"
+runs_to_archive = [args.run_root/f"p{p}" for p in CORES] + sorted(args.run_root.glob("failed_*"))
+for run in runs_to_archive:
+    archive = rawdir/f"{run.name}.tar.gz"
     with tarfile.open(archive,"w:gz") as tar:
         for path in sorted(run.rglob("*")):
             if path.is_file() and "captures" not in path.relative_to(run).parts:
-                tar.add(path,arcname=str(Path(f"p{p}")/path.relative_to(run)))
+                tar.add(path,arcname=str(Path(run.name)/path.relative_to(run)))
     archives.append(dict(path=str(archive.relative_to(args.dest)),bytes=archive.stat().st_size,
-                         sha256=sha(archive),captures_excluded=True))
+                         sha256=sha(archive),captures_excluded=True,
+                         excluded_from_performance=run.name.startswith("failed_")))
 write("raw_manifest.json",{"archives":archives,
     "capture_files":[dict(path=str(path),bytes=path.stat().st_size,sha256=sha(path))
                      for path in sorted((args.run_root/"p32/load0/captures").rglob("*.pt"))]})
