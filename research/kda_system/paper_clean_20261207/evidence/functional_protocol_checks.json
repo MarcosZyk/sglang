@@ -1,0 +1,69 @@
+{
+  "complete": true,
+  "validation_only": true,
+  "publication_pass": false,
+  "checks": {
+    "functional_statistics_rejected": {
+      "pass": true,
+      "returncode": 1,
+      "reason": "functional validation has no accepted latency statistics"
+    },
+    "rejected_stage0_blocks_scan": {
+      "pass": true,
+      "returncode": 1,
+      "reason": "Stage0 rejected"
+    },
+    "missing_stage0_blocks_scan": {
+      "pass": true,
+      "returncode": 1,
+      "reason": "Formal campaign requires --stage0-root"
+    },
+    "python_syntax": {
+      "pass": true
+    }
+  },
+  "retained_validation_entry_failure": {
+    "script": "validate_captures.py",
+    "mode": "--buffers-only",
+    "exit_code": 1,
+    "error": "NameError: name 'call' is not defined",
+    "resolution": "Move graph-call helpers outside the skipped numeric loop; buffer-only mode rerun separately. No timing or kernel acceptance came from this failed entry."
+  },
+  "source_sha256": {
+    "validate_captures.py": "2ff92386650e23a49fc6587fa3bfd6a1ac8a0e340b2f92d300d6b41a10cc1a53",
+    "profile_core.py": "7a6370453d8b9876474a45afc6332c3c8cb3409076f8f606fbd48a774c04b512",
+    "select_final.py": "e902bf38ea7000c222199d2a59817ba171be1de962411e0485cfd4e1a8d12e9d",
+    "build_graph.py": "8cde3f239ce17a921b896ae7950c3a4754d72fbac5b181e836f91f22bbe8e9a9",
+    "summarize_mixed_validation.py": "618437b9dfcab1c9ab80c48a06c85b380f15a43b363e3bd460de62bf581d44f8",
+    "prepare_short_fixtures.py": "5b63e7546e814a7b4989a4e4cf7b530e6bae4dcecd9a822e17d4515c2f5efc73",
+    "verify_functional_protocol.py": "9056c1103e017c36647087575f9f18dfd76b8f80adfa9f546e6b0e4d8c3b465a",
+    "service_affinity.py": "022e53a0698cf82a77e1a6980c1b79bdb886884acb0cb7e115f5e7b3839ba2ad",
+    "run_serving.py": "a0864bf74e6d065c68667e461d760bdfd257864152d021ac814ac49012c71a80",
+    "detail_hooks.py": "9e7df56cd7d03b0d204998a6aa71e3abc9a366f76b9a1093ce5c656c5ebd6da0",
+    "audit_progress.py": "c2680e2b2a090ef61e34d94dbbc625b6edf3a6a33f7054a97158a1cf2da57724",
+    "report_progress.py": "eaa57e1657109fcadd66edce56ba4e348ecb797e70816da2a5a48356609e688b",
+    "freeze_native_sources.py": "7dc5f5a8c7e5b7327daf1ad18b6f382a67a7ae8947e36ff16615de0201507fd8",
+    "campaign.py": "1751185df337d00131a19f29d49b2203e2bd6976c1dca80293481d092033b703",
+    "host_background_diagnosis.py": "cf47125193f0349997ada42aff4ca673e8e87f907dc12d8246202d6eee9aa19c",
+    "model_accounting.py": "2ecc960287b1b75974297efbbf3f764ae649cca027e7f844c9776126ea521315",
+    "runtime_clean.py": "b828020fbd2c049e638c35ffcd1cdf18badcee5804a1002543392b18e8402fd1",
+    "validate_scaling.py": "ee80498217865f50a57926f979fc2c44b880c3dc4ef37883aaa6b26532033847",
+    "diagnostics.py": "7141fa1cfa63b65802cbb4bc180ac4319e7fa0e3fd1cd8687bdc78895029512a",
+    "run_detail_serving.py": "8c4fb78359f6deb1495e3b0440ec0e0ec54714b7b04e742026ebe92e0d99836e",
+    "inventory.py": "aa59eed6ad5192b9c6badf3ee7f6ae72b0e1ab34d78b6e1b608cc45817a43b2c",
+    "flops.py": "d28c99c71bf684e81fbfe22ef56e3e9d19d12167cdacac7a8b2004c94d63ecc7",
+    "finalize_progress.py": "efadc095c1fe24bc550aba3e2a001a170eff2f97330f028ea19d24855eda6343",
+    "configure_matrix.py": "449f64847671ea40bca5ab0518014cd096101aae2d099a4cbf4da453de63c419",
+    "ipc_cleanup.py": "a7fcc0848fdf7b04cc4ce15cd4fea29ee449b0425e05c1066678a258e57510bb",
+    "validate_diagnostics.py": "70a9eba06651003f77f2d6b88a98f2443860b4240258b778fdc840c267d2a079",
+    "build_diagnostics.py": "25b524eff6a59b995167e81a141ef4a87745b48d50821fe2f2833b59400faf35",
+    "package_progress.py": "dfc8ac12e80f826cacfd7adc3258e34b9429918366d1b16a9523ba3f43022049",
+    "moe_runtime_clean.py": "074ea0c965591465a493d1a4726e27e3fcfe66e1b229cf545861b446415bf593",
+    "topology_audit.py": "0df12194405744e2ba8490e64b1331346fce49a8353780acdcdb915e3798a687",
+    "prepare_inputs.py": "8cd2d88e602a5ac23edb399d231219f66f5e78862094c13a6926151fb9f5e35d",
+    "analyze.py": "eb3140812d32e62079643292ef4d6f40b49759139515a966871bffb221fcbf82",
+    "load_gate.py": "de64691d000bcfff6025a882ad6183174bd4f392316433411efaf4ae5eaf43c3",
+    "inspect_run.py": "db0be223a09edb4b0566dbd7290034e7b13c27fa9bc8f6180c696bfa1b763c7b",
+    "summarize_detail_validation.py": "36862cbc9ef7ad3ab7f5fa0b8f0a47ef4324095a6797a72427a49653e0cade59"
+  }
+}

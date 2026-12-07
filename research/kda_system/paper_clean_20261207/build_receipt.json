@@ -4,8 +4,8 @@
   "builder_sha256": "8cde3f239ce17a921b896ae7950c3a4754d72fbac5b181e836f91f22bbe8e9a9",
   "binary": "/workspace/.cache/torch_extensions/kda_paper_clean_20261207/kda_paper_clean_20261207.so",
   "binary_sha256": "c5841f12ef82d40b4f979ad1ec8cd59c1c668f345728406c4c43048a445b244a",
-  "gpu_audit_source_sha256": "684256515eb5cd6e1e641799df09725b841f7cedd0e12cef67ec6d03d46d3f53",
-  "gpu_audit_binary_sha256": "1a9816315b063ac8b6f0a758b0ab4a76f984cce01c9adde35b6e9e7ffc8d7617",
+  "gpu_audit_source_sha256": "dbbb7d8871bf305844eba7410b2a27717de6eb1ee5aac70afc0d4594cfbf3990",
+  "gpu_audit_binary_sha256": "58d47409e5b9eba6dd40c64d5e851e4b10d876a0452586687b38e5d05e7e8f73",
   "affinity_source_sha256": "4fb608f9d8ccff5aa9fd8fac6d5081e257e54c56c1b49fd5c68cf58da5b5361c",
   "affinity_binary_sha256": "d733985aeb5bbe7a15f37404e7db1f3e84d51a71257d488cb027226b8363e453",
   "flags": [

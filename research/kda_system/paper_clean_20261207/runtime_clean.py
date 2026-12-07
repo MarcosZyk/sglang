@@ -20,7 +20,8 @@ def counts(owner=None):
  s=pool_runtime.POOL.stats()
  r={"head_growth":int(torch.ops.kda_head_reuse.scratch_growth_count()),
  "cw64_growth":int(torch.ops.kda_cw64.growth()),"team_growth":int(torch.ops.kda_budget_team.growth()),
- "graph_growth":int(torch.ops.kda_paper_clean.growth()),"gpu_growth":int(torch.ops.kda_paper_gpu_v7.growth()),"pool_misses":int(s["misses"]),
+ "graph_growth":int(torch.ops.kda_paper_clean.growth()),"gpu_growth":int(torch.ops.kda_paper_gpu_v7.growth()),
+ "gpu_initialized_bytes":int(torch.ops.kda_paper_gpu_v7.initialized_bytes()),"pool_misses":int(s["misses"]),
  **{"decode_"+k:int(v) for k,v in decode_route.COUNTERS.items()}}
  arena=getattr(owner,"_amx_moe_workspace",None)
  if arena:
@@ -62,6 +63,12 @@ def install():
    name=c.get("prefill_variant",c["variant"])
    if name not in VARIANTS:name="S3"
    values[-2]=VARIANTS[name];values[-1]=False
+  if r is not None and c.get("storage_audit"):
+   names=("mixed_qkv","raw_gate","raw_beta","raw_norm_gate")
+   r["raw_input_storage"]=[{"name":name,"shape":list(x.shape),"stride":list(x.stride()),"dtype":str(x.dtype),
+     "logical_bytes":x.numel()*x.element_size(),"storage_bytes":x.untyped_storage().nbytes(),
+     "storage_ptr":x.untyped_storage().data_ptr(),"storage_offset":x.storage_offset()}
+     for name,x in zip(names,values)]
   if r is not None and c.get("capture"):
    path=Path(os.environ["AMX_PAPER_CAPTURE_DIR"])/str(c["sample"])
    path.mkdir(parents=True,exist_ok=True)

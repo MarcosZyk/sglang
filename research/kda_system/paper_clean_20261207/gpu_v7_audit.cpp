@@ -136,6 +136,16 @@ Shape check(const at::Tensor&q,const at::Tensor&k,const at::Tensor&v,const at::T
  s.offsets[s.N]=s.chunks.size();return s;
 }
 std::atomic<int64_t> workspace_growth{0};
+std::atomic<int64_t> workspace_initialized_bytes{0};
+// Retain constructed elements as well as capacity. Shrink-then-grow resize
+// value-initializes large arrays even when no allocation occurs.
+template<class T> inline void grow_buffer(std::vector<T>&buffer,int64_t required){
+ if(int64_t(buffer.size())<required){
+  const int64_t added=required-int64_t(buffer.size());
+  buffer.resize(required);
+  workspace_initialized_bytes.fetch_add(added*sizeof(T),std::memory_order_relaxed);
+ }
+}
 struct Work {
  int64_t T=-1,H=-1,NT=-1;int C=-1;bool owns_prefix=true;
  std::vector<BF> qn,kn,F,inv,U,Z,Kend,delta,snap;
@@ -145,13 +155,13 @@ struct Work {
   if(T==s.T&&H==s.H&&NT==nt&&C==chunk&&owns_prefix==make_prefix)return;
   const auto before=qn.capacity()+kn.capacity()+F.capacity()+inv.capacity()+U.capacity()+Z.capacity()+Kend.capacity()+delta.capacity()+snap.capacity()+prefix.capacity()+diag.capacity();
   T=s.T;H=s.H;NT=nt;C=chunk;owns_prefix=make_prefix;
-  qn.resize(T*H*D);kn.resize(T*H*D);
+  grow_buffer(qn,T*H*D);grow_buffer(kn,T*H*D);
   int64_t rows=NT*H*C*D;
-  if(make_prefix)prefix.resize(rows);else prefix.clear();
-  U.resize(rows);Z.resize(rows);Kend.resize(rows);delta.resize(rows);
-  F.resize(NT*H*C*C);
-  if(NT*H>256)inv.resize(NT*H*C*C);else inv.clear();
-  diag.resize(NT*H*C*SUB);snap.resize(NT*H*D*D);
+  if(make_prefix)grow_buffer(prefix,rows);
+  grow_buffer(U,rows);grow_buffer(Z,rows);grow_buffer(Kend,rows);grow_buffer(delta,rows);
+  grow_buffer(F,NT*H*C*C);
+  if(NT*H>256)grow_buffer(inv,NT*H*C*C);
+  grow_buffer(diag,NT*H*C*SUB);grow_buffer(snap,NT*H*D*D);
   const auto after=qn.capacity()+kn.capacity()+F.capacity()+inv.capacity()+U.capacity()+Z.capacity()+Kend.capacity()+delta.capacity()+snap.capacity()+prefix.capacity()+diag.capacity();
   if(after>before)workspace_growth.fetch_add(1,std::memory_order_relaxed);
  }
@@ -520,6 +530,7 @@ at::Tensor dense_test(const at::Tensor&a,const at::Tensor&b){
 }
 TORCH_LIBRARY(kda_paper_gpu_v7,m){
  m.def("growth() -> int", [](){return kda_paper_gpu_v7::workspace_growth.load(std::memory_order_relaxed);});
+ m.def("initialized_bytes() -> int", [](){return kda_paper_gpu_v7::workspace_initialized_bytes.load(std::memory_order_relaxed);});
  m.def("forward(Tensor q, Tensor k, Tensor v, Tensor g, Tensor beta, Tensor(a!) states, Tensor idx, Tensor cu, int chunk=64, bool reuse=True, bool profiling=False, bool force_prefill=False) -> (Tensor, Tensor(a!), Tensor?)");
  m.def("core(Tensor q, Tensor k, Tensor v, Tensor g, Tensor beta, Tensor(a!) states, Tensor idx, Tensor cu, int chunk=64, bool reuse=True, bool force_prefill=False) -> (Tensor, Tensor(a!))");
  m.def("core_prefill_prefix(Tensor q, Tensor k, Tensor v, Tensor prefix, Tensor beta, Tensor(a!) states, Tensor idx, Tensor cu, int chunk=64, bool reuse=True, bool safe_gate=False, bool profiling=False) -> (Tensor, Tensor(a!), Tensor?)");

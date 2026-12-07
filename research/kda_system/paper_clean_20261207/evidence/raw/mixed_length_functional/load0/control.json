@@ -1,0 +1,11 @@
+{
+  "variant": "S3",
+  "case": "functional32k_S3_Shared",
+  "phase": "main",
+  "arm": "functional32k_S3_Shared_r0_A2",
+  "sample": "l0_s21",
+  "detail": false,
+  "storage_audit": false,
+  "capture": false,
+  "prefill_variant": "S3"
+}

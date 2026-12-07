@@ -1,0 +1,555 @@
+{
+  "complete": true,
+  "publication_pass": false,
+  "host_idle_verified": false,
+  "scope": "Measured 10-second mpstat intervals, outside the container and on the 64 compute cores' SMT siblings. 100-%idle includes scheduler/kernel/IRQ/iowait activity; not attributed to a specific process or individual timed request.",
+  "limitations": "Process ps %CPU is lifetime averaged and is not used as instantaneous load. Online SMT siblings prove shared execution resources, not that each sibling is busy throughout a request. CPU utilization does not measure DDR5/LLC traffic.",
+  "runs": [
+    {
+      "run": "stage0_v5",
+      "load": 0,
+      "started_utc": "2026-12-07T03:49:23.565938+00:00",
+      "closest_preceding_host_monitor": {
+        "file": "/workspace/reports/kda_system/paper_clean_20261207/host/20261207T034921Z.txt.mpstat",
+        "sha256": "7ab8d62e7050774d69b268df1f798099580f79ef46b8ba54bcd6e86509bbc189",
+        "intervals": 65,
+        "groups": {
+          "compute_smt_siblings": {
+            "logical_cpus": 64,
+            "mean_busy_pct": 2.231185096153846,
+            "p95_busy_pct": 4.319999999999993,
+            "peak_cpu_interval_busy_pct": 99.9,
+            "mean_equivalent_busy_cpus": 1.4279584615384615,
+            "peak_equivalent_busy_cpus": 3.6527999999999996
+          },
+          "outside_container": {
+            "logical_cpus": 144,
+            "mean_busy_pct": 3.5935042735042733,
+            "p95_busy_pct": 6.890000000000001,
+            "peak_cpu_interval_busy_pct": 100.0,
+            "mean_equivalent_busy_cpus": 5.174646153846154,
+            "peak_equivalent_busy_cpus": 8.8176
+          }
+        }
+      }
+    },
+    {
+      "run": "stage0_v5",
+      "load": 1,
+      "started_utc": "2026-12-07T04:00:04.939296+00:00",
+      "closest_preceding_host_monitor": {
+        "file": "/workspace/reports/kda_system/paper_clean_20261207/host/20261207T034921Z.txt.mpstat",
+        "sha256": "7ab8d62e7050774d69b268df1f798099580f79ef46b8ba54bcd6e86509bbc189",
+        "intervals": 65,
+        "groups": {
+          "compute_smt_siblings": {
+            "logical_cpus": 64,
+            "mean_busy_pct": 2.231185096153846,
+            "p95_busy_pct": 4.319999999999993,
+            "peak_cpu_interval_busy_pct": 99.9,
+            "mean_equivalent_busy_cpus": 1.4279584615384615,
+            "peak_equivalent_busy_cpus": 3.6527999999999996
+          },
+          "outside_container": {
+            "logical_cpus": 144,
+            "mean_busy_pct": 3.5935042735042733,
+            "p95_busy_pct": 6.890000000000001,
+            "peak_cpu_interval_busy_pct": 100.0,
+            "mean_equivalent_busy_cpus": 5.174646153846154,
+            "peak_equivalent_busy_cpus": 8.8176
+          }
+        }
+      }
+    },
+    {
+      "run": "stage0_v6",
+      "load": 0,
+      "started_utc": "2026-12-07T04:00:58.777091+00:00",
+      "closest_preceding_host_monitor": {
+        "file": "/workspace/reports/kda_system/paper_clean_20261207/host/20261207T040056Z.txt.mpstat",
+        "sha256": "80e76ab880b9cbba527502ca548bbae6ef4c9e8be9348f1b5667132bcc2976c1",
+        "intervals": 64,
+        "groups": {
+          "compute_smt_siblings": {
+            "logical_cpus": 64,
+            "mean_busy_pct": 1.88712890625,
+            "p95_busy_pct": 4.200000000000003,
+            "peak_cpu_interval_busy_pct": 54.2,
+            "mean_equivalent_busy_cpus": 1.2077625,
+            "peak_equivalent_busy_cpus": 2.5825
+          },
+          "outside_container": {
+            "logical_cpus": 144,
+            "mean_busy_pct": 3.1362901475694445,
+            "p95_busy_pct": 6.0,
+            "peak_cpu_interval_busy_pct": 100.0,
+            "mean_equivalent_busy_cpus": 4.5162578125,
+            "peak_equivalent_busy_cpus": 6.449099999999999
+          }
+        }
+      }
+    }
+  ],
+  "all_monitors": [
+    {
+      "file": "/workspace/reports/kda_system/paper_clean_20261207/host/20261207T031137Z.txt.mpstat",
+      "sha256": "f9bff9edf4baf63d006adac0d5b72f15f74538a75bb114977fee670029624fdd",
+      "intervals": 8,
+      "groups": {
+        "compute_smt_siblings": {
+          "logical_cpus": 64,
+          "mean_busy_pct": 2.68974609375,
+          "p95_busy_pct": 4.700000000000003,
+          "peak_cpu_interval_busy_pct": 100.0,
+          "mean_equivalent_busy_cpus": 1.7214375,
+          "peak_equivalent_busy_cpus": 2.5077999999999996
+        },
+        "outside_container": {
+          "logical_cpus": 144,
+          "mean_busy_pct": 2.37453125,
+          "p95_busy_pct": 4.420000000000002,
+          "peak_cpu_interval_busy_pct": 100.0,
+          "mean_equivalent_busy_cpus": 3.4193249999999997,
+          "peak_equivalent_busy_cpus": 4.433
+        }
+      }
+    },
+    {
+      "file": "/workspace/reports/kda_system/paper_clean_20261207/host/20261207T031346Z.txt.mpstat",
+      "sha256": "2cf17488fdfb7a6a871aa8be0819a0b3bb2ac54fd507cc1f9c43e846fae3be6b",
+      "intervals": 8,
+      "groups": {
+        "compute_smt_siblings": {
+          "logical_cpus": 64,
+          "mean_busy_pct": 3.1620898437499996,
+          "p95_busy_pct": 4.099999999999994,
+          "peak_cpu_interval_busy_pct": 100.0,
+          "mean_equivalent_busy_cpus": 2.0237374999999997,
+          "peak_equivalent_busy_cpus": 2.3571999999999997
+        },
+        "outside_container": {
+          "logical_cpus": 144,
+          "mean_busy_pct": 2.539157986111111,
+          "p95_busy_pct": 4.099999999999994,
+          "peak_cpu_interval_busy_pct": 100.0,
+          "mean_equivalent_busy_cpus": 3.6563874999999997,
+          "peak_equivalent_busy_cpus": 4.2296
+        }
+      }
+    },
+    {
+      "file": "/workspace/reports/kda_system/paper_clean_20261207/host/20261207T031517Z.txt.mpstat",
+      "sha256": "01609f17a0fd6fb0c6b73b2faa71539e56ed45778b9bd41ab8ca852e01aad19a",
+      "intervals": 14,
+      "groups": {
+        "compute_smt_siblings": {
+          "logical_cpus": 64,
+          "mean_busy_pct": 3.655825892857143,
+          "p95_busy_pct": 5.409999999999997,
+          "peak_cpu_interval_busy_pct": 100.0,
+          "mean_equivalent_busy_cpus": 2.3397285714285716,
+          "peak_equivalent_busy_cpus": 3.4671000000000003
+        },
+        "outside_container": {
+          "logical_cpus": 144,
+          "mean_busy_pct": 4.343938492063492,
+          "p95_busy_pct": 8.549999999999997,
+          "peak_cpu_interval_busy_pct": 100.0,
+          "mean_equivalent_busy_cpus": 6.255271428571429,
+          "peak_equivalent_busy_cpus": 8.6591
+        }
+      }
+    },
+    {
+      "file": "/workspace/reports/kda_system/paper_clean_20261207/host/20261207T031900Z.txt.mpstat",
+      "sha256": "887215bdc29585f285831cd946009559bcccd5c25158c4b2880d74450368bbab",
+      "intervals": 15,
+      "groups": {
+        "compute_smt_siblings": {
+          "logical_cpus": 64,
+          "mean_busy_pct": 4.454239583333334,
+          "p95_busy_pct": 9.310000000000002,
+          "peak_cpu_interval_busy_pct": 100.0,
+          "mean_equivalent_busy_cpus": 2.8507133333333337,
+          "peak_equivalent_busy_cpus": 4.818600000000001
+        },
+        "outside_container": {
+          "logical_cpus": 144,
+          "mean_busy_pct": 5.210671296296296,
+          "p95_busy_pct": 12.810000000000002,
+          "peak_cpu_interval_busy_pct": 100.0,
+          "mean_equivalent_busy_cpus": 7.5033666666666665,
+          "peak_equivalent_busy_cpus": 9.0989
+        }
+      }
+    },
+    {
+      "file": "/workspace/reports/kda_system/paper_clean_20261207/host/20261207T032348Z.txt.mpstat",
+      "sha256": "5771e4e2c0b4e58e49863dd604150e23c3721781bfc89abeb0bff1efd46c3dab",
+      "intervals": 13,
+      "groups": {
+        "compute_smt_siblings": {
+          "logical_cpus": 64,
+          "mean_busy_pct": 2.61890625,
+          "p95_busy_pct": 5.010000000000005,
+          "peak_cpu_interval_busy_pct": 100.0,
+          "mean_equivalent_busy_cpus": 1.6761,
+          "peak_equivalent_busy_cpus": 3.6209999999999996
+        },
+        "outside_container": {
+          "logical_cpus": 144,
+          "mean_busy_pct": 3.7700427350427352,
+          "p95_busy_pct": 6.530000000000001,
+          "peak_cpu_interval_busy_pct": 100.0,
+          "mean_equivalent_busy_cpus": 5.428861538461539,
+          "peak_equivalent_busy_cpus": 7.6766
+        }
+      }
+    },
+    {
+      "file": "/workspace/reports/kda_system/paper_clean_20261207/host/20261207T032959Z.txt.mpstat",
+      "sha256": "6459ffc2beb54c46fa849acb488c5385902bc545133737f13574f45f284b89ca",
+      "intervals": 7,
+      "groups": {
+        "compute_smt_siblings": {
+          "logical_cpus": 64,
+          "mean_busy_pct": 2.4093526785714285,
+          "p95_busy_pct": 4.659999999999997,
+          "peak_cpu_interval_busy_pct": 30.83,
+          "mean_equivalent_busy_cpus": 1.5419857142857143,
+          "peak_equivalent_busy_cpus": 2.2061999999999995
+        },
+        "outside_container": {
+          "logical_cpus": 144,
+          "mean_busy_pct": 2.4467162698412697,
+          "p95_busy_pct": 4.5,
+          "peak_cpu_interval_busy_pct": 76.95,
+          "mean_equivalent_busy_cpus": 3.5232714285714284,
+          "peak_equivalent_busy_cpus": 4.9983
+        }
+      }
+    },
+    {
+      "file": "/workspace/reports/kda_system/paper_clean_20261207/host/20261207T033329Z.txt.mpstat",
+      "sha256": "9ee1f7939d2b746c8dd1123522bd903e96a55a37eceb97238e6c4493c9aba049",
+      "intervals": 17,
+      "groups": {
+        "compute_smt_siblings": {
+          "logical_cpus": 64,
+          "mean_busy_pct": 2.42046875,
+          "p95_busy_pct": 4.400000000000006,
+          "peak_cpu_interval_busy_pct": 100.0,
+          "mean_equivalent_busy_cpus": 1.5491000000000001,
+          "peak_equivalent_busy_cpus": 2.7966999999999995
+        },
+        "outside_container": {
+          "logical_cpus": 144,
+          "mean_busy_pct": 3.1675816993464054,
+          "p95_busy_pct": 6.319999999999993,
+          "peak_cpu_interval_busy_pct": 100.0,
+          "mean_equivalent_busy_cpus": 4.561317647058823,
+          "peak_equivalent_busy_cpus": 8.8933
+        }
+      }
+    },
+    {
+      "file": "/workspace/reports/kda_system/paper_clean_20261207/host/20261207T033918Z.txt.mpstat",
+      "sha256": "1f3b386ad33ed2cb8d861fe0d7ced24a6c4a1205f616dea0897a8f0740bfd520",
+      "intervals": 1,
+      "groups": {
+        "compute_smt_siblings": {
+          "logical_cpus": 64,
+          "mean_busy_pct": 2.539375,
+          "p95_busy_pct": 6.810000000000002,
+          "peak_cpu_interval_busy_pct": 11.519999999999996,
+          "mean_equivalent_busy_cpus": 1.6252000000000002,
+          "peak_equivalent_busy_cpus": 1.6252000000000002
+        },
+        "outside_container": {
+          "logical_cpus": 144,
+          "mean_busy_pct": 3.2691666666666666,
+          "p95_busy_pct": 5.319999999999993,
+          "peak_cpu_interval_busy_pct": 65.67,
+          "mean_equivalent_busy_cpus": 4.7076,
+          "peak_equivalent_busy_cpus": 4.7076
+        }
+      }
+    },
+    {
+      "file": "/workspace/reports/kda_system/paper_clean_20261207/host/20261207T034040Z.txt.mpstat",
+      "sha256": "7319daec67cc44c9627df9d58cfe222c338466e4080c2c155c330a485bbcb28c",
+      "intervals": 25,
+      "groups": {
+        "compute_smt_siblings": {
+          "logical_cpus": 64,
+          "mean_busy_pct": 2.17948125,
+          "p95_busy_pct": 4.010000000000005,
+          "peak_cpu_interval_busy_pct": 100.0,
+          "mean_equivalent_busy_cpus": 1.3948679999999998,
+          "peak_equivalent_busy_cpus": 2.495
+        },
+        "outside_container": {
+          "logical_cpus": 144,
+          "mean_busy_pct": 3.6619694444444444,
+          "p95_busy_pct": 6.6299999999999955,
+          "peak_cpu_interval_busy_pct": 100.0,
+          "mean_equivalent_busy_cpus": 5.273236,
+          "peak_equivalent_busy_cpus": 7.855499999999999
+        }
+      }
+    },
+    {
+      "file": "/workspace/reports/kda_system/paper_clean_20261207/host/20261207T034921Z.txt.mpstat",
+      "sha256": "7ab8d62e7050774d69b268df1f798099580f79ef46b8ba54bcd6e86509bbc189",
+      "intervals": 65,
+      "groups": {
+        "compute_smt_siblings": {
+          "logical_cpus": 64,
+          "mean_busy_pct": 2.231185096153846,
+          "p95_busy_pct": 4.319999999999993,
+          "peak_cpu_interval_busy_pct": 99.9,
+          "mean_equivalent_busy_cpus": 1.4279584615384615,
+          "peak_equivalent_busy_cpus": 3.6527999999999996
+        },
+        "outside_container": {
+          "logical_cpus": 144,
+          "mean_busy_pct": 3.5935042735042733,
+          "p95_busy_pct": 6.890000000000001,
+          "peak_cpu_interval_busy_pct": 100.0,
+          "mean_equivalent_busy_cpus": 5.174646153846154,
+          "peak_equivalent_busy_cpus": 8.8176
+        }
+      }
+    },
+    {
+      "file": "/workspace/reports/kda_system/paper_clean_20261207/host/20261207T040056Z.txt.mpstat",
+      "sha256": "80e76ab880b9cbba527502ca548bbae6ef4c9e8be9348f1b5667132bcc2976c1",
+      "intervals": 64,
+      "groups": {
+        "compute_smt_siblings": {
+          "logical_cpus": 64,
+          "mean_busy_pct": 1.88712890625,
+          "p95_busy_pct": 4.200000000000003,
+          "peak_cpu_interval_busy_pct": 54.2,
+          "mean_equivalent_busy_cpus": 1.2077625,
+          "peak_equivalent_busy_cpus": 2.5825
+        },
+        "outside_container": {
+          "logical_cpus": 144,
+          "mean_busy_pct": 3.1362901475694445,
+          "p95_busy_pct": 6.0,
+          "peak_cpu_interval_busy_pct": 100.0,
+          "mean_equivalent_busy_cpus": 4.5162578125,
+          "peak_equivalent_busy_cpus": 6.449099999999999
+        }
+      }
+    },
+    {
+      "file": "/workspace/reports/kda_system/paper_clean_20261207/host/20261207T041210Z.txt.mpstat",
+      "sha256": "50a39d4b07800565dbe2b0fdce6900f87a0abf56b022d72e44ebd0fd0dacd50d",
+      "intervals": 5,
+      "groups": {
+        "compute_smt_siblings": {
+          "logical_cpus": 64,
+          "mean_busy_pct": 1.8302500000000002,
+          "p95_busy_pct": 3.700000000000003,
+          "peak_cpu_interval_busy_pct": 13.310000000000002,
+          "mean_equivalent_busy_cpus": 1.17136,
+          "peak_equivalent_busy_cpus": 1.4899000000000007
+        },
+        "outside_container": {
+          "logical_cpus": 144,
+          "mean_busy_pct": 3.658138888888889,
+          "p95_busy_pct": 6.609999999999999,
+          "peak_cpu_interval_busy_pct": 100.0,
+          "mean_equivalent_busy_cpus": 5.26772,
+          "peak_equivalent_busy_cpus": 6.356600000000001
+        }
+      }
+    },
+    {
+      "file": "/workspace/reports/kda_system/paper_clean_20261207/host/20261207T041508Z.txt.mpstat",
+      "sha256": "207bee66432b1e1bf9ea23e64e2ebf0a81d7fb6c3a0ab1533ac497fb404adf41",
+      "intervals": 4,
+      "groups": {
+        "compute_smt_siblings": {
+          "logical_cpus": 64,
+          "mean_busy_pct": 3.3883593750000003,
+          "p95_busy_pct": 3.700000000000003,
+          "peak_cpu_interval_busy_pct": 100.0,
+          "mean_equivalent_busy_cpus": 2.16855,
+          "peak_equivalent_busy_cpus": 2.4656000000000002
+        },
+        "outside_container": {
+          "logical_cpus": 144,
+          "mean_busy_pct": 2.945277777777778,
+          "p95_busy_pct": 4.5,
+          "peak_cpu_interval_busy_pct": 100.0,
+          "mean_equivalent_busy_cpus": 4.2412,
+          "peak_equivalent_busy_cpus": 4.8301
+        }
+      }
+    },
+    {
+      "file": "/workspace/reports/kda_system/paper_clean_20261207/host/20261207T041616Z.txt.mpstat",
+      "sha256": "0d283d2c34cd2451c9dde32d179340f856a9f9497dfdad30b0a8a6e7e11d74d2",
+      "intervals": 23,
+      "groups": {
+        "compute_smt_siblings": {
+          "logical_cpus": 64,
+          "mean_busy_pct": 2.4207201086956522,
+          "p95_busy_pct": 3.799999999999997,
+          "peak_cpu_interval_busy_pct": 100.0,
+          "mean_equivalent_busy_cpus": 1.5492608695652175,
+          "peak_equivalent_busy_cpus": 2.6408
+        },
+        "outside_container": {
+          "logical_cpus": 144,
+          "mean_busy_pct": 3.01532306763285,
+          "p95_busy_pct": 5.390000000000001,
+          "peak_cpu_interval_busy_pct": 100.0,
+          "mean_equivalent_busy_cpus": 4.342065217391304,
+          "peak_equivalent_busy_cpus": 6.157799999999998
+        }
+      }
+    },
+    {
+      "file": "/workspace/reports/kda_system/paper_clean_20261207/host/20261207T042129Z.txt.mpstat",
+      "sha256": "2eef2b1a90160b9aec095d8420fd14353e4f44629f48f4df7ace2eed3a872714",
+      "intervals": 2,
+      "groups": {
+        "compute_smt_siblings": {
+          "logical_cpus": 64,
+          "mean_busy_pct": 2.490156249999999,
+          "p95_busy_pct": 3.3900000000000006,
+          "peak_cpu_interval_busy_pct": 21.299999999999997,
+          "mean_equivalent_busy_cpus": 1.5936999999999997,
+          "peak_equivalent_busy_cpus": 1.7793999999999996
+        },
+        "outside_container": {
+          "logical_cpus": 144,
+          "mean_busy_pct": 3.544444444444444,
+          "p95_busy_pct": 5.310000000000002,
+          "peak_cpu_interval_busy_pct": 100.0,
+          "mean_equivalent_busy_cpus": 5.103999999999999,
+          "peak_equivalent_busy_cpus": 5.203499999999999
+        }
+      }
+    },
+    {
+      "file": "/workspace/reports/kda_system/paper_clean_20261207/host/20261207T042413Z.txt.mpstat",
+      "sha256": "1a61ab82f0faa5833540bb33e0968b97192d918f4289a9d34bce472fab113e05",
+      "intervals": 24,
+      "groups": {
+        "compute_smt_siblings": {
+          "logical_cpus": 64,
+          "mean_busy_pct": 2.1269140625,
+          "p95_busy_pct": 4.299999999999997,
+          "peak_cpu_interval_busy_pct": 45.69,
+          "mean_equivalent_busy_cpus": 1.361225,
+          "peak_equivalent_busy_cpus": 2.5431000000000004
+        },
+        "outside_container": {
+          "logical_cpus": 144,
+          "mean_busy_pct": 3.410390625,
+          "p95_busy_pct": 7.099999999999994,
+          "peak_cpu_interval_busy_pct": 100.0,
+          "mean_equivalent_busy_cpus": 4.9109625,
+          "peak_equivalent_busy_cpus": 9.2267
+        }
+      }
+    },
+    {
+      "file": "/workspace/reports/kda_system/paper_clean_20261207/host/20261207T045525Z.txt.mpstat",
+      "sha256": "66377f4256fa1c879a188e519663418dfa2f99958a1220b3173e42930da9874c",
+      "intervals": 1,
+      "groups": {
+        "compute_smt_siblings": {
+          "logical_cpus": 64,
+          "mean_busy_pct": 3.7226562500000004,
+          "p95_busy_pct": 4.700000000000003,
+          "peak_cpu_interval_busy_pct": 76.48,
+          "mean_equivalent_busy_cpus": 2.3825000000000003,
+          "peak_equivalent_busy_cpus": 2.3825000000000003
+        },
+        "outside_container": {
+          "logical_cpus": 144,
+          "mean_busy_pct": 3.2358333333333333,
+          "p95_busy_pct": 6.310000000000002,
+          "peak_cpu_interval_busy_pct": 76.48,
+          "mean_equivalent_busy_cpus": 4.6596,
+          "peak_equivalent_busy_cpus": 4.6596
+        }
+      }
+    },
+    {
+      "file": "/workspace/reports/kda_system/paper_clean_20261207/host/20261207T045615Z.txt.mpstat",
+      "sha256": "e382f3cde37ba573ef6e3430ed41cbf63184f5923d6d180d9a98e7fdc700ae7f",
+      "intervals": 7,
+      "groups": {
+        "compute_smt_siblings": {
+          "logical_cpus": 64,
+          "mean_busy_pct": 2.4394419642857144,
+          "p95_busy_pct": 5.290000000000006,
+          "peak_cpu_interval_busy_pct": 48.5,
+          "mean_equivalent_busy_cpus": 1.5612428571428572,
+          "peak_equivalent_busy_cpus": 2.2063
+        },
+        "outside_container": {
+          "logical_cpus": 144,
+          "mean_busy_pct": 5.215198412698413,
+          "p95_busy_pct": 9.329999999999998,
+          "peak_cpu_interval_busy_pct": 100.0,
+          "mean_equivalent_busy_cpus": 7.509885714285715,
+          "peak_equivalent_busy_cpus": 8.979600000000001
+        }
+      }
+    },
+    {
+      "file": "/workspace/reports/kda_system/paper_clean_20261207/host/20261207T045817Z.txt.mpstat",
+      "sha256": "dc6b427b26a30ec9aa43d5eb579434fc428b9f6a713643dbf098b57de027699c",
+      "intervals": 30,
+      "groups": {
+        "compute_smt_siblings": {
+          "logical_cpus": 64,
+          "mean_busy_pct": 2.1293385416666664,
+          "p95_busy_pct": 4.400000000000006,
+          "peak_cpu_interval_busy_pct": 30.760000000000005,
+          "mean_equivalent_busy_cpus": 1.3627766666666665,
+          "peak_equivalent_busy_cpus": 2.0473999999999997
+        },
+        "outside_container": {
+          "logical_cpus": 144,
+          "mean_busy_pct": 3.036724537037037,
+          "p95_busy_pct": 5.909999999999997,
+          "peak_cpu_interval_busy_pct": 100.0,
+          "mean_equivalent_busy_cpus": 4.372883333333333,
+          "peak_equivalent_busy_cpus": 6.191599999999999
+        }
+      }
+    },
+    {
+      "file": "/workspace/reports/kda_system/paper_clean_20261207/host/20261207T050506Z.txt.mpstat",
+      "sha256": "5d8097265756e440bd0377d52b719d4f141cc23fedc1fe3cd8cfba8dda379eec",
+      "intervals": 2,
+      "groups": {
+        "compute_smt_siblings": {
+          "logical_cpus": 64,
+          "mean_busy_pct": 2.1039062499999996,
+          "p95_busy_pct": 2.799999999999997,
+          "peak_cpu_interval_busy_pct": 43.04,
+          "mean_equivalent_busy_cpus": 1.3464999999999998,
+          "peak_equivalent_busy_cpus": 1.4716000000000002
+        },
+        "outside_container": {
+          "logical_cpus": 144,
+          "mean_busy_pct": 3.2085416666666666,
+          "p95_busy_pct": 5.510000000000005,
+          "peak_cpu_interval_busy_pct": 83.93,
+          "mean_equivalent_busy_cpus": 4.6203,
+          "peak_equivalent_busy_cpus": 4.6913
+        }
+      }
+    }
+  ]
+}

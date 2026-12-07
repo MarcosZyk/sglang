@@ -704,7 +704,7 @@
       "MiB": 1282.0
     }
   ],
-  "source_sha256": "684256515eb5cd6e1e641799df09725b841f7cedd0e12cef67ec6d03d46d3f53",
+  "source_sha256": "dbbb7d8871bf305844eba7410b2a27717de6eb1ee5aac70afc0d4594cfbf3990",
   "scope": "Live logical array sizes. Excludes thread-local GEMM packing scratch, source inputs/output, and retained capacity above current T.",
-  "prefix": "Borrowed activated prefix in graph workspace; not owned by V7 Work. Norm reuses the same value buffer."
+  "prefix": "Borrowed activated prefix in graph workspace; no Work.prefix is accessed. Previously constructed owned-prefix storage may be retained and is excluded. Norm reuses the same graph value buffer."
 }

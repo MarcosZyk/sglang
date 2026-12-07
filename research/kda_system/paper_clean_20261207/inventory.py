@@ -4,7 +4,7 @@ import csv,hashlib,json
 assert Path("/.dockerenv").exists()
 HERE=Path(__file__).resolve().parent;OUT=Path("/workspace/reports/kda_system/paper_clean_20261207/exp1_inventory");OUT.mkdir(parents=True,exist_ok=True)
 source=HERE/"gpu_v7_audit.cpp";s=source.read_text()
-for expr in ("qn.resize(T*H*D)","snap.resize(NT*H*D*D)","diag.resize(NT*H*C*SUB)","w.size(s,chunk,false)"):assert expr in s
+for expr in ("grow_buffer(qn,T*H*D)","grow_buffer(snap,NT*H*D*D)","grow_buffer(diag,NT*H*C*SUB)","w.size(s,chunk,false)"):assert expr in s
 rows=[]
 for T in (1024,2048,4096,8192,16384,32768):
  H,D,C,SUB=32,128,64,16;NT=(T+C-1)//C
@@ -17,7 +17,8 @@ for T in (1024,2048,4096,8192,16384,32768):
   n=prod(shape)*itemsize;total+=n
   rows.append({"T":T,"scope":"core_cross_stage","tensor":name,"shape":str(list(shape)),"dtype":dtype,"bytes":n,"MiB":n/(1<<20)})
  rows.append({"T":T,"scope":"core_cross_stage","tensor":"TOTAL","shape":"","dtype":"","bytes":total,"MiB":total/(1<<20)})
- # core_prefill_prefix borrows the graph's FP32 prefix; Work.prefix is empty.
+ # core_prefill_prefix borrows the graph's FP32 prefix. A retained Work.prefix
+ # from an earlier owned-prefix call is unused and excluded from logical bytes.
  n=T*H*D*4
  rows.append({"T":T,"scope":"borrowed_graph_buffer","tensor":"prefix","shape":str([T,H,D]),"dtype":"fp32","bytes":n,"MiB":n/(1<<20)})
  raw=(3*T*H*D+T*H*D+T*H*D+T*H)*2
@@ -26,5 +27,5 @@ with (OUT/"staging_bytes.csv").open("w",newline="") as f:
  w=csv.DictWriter(f,fieldnames=list(rows[0]));w.writeheader();w.writerows(rows)
 (OUT/"inventory.json").write_text(json.dumps({"complete":True,"rows":rows,"source_sha256":hashlib.sha256(source.read_bytes()).hexdigest(),
  "scope":"Live logical array sizes. Excludes thread-local GEMM packing scratch, source inputs/output, and retained capacity above current T.",
- "prefix":"Borrowed activated prefix in graph workspace; not owned by V7 Work. Norm reuses the same value buffer."},indent=2)+"\n")
+ "prefix":"Borrowed activated prefix in graph workspace; no Work.prefix is accessed. Previously constructed owned-prefix storage may be retained and is excluded. Norm reuses the same graph value buffer."},indent=2)+"\n")
 print("V7_INVENTORY",[(r["T"],r["MiB"]) for r in rows if r["tensor"]=="TOTAL"],flush=True)

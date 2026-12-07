@@ -44,6 +44,7 @@ def generate(job,name,phase,arm,detail=False,capture=False):
  key=job["id"];status["input_sha256"][key]=digest(ids)
  tokens=64 if decode else 1
  c={"variant":name,"case":key,"phase":phase,"arm":arm,"sample":sample,"detail":detail,
+ "storage_audit":phase=="warmup" and bool(CFG.get("storage_audit")),
  "capture":capture,"prefill_variant":job.get("prefill_variant",CFG.get("fixed_prefill","S3")) if decode else name}
  set_control(c);lo=TRACE.stat().st_size;mo=MTRACE.stat().st_size
  rids=[f"clean_{sample}_{i}" for i in range(B)]
@@ -98,6 +99,7 @@ def generate(job,name,phase,arm,detail=False,capture=False):
  "workspace_delta":growth,"coverage":{"extend":1,"decode":63 if decode else 0,"batch":B,"input_length":L,"cached_tokens":0},
  "workers":models[-1]["workers"],"elapsed_ms":(finished-started)/1e6}
  if detail:row["detail"]=layers
+ if c["storage_audit"]:row["storage_audit"]=[x["raw_input_storage"] for x in layers]
  with RAW.open("a") as f:f.write(json.dumps(row,separators=(",",":"))+"\n")
  return row
 try:

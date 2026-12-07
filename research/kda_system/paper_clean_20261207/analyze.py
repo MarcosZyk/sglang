@@ -6,6 +6,8 @@ p=argparse.ArgumentParser();p.add_argument("root");p.add_argument("--stage0",act
 ROOT=Path(args.root);records=[];parity={};loads=[]
 for folder in sorted(ROOT.glob("load*")):
  s=json.loads((folder/"status.json").read_text())
+ if s["config"].get("validation_only"):
+  raise RuntimeError(("functional validation has no accepted latency statistics",folder))
  if not s["complete"] and not args.allow_partial:
   raise RuntimeError(("incomplete load",folder,s.get("error")))
  loads.append(s)

@@ -2,6 +2,7 @@
 from pathlib import Path
 import argparse,json
 p=argparse.ArgumentParser();p.add_argument("--final",choices=("S3","Shared"),required=True);a=p.parse_args()
+assert Path("/.dockerenv").exists()
 HERE=Path(__file__).resolve().parent
 def write(path,jobs,P=64):
  path.write_text(json.dumps({"cores":P,"pairs":5,"samples_per_arm":5,"wait_policy":"ACTIVE",

@@ -8,4 +8,5 @@
 正确性：token逐位一致，数值/状态bitwise或NRMS阈值，真实EXTEND/DECODE几何，零稳态workspace扩容/pool miss。
 最终 publication_check 必须逐项判断，不将缺测项目默认通过。仅正文五包，无附录实验。
 
-当前状态：六长度、32/48/80 核数值、五 batch decode 64 步、V7 分解与真实分层插桩的功能验证通过。Stage0 v5/v6 未通过；宿主 SMT 兄弟仍在线且共享。正式 EXP-1～5 时延矩阵等待物理核隔离及新的三加载 Stage0，见 evidence/REPORT_CN.md 与 HOST_ISOLATION_CN.md。
+当前状态：grow-only 修复后的六长度数值、大小形状切换复用，以及 32K/1K 全模型零扩容功能验证通过。此前 32/48/80 核数值、五 batch decode 64 步、V7 分解与真实分层插桩证据保留各自原版本。Stage0 v5/v6 未通过；宿主 SMT 兄弟仍在线且共享。正式 EXP-1～5 时延矩阵等待可验证的静默测量时段及新的三加载 Stage0，见 evidence/REPORT_CN.md 与 HOST_ISOLATION_CN.md。
+后续 campaign 必须提供 --stage0-root，且 gate 的 native receipt 和 serving 源码 SHA 与当前版本一致。validation_only 功能冒烟不能生成正式时延统计。

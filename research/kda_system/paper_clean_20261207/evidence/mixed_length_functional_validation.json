@@ -1,0 +1,947 @@
+{
+  "complete": true,
+  "validation_only": true,
+  "publication_pass": false,
+  "scope": "Full-model mixed-length functional audit. Timing values in retained raw rows are excluded from acceptance and the report.",
+  "main_requests": 9,
+  "audited_forward_windows": 9,
+  "steady_workspace_growth_zero": true,
+  "gpu_newly_initialized_bytes": 0,
+  "pool_miss_zero": true,
+  "cross_arm_tokens_identical": true,
+  "cores": 64,
+  "lengths": [
+    1024,
+    32768
+  ],
+  "contrasts": [
+    [
+      "G",
+      "S3"
+    ],
+    [
+      "S3",
+      "Shared"
+    ],
+    [
+      "G",
+      "S3"
+    ]
+  ],
+  "raw_input_storage": [
+    {
+      "T": 32768,
+      "variant": "Shared",
+      "sample": "l0_s1",
+      "tensors": [
+        {
+          "name": "mixed_qkv",
+          "shape": [
+            32768,
+            12288
+          ],
+          "stride": [
+            12576,
+            1
+          ],
+          "dtype": "torch.bfloat16",
+          "logical_bytes": 805306368,
+          "storage_bytes": 824180736,
+          "storage_ptr": 140266175971392,
+          "storage_offset": 0
+        },
+        {
+          "name": "raw_gate",
+          "shape": [
+            32768,
+            4096
+          ],
+          "stride": [
+            4096,
+            1
+          ],
+          "dtype": "torch.bfloat16",
+          "logical_bytes": 268435456,
+          "storage_bytes": 536870912,
+          "storage_ptr": 140265639096384,
+          "storage_offset": 0
+        },
+        {
+          "name": "raw_beta",
+          "shape": [
+            32768,
+            32
+          ],
+          "stride": [
+            12576,
+            1
+          ],
+          "dtype": "torch.bfloat16",
+          "logical_bytes": 2097152,
+          "storage_bytes": 824180736,
+          "storage_ptr": 140266175971392,
+          "storage_offset": 12288
+        },
+        {
+          "name": "raw_norm_gate",
+          "shape": [
+            32768,
+            4096
+          ],
+          "stride": [
+            4096,
+            1
+          ],
+          "dtype": "torch.bfloat16",
+          "logical_bytes": 268435456,
+          "storage_bytes": 536870912,
+          "storage_ptr": 140265639096384,
+          "storage_offset": 134217728
+        }
+      ],
+      "logical_bytes": 1344274432,
+      "unique_storage_bytes": 1361051648,
+      "unique_storages": 2
+    },
+    {
+      "T": 32768,
+      "variant": "Shared",
+      "sample": "l0_s2",
+      "tensors": [
+        {
+          "name": "mixed_qkv",
+          "shape": [
+            32768,
+            12288
+          ],
+          "stride": [
+            12576,
+            1
+          ],
+          "dtype": "torch.bfloat16",
+          "logical_bytes": 805306368,
+          "storage_bytes": 824180736,
+          "storage_ptr": 140266175971392,
+          "storage_offset": 0
+        },
+        {
+          "name": "raw_gate",
+          "shape": [
+            32768,
+            4096
+          ],
+          "stride": [
+            4096,
+            1
+          ],
+          "dtype": "torch.bfloat16",
+          "logical_bytes": 268435456,
+          "storage_bytes": 536870912,
+          "storage_ptr": 140265639096384,
+          "storage_offset": 0
+        },
+        {
+          "name": "raw_beta",
+          "shape": [
+            32768,
+            32
+          ],
+          "stride": [
+            12576,
+            1
+          ],
+          "dtype": "torch.bfloat16",
+          "logical_bytes": 2097152,
+          "storage_bytes": 824180736,
+          "storage_ptr": 140266175971392,
+          "storage_offset": 12288
+        },
+        {
+          "name": "raw_norm_gate",
+          "shape": [
+            32768,
+            4096
+          ],
+          "stride": [
+            4096,
+            1
+          ],
+          "dtype": "torch.bfloat16",
+          "logical_bytes": 268435456,
+          "storage_bytes": 536870912,
+          "storage_ptr": 140265639096384,
+          "storage_offset": 134217728
+        }
+      ],
+      "logical_bytes": 1344274432,
+      "unique_storage_bytes": 1361051648,
+      "unique_storages": 2
+    },
+    {
+      "T": 32768,
+      "variant": "S3",
+      "sample": "l0_s3",
+      "tensors": [
+        {
+          "name": "mixed_qkv",
+          "shape": [
+            32768,
+            12288
+          ],
+          "stride": [
+            12576,
+            1
+          ],
+          "dtype": "torch.bfloat16",
+          "logical_bytes": 805306368,
+          "storage_bytes": 824180736,
+          "storage_ptr": 140266175971392,
+          "storage_offset": 0
+        },
+        {
+          "name": "raw_gate",
+          "shape": [
+            32768,
+            4096
+          ],
+          "stride": [
+            4096,
+            1
+          ],
+          "dtype": "torch.bfloat16",
+          "logical_bytes": 268435456,
+          "storage_bytes": 536870912,
+          "storage_ptr": 140265639096384,
+          "storage_offset": 0
+        },
+        {
+          "name": "raw_beta",
+          "shape": [
+            32768,
+            32
+          ],
+          "stride": [
+            12576,
+            1
+          ],
+          "dtype": "torch.bfloat16",
+          "logical_bytes": 2097152,
+          "storage_bytes": 824180736,
+          "storage_ptr": 140266175971392,
+          "storage_offset": 12288
+        },
+        {
+          "name": "raw_norm_gate",
+          "shape": [
+            32768,
+            4096
+          ],
+          "stride": [
+            4096,
+            1
+          ],
+          "dtype": "torch.bfloat16",
+          "logical_bytes": 268435456,
+          "storage_bytes": 536870912,
+          "storage_ptr": 140265639096384,
+          "storage_offset": 134217728
+        }
+      ],
+      "logical_bytes": 1344274432,
+      "unique_storage_bytes": 1361051648,
+      "unique_storages": 2
+    },
+    {
+      "T": 32768,
+      "variant": "S3",
+      "sample": "l0_s4",
+      "tensors": [
+        {
+          "name": "mixed_qkv",
+          "shape": [
+            32768,
+            12288
+          ],
+          "stride": [
+            12576,
+            1
+          ],
+          "dtype": "torch.bfloat16",
+          "logical_bytes": 805306368,
+          "storage_bytes": 824180736,
+          "storage_ptr": 140266175971392,
+          "storage_offset": 0
+        },
+        {
+          "name": "raw_gate",
+          "shape": [
+            32768,
+            4096
+          ],
+          "stride": [
+            4096,
+            1
+          ],
+          "dtype": "torch.bfloat16",
+          "logical_bytes": 268435456,
+          "storage_bytes": 536870912,
+          "storage_ptr": 140265639096384,
+          "storage_offset": 0
+        },
+        {
+          "name": "raw_beta",
+          "shape": [
+            32768,
+            32
+          ],
+          "stride": [
+            12576,
+            1
+          ],
+          "dtype": "torch.bfloat16",
+          "logical_bytes": 2097152,
+          "storage_bytes": 824180736,
+          "storage_ptr": 140266175971392,
+          "storage_offset": 12288
+        },
+        {
+          "name": "raw_norm_gate",
+          "shape": [
+            32768,
+            4096
+          ],
+          "stride": [
+            4096,
+            1
+          ],
+          "dtype": "torch.bfloat16",
+          "logical_bytes": 268435456,
+          "storage_bytes": 536870912,
+          "storage_ptr": 140265639096384,
+          "storage_offset": 134217728
+        }
+      ],
+      "logical_bytes": 1344274432,
+      "unique_storage_bytes": 1361051648,
+      "unique_storages": 2
+    },
+    {
+      "T": 1024,
+      "variant": "G",
+      "sample": "l0_s5",
+      "tensors": [
+        {
+          "name": "mixed_qkv",
+          "shape": [
+            1024,
+            12288
+          ],
+          "stride": [
+            12576,
+            1
+          ],
+          "dtype": "torch.bfloat16",
+          "logical_bytes": 25165824,
+          "storage_bytes": 25755648,
+          "storage_ptr": 140280585449536,
+          "storage_offset": 0
+        },
+        {
+          "name": "raw_gate",
+          "shape": [
+            1024,
+            4096
+          ],
+          "stride": [
+            4096,
+            1
+          ],
+          "dtype": "torch.bfloat16",
+          "logical_bytes": 8388608,
+          "storage_bytes": 16777216,
+          "storage_ptr": 140280829300800,
+          "storage_offset": 0
+        },
+        {
+          "name": "raw_beta",
+          "shape": [
+            1024,
+            32
+          ],
+          "stride": [
+            12576,
+            1
+          ],
+          "dtype": "torch.bfloat16",
+          "logical_bytes": 65536,
+          "storage_bytes": 25755648,
+          "storage_ptr": 140280585449536,
+          "storage_offset": 12288
+        },
+        {
+          "name": "raw_norm_gate",
+          "shape": [
+            1024,
+            4096
+          ],
+          "stride": [
+            4096,
+            1
+          ],
+          "dtype": "torch.bfloat16",
+          "logical_bytes": 8388608,
+          "storage_bytes": 16777216,
+          "storage_ptr": 140280829300800,
+          "storage_offset": 4194304
+        }
+      ],
+      "logical_bytes": 42008576,
+      "unique_storage_bytes": 42532864,
+      "unique_storages": 2
+    },
+    {
+      "T": 1024,
+      "variant": "G",
+      "sample": "l0_s6",
+      "tensors": [
+        {
+          "name": "mixed_qkv",
+          "shape": [
+            1024,
+            12288
+          ],
+          "stride": [
+            12576,
+            1
+          ],
+          "dtype": "torch.bfloat16",
+          "logical_bytes": 25165824,
+          "storage_bytes": 25755648,
+          "storage_ptr": 140280585449536,
+          "storage_offset": 0
+        },
+        {
+          "name": "raw_gate",
+          "shape": [
+            1024,
+            4096
+          ],
+          "stride": [
+            4096,
+            1
+          ],
+          "dtype": "torch.bfloat16",
+          "logical_bytes": 8388608,
+          "storage_bytes": 16777216,
+          "storage_ptr": 140280846082112,
+          "storage_offset": 0
+        },
+        {
+          "name": "raw_beta",
+          "shape": [
+            1024,
+            32
+          ],
+          "stride": [
+            12576,
+            1
+          ],
+          "dtype": "torch.bfloat16",
+          "logical_bytes": 65536,
+          "storage_bytes": 25755648,
+          "storage_ptr": 140280585449536,
+          "storage_offset": 12288
+        },
+        {
+          "name": "raw_norm_gate",
+          "shape": [
+            1024,
+            4096
+          ],
+          "stride": [
+            4096,
+            1
+          ],
+          "dtype": "torch.bfloat16",
+          "logical_bytes": 8388608,
+          "storage_bytes": 16777216,
+          "storage_ptr": 140280846082112,
+          "storage_offset": 4194304
+        }
+      ],
+      "logical_bytes": 42008576,
+      "unique_storage_bytes": 42532864,
+      "unique_storages": 2
+    },
+    {
+      "T": 1024,
+      "variant": "S3",
+      "sample": "l0_s7",
+      "tensors": [
+        {
+          "name": "mixed_qkv",
+          "shape": [
+            1024,
+            12288
+          ],
+          "stride": [
+            12576,
+            1
+          ],
+          "dtype": "torch.bfloat16",
+          "logical_bytes": 25165824,
+          "storage_bytes": 25755648,
+          "storage_ptr": 140280585449536,
+          "storage_offset": 0
+        },
+        {
+          "name": "raw_gate",
+          "shape": [
+            1024,
+            4096
+          ],
+          "stride": [
+            4096,
+            1
+          ],
+          "dtype": "torch.bfloat16",
+          "logical_bytes": 8388608,
+          "storage_bytes": 16777216,
+          "storage_ptr": 140280829300800,
+          "storage_offset": 0
+        },
+        {
+          "name": "raw_beta",
+          "shape": [
+            1024,
+            32
+          ],
+          "stride": [
+            12576,
+            1
+          ],
+          "dtype": "torch.bfloat16",
+          "logical_bytes": 65536,
+          "storage_bytes": 25755648,
+          "storage_ptr": 140280585449536,
+          "storage_offset": 12288
+        },
+        {
+          "name": "raw_norm_gate",
+          "shape": [
+            1024,
+            4096
+          ],
+          "stride": [
+            4096,
+            1
+          ],
+          "dtype": "torch.bfloat16",
+          "logical_bytes": 8388608,
+          "storage_bytes": 16777216,
+          "storage_ptr": 140280829300800,
+          "storage_offset": 4194304
+        }
+      ],
+      "logical_bytes": 42008576,
+      "unique_storage_bytes": 42532864,
+      "unique_storages": 2
+    },
+    {
+      "T": 1024,
+      "variant": "S3",
+      "sample": "l0_s8",
+      "tensors": [
+        {
+          "name": "mixed_qkv",
+          "shape": [
+            1024,
+            12288
+          ],
+          "stride": [
+            12576,
+            1
+          ],
+          "dtype": "torch.bfloat16",
+          "logical_bytes": 25165824,
+          "storage_bytes": 25755648,
+          "storage_ptr": 140280585449536,
+          "storage_offset": 0
+        },
+        {
+          "name": "raw_gate",
+          "shape": [
+            1024,
+            4096
+          ],
+          "stride": [
+            4096,
+            1
+          ],
+          "dtype": "torch.bfloat16",
+          "logical_bytes": 8388608,
+          "storage_bytes": 16777216,
+          "storage_ptr": 140280846082112,
+          "storage_offset": 0
+        },
+        {
+          "name": "raw_beta",
+          "shape": [
+            1024,
+            32
+          ],
+          "stride": [
+            12576,
+            1
+          ],
+          "dtype": "torch.bfloat16",
+          "logical_bytes": 65536,
+          "storage_bytes": 25755648,
+          "storage_ptr": 140280585449536,
+          "storage_offset": 12288
+        },
+        {
+          "name": "raw_norm_gate",
+          "shape": [
+            1024,
+            4096
+          ],
+          "stride": [
+            4096,
+            1
+          ],
+          "dtype": "torch.bfloat16",
+          "logical_bytes": 8388608,
+          "storage_bytes": 16777216,
+          "storage_ptr": 140280846082112,
+          "storage_offset": 4194304
+        }
+      ],
+      "logical_bytes": 42008576,
+      "unique_storage_bytes": 42532864,
+      "unique_storages": 2
+    },
+    {
+      "T": 32768,
+      "variant": "S3",
+      "sample": "l0_s9",
+      "tensors": [
+        {
+          "name": "mixed_qkv",
+          "shape": [
+            32768,
+            12288
+          ],
+          "stride": [
+            12576,
+            1
+          ],
+          "dtype": "torch.bfloat16",
+          "logical_bytes": 805306368,
+          "storage_bytes": 824180736,
+          "storage_ptr": 140266175971392,
+          "storage_offset": 0
+        },
+        {
+          "name": "raw_gate",
+          "shape": [
+            32768,
+            4096
+          ],
+          "stride": [
+            4096,
+            1
+          ],
+          "dtype": "torch.bfloat16",
+          "logical_bytes": 268435456,
+          "storage_bytes": 536870912,
+          "storage_ptr": 140265639096384,
+          "storage_offset": 0
+        },
+        {
+          "name": "raw_beta",
+          "shape": [
+            32768,
+            32
+          ],
+          "stride": [
+            12576,
+            1
+          ],
+          "dtype": "torch.bfloat16",
+          "logical_bytes": 2097152,
+          "storage_bytes": 824180736,
+          "storage_ptr": 140266175971392,
+          "storage_offset": 12288
+        },
+        {
+          "name": "raw_norm_gate",
+          "shape": [
+            32768,
+            4096
+          ],
+          "stride": [
+            4096,
+            1
+          ],
+          "dtype": "torch.bfloat16",
+          "logical_bytes": 268435456,
+          "storage_bytes": 536870912,
+          "storage_ptr": 140265639096384,
+          "storage_offset": 134217728
+        }
+      ],
+      "logical_bytes": 1344274432,
+      "unique_storage_bytes": 1361051648,
+      "unique_storages": 2
+    },
+    {
+      "T": 32768,
+      "variant": "S3",
+      "sample": "l0_s10",
+      "tensors": [
+        {
+          "name": "mixed_qkv",
+          "shape": [
+            32768,
+            12288
+          ],
+          "stride": [
+            12576,
+            1
+          ],
+          "dtype": "torch.bfloat16",
+          "logical_bytes": 805306368,
+          "storage_bytes": 824180736,
+          "storage_ptr": 140266175971392,
+          "storage_offset": 0
+        },
+        {
+          "name": "raw_gate",
+          "shape": [
+            32768,
+            4096
+          ],
+          "stride": [
+            4096,
+            1
+          ],
+          "dtype": "torch.bfloat16",
+          "logical_bytes": 268435456,
+          "storage_bytes": 536870912,
+          "storage_ptr": 140265639096384,
+          "storage_offset": 0
+        },
+        {
+          "name": "raw_beta",
+          "shape": [
+            32768,
+            32
+          ],
+          "stride": [
+            12576,
+            1
+          ],
+          "dtype": "torch.bfloat16",
+          "logical_bytes": 2097152,
+          "storage_bytes": 824180736,
+          "storage_ptr": 140266175971392,
+          "storage_offset": 12288
+        },
+        {
+          "name": "raw_norm_gate",
+          "shape": [
+            32768,
+            4096
+          ],
+          "stride": [
+            4096,
+            1
+          ],
+          "dtype": "torch.bfloat16",
+          "logical_bytes": 268435456,
+          "storage_bytes": 536870912,
+          "storage_ptr": 140265639096384,
+          "storage_offset": 134217728
+        }
+      ],
+      "logical_bytes": 1344274432,
+      "unique_storage_bytes": 1361051648,
+      "unique_storages": 2
+    },
+    {
+      "T": 32768,
+      "variant": "G",
+      "sample": "l0_s11",
+      "tensors": [
+        {
+          "name": "mixed_qkv",
+          "shape": [
+            32768,
+            12288
+          ],
+          "stride": [
+            12576,
+            1
+          ],
+          "dtype": "torch.bfloat16",
+          "logical_bytes": 805306368,
+          "storage_bytes": 824180736,
+          "storage_ptr": 140266175971392,
+          "storage_offset": 0
+        },
+        {
+          "name": "raw_gate",
+          "shape": [
+            32768,
+            4096
+          ],
+          "stride": [
+            4096,
+            1
+          ],
+          "dtype": "torch.bfloat16",
+          "logical_bytes": 268435456,
+          "storage_bytes": 536870912,
+          "storage_ptr": 140265639096384,
+          "storage_offset": 0
+        },
+        {
+          "name": "raw_beta",
+          "shape": [
+            32768,
+            32
+          ],
+          "stride": [
+            12576,
+            1
+          ],
+          "dtype": "torch.bfloat16",
+          "logical_bytes": 2097152,
+          "storage_bytes": 824180736,
+          "storage_ptr": 140266175971392,
+          "storage_offset": 12288
+        },
+        {
+          "name": "raw_norm_gate",
+          "shape": [
+            32768,
+            4096
+          ],
+          "stride": [
+            4096,
+            1
+          ],
+          "dtype": "torch.bfloat16",
+          "logical_bytes": 268435456,
+          "storage_bytes": 536870912,
+          "storage_ptr": 140265639096384,
+          "storage_offset": 134217728
+        }
+      ],
+      "logical_bytes": 1344274432,
+      "unique_storage_bytes": 1361051648,
+      "unique_storages": 2
+    },
+    {
+      "T": 32768,
+      "variant": "G",
+      "sample": "l0_s12",
+      "tensors": [
+        {
+          "name": "mixed_qkv",
+          "shape": [
+            32768,
+            12288
+          ],
+          "stride": [
+            12576,
+            1
+          ],
+          "dtype": "torch.bfloat16",
+          "logical_bytes": 805306368,
+          "storage_bytes": 824180736,
+          "storage_ptr": 140266175971392,
+          "storage_offset": 0
+        },
+        {
+          "name": "raw_gate",
+          "shape": [
+            32768,
+            4096
+          ],
+          "stride": [
+            4096,
+            1
+          ],
+          "dtype": "torch.bfloat16",
+          "logical_bytes": 268435456,
+          "storage_bytes": 536870912,
+          "storage_ptr": 140265639096384,
+          "storage_offset": 0
+        },
+        {
+          "name": "raw_beta",
+          "shape": [
+            32768,
+            32
+          ],
+          "stride": [
+            12576,
+            1
+          ],
+          "dtype": "torch.bfloat16",
+          "logical_bytes": 2097152,
+          "storage_bytes": 824180736,
+          "storage_ptr": 140266175971392,
+          "storage_offset": 12288
+        },
+        {
+          "name": "raw_norm_gate",
+          "shape": [
+            32768,
+            4096
+          ],
+          "stride": [
+            4096,
+            1
+          ],
+          "dtype": "torch.bfloat16",
+          "logical_bytes": 268435456,
+          "storage_bytes": 536870912,
+          "storage_ptr": 140265639096384,
+          "storage_offset": 134217728
+        }
+      ],
+      "logical_bytes": 1344274432,
+      "unique_storage_bytes": 1361051648,
+      "unique_storages": 2
+    }
+  ],
+  "native_receipt": {
+    "complete": true,
+    "source_sha256": "da760bbc941eb8b3b04a0ce5b8348f222c3ce4db278bdd77296a29a5d74dcf97",
+    "builder_sha256": "8cde3f239ce17a921b896ae7950c3a4754d72fbac5b181e836f91f22bbe8e9a9",
+    "binary": "/workspace/.cache/torch_extensions/kda_paper_clean_20261207/kda_paper_clean_20261207.so",
+    "binary_sha256": "c5841f12ef82d40b4f979ad1ec8cd59c1c668f345728406c4c43048a445b244a",
+    "gpu_audit_source_sha256": "dbbb7d8871bf305844eba7410b2a27717de6eb1ee5aac70afc0d4594cfbf3990",
+    "gpu_audit_binary_sha256": "58d47409e5b9eba6dd40c64d5e851e4b10d876a0452586687b38e5d05e7e8f73",
+    "affinity_source_sha256": "4fb608f9d8ccff5aa9fd8fac6d5081e257e54c56c1b49fd5c68cf58da5b5361c",
+    "affinity_binary_sha256": "d733985aeb5bbe7a15f37404e7db1f3e84d51a71257d488cb027226b8363e453",
+    "flags": [
+      "-O3",
+      "-march=native",
+      "-DCPU_CAPABILITY_AVX512",
+      "-fopenmp"
+    ],
+    "dependencies": {
+      "kda_head_reuse_20261202/kda_head_reuse_20261202.so": "ed9b12266187f9466c07ee056b73717ccc03f3d4834cd50f2736db21cb34784d",
+      "kda_state_io_cw_20261202/kda_state_io_cw_20261202.so": "95cfc3135ec619e60332233bc81f5f7b7e026213b11b3087dd3c5cf2c24e9f30",
+      "kda_gpu_port_v7_20261201/kda_gpu_port_v7.so": "851c25a0a6ba82b95fa92516598214ae727acb56ad8979cb24a32e9d6f3bba26",
+      "kda_budget_team_20261204/kda_budget_team_20261204.so": "23e26cf987d332fbb86105195b4ca7e01da35dcbf3c903a31e253f515f2d4f8c",
+      "kda_decode_custom_20261202/kda_decode_custom_20261202.so": "348d340afe4f65427431163e34af3e80ad483fccb15b2afa36a3e68ffba6faf0"
+    }
+  },
+  "status_sha256": "6aab2040dacd045a4321fcef5115204a6f03b59ecd15ffb10a72624e70b0a920",
+  "raw_samples_sha256": "05a43d8d2493d409de7da814380b57791bc3b12a79fdf7479e42c29fa20b25b0"
+}
