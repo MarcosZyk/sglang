@@ -23,7 +23,8 @@ sys.path.insert(0,str(ROOT/"research/kda_system/decode_paper_20261203/frozen_run
 import decode_route
 for rel in ("kda_head_reuse_20261202/kda_head_reuse_20261202.so",
  "kda_state_io_cw_20261202/kda_state_io_cw_20261202.so","kda_budget_team_20261204/kda_budget_team_20261204.so",
- "kda_paper_prefill_20261203/kda_paper_prefill_20261203.so","kda_paper_clean_20261207/kda_paper_clean_20261207.so"):
+ "kda_paper_prefill_20261203/kda_paper_prefill_20261203.so","kda_paper_clean_20261207/kda_paper_gpu_v7_audit.so",
+ "kda_paper_clean_20261207/kda_paper_clean_20261207.so"):
  torch.ops.load_library(str(ROOT/".cache/torch_extensions"/rel))
 def error(a,b):
  bitwise=bool(torch.equal(a.contiguous().view(torch.uint8),b.contiguous().view(torch.uint8)))
@@ -31,8 +32,12 @@ def error(a,b):
  return {"bitwise":bitwise,"nrms":float((af-bf).square().mean().sqrt()/bf.square().mean().sqrt().clamp_min(1e-12)),
  "max_abs":float((af-bf).abs().max()),"finite":bool(torch.isfinite(af).all())}
 rows=[]
-for path in sorted(Path(args.captures).rglob("*.pt")):
- original=torch.load(path,map_location="cpu",weights_only=False)["args"];decode=original[17]
+cap=Path(args.captures)
+paths=[cap] if cap.is_file() else sorted(cap.rglob("*.pt"))
+for path in paths:
+ original=torch.load(path,map_location="cpu",weights_only=False)["args"]
+ if len(original)==18:original=list(original)+[0,False]
+ decode=original[17]
  idx=original[12].long();active=idx[idx>=0]
  def outputs(out,vals):return (out.clone(),vals[10][active].clone(),vals[11][active].clone())
  def call(variant,namespace):
@@ -68,6 +73,6 @@ for path in sorted(Path(args.captures).rglob("*.pt")):
   rows.append({"capture":str(path),"variant":"FuseRow1","reference":"Base","steps":64,"errors":errs,"nrms_limit":.02})
  print("CLEAN_NUMERIC_CAPTURE",path,flush=True)
 result={"complete":True,"records":rows,"binding":str(binding),"cores":P,
- "capture_sha256":{str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in Path(args.captures).rglob("*.pt")}}
+ "capture_sha256":{str(p):hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}}
 Path(args.output).write_text(json.dumps(result,indent=2)+"\n")
 print("CLEAN_NUMERICS_COMPLETE",len(rows),flush=True)

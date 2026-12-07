@@ -82,7 +82,7 @@ CoreResult invoke_core(
     args={q,k,v,gate_or_prefix,beta,state,idx,cu,int64_t(32),
           int64_t(is_decode?2:7),int64_t(447)};
   } else if(variant==0) {
-    name="kda_gpu_port_v7::core_prefill_prefix";
+    name="kda_paper_gpu_v7::core_prefill_prefix";
     args={q,k,v,gate_or_prefix,beta,state,idx,cu,int64_t(64),true,safe_gate,false};
   } else if(variant>=5) {
     name="kda_budget_team::forward";
@@ -217,7 +217,8 @@ std::pair<at::Tensor,at::Tensor> gate_stage(const at::Tensor& raw_gate,
 
   // Each (sequence, chunk, head) owns 128 independent FP32 scans.
   struct Chunk {int64_t start,length;};
-  static thread_local std::vector<Chunk> chunks;
+  static thread_local std::vector<Chunk> chunk_storage;
+  auto& chunks=chunk_storage;  // Capture the caller-owned vector by reference.
   chunks.clear();
   auto cp=cu.data_ptr<int>();
   for(int64_t n=0;n<cu.numel()-1;++n)

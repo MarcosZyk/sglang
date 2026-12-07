@@ -26,7 +26,7 @@ def get(path):
 def set_control(c):write(CONTROL,c)
 def tail(path,offset):
  with path.open() as f:f.seek(offset);return [json.loads(s) for s in f if s.strip()]
-status={"complete":False,"load":args.load,"config":CFG,"source_sha256":{x.name:sha(x) for x in HERE.glob("*.py")},
+status={"complete":False,"load":args.load,"config":CFG,"source_sha256":{x:sha(HERE/x) for x in ("run_serving.py","runtime_clean.py","moe_runtime_clean.py","plugin/sitecustomize.py")},
  "config_sha256":sha(args.config),"model_revision":PLAN["model_revision"],"pairs":[],"warmups":[],
  "image_digest":"sha256:803a155b27835721da96406a79bd12be027adb72eefacf7e2262a21239504503",
  "native_receipt":json.loads((HERE/"build_receipt.json").read_text()),"input_provenance":json.loads((HERE/"inputs/provenance.json").read_text()),
@@ -120,7 +120,7 @@ try:
  "AMX_HEAD_ABLATION_CONTROL":str(CONTROL),"AMX_HEAD_ABLATION_TRACE":str(TRACE),"AMX_PAPER_MODEL_TRACE":str(MTRACE),
  "AMX_PAPER_CAPTURE_DIR":str(DEST/"captures"),"AMX_KDA_COOP_E2E":"1","AMX_KDA_AB_CONTROL":str(AB),
  "AMX_KDA_COOP_CONTROL":str(COOP),"AMX_KDA_COOP_TRACE":str(DEST/"unused.jsonl"),
- "AMX_MOE_DEFAULT_VARIANT":"candidate","AMX_MOE_WORKSPACE_MAX_TOKENS":str(max_tokens),
+ "AMX_MOE_DEFAULT_VARIANT":"candidate","AMX_KDA_SCRATCH_AUDIT":"1","AMX_MOE_WORKSPACE_MAX_TOKENS":str(max_tokens),
  "AMX_COOP_MAX_PREFILL_TOKENS":str(max_tokens),"AMX_POOL_MAX_BYTES":str(8<<30),
  "SGLANG_CPU_OMP_THREADS_BIND":",".join(map(str,cpus)),"OMP_NUM_THREADS":str(P),"OMP_THREAD_LIMIT":str(P),
  "OMP_PROC_BIND":"true","OMP_PLACES":",".join("{"+str(x)+"}" for x in cpus),

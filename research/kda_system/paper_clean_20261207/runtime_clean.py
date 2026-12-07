@@ -20,7 +20,7 @@ def counts(owner=None):
  s=pool_runtime.POOL.stats()
  r={"head_growth":int(torch.ops.kda_head_reuse.scratch_growth_count()),
  "cw64_growth":int(torch.ops.kda_cw64.growth()),"team_growth":int(torch.ops.kda_budget_team.growth()),
- "graph_growth":int(torch.ops.kda_paper_clean.growth()),"pool_misses":int(s["misses"]),
+ "graph_growth":int(torch.ops.kda_paper_clean.growth()),"gpu_growth":int(torch.ops.kda_paper_gpu_v7.growth()),"pool_misses":int(s["misses"]),
  **{"decode_"+k:int(v) for k,v in decode_route.COUNTERS.items()}}
  arena=getattr(owner,"_amx_moe_workspace",None)
  if arena:
@@ -50,7 +50,7 @@ def install():
  for rel in ("kda_head_reuse_20261202/kda_head_reuse_20261202.so",
  "kda_state_io_cw_20261202/kda_state_io_cw_20261202.so",
  "kda_budget_team_20261204/kda_budget_team_20261204.so",
- "kda_paper_clean_20261207/kda_paper_clean_20261207.so"):
+ "kda_paper_clean_20261207/kda_paper_gpu_v7_audit.so","kda_paper_clean_20261207/kda_paper_clean_20261207.so"):
   torch.ops.load_library(str(ROOT/".cache/torch_extensions"/rel))
  graph=torch.ops.kda_paper_clean
  base.variant=lambda:VARIANTS.get(control()["variant"],3)
