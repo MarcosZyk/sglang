@@ -9,6 +9,8 @@ domains=[range(8,40),range(48,80),range(88,120)];cpus=[domains[i%3][i//3] for i 
 assert not status.exists()
 fds={};previous={};records=0;errors=[];pmu={};pmu_previous={};pmu_errors=[]
 from pmu_group import PerfGroup
+from pmu_snapshot import SnapshotServer
+rpc=None
 def write_status(complete):
  status.write_text(json.dumps({"complete":complete,"samples":records,"errors":errors,"cores":cpus,
   "interval_seconds":a.interval,"pmu_available":len(pmu)==len(cpus),"pmu_errors":pmu_errors,
@@ -22,6 +24,7 @@ try:
   pmu_errors.append(repr(e))
   for group in pmu.values():group.close()
   pmu.clear()
+ if pmu and a.interval<1:rpc=SnapshotServer(root/"pmu.sock",pmu,fds)
  write_status(False)
  with (root/"msr_samples.jsonl").open("x",buffering=1) as output:
   deadline=time.monotonic()
@@ -49,6 +52,7 @@ try:
 except BaseException as e:
  errors.append(repr(e))
 finally:
+ if rpc:rpc.close()
  for fd in fds.values():os.close(fd)
  write_status(True)
  for group in pmu.values():group.close()

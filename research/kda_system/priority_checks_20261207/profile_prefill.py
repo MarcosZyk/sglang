@@ -32,6 +32,8 @@ def sample_freq():
   frequency.append({"perf_ns":time.perf_counter_ns(),"khz":values})
   stop.wait(.1)
 monitor=threading.Thread(target=sample_freq,daemon=True);monitor.start()
+from pmu_snapshot import snapshot,difference
+pmu_socket=Path(a.out).parent/"pmu.sock"
 rows=[]
 def bitwise(x,y):return torch.equal(x.contiguous().view(torch.uint8),y.contiguous().view(torch.uint8))
 try:
@@ -68,9 +70,13 @@ try:
   schedule=[(name,rep) for rep in range(a.reps) for name in ("S1","S2","S3","Shared","T8")]
   random.Random(20261207+T).shuffle(schedule)
   for name,rep in schedule:
-   timings={};reference=None;profile_metrics=None
+   timings={};reference=None;profile_metrics=None;pmu_record=None
    for instrument in ((False,True) if rep%2==0 else (True,False)):
-    state.copy_(initial);begin=time.perf_counter_ns();got=call(name,instrument);finished=time.perf_counter_ns()
+    state.copy_(initial)
+    pmu_before=snapshot(pmu_socket) if not instrument else None
+    begin=time.perf_counter_ns();got=call(name,instrument);finished=time.perf_counter_ns()
+    pmu_after=snapshot(pmu_socket) if not instrument else None
+    if not instrument:pmu_record=difference(pmu_before,pmu_after,begin,finished)
     timings[instrument]=(begin,finished)
     if instrument:profile_metrics=got[2]
     if reference is None:reference=(got[0].clone(),state.clone())
@@ -87,7 +93,7 @@ try:
    assert sum(r["prepare_chunks"] for r in fields)==prep_expected and sum(r["consume_chunks"] for r in fields)==consume_expected
    rows.append({"capture":path_string,"length":T,"variant":name,"rep":rep,"start_ns":start,"end_ns":end,
     "unprofiled_ms":(end-start)/1e6,"profiled_ms":(pe-ps)/1e6,"profile_overhead_ratio":(pe-ps)/(end-start),
-    "worker_ms":fields,"profile_bitwise":True,"prep_calls":prep_expected,"consume_calls":consume_expected})
+    "worker_ms":fields,"pmu_bracket":pmu_record,"profile_bitwise":True,"prep_calls":prep_expected,"consume_calls":consume_expected})
   # All current CPU variants implement the same arithmetic, including shared prep.
   refs=[]
   for name in ("S1","S2","S3","Shared","T8"):
