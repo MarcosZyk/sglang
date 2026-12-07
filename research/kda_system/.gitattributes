@@ -1,0 +1,2 @@
+# Preserve original CSV evidence bytes, including CRLF line endings.
+results/**/*.csv -text whitespace=cr-at-eol
