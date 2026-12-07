@@ -1,0 +1,1689 @@
+{
+  "complete": true,
+  "records": [
+    {
+      "capture": "reports/kda_system/prefill_paper_20261203/captures/L1024.pt",
+      "variant": "G",
+      "reference": "frozen_paper",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "capture": "reports/kda_system/prefill_paper_20261203/captures/L1024.pt",
+      "variant": "S1",
+      "reference": "frozen_paper",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "capture": "reports/kda_system/prefill_paper_20261203/captures/L1024.pt",
+      "variant": "S2",
+      "reference": "frozen_paper",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "capture": "reports/kda_system/prefill_paper_20261203/captures/L1024.pt",
+      "variant": "S3",
+      "reference": "frozen_paper",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "capture": "reports/kda_system/prefill_paper_20261203/captures/L1024.pt",
+      "variant": "S64",
+      "reference": "frozen_paper",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "capture": "reports/kda_system/prefill_paper_20261203/captures/L1024.pt",
+      "variant": "S2",
+      "reference": "S1_same_algorithm",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "capture": "reports/kda_system/prefill_paper_20261203/captures/L1024.pt",
+      "variant": "S3",
+      "reference": "S1_same_algorithm",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "capture": "reports/kda_system/prefill_paper_20261203/captures/L1024.pt",
+      "variant": "Shared",
+      "reference": "S1_same_algorithm",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "capture": "reports/kda_system/prefill_paper_20261203/captures/L1024.pt",
+      "variant": "Uniform1",
+      "reference": "S1_same_algorithm",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "capture": "reports/kda_system/prefill_paper_20261203/captures/L1024.pt",
+      "variant": "S1",
+      "reference": "G_cross_algorithm",
+      "errors": [
+        {
+          "bitwise": false,
+          "nrms": 0.003932543998726373,
+          "max_abs": 0.001953125,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": false,
+          "nrms": 0.001157619950550412,
+          "max_abs": 0.0029607564210891724,
+          "finite": true
+        }
+      ],
+      "nrms_limit": 0.02,
+      "scope": "formal main prefill"
+    },
+    {
+      "capture": "reports/kda_system/prefill_paper_20261203/captures/L1024.pt",
+      "variant": "S64",
+      "reference": "G_cross_algorithm",
+      "errors": [
+        {
+          "bitwise": false,
+          "nrms": 0.00385142783793568,
+          "max_abs": 0.001953125,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": false,
+          "nrms": 0.0011639653121050834,
+          "max_abs": 0.003525853157043457,
+          "finite": true
+        }
+      ],
+      "nrms_limit": 0.02,
+      "scope": "formal main prefill"
+    },
+    {
+      "capture": "reports/kda_system/prefill_paper_20261203/captures/L16384.pt",
+      "variant": "G",
+      "reference": "frozen_paper",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "capture": "reports/kda_system/prefill_paper_20261203/captures/L16384.pt",
+      "variant": "S1",
+      "reference": "frozen_paper",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "capture": "reports/kda_system/prefill_paper_20261203/captures/L16384.pt",
+      "variant": "S2",
+      "reference": "frozen_paper",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "capture": "reports/kda_system/prefill_paper_20261203/captures/L16384.pt",
+      "variant": "S3",
+      "reference": "frozen_paper",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "capture": "reports/kda_system/prefill_paper_20261203/captures/L16384.pt",
+      "variant": "S64",
+      "reference": "frozen_paper",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "capture": "reports/kda_system/prefill_paper_20261203/captures/L16384.pt",
+      "variant": "S2",
+      "reference": "S1_same_algorithm",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "capture": "reports/kda_system/prefill_paper_20261203/captures/L16384.pt",
+      "variant": "S3",
+      "reference": "S1_same_algorithm",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "capture": "reports/kda_system/prefill_paper_20261203/captures/L16384.pt",
+      "variant": "Shared",
+      "reference": "S1_same_algorithm",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "capture": "reports/kda_system/prefill_paper_20261203/captures/L16384.pt",
+      "variant": "Uniform1",
+      "reference": "S1_same_algorithm",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "capture": "reports/kda_system/prefill_paper_20261203/captures/L16384.pt",
+      "variant": "S1",
+      "reference": "G_cross_algorithm",
+      "errors": [
+        {
+          "bitwise": false,
+          "nrms": 0.003985135804744645,
+          "max_abs": 0.0029296875,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": false,
+          "nrms": 0.0008159771832099393,
+          "max_abs": 0.0035573840141296387,
+          "finite": true
+        }
+      ],
+      "nrms_limit": 0.02,
+      "scope": "formal main prefill"
+    },
+    {
+      "capture": "reports/kda_system/prefill_paper_20261203/captures/L16384.pt",
+      "variant": "S64",
+      "reference": "G_cross_algorithm",
+      "errors": [
+        {
+          "bitwise": false,
+          "nrms": 0.003861033009013892,
+          "max_abs": 0.001953125,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": false,
+          "nrms": 0.0008175327941259018,
+          "max_abs": 0.003421306610107422,
+          "finite": true
+        }
+      ],
+      "nrms_limit": 0.02,
+      "scope": "formal main prefill"
+    },
+    {
+      "capture": "reports/kda_system/prefill_paper_20261203/captures/L2048.pt",
+      "variant": "G",
+      "reference": "frozen_paper",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "capture": "reports/kda_system/prefill_paper_20261203/captures/L2048.pt",
+      "variant": "S1",
+      "reference": "frozen_paper",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "capture": "reports/kda_system/prefill_paper_20261203/captures/L2048.pt",
+      "variant": "S2",
+      "reference": "frozen_paper",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "capture": "reports/kda_system/prefill_paper_20261203/captures/L2048.pt",
+      "variant": "S3",
+      "reference": "frozen_paper",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "capture": "reports/kda_system/prefill_paper_20261203/captures/L2048.pt",
+      "variant": "S64",
+      "reference": "frozen_paper",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "capture": "reports/kda_system/prefill_paper_20261203/captures/L2048.pt",
+      "variant": "S2",
+      "reference": "S1_same_algorithm",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "capture": "reports/kda_system/prefill_paper_20261203/captures/L2048.pt",
+      "variant": "S3",
+      "reference": "S1_same_algorithm",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "capture": "reports/kda_system/prefill_paper_20261203/captures/L2048.pt",
+      "variant": "Shared",
+      "reference": "S1_same_algorithm",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "capture": "reports/kda_system/prefill_paper_20261203/captures/L2048.pt",
+      "variant": "Uniform1",
+      "reference": "S1_same_algorithm",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "capture": "reports/kda_system/prefill_paper_20261203/captures/L2048.pt",
+      "variant": "S1",
+      "reference": "G_cross_algorithm",
+      "errors": [
+        {
+          "bitwise": false,
+          "nrms": 0.003978569913343816,
+          "max_abs": 0.001953125,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": false,
+          "nrms": 0.0009937011467923578,
+          "max_abs": 0.002905040979385376,
+          "finite": true
+        }
+      ],
+      "nrms_limit": 0.02,
+      "scope": "formal main prefill"
+    },
+    {
+      "capture": "reports/kda_system/prefill_paper_20261203/captures/L2048.pt",
+      "variant": "S64",
+      "reference": "G_cross_algorithm",
+      "errors": [
+        {
+          "bitwise": false,
+          "nrms": 0.0038701055733233835,
+          "max_abs": 0.001953125,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": false,
+          "nrms": 0.0009890303810153698,
+          "max_abs": 0.003458574414253235,
+          "finite": true
+        }
+      ],
+      "nrms_limit": 0.02,
+      "scope": "formal main prefill"
+    },
+    {
+      "capture": "reports/kda_system/prefill_paper_20261203/captures/L32768.pt",
+      "variant": "G",
+      "reference": "frozen_paper",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "capture": "reports/kda_system/prefill_paper_20261203/captures/L32768.pt",
+      "variant": "S1",
+      "reference": "frozen_paper",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "capture": "reports/kda_system/prefill_paper_20261203/captures/L32768.pt",
+      "variant": "S2",
+      "reference": "frozen_paper",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "capture": "reports/kda_system/prefill_paper_20261203/captures/L32768.pt",
+      "variant": "S3",
+      "reference": "frozen_paper",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "capture": "reports/kda_system/prefill_paper_20261203/captures/L32768.pt",
+      "variant": "S64",
+      "reference": "frozen_paper",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "capture": "reports/kda_system/prefill_paper_20261203/captures/L32768.pt",
+      "variant": "S2",
+      "reference": "S1_same_algorithm",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "capture": "reports/kda_system/prefill_paper_20261203/captures/L32768.pt",
+      "variant": "S3",
+      "reference": "S1_same_algorithm",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "capture": "reports/kda_system/prefill_paper_20261203/captures/L32768.pt",
+      "variant": "Shared",
+      "reference": "S1_same_algorithm",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "capture": "reports/kda_system/prefill_paper_20261203/captures/L32768.pt",
+      "variant": "Uniform1",
+      "reference": "S1_same_algorithm",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "capture": "reports/kda_system/prefill_paper_20261203/captures/L32768.pt",
+      "variant": "S1",
+      "reference": "G_cross_algorithm",
+      "errors": [
+        {
+          "bitwise": false,
+          "nrms": 0.0039789550672461255,
+          "max_abs": 0.0029296875,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": false,
+          "nrms": 0.0007947890896412064,
+          "max_abs": 0.004682302474975586,
+          "finite": true
+        }
+      ],
+      "nrms_limit": 0.02,
+      "scope": "formal main prefill"
+    },
+    {
+      "capture": "reports/kda_system/prefill_paper_20261203/captures/L32768.pt",
+      "variant": "S64",
+      "reference": "G_cross_algorithm",
+      "errors": [
+        {
+          "bitwise": false,
+          "nrms": 0.0038573531565669577,
+          "max_abs": 0.001953125,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": false,
+          "nrms": 0.0008045069334467712,
+          "max_abs": 0.00468134880065918,
+          "finite": true
+        }
+      ],
+      "nrms_limit": 0.02,
+      "scope": "formal main prefill"
+    },
+    {
+      "capture": "reports/kda_system/prefill_paper_20261203/captures/L4096.pt",
+      "variant": "G",
+      "reference": "frozen_paper",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "capture": "reports/kda_system/prefill_paper_20261203/captures/L4096.pt",
+      "variant": "S1",
+      "reference": "frozen_paper",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "capture": "reports/kda_system/prefill_paper_20261203/captures/L4096.pt",
+      "variant": "S2",
+      "reference": "frozen_paper",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "capture": "reports/kda_system/prefill_paper_20261203/captures/L4096.pt",
+      "variant": "S3",
+      "reference": "frozen_paper",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "capture": "reports/kda_system/prefill_paper_20261203/captures/L4096.pt",
+      "variant": "S64",
+      "reference": "frozen_paper",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "capture": "reports/kda_system/prefill_paper_20261203/captures/L4096.pt",
+      "variant": "S2",
+      "reference": "S1_same_algorithm",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "capture": "reports/kda_system/prefill_paper_20261203/captures/L4096.pt",
+      "variant": "S3",
+      "reference": "S1_same_algorithm",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "capture": "reports/kda_system/prefill_paper_20261203/captures/L4096.pt",
+      "variant": "Shared",
+      "reference": "S1_same_algorithm",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "capture": "reports/kda_system/prefill_paper_20261203/captures/L4096.pt",
+      "variant": "Uniform1",
+      "reference": "S1_same_algorithm",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "capture": "reports/kda_system/prefill_paper_20261203/captures/L4096.pt",
+      "variant": "S1",
+      "reference": "G_cross_algorithm",
+      "errors": [
+        {
+          "bitwise": false,
+          "nrms": 0.003977029927610908,
+          "max_abs": 0.001953125,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": false,
+          "nrms": 0.000900440832892523,
+          "max_abs": 0.002787575125694275,
+          "finite": true
+        }
+      ],
+      "nrms_limit": 0.02,
+      "scope": "formal main prefill"
+    },
+    {
+      "capture": "reports/kda_system/prefill_paper_20261203/captures/L4096.pt",
+      "variant": "S64",
+      "reference": "G_cross_algorithm",
+      "errors": [
+        {
+          "bitwise": false,
+          "nrms": 0.003858115714389015,
+          "max_abs": 0.001953125,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": false,
+          "nrms": 0.0009244615509068362,
+          "max_abs": 0.0033120661973953247,
+          "finite": true
+        }
+      ],
+      "nrms_limit": 0.02,
+      "scope": "formal main prefill"
+    },
+    {
+      "capture": "reports/kda_system/prefill_paper_20261203/captures/L8192.pt",
+      "variant": "G",
+      "reference": "frozen_paper",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "capture": "reports/kda_system/prefill_paper_20261203/captures/L8192.pt",
+      "variant": "S1",
+      "reference": "frozen_paper",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "capture": "reports/kda_system/prefill_paper_20261203/captures/L8192.pt",
+      "variant": "S2",
+      "reference": "frozen_paper",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "capture": "reports/kda_system/prefill_paper_20261203/captures/L8192.pt",
+      "variant": "S3",
+      "reference": "frozen_paper",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "capture": "reports/kda_system/prefill_paper_20261203/captures/L8192.pt",
+      "variant": "S64",
+      "reference": "frozen_paper",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "capture": "reports/kda_system/prefill_paper_20261203/captures/L8192.pt",
+      "variant": "S2",
+      "reference": "S1_same_algorithm",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "capture": "reports/kda_system/prefill_paper_20261203/captures/L8192.pt",
+      "variant": "S3",
+      "reference": "S1_same_algorithm",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "capture": "reports/kda_system/prefill_paper_20261203/captures/L8192.pt",
+      "variant": "Shared",
+      "reference": "S1_same_algorithm",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "capture": "reports/kda_system/prefill_paper_20261203/captures/L8192.pt",
+      "variant": "Uniform1",
+      "reference": "S1_same_algorithm",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "capture": "reports/kda_system/prefill_paper_20261203/captures/L8192.pt",
+      "variant": "S1",
+      "reference": "G_cross_algorithm",
+      "errors": [
+        {
+          "bitwise": false,
+          "nrms": 0.003991564882348236,
+          "max_abs": 0.0029296875,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": false,
+          "nrms": 0.0009540862973313706,
+          "max_abs": 0.00266420841217041,
+          "finite": true
+        }
+      ],
+      "nrms_limit": 0.02,
+      "scope": "formal main prefill"
+    },
+    {
+      "capture": "reports/kda_system/prefill_paper_20261203/captures/L8192.pt",
+      "variant": "S64",
+      "reference": "G_cross_algorithm",
+      "errors": [
+        {
+          "bitwise": false,
+          "nrms": 0.003862196375367731,
+          "max_abs": 0.001953125,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": false,
+          "nrms": 0.000957555448060077,
+          "max_abs": 0.002801179885864258,
+          "finite": true
+        }
+      ],
+      "nrms_limit": 0.02,
+      "scope": "formal main prefill"
+    }
+  ],
+  "binding": "OMP threads binding of Process 152194:\n\tOMP tid: 152194, core 8\n\tOMP tid: 152263, core 9\n\tOMP tid: 152264, core 10\n\tOMP tid: 152265, core 11\n\tOMP tid: 152266, core 12\n\tOMP tid: 152267, core 13\n\tOMP tid: 152268, core 14\n\tOMP tid: 152269, core 15\n\tOMP tid: 152270, core 16\n\tOMP tid: 152271, core 17\n\tOMP tid: 152272, core 18\n\tOMP tid: 152273, core 19\n\tOMP tid: 152274, core 20\n\tOMP tid: 152275, core 21\n\tOMP tid: 152276, core 22\n\tOMP tid: 152277, core 23\n\tOMP tid: 152278, core 24\n\tOMP tid: 152279, core 25\n\tOMP tid: 152280, core 26\n\tOMP tid: 152281, core 27\n\tOMP tid: 152282, core 28\n\tOMP tid: 152283, core 29\n\tOMP tid: 152284, core 48\n\tOMP tid: 152285, core 49\n\tOMP tid: 152286, core 50\n\tOMP tid: 152287, core 51\n\tOMP tid: 152288, core 52\n\tOMP tid: 152289, core 53\n\tOMP tid: 152290, core 54\n\tOMP tid: 152291, core 55\n\tOMP tid: 152292, core 56\n\tOMP tid: 152293, core 57\n\tOMP tid: 152294, core 58\n\tOMP tid: 152295, core 59\n\tOMP tid: 152296, core 60\n\tOMP tid: 152297, core 61\n\tOMP tid: 152298, core 62\n\tOMP tid: 152299, core 63\n\tOMP tid: 152300, core 64\n\tOMP tid: 152301, core 65\n\tOMP tid: 152302, core 66\n\tOMP tid: 152303, core 67\n\tOMP tid: 152304, core 68\n\tOMP tid: 152305, core 88\n\tOMP tid: 152306, core 89\n\tOMP tid: 152307, core 90\n\tOMP tid: 152308, core 91\n\tOMP tid: 152309, core 92\n\tOMP tid: 152310, core 93\n\tOMP tid: 152311, core 94\n\tOMP tid: 152312, core 95\n\tOMP tid: 152313, core 96\n\tOMP tid: 152314, core 97\n\tOMP tid: 152315, core 98\n\tOMP tid: 152316, core 99\n\tOMP tid: 152317, core 100\n\tOMP tid: 152318, core 101\n\tOMP tid: 152319, core 102\n\tOMP tid: 152320, core 103\n\tOMP tid: 152321, core 104\n\tOMP tid: 152322, core 105\n\tOMP tid: 152323, core 106\n\tOMP tid: 152324, core 107\n\tOMP tid: 152325, core 108\n",
+  "cores": 64,
+  "capture_sha256": {
+    "reports/kda_system/prefill_paper_20261203/captures/L1024.pt": "13f34018bcf832a98e39b4a606696e0693c170c6d07395e08afa97da2d9ff656",
+    "reports/kda_system/prefill_paper_20261203/captures/L16384.pt": "e8c4a46d07663cfd09a4753988418ecd51e345ea450af9e22a3a7d2dd6d55f71",
+    "reports/kda_system/prefill_paper_20261203/captures/L2048.pt": "cb3f1629966fccb6f53ba86ef0263505952f0bc029d0f9da208f78d7c0aa566e",
+    "reports/kda_system/prefill_paper_20261203/captures/L32768.pt": "42210318e856bfdd577a130c514af50a9f9e0863b3bf64be449066ad92a3bf91",
+    "reports/kda_system/prefill_paper_20261203/captures/L4096.pt": "8ddd1f8261fb4b7e7605c2623dcf70bf24ee9d93ad5cbef603090391391be726",
+    "reports/kda_system/prefill_paper_20261203/captures/L8192.pt": "4c865772ab92a9abb929c2b316f06cacbe181be1034fa67cad937fc830a88f9b"
+  }
+}

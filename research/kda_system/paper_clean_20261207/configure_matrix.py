@@ -4,7 +4,7 @@ import argparse,json
 p=argparse.ArgumentParser();p.add_argument("--final",choices=("S3","Shared"),required=True);a=p.parse_args()
 HERE=Path(__file__).resolve().parent
 def write(path,jobs,P=64):
- path.write_text(json.dumps({"cores":P,"pairs":5,"samples_per_arm":3,"wait_policy":"ACTIVE",
+ path.write_text(json.dumps({"cores":P,"pairs":5,"samples_per_arm":5,"wait_policy":"ACTIVE",
  "capture":False,"fixed_prefill":a.final,"jobs":jobs},indent=2)+"\n")
 lengths=(1024,2048,4096,8192,16384,32768)
 edges=[("G","S2"),("S2",a.final),("G",a.final),("G","S64"),("S64","S1"),("S1","S2")]

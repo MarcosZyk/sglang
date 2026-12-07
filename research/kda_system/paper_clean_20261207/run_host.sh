@@ -6,6 +6,7 @@ exec 9>reports/servegen_evaluation/.pipeline.lock
 flock -n 9 || { echo 'benchmark pipeline already running' >&2; exit 73; }
 stamp=$(date -u +%Y%m%dT%H%M%SZ)
 hostlog=reports/kda_system/paper_clean_20261207/host/$stamp.txt
+bash research/kda_system/paper_clean_20261207/record_host_topology.sh "$hostlog.topology.tsv"
 was_paused=$(sudo -n docker inspect -f '{{.State.Paused}}' amx-explore)
 if [ "$was_paused" = false ]; then sudo -n docker pause amx-explore; fi
 monitor_pid=

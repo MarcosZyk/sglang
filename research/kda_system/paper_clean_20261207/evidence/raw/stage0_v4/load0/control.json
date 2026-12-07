@@ -1,0 +1,10 @@
+{
+  "variant": "Base",
+  "case": "decodeB1_Base_FuseRow1",
+  "phase": "main",
+  "arm": "decodeB1_Base_FuseRow1_r2_A1",
+  "sample": "l0_s31",
+  "detail": false,
+  "capture": false,
+  "prefill_variant": "S3"
+}

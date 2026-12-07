@@ -1,0 +1,31 @@
+{
+  "complete": true,
+  "safe_gate": false,
+  "capture_sha256": "1f326073421bc2a6f4cb4fd53275cd4e5f4d8b85844b5a685cc1634d7a671a38",
+  "T": 8192,
+  "B": 1,
+  "selected_layer_zero_based": 1,
+  "model_config_sha256": "a6ac3c2c4b5aa72370f9727f49ffa4432715d20061889acdb37c688be853096e",
+  "core_source_sha256": "684256515eb5cd6e1e641799df09725b841f7cedd0e12cef67ec6d03d46d3f53",
+  "layer_components_flops": {
+    "input_qkv_beta_fg_lowrank": 474728103936,
+    "fg_expand": 17179869184,
+    "output_proj": 154618822656,
+    "moe_routed_shared": 1043677052928,
+    "moe_router": 9663676416
+  },
+  "core_components_flops": {
+    "diag_qk_kk_dots": 1140850688,
+    "inter_qk_kk_gemm": 3221225472,
+    "full_inverse": 559153152,
+    "U_Z_gemm": 8589934592,
+    "state_prediction_gemm": 8589934592,
+    "state_update_gemm": 8589934592,
+    "incoming_readout_gemm": 8589934592,
+    "delta_readout_gemm": 4294967296
+  },
+  "core_flops": 43575934976,
+  "layer_flops": 1743443460096,
+  "core_fraction_pct": 2.499417731252412,
+  "convention": "Logical dot/GEMM/inverse multiply/add FLOPs, FMA=2. Excludes elementwise normalization, gate exp/softplus, casts, routing top-k and packing; excludes padding FLOPs. Not a latency bound."
+}

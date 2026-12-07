@@ -1,0 +1,1747 @@
+{
+  "publication_pass": false,
+  "status": "Formal EXP-1 through EXP-5 latency results await a physically isolated host and a passing three-load Stage0.",
+  "runs": [
+    {
+      "run": "stage0_v5",
+      "complete_loads": 1,
+      "completed_main_requests": 135,
+      "audited_forward_windows": 5805,
+      "steady_workspace_growth_zero": true,
+      "pool_miss_zero": true,
+      "cross_arm_tokens_identical": true,
+      "publication_pass": false,
+      "rejection": {
+        "publication_pass": false,
+        "reason": "Complete load0 contains prefill kernel A/A >5%; service support processes confirmed sharing compute CPU8. Stop before further loads and rerun the corrected protocol. All completed raw samples retained."
+      },
+      "aa": [
+        {
+          "case": "decodeB1_Base_FuseRow1",
+          "metric": "decode_operator_ms",
+          "baseline": "Base",
+          "candidate": "FuseRow1",
+          "baseline_ms": 0.11266963492063492,
+          "candidate_ms": 0.07675014285714286,
+          "paired_gm": 1.44208959247555,
+          "load_min": 1.44208959247555,
+          "load_max": 1.44208959247555,
+          "median_aa_pct": 2.1070738974723544,
+          "max_aa_pct": 4.602191519771315,
+          "passed_pairs": 5,
+          "total_pairs": 5,
+          "strict_gate": false,
+          "short_exception": false,
+          "load_ratios": [
+            1.44208959247555
+          ]
+        },
+        {
+          "case": "decodeB1_Base_FuseRow1",
+          "metric": "layer1_ms",
+          "baseline": "Base",
+          "candidate": "FuseRow1",
+          "baseline_ms": 1.4851098095238096,
+          "candidate_ms": 1.4370772857142857,
+          "paired_gm": 1.027282449810072,
+          "load_min": 1.027282449810072,
+          "load_max": 1.027282449810072,
+          "median_aa_pct": 2.7374411201229347,
+          "max_aa_pct": 4.024355737315347,
+          "passed_pairs": 5,
+          "total_pairs": 5,
+          "strict_gate": false,
+          "short_exception": false,
+          "load_ratios": [
+            1.027282449810072
+          ]
+        },
+        {
+          "case": "decodeB4_Base_FuseRow1",
+          "metric": "decode_operator_ms",
+          "baseline": "Base",
+          "candidate": "FuseRow1",
+          "baseline_ms": 0.13238237301587302,
+          "candidate_ms": 0.09155661904761905,
+          "paired_gm": 1.4497500821834055,
+          "load_min": 1.4497500821834055,
+          "load_max": 1.4497500821834055,
+          "median_aa_pct": 0.542440941020804,
+          "max_aa_pct": 1.5888882891115814,
+          "passed_pairs": 5,
+          "total_pairs": 5,
+          "strict_gate": true,
+          "short_exception": false,
+          "load_ratios": [
+            1.4497500821834055
+          ]
+        },
+        {
+          "case": "decodeB4_Base_FuseRow1",
+          "metric": "layer1_ms",
+          "baseline": "Base",
+          "candidate": "FuseRow1",
+          "baseline_ms": 2.5966964285714287,
+          "candidate_ms": 2.5681408571428572,
+          "paired_gm": 1.0151425365000935,
+          "load_min": 1.0151425365000935,
+          "load_max": 1.0151425365000935,
+          "median_aa_pct": 0.5528234901856273,
+          "max_aa_pct": 2.5470411840664475,
+          "passed_pairs": 5,
+          "total_pairs": 5,
+          "strict_gate": true,
+          "short_exception": false,
+          "load_ratios": [
+            1.0151425365000935
+          ]
+        },
+        {
+          "case": "prefill8k_G_S3",
+          "metric": "all_kda_operator_ms",
+          "baseline": "G",
+          "candidate": "S3",
+          "baseline_ms": 715.250801,
+          "candidate_ms": 406.789366,
+          "paired_gm": 1.7584262981938426,
+          "load_min": 1.7584262981938426,
+          "load_max": 1.7584262981938426,
+          "median_aa_pct": 1.360558637027514,
+          "max_aa_pct": 4.206735539181023,
+          "passed_pairs": 5,
+          "total_pairs": 5,
+          "strict_gate": true,
+          "short_exception": false,
+          "load_ratios": [
+            1.7584262981938426
+          ]
+        },
+        {
+          "case": "prefill8k_G_S3",
+          "metric": "layer1_ms",
+          "baseline": "G",
+          "candidate": "S3",
+          "baseline_ms": 90.8884575,
+          "candidate_ms": 74.796229,
+          "paired_gm": 1.2144677739923544,
+          "load_min": 1.2144677739923544,
+          "load_max": 1.2144677739923544,
+          "median_aa_pct": 2.2857585086577314,
+          "max_aa_pct": 2.84594626100124,
+          "passed_pairs": 5,
+          "total_pairs": 5,
+          "strict_gate": false,
+          "short_exception": false,
+          "load_ratios": [
+            1.2144677739923544
+          ]
+        },
+        {
+          "case": "prefill8k_G_S3",
+          "metric": "model_forward_ms",
+          "baseline": "G",
+          "candidate": "S3",
+          "baseline_ms": 2444.746336,
+          "candidate_ms": 2155.592359,
+          "paired_gm": 1.1343219929753003,
+          "load_min": 1.1343219929753003,
+          "load_max": 1.1343219929753003,
+          "median_aa_pct": 1.2321507898287372,
+          "max_aa_pct": 1.8260263180776293,
+          "passed_pairs": 5,
+          "total_pairs": 5,
+          "strict_gate": true,
+          "short_exception": false,
+          "load_ratios": [
+            1.1343219929753003
+          ]
+        },
+        {
+          "case": "prefill8k_G_S3",
+          "metric": "prefill_kernel_ms",
+          "baseline": "G",
+          "candidate": "S3",
+          "baseline_ms": 24.939414024353027,
+          "candidate_ms": 8.702713012695312,
+          "paired_gm": 2.896579751939168,
+          "load_min": 2.8965797519391674,
+          "load_max": 2.8965797519391674,
+          "median_aa_pct": 2.7343441727728903,
+          "max_aa_pct": 9.994614633389626,
+          "passed_pairs": 3,
+          "total_pairs": 5,
+          "strict_gate": false,
+          "short_exception": false,
+          "load_ratios": [
+            2.8965797519391674
+          ]
+        },
+        {
+          "case": "prefill8k_G_S3",
+          "metric": "prefill_operator_ms",
+          "baseline": "G",
+          "candidate": "S3",
+          "baseline_ms": 35.8779075,
+          "candidate_ms": 20.268878,
+          "paired_gm": 1.7974712608378685,
+          "load_min": 1.7974712608378685,
+          "load_max": 1.7974712608378685,
+          "median_aa_pct": 2.2352300979134547,
+          "max_aa_pct": 8.029536713689216,
+          "passed_pairs": 3,
+          "total_pairs": 5,
+          "strict_gate": false,
+          "short_exception": false,
+          "load_ratios": [
+            1.7974712608378685
+          ]
+        },
+        {
+          "case": "prefill8k_G_S3",
+          "metric": "ttft_ms",
+          "baseline": "G",
+          "candidate": "S3",
+          "baseline_ms": 2453.4891695,
+          "candidate_ms": 2165.162259,
+          "paired_gm": 1.1340257608263031,
+          "load_min": 1.1340257608263031,
+          "load_max": 1.1340257608263031,
+          "median_aa_pct": 1.2475162681510759,
+          "max_aa_pct": 1.7517570411193242,
+          "passed_pairs": 5,
+          "total_pairs": 5,
+          "strict_gate": true,
+          "short_exception": false,
+          "load_ratios": [
+            1.1340257608263031
+          ]
+        }
+      ]
+    },
+    {
+      "run": "stage0_v6",
+      "complete_loads": 0,
+      "completed_main_requests": 134,
+      "audited_forward_windows": 6686,
+      "steady_workspace_growth_zero": true,
+      "pool_miss_zero": true,
+      "cross_arm_tokens_identical": true,
+      "publication_pass": false,
+      "rejection": {
+        "publication_pass": false,
+        "reason": "Completed prefill round2 has kernel A/A 12.531%, layer A/A 6.195%. Container support processes are isolated, CFS throttle counters are zero, but host SMT siblings remain online and shared. Stop this failed run; retain every recorded sample. Further main measurements require physical-core isolation."
+      },
+      "aa": [
+        {
+          "case": "decodeB1_Base_FuseRow1",
+          "metric": "decode_operator_ms",
+          "baseline": "Base",
+          "candidate": "FuseRow1",
+          "baseline_ms": 0.10738288888888889,
+          "candidate_ms": 0.07289580952380953,
+          "paired_gm": 1.473935773290325,
+          "load_min": 1.473935773290325,
+          "load_max": 1.473935773290325,
+          "median_aa_pct": 2.2135499209954244,
+          "max_aa_pct": 2.965843638656339,
+          "passed_pairs": 3,
+          "total_pairs": 3,
+          "strict_gate": false,
+          "short_exception": false,
+          "load_ratios": [
+            1.473935773290325
+          ]
+        },
+        {
+          "case": "decodeB1_Base_FuseRow1",
+          "metric": "layer1_ms",
+          "baseline": "Base",
+          "candidate": "FuseRow1",
+          "baseline_ms": 1.3977659444444446,
+          "candidate_ms": 1.3595371111111112,
+          "paired_gm": 1.0314959790586054,
+          "load_min": 1.0314959790586054,
+          "load_max": 1.0314959790586054,
+          "median_aa_pct": 1.3401111133811607,
+          "max_aa_pct": 1.7196059571363271,
+          "passed_pairs": 3,
+          "total_pairs": 3,
+          "strict_gate": true,
+          "short_exception": false,
+          "load_ratios": [
+            1.0314959790586054
+          ]
+        },
+        {
+          "case": "decodeB4_Base_FuseRow1",
+          "metric": "decode_operator_ms",
+          "baseline": "Base",
+          "candidate": "FuseRow1",
+          "baseline_ms": 0.12861540476190475,
+          "candidate_ms": 0.0889832380952381,
+          "paired_gm": 1.4440796833054335,
+          "load_min": 1.4440796833054335,
+          "load_max": 1.4440796833054335,
+          "median_aa_pct": 0.2016223956978661,
+          "max_aa_pct": 1.6667337037145453,
+          "passed_pairs": 3,
+          "total_pairs": 3,
+          "strict_gate": true,
+          "short_exception": false,
+          "load_ratios": [
+            1.4440796833054335
+          ]
+        },
+        {
+          "case": "decodeB4_Base_FuseRow1",
+          "metric": "layer1_ms",
+          "baseline": "Base",
+          "candidate": "FuseRow1",
+          "baseline_ms": 2.5296095238095235,
+          "candidate_ms": 2.5022017777777776,
+          "paired_gm": 1.0237604834020722,
+          "load_min": 1.0237604834020722,
+          "load_max": 1.0237604834020722,
+          "median_aa_pct": 0.8042833628374072,
+          "max_aa_pct": 2.6217137723274266,
+          "passed_pairs": 3,
+          "total_pairs": 3,
+          "strict_gate": true,
+          "short_exception": false,
+          "load_ratios": [
+            1.0237604834020722
+          ]
+        },
+        {
+          "case": "prefill8k_G_S3",
+          "metric": "all_kda_operator_ms",
+          "baseline": "G",
+          "candidate": "S3",
+          "baseline_ms": 724.7726369999999,
+          "candidate_ms": 404.676514,
+          "paired_gm": 1.820526457845424,
+          "load_min": 1.820526457845424,
+          "load_max": 1.820526457845424,
+          "median_aa_pct": 4.7937022936690274,
+          "max_aa_pct": 7.946838935714237,
+          "passed_pairs": 1,
+          "total_pairs": 2,
+          "strict_gate": false,
+          "short_exception": false,
+          "load_ratios": [
+            1.820526457845424
+          ]
+        },
+        {
+          "case": "prefill8k_G_S3",
+          "metric": "layer1_ms",
+          "baseline": "G",
+          "candidate": "S3",
+          "baseline_ms": 91.9021295,
+          "candidate_ms": 75.3370395,
+          "paired_gm": 1.2313565592528701,
+          "load_min": 1.2313565592528701,
+          "load_max": 1.2313565592528701,
+          "median_aa_pct": 4.466900979162346,
+          "max_aa_pct": 6.195463921998821,
+          "passed_pairs": 1,
+          "total_pairs": 2,
+          "strict_gate": false,
+          "short_exception": false,
+          "load_ratios": [
+            1.2313565592528701
+          ]
+        },
+        {
+          "case": "prefill8k_G_S3",
+          "metric": "model_forward_ms",
+          "baseline": "G",
+          "candidate": "S3",
+          "baseline_ms": 2477.98165,
+          "candidate_ms": 2145.643112,
+          "paired_gm": 1.1647475808587573,
+          "load_min": 1.1647475808587573,
+          "load_max": 1.1647475808587573,
+          "median_aa_pct": 3.299010295151613,
+          "max_aa_pct": 4.944623183289339,
+          "passed_pairs": 2,
+          "total_pairs": 2,
+          "strict_gate": false,
+          "short_exception": false,
+          "load_ratios": [
+            1.1647475808587573
+          ]
+        },
+        {
+          "case": "prefill8k_G_S3",
+          "metric": "prefill_kernel_ms",
+          "baseline": "G",
+          "candidate": "S3",
+          "baseline_ms": 25.44716167449951,
+          "candidate_ms": 8.780101776123047,
+          "paired_gm": 2.9811605506200785,
+          "load_min": 2.9811605506200785,
+          "load_max": 2.9811605506200785,
+          "median_aa_pct": 7.148402488062958,
+          "max_aa_pct": 12.53058689285794,
+          "passed_pairs": 1,
+          "total_pairs": 2,
+          "strict_gate": false,
+          "short_exception": false,
+          "load_ratios": [
+            2.9811605506200785
+          ]
+        },
+        {
+          "case": "prefill8k_G_S3",
+          "metric": "prefill_operator_ms",
+          "baseline": "G",
+          "candidate": "S3",
+          "baseline_ms": 37.348828,
+          "candidate_ms": 20.351082499999997,
+          "paired_gm": 1.8506356837537203,
+          "load_min": 1.8506356837537203,
+          "load_max": 1.8506356837537203,
+          "median_aa_pct": 7.496417970198104,
+          "max_aa_pct": 8.981119252973595,
+          "passed_pairs": 0,
+          "total_pairs": 2,
+          "strict_gate": false,
+          "short_exception": false,
+          "load_ratios": [
+            1.8506356837537203
+          ]
+        },
+        {
+          "case": "prefill8k_G_S3",
+          "metric": "ttft_ms",
+          "baseline": "G",
+          "candidate": "S3",
+          "baseline_ms": 2486.4024355,
+          "candidate_ms": 2154.178255,
+          "paired_gm": 1.1639748588535042,
+          "load_min": 1.1639748588535042,
+          "load_max": 1.1639748588535042,
+          "median_aa_pct": 3.2909234493749464,
+          "max_aa_pct": 4.9195414030495055,
+          "passed_pairs": 2,
+          "total_pairs": 2,
+          "strict_gate": false,
+          "short_exception": false,
+          "load_ratios": [
+            1.1639748588535042
+          ]
+        }
+      ]
+    }
+  ],
+  "numerical_prefill": {
+    "lengths": [
+      1024,
+      2048,
+      4096,
+      8192,
+      16384,
+      32768
+    ],
+    "frozen_bitwise_pass": true,
+    "same_algorithm_bitwise_pass": true,
+    "cross_algorithm_nrms_pass": true,
+    "max_output_nrms_pct": 0.3991564882348236,
+    "max_state_nrms_pct": 0.11639653121050834
+  },
+  "scaling_numerical_cores": [
+    32,
+    48,
+    80
+  ],
+  "v7_detail_numerical": {
+    "complete": true,
+    "validation_only": true,
+    "validation": {
+      "base:False": {
+        "output_bitwise": true,
+        "state_bitwise": true
+      },
+      "base:True": {
+        "output_bitwise": true,
+        "state_bitwise": true
+      },
+      "detail:False": {
+        "output_bitwise": true,
+        "state_bitwise": true
+      },
+      "detail:True": {
+        "output_bitwise": true,
+        "state_bitwise": true
+      },
+      "reconstructed_graph": {
+        "output_bitwise": true,
+        "state_bitwise": true
+      }
+    },
+    "capture_sha256": "1f326073421bc2a6f4cb4fd53275cd4e5f4d8b85844b5a685cc1634d7a671a38",
+    "safe_gate": false
+  },
+  "host_topology": {
+    "complete": true,
+    "host_online_logical_cpus": 240,
+    "host_smt_active": true,
+    "container_allocated_logical_cpus": 96,
+    "container_unique_physical_cores": 96,
+    "online_smt_siblings_outside_container": [
+      128,
+      129,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144,
+      145,
+      146,
+      147,
+      148,
+      149,
+      150,
+      151,
+      152,
+      153,
+      154,
+      155,
+      156,
+      157,
+      158,
+      159,
+      168,
+      169,
+      170,
+      171,
+      172,
+      173,
+      174,
+      175,
+      176,
+      177,
+      178,
+      179,
+      180,
+      181,
+      182,
+      183,
+      184,
+      185,
+      186,
+      187,
+      188,
+      189,
+      190,
+      191,
+      192,
+      193,
+      194,
+      195,
+      196,
+      197,
+      198,
+      199,
+      208,
+      209,
+      210,
+      211,
+      212,
+      213,
+      214,
+      215,
+      216,
+      217,
+      218,
+      219,
+      220,
+      221,
+      222,
+      223,
+      224,
+      225,
+      226,
+      227,
+      228,
+      229,
+      230,
+      231,
+      232,
+      233,
+      234,
+      235,
+      236,
+      237,
+      238,
+      239
+    ],
+    "physical_socket_count": 1,
+    "binding_group_count": 3,
+    "reported_die_ids": [
+      0
+    ],
+    "binding_group_basis": "Configured cpu/40 groups; kernel die_id alone does not prove separate physical dies.",
+    "physical_exclusivity_verified": false,
+    "budgets": {
+      "32": {
+        "cpus": [
+          8,
+          48,
+          88,
+          9,
+          49,
+          89,
+          10,
+          50,
+          90,
+          11,
+          51,
+          91,
+          12,
+          52,
+          92,
+          13,
+          53,
+          93,
+          14,
+          54,
+          94,
+          15,
+          55,
+          95,
+          16,
+          56,
+          96,
+          17,
+          57,
+          97,
+          18,
+          58
+        ],
+        "domain_counts": [
+          11,
+          11,
+          10
+        ],
+        "prefix32_counts": [
+          11,
+          11,
+          10
+        ]
+      },
+      "48": {
+        "cpus": [
+          8,
+          48,
+          88,
+          9,
+          49,
+          89,
+          10,
+          50,
+          90,
+          11,
+          51,
+          91,
+          12,
+          52,
+          92,
+          13,
+          53,
+          93,
+          14,
+          54,
+          94,
+          15,
+          55,
+          95,
+          16,
+          56,
+          96,
+          17,
+          57,
+          97,
+          18,
+          58,
+          98,
+          19,
+          59,
+          99,
+          20,
+          60,
+          100,
+          21,
+          61,
+          101,
+          22,
+          62,
+          102,
+          23,
+          63,
+          103
+        ],
+        "domain_counts": [
+          16,
+          16,
+          16
+        ],
+        "prefix32_counts": [
+          11,
+          11,
+          10
+        ]
+      },
+      "64": {
+        "cpus": [
+          8,
+          48,
+          88,
+          9,
+          49,
+          89,
+          10,
+          50,
+          90,
+          11,
+          51,
+          91,
+          12,
+          52,
+          92,
+          13,
+          53,
+          93,
+          14,
+          54,
+          94,
+          15,
+          55,
+          95,
+          16,
+          56,
+          96,
+          17,
+          57,
+          97,
+          18,
+          58,
+          98,
+          19,
+          59,
+          99,
+          20,
+          60,
+          100,
+          21,
+          61,
+          101,
+          22,
+          62,
+          102,
+          23,
+          63,
+          103,
+          24,
+          64,
+          104,
+          25,
+          65,
+          105,
+          26,
+          66,
+          106,
+          27,
+          67,
+          107,
+          28,
+          68,
+          108,
+          29
+        ],
+        "domain_counts": [
+          22,
+          21,
+          21
+        ],
+        "prefix32_counts": [
+          11,
+          11,
+          10
+        ]
+      },
+      "80": {
+        "cpus": [
+          8,
+          48,
+          88,
+          9,
+          49,
+          89,
+          10,
+          50,
+          90,
+          11,
+          51,
+          91,
+          12,
+          52,
+          92,
+          13,
+          53,
+          93,
+          14,
+          54,
+          94,
+          15,
+          55,
+          95,
+          16,
+          56,
+          96,
+          17,
+          57,
+          97,
+          18,
+          58,
+          98,
+          19,
+          59,
+          99,
+          20,
+          60,
+          100,
+          21,
+          61,
+          101,
+          22,
+          62,
+          102,
+          23,
+          63,
+          103,
+          24,
+          64,
+          104,
+          25,
+          65,
+          105,
+          26,
+          66,
+          106,
+          27,
+          67,
+          107,
+          28,
+          68,
+          108,
+          29,
+          69,
+          109,
+          30,
+          70,
+          110,
+          31,
+          71,
+          111,
+          32,
+          72,
+          112,
+          33,
+          73,
+          113,
+          34,
+          74
+        ],
+        "domain_counts": [
+          27,
+          27,
+          26
+        ],
+        "prefix32_counts": [
+          11,
+          11,
+          10
+        ]
+      }
+    },
+    "cpu_topology": {
+      "8": {
+        "siblings": [
+          8,
+          128
+        ],
+        "core_id": 8,
+        "socket": 0,
+        "die": 0
+      },
+      "9": {
+        "siblings": [
+          9,
+          129
+        ],
+        "core_id": 9,
+        "socket": 0,
+        "die": 0
+      },
+      "10": {
+        "siblings": [
+          10,
+          130
+        ],
+        "core_id": 10,
+        "socket": 0,
+        "die": 0
+      },
+      "11": {
+        "siblings": [
+          11,
+          131
+        ],
+        "core_id": 11,
+        "socket": 0,
+        "die": 0
+      },
+      "12": {
+        "siblings": [
+          12,
+          132
+        ],
+        "core_id": 12,
+        "socket": 0,
+        "die": 0
+      },
+      "13": {
+        "siblings": [
+          13,
+          133
+        ],
+        "core_id": 13,
+        "socket": 0,
+        "die": 0
+      },
+      "14": {
+        "siblings": [
+          14,
+          134
+        ],
+        "core_id": 14,
+        "socket": 0,
+        "die": 0
+      },
+      "15": {
+        "siblings": [
+          15,
+          135
+        ],
+        "core_id": 15,
+        "socket": 0,
+        "die": 0
+      },
+      "16": {
+        "siblings": [
+          16,
+          136
+        ],
+        "core_id": 16,
+        "socket": 0,
+        "die": 0
+      },
+      "17": {
+        "siblings": [
+          17,
+          137
+        ],
+        "core_id": 17,
+        "socket": 0,
+        "die": 0
+      },
+      "18": {
+        "siblings": [
+          18,
+          138
+        ],
+        "core_id": 18,
+        "socket": 0,
+        "die": 0
+      },
+      "19": {
+        "siblings": [
+          19,
+          139
+        ],
+        "core_id": 19,
+        "socket": 0,
+        "die": 0
+      },
+      "20": {
+        "siblings": [
+          20,
+          140
+        ],
+        "core_id": 20,
+        "socket": 0,
+        "die": 0
+      },
+      "21": {
+        "siblings": [
+          21,
+          141
+        ],
+        "core_id": 21,
+        "socket": 0,
+        "die": 0
+      },
+      "22": {
+        "siblings": [
+          22,
+          142
+        ],
+        "core_id": 22,
+        "socket": 0,
+        "die": 0
+      },
+      "23": {
+        "siblings": [
+          23,
+          143
+        ],
+        "core_id": 23,
+        "socket": 0,
+        "die": 0
+      },
+      "24": {
+        "siblings": [
+          24,
+          144
+        ],
+        "core_id": 24,
+        "socket": 0,
+        "die": 0
+      },
+      "25": {
+        "siblings": [
+          25,
+          145
+        ],
+        "core_id": 25,
+        "socket": 0,
+        "die": 0
+      },
+      "26": {
+        "siblings": [
+          26,
+          146
+        ],
+        "core_id": 26,
+        "socket": 0,
+        "die": 0
+      },
+      "27": {
+        "siblings": [
+          27,
+          147
+        ],
+        "core_id": 27,
+        "socket": 0,
+        "die": 0
+      },
+      "28": {
+        "siblings": [
+          28,
+          148
+        ],
+        "core_id": 28,
+        "socket": 0,
+        "die": 0
+      },
+      "29": {
+        "siblings": [
+          29,
+          149
+        ],
+        "core_id": 29,
+        "socket": 0,
+        "die": 0
+      },
+      "30": {
+        "siblings": [
+          30,
+          150
+        ],
+        "core_id": 30,
+        "socket": 0,
+        "die": 0
+      },
+      "31": {
+        "siblings": [
+          31,
+          151
+        ],
+        "core_id": 31,
+        "socket": 0,
+        "die": 0
+      },
+      "32": {
+        "siblings": [
+          32,
+          152
+        ],
+        "core_id": 32,
+        "socket": 0,
+        "die": 0
+      },
+      "33": {
+        "siblings": [
+          33,
+          153
+        ],
+        "core_id": 33,
+        "socket": 0,
+        "die": 0
+      },
+      "34": {
+        "siblings": [
+          34,
+          154
+        ],
+        "core_id": 34,
+        "socket": 0,
+        "die": 0
+      },
+      "35": {
+        "siblings": [
+          35,
+          155
+        ],
+        "core_id": 35,
+        "socket": 0,
+        "die": 0
+      },
+      "36": {
+        "siblings": [
+          36,
+          156
+        ],
+        "core_id": 36,
+        "socket": 0,
+        "die": 0
+      },
+      "37": {
+        "siblings": [
+          37,
+          157
+        ],
+        "core_id": 37,
+        "socket": 0,
+        "die": 0
+      },
+      "38": {
+        "siblings": [
+          38,
+          158
+        ],
+        "core_id": 38,
+        "socket": 0,
+        "die": 0
+      },
+      "39": {
+        "siblings": [
+          39,
+          159
+        ],
+        "core_id": 39,
+        "socket": 0,
+        "die": 0
+      },
+      "48": {
+        "siblings": [
+          48,
+          168
+        ],
+        "core_id": 72,
+        "socket": 0,
+        "die": 0
+      },
+      "49": {
+        "siblings": [
+          49,
+          169
+        ],
+        "core_id": 73,
+        "socket": 0,
+        "die": 0
+      },
+      "50": {
+        "siblings": [
+          50,
+          170
+        ],
+        "core_id": 74,
+        "socket": 0,
+        "die": 0
+      },
+      "51": {
+        "siblings": [
+          51,
+          171
+        ],
+        "core_id": 75,
+        "socket": 0,
+        "die": 0
+      },
+      "52": {
+        "siblings": [
+          52,
+          172
+        ],
+        "core_id": 76,
+        "socket": 0,
+        "die": 0
+      },
+      "53": {
+        "siblings": [
+          53,
+          173
+        ],
+        "core_id": 77,
+        "socket": 0,
+        "die": 0
+      },
+      "54": {
+        "siblings": [
+          54,
+          174
+        ],
+        "core_id": 78,
+        "socket": 0,
+        "die": 0
+      },
+      "55": {
+        "siblings": [
+          55,
+          175
+        ],
+        "core_id": 79,
+        "socket": 0,
+        "die": 0
+      },
+      "56": {
+        "siblings": [
+          56,
+          176
+        ],
+        "core_id": 80,
+        "socket": 0,
+        "die": 0
+      },
+      "57": {
+        "siblings": [
+          57,
+          177
+        ],
+        "core_id": 81,
+        "socket": 0,
+        "die": 0
+      },
+      "58": {
+        "siblings": [
+          58,
+          178
+        ],
+        "core_id": 82,
+        "socket": 0,
+        "die": 0
+      },
+      "59": {
+        "siblings": [
+          59,
+          179
+        ],
+        "core_id": 83,
+        "socket": 0,
+        "die": 0
+      },
+      "60": {
+        "siblings": [
+          60,
+          180
+        ],
+        "core_id": 84,
+        "socket": 0,
+        "die": 0
+      },
+      "61": {
+        "siblings": [
+          61,
+          181
+        ],
+        "core_id": 85,
+        "socket": 0,
+        "die": 0
+      },
+      "62": {
+        "siblings": [
+          62,
+          182
+        ],
+        "core_id": 86,
+        "socket": 0,
+        "die": 0
+      },
+      "63": {
+        "siblings": [
+          63,
+          183
+        ],
+        "core_id": 87,
+        "socket": 0,
+        "die": 0
+      },
+      "64": {
+        "siblings": [
+          64,
+          184
+        ],
+        "core_id": 88,
+        "socket": 0,
+        "die": 0
+      },
+      "65": {
+        "siblings": [
+          65,
+          185
+        ],
+        "core_id": 89,
+        "socket": 0,
+        "die": 0
+      },
+      "66": {
+        "siblings": [
+          66,
+          186
+        ],
+        "core_id": 90,
+        "socket": 0,
+        "die": 0
+      },
+      "67": {
+        "siblings": [
+          67,
+          187
+        ],
+        "core_id": 91,
+        "socket": 0,
+        "die": 0
+      },
+      "68": {
+        "siblings": [
+          68,
+          188
+        ],
+        "core_id": 92,
+        "socket": 0,
+        "die": 0
+      },
+      "69": {
+        "siblings": [
+          69,
+          189
+        ],
+        "core_id": 93,
+        "socket": 0,
+        "die": 0
+      },
+      "70": {
+        "siblings": [
+          70,
+          190
+        ],
+        "core_id": 94,
+        "socket": 0,
+        "die": 0
+      },
+      "71": {
+        "siblings": [
+          71,
+          191
+        ],
+        "core_id": 95,
+        "socket": 0,
+        "die": 0
+      },
+      "72": {
+        "siblings": [
+          72,
+          192
+        ],
+        "core_id": 96,
+        "socket": 0,
+        "die": 0
+      },
+      "73": {
+        "siblings": [
+          73,
+          193
+        ],
+        "core_id": 97,
+        "socket": 0,
+        "die": 0
+      },
+      "74": {
+        "siblings": [
+          74,
+          194
+        ],
+        "core_id": 98,
+        "socket": 0,
+        "die": 0
+      },
+      "75": {
+        "siblings": [
+          75,
+          195
+        ],
+        "core_id": 99,
+        "socket": 0,
+        "die": 0
+      },
+      "76": {
+        "siblings": [
+          76,
+          196
+        ],
+        "core_id": 100,
+        "socket": 0,
+        "die": 0
+      },
+      "77": {
+        "siblings": [
+          77,
+          197
+        ],
+        "core_id": 101,
+        "socket": 0,
+        "die": 0
+      },
+      "78": {
+        "siblings": [
+          78,
+          198
+        ],
+        "core_id": 102,
+        "socket": 0,
+        "die": 0
+      },
+      "79": {
+        "siblings": [
+          79,
+          199
+        ],
+        "core_id": 103,
+        "socket": 0,
+        "die": 0
+      },
+      "88": {
+        "siblings": [
+          88,
+          208
+        ],
+        "core_id": 136,
+        "socket": 0,
+        "die": 0
+      },
+      "89": {
+        "siblings": [
+          89,
+          209
+        ],
+        "core_id": 137,
+        "socket": 0,
+        "die": 0
+      },
+      "90": {
+        "siblings": [
+          90,
+          210
+        ],
+        "core_id": 138,
+        "socket": 0,
+        "die": 0
+      },
+      "91": {
+        "siblings": [
+          91,
+          211
+        ],
+        "core_id": 139,
+        "socket": 0,
+        "die": 0
+      },
+      "92": {
+        "siblings": [
+          92,
+          212
+        ],
+        "core_id": 140,
+        "socket": 0,
+        "die": 0
+      },
+      "93": {
+        "siblings": [
+          93,
+          213
+        ],
+        "core_id": 141,
+        "socket": 0,
+        "die": 0
+      },
+      "94": {
+        "siblings": [
+          94,
+          214
+        ],
+        "core_id": 142,
+        "socket": 0,
+        "die": 0
+      },
+      "95": {
+        "siblings": [
+          95,
+          215
+        ],
+        "core_id": 143,
+        "socket": 0,
+        "die": 0
+      },
+      "96": {
+        "siblings": [
+          96,
+          216
+        ],
+        "core_id": 144,
+        "socket": 0,
+        "die": 0
+      },
+      "97": {
+        "siblings": [
+          97,
+          217
+        ],
+        "core_id": 145,
+        "socket": 0,
+        "die": 0
+      },
+      "98": {
+        "siblings": [
+          98,
+          218
+        ],
+        "core_id": 146,
+        "socket": 0,
+        "die": 0
+      },
+      "99": {
+        "siblings": [
+          99,
+          219
+        ],
+        "core_id": 147,
+        "socket": 0,
+        "die": 0
+      },
+      "100": {
+        "siblings": [
+          100,
+          220
+        ],
+        "core_id": 148,
+        "socket": 0,
+        "die": 0
+      },
+      "101": {
+        "siblings": [
+          101,
+          221
+        ],
+        "core_id": 149,
+        "socket": 0,
+        "die": 0
+      },
+      "102": {
+        "siblings": [
+          102,
+          222
+        ],
+        "core_id": 150,
+        "socket": 0,
+        "die": 0
+      },
+      "103": {
+        "siblings": [
+          103,
+          223
+        ],
+        "core_id": 151,
+        "socket": 0,
+        "die": 0
+      },
+      "104": {
+        "siblings": [
+          104,
+          224
+        ],
+        "core_id": 152,
+        "socket": 0,
+        "die": 0
+      },
+      "105": {
+        "siblings": [
+          105,
+          225
+        ],
+        "core_id": 153,
+        "socket": 0,
+        "die": 0
+      },
+      "106": {
+        "siblings": [
+          106,
+          226
+        ],
+        "core_id": 154,
+        "socket": 0,
+        "die": 0
+      },
+      "107": {
+        "siblings": [
+          107,
+          227
+        ],
+        "core_id": 155,
+        "socket": 0,
+        "die": 0
+      },
+      "108": {
+        "siblings": [
+          108,
+          228
+        ],
+        "core_id": 156,
+        "socket": 0,
+        "die": 0
+      },
+      "109": {
+        "siblings": [
+          109,
+          229
+        ],
+        "core_id": 157,
+        "socket": 0,
+        "die": 0
+      },
+      "110": {
+        "siblings": [
+          110,
+          230
+        ],
+        "core_id": 158,
+        "socket": 0,
+        "die": 0
+      },
+      "111": {
+        "siblings": [
+          111,
+          231
+        ],
+        "core_id": 159,
+        "socket": 0,
+        "die": 0
+      },
+      "112": {
+        "siblings": [
+          112,
+          232
+        ],
+        "core_id": 160,
+        "socket": 0,
+        "die": 0
+      },
+      "113": {
+        "siblings": [
+          113,
+          233
+        ],
+        "core_id": 161,
+        "socket": 0,
+        "die": 0
+      },
+      "114": {
+        "siblings": [
+          114,
+          234
+        ],
+        "core_id": 162,
+        "socket": 0,
+        "die": 0
+      },
+      "115": {
+        "siblings": [
+          115,
+          235
+        ],
+        "core_id": 163,
+        "socket": 0,
+        "die": 0
+      },
+      "116": {
+        "siblings": [
+          116,
+          236
+        ],
+        "core_id": 164,
+        "socket": 0,
+        "die": 0
+      },
+      "117": {
+        "siblings": [
+          117,
+          237
+        ],
+        "core_id": 165,
+        "socket": 0,
+        "die": 0
+      },
+      "118": {
+        "siblings": [
+          118,
+          238
+        ],
+        "core_id": 166,
+        "socket": 0,
+        "die": 0
+      },
+      "119": {
+        "siblings": [
+          119,
+          239
+        ],
+        "core_id": 167,
+        "socket": 0,
+        "die": 0
+      }
+    },
+    "finding": "Container online CPU listing is filtered. It does not imply the host SMT siblings are offline or reserved. These siblings share physical execution resources with the selected compute cores."
+  }
+}

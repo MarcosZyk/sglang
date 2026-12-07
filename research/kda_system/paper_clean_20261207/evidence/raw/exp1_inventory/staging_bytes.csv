@@ -1,0 +1,79 @@
+T,scope,tensor,shape,dtype,bytes,MiB
+1024,core_cross_stage,qn,"[1024, 32, 128]",bf16,8388608,8.0
+1024,core_cross_stage,kn,"[1024, 32, 128]",bf16,8388608,8.0
+1024,core_cross_stage,U,"[16, 32, 64, 128]",bf16,8388608,8.0
+1024,core_cross_stage,Z,"[16, 32, 64, 128]",bf16,8388608,8.0
+1024,core_cross_stage,Kend,"[16, 32, 64, 128]",bf16,8388608,8.0
+1024,core_cross_stage,delta,"[16, 32, 64, 128]",bf16,8388608,8.0
+1024,core_cross_stage,F,"[16, 32, 64, 64]",bf16,4194304,4.0
+1024,core_cross_stage,inv,"[16, 32, 64, 64]",bf16,4194304,4.0
+1024,core_cross_stage,diag,"[16, 32, 64, 16]",fp32,2097152,2.0
+1024,core_cross_stage,snap,"[16, 32, 128, 128]",bf16,16777216,16.0
+1024,core_cross_stage,TOTAL,,,77594624,74.0
+1024,borrowed_graph_buffer,prefix,"[1024, 32, 128]",fp32,16777216,16.0
+1024,projected_raw_inputs,mixed_qkv+raw_gate+raw_norm_gate+raw_beta,BF16 logical payload; confirm against actual capture dtypes,bf16,42008576,40.0625
+2048,core_cross_stage,qn,"[2048, 32, 128]",bf16,16777216,16.0
+2048,core_cross_stage,kn,"[2048, 32, 128]",bf16,16777216,16.0
+2048,core_cross_stage,U,"[32, 32, 64, 128]",bf16,16777216,16.0
+2048,core_cross_stage,Z,"[32, 32, 64, 128]",bf16,16777216,16.0
+2048,core_cross_stage,Kend,"[32, 32, 64, 128]",bf16,16777216,16.0
+2048,core_cross_stage,delta,"[32, 32, 64, 128]",bf16,16777216,16.0
+2048,core_cross_stage,F,"[32, 32, 64, 64]",bf16,8388608,8.0
+2048,core_cross_stage,inv,"[32, 32, 64, 64]",bf16,8388608,8.0
+2048,core_cross_stage,diag,"[32, 32, 64, 16]",fp32,4194304,4.0
+2048,core_cross_stage,snap,"[32, 32, 128, 128]",bf16,33554432,32.0
+2048,core_cross_stage,TOTAL,,,155189248,148.0
+2048,borrowed_graph_buffer,prefix,"[2048, 32, 128]",fp32,33554432,32.0
+2048,projected_raw_inputs,mixed_qkv+raw_gate+raw_norm_gate+raw_beta,BF16 logical payload; confirm against actual capture dtypes,bf16,84017152,80.125
+4096,core_cross_stage,qn,"[4096, 32, 128]",bf16,33554432,32.0
+4096,core_cross_stage,kn,"[4096, 32, 128]",bf16,33554432,32.0
+4096,core_cross_stage,U,"[64, 32, 64, 128]",bf16,33554432,32.0
+4096,core_cross_stage,Z,"[64, 32, 64, 128]",bf16,33554432,32.0
+4096,core_cross_stage,Kend,"[64, 32, 64, 128]",bf16,33554432,32.0
+4096,core_cross_stage,delta,"[64, 32, 64, 128]",bf16,33554432,32.0
+4096,core_cross_stage,F,"[64, 32, 64, 64]",bf16,16777216,16.0
+4096,core_cross_stage,inv,"[64, 32, 64, 64]",bf16,16777216,16.0
+4096,core_cross_stage,diag,"[64, 32, 64, 16]",fp32,8388608,8.0
+4096,core_cross_stage,snap,"[64, 32, 128, 128]",bf16,67108864,64.0
+4096,core_cross_stage,TOTAL,,,310378496,296.0
+4096,borrowed_graph_buffer,prefix,"[4096, 32, 128]",fp32,67108864,64.0
+4096,projected_raw_inputs,mixed_qkv+raw_gate+raw_norm_gate+raw_beta,BF16 logical payload; confirm against actual capture dtypes,bf16,168034304,160.25
+8192,core_cross_stage,qn,"[8192, 32, 128]",bf16,67108864,64.0
+8192,core_cross_stage,kn,"[8192, 32, 128]",bf16,67108864,64.0
+8192,core_cross_stage,U,"[128, 32, 64, 128]",bf16,67108864,64.0
+8192,core_cross_stage,Z,"[128, 32, 64, 128]",bf16,67108864,64.0
+8192,core_cross_stage,Kend,"[128, 32, 64, 128]",bf16,67108864,64.0
+8192,core_cross_stage,delta,"[128, 32, 64, 128]",bf16,67108864,64.0
+8192,core_cross_stage,F,"[128, 32, 64, 64]",bf16,33554432,32.0
+8192,core_cross_stage,inv,"[128, 32, 64, 64]",bf16,33554432,32.0
+8192,core_cross_stage,diag,"[128, 32, 64, 16]",fp32,16777216,16.0
+8192,core_cross_stage,snap,"[128, 32, 128, 128]",bf16,134217728,128.0
+8192,core_cross_stage,TOTAL,,,620756992,592.0
+8192,borrowed_graph_buffer,prefix,"[8192, 32, 128]",fp32,134217728,128.0
+8192,projected_raw_inputs,mixed_qkv+raw_gate+raw_norm_gate+raw_beta,BF16 logical payload; confirm against actual capture dtypes,bf16,336068608,320.5
+16384,core_cross_stage,qn,"[16384, 32, 128]",bf16,134217728,128.0
+16384,core_cross_stage,kn,"[16384, 32, 128]",bf16,134217728,128.0
+16384,core_cross_stage,U,"[256, 32, 64, 128]",bf16,134217728,128.0
+16384,core_cross_stage,Z,"[256, 32, 64, 128]",bf16,134217728,128.0
+16384,core_cross_stage,Kend,"[256, 32, 64, 128]",bf16,134217728,128.0
+16384,core_cross_stage,delta,"[256, 32, 64, 128]",bf16,134217728,128.0
+16384,core_cross_stage,F,"[256, 32, 64, 64]",bf16,67108864,64.0
+16384,core_cross_stage,inv,"[256, 32, 64, 64]",bf16,67108864,64.0
+16384,core_cross_stage,diag,"[256, 32, 64, 16]",fp32,33554432,32.0
+16384,core_cross_stage,snap,"[256, 32, 128, 128]",bf16,268435456,256.0
+16384,core_cross_stage,TOTAL,,,1241513984,1184.0
+16384,borrowed_graph_buffer,prefix,"[16384, 32, 128]",fp32,268435456,256.0
+16384,projected_raw_inputs,mixed_qkv+raw_gate+raw_norm_gate+raw_beta,BF16 logical payload; confirm against actual capture dtypes,bf16,672137216,641.0
+32768,core_cross_stage,qn,"[32768, 32, 128]",bf16,268435456,256.0
+32768,core_cross_stage,kn,"[32768, 32, 128]",bf16,268435456,256.0
+32768,core_cross_stage,U,"[512, 32, 64, 128]",bf16,268435456,256.0
+32768,core_cross_stage,Z,"[512, 32, 64, 128]",bf16,268435456,256.0
+32768,core_cross_stage,Kend,"[512, 32, 64, 128]",bf16,268435456,256.0
+32768,core_cross_stage,delta,"[512, 32, 64, 128]",bf16,268435456,256.0
+32768,core_cross_stage,F,"[512, 32, 64, 64]",bf16,134217728,128.0
+32768,core_cross_stage,inv,"[512, 32, 64, 64]",bf16,134217728,128.0
+32768,core_cross_stage,diag,"[512, 32, 64, 16]",fp32,67108864,64.0
+32768,core_cross_stage,snap,"[512, 32, 128, 128]",bf16,536870912,512.0
+32768,core_cross_stage,TOTAL,,,2483027968,2368.0
+32768,borrowed_graph_buffer,prefix,"[32768, 32, 128]",fp32,536870912,512.0
+32768,projected_raw_inputs,mixed_qkv+raw_gate+raw_norm_gate+raw_beta,BF16 logical payload; confirm against actual capture dtypes,bf16,1344274432,1282.0

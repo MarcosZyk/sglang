@@ -1,0 +1,905 @@
+{
+  "complete": true,
+  "records": [
+    {
+      "capture": "/workspace/reports/kda_system/paper_clean_20261207/stage0_v5/load0/captures/l0_s3/decode.pt",
+      "variant": "FuseRow1",
+      "reference": "Base",
+      "steps": 64,
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ],
+      "nrms_limit": 0.02
+    },
+    {
+      "capture": "/workspace/reports/kda_system/paper_clean_20261207/stage0_v5/load0/captures/l0_s3/prefill.pt",
+      "variant": "G",
+      "reference": "frozen_paper",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "capture": "/workspace/reports/kda_system/paper_clean_20261207/stage0_v5/load0/captures/l0_s3/prefill.pt",
+      "variant": "S1",
+      "reference": "frozen_paper",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "capture": "/workspace/reports/kda_system/paper_clean_20261207/stage0_v5/load0/captures/l0_s3/prefill.pt",
+      "variant": "S2",
+      "reference": "frozen_paper",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "capture": "/workspace/reports/kda_system/paper_clean_20261207/stage0_v5/load0/captures/l0_s3/prefill.pt",
+      "variant": "S3",
+      "reference": "frozen_paper",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "capture": "/workspace/reports/kda_system/paper_clean_20261207/stage0_v5/load0/captures/l0_s3/prefill.pt",
+      "variant": "S64",
+      "reference": "frozen_paper",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "capture": "/workspace/reports/kda_system/paper_clean_20261207/stage0_v5/load0/captures/l0_s3/prefill.pt",
+      "variant": "S2",
+      "reference": "S1_same_algorithm",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "capture": "/workspace/reports/kda_system/paper_clean_20261207/stage0_v5/load0/captures/l0_s3/prefill.pt",
+      "variant": "S3",
+      "reference": "S1_same_algorithm",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "capture": "/workspace/reports/kda_system/paper_clean_20261207/stage0_v5/load0/captures/l0_s3/prefill.pt",
+      "variant": "Shared",
+      "reference": "S1_same_algorithm",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "capture": "/workspace/reports/kda_system/paper_clean_20261207/stage0_v5/load0/captures/l0_s3/prefill.pt",
+      "variant": "Uniform1",
+      "reference": "S1_same_algorithm",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "capture": "/workspace/reports/kda_system/paper_clean_20261207/stage0_v5/load0/captures/l0_s3/prefill.pt",
+      "variant": "S1",
+      "reference": "G_cross_algorithm",
+      "errors": [
+        {
+          "bitwise": false,
+          "nrms": 0.09977670073347455,
+          "max_abs": 0.05224609375,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": false,
+          "nrms": 0.002481218275090115,
+          "max_abs": 0.007890701293945312,
+          "finite": true
+        }
+      ],
+      "nrms_limit": null,
+      "scope": "diagnostic only; short fixed decode-prefill is not a G comparison"
+    },
+    {
+      "capture": "/workspace/reports/kda_system/paper_clean_20261207/stage0_v5/load0/captures/l0_s3/prefill.pt",
+      "variant": "S64",
+      "reference": "G_cross_algorithm",
+      "errors": [
+        {
+          "bitwise": false,
+          "nrms": 0.09977206565096482,
+          "max_abs": 0.05224609375,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": false,
+          "nrms": 0.0025031933700671626,
+          "max_abs": 0.0074138641357421875,
+          "finite": true
+        }
+      ],
+      "nrms_limit": null,
+      "scope": "diagnostic only; short fixed decode-prefill is not a G comparison"
+    },
+    {
+      "capture": "/workspace/reports/kda_system/paper_clean_20261207/stage0_v5/load0/captures/l0_s7/decode.pt",
+      "variant": "FuseRow1",
+      "reference": "Base",
+      "steps": 64,
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ],
+      "nrms_limit": 0.02
+    },
+    {
+      "capture": "/workspace/reports/kda_system/paper_clean_20261207/stage0_v5/load0/captures/l0_s7/prefill.pt",
+      "variant": "G",
+      "reference": "frozen_paper",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "capture": "/workspace/reports/kda_system/paper_clean_20261207/stage0_v5/load0/captures/l0_s7/prefill.pt",
+      "variant": "S1",
+      "reference": "frozen_paper",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "capture": "/workspace/reports/kda_system/paper_clean_20261207/stage0_v5/load0/captures/l0_s7/prefill.pt",
+      "variant": "S2",
+      "reference": "frozen_paper",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "capture": "/workspace/reports/kda_system/paper_clean_20261207/stage0_v5/load0/captures/l0_s7/prefill.pt",
+      "variant": "S3",
+      "reference": "frozen_paper",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "capture": "/workspace/reports/kda_system/paper_clean_20261207/stage0_v5/load0/captures/l0_s7/prefill.pt",
+      "variant": "S64",
+      "reference": "frozen_paper",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "capture": "/workspace/reports/kda_system/paper_clean_20261207/stage0_v5/load0/captures/l0_s7/prefill.pt",
+      "variant": "S2",
+      "reference": "S1_same_algorithm",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "capture": "/workspace/reports/kda_system/paper_clean_20261207/stage0_v5/load0/captures/l0_s7/prefill.pt",
+      "variant": "S3",
+      "reference": "S1_same_algorithm",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "capture": "/workspace/reports/kda_system/paper_clean_20261207/stage0_v5/load0/captures/l0_s7/prefill.pt",
+      "variant": "Shared",
+      "reference": "S1_same_algorithm",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "capture": "/workspace/reports/kda_system/paper_clean_20261207/stage0_v5/load0/captures/l0_s7/prefill.pt",
+      "variant": "Uniform1",
+      "reference": "S1_same_algorithm",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "capture": "/workspace/reports/kda_system/paper_clean_20261207/stage0_v5/load0/captures/l0_s7/prefill.pt",
+      "variant": "S1",
+      "reference": "G_cross_algorithm",
+      "errors": [
+        {
+          "bitwise": false,
+          "nrms": 0.09859997225278208,
+          "max_abs": 0.05224609375,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": false,
+          "nrms": 0.0025069035382320154,
+          "max_abs": 0.022230148315429688,
+          "finite": true
+        }
+      ],
+      "nrms_limit": null,
+      "scope": "diagnostic only; short fixed decode-prefill is not a G comparison"
+    },
+    {
+      "capture": "/workspace/reports/kda_system/paper_clean_20261207/stage0_v5/load0/captures/l0_s7/prefill.pt",
+      "variant": "S64",
+      "reference": "G_cross_algorithm",
+      "errors": [
+        {
+          "bitwise": false,
+          "nrms": 0.09859802698032014,
+          "max_abs": 0.05224609375,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": false,
+          "nrms": 0.002495791834345531,
+          "max_abs": 0.022230148315429688,
+          "finite": true
+        }
+      ],
+      "nrms_limit": null,
+      "scope": "diagnostic only; short fixed decode-prefill is not a G comparison"
+    },
+    {
+      "capture": "/workspace/reports/kda_system/paper_clean_20261207/stage0_v5/load0/captures/l0_s9/prefill.pt",
+      "variant": "G",
+      "reference": "frozen_paper",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "capture": "/workspace/reports/kda_system/paper_clean_20261207/stage0_v5/load0/captures/l0_s9/prefill.pt",
+      "variant": "S1",
+      "reference": "frozen_paper",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "capture": "/workspace/reports/kda_system/paper_clean_20261207/stage0_v5/load0/captures/l0_s9/prefill.pt",
+      "variant": "S2",
+      "reference": "frozen_paper",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "capture": "/workspace/reports/kda_system/paper_clean_20261207/stage0_v5/load0/captures/l0_s9/prefill.pt",
+      "variant": "S3",
+      "reference": "frozen_paper",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "capture": "/workspace/reports/kda_system/paper_clean_20261207/stage0_v5/load0/captures/l0_s9/prefill.pt",
+      "variant": "S64",
+      "reference": "frozen_paper",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "capture": "/workspace/reports/kda_system/paper_clean_20261207/stage0_v5/load0/captures/l0_s9/prefill.pt",
+      "variant": "S2",
+      "reference": "S1_same_algorithm",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "capture": "/workspace/reports/kda_system/paper_clean_20261207/stage0_v5/load0/captures/l0_s9/prefill.pt",
+      "variant": "S3",
+      "reference": "S1_same_algorithm",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "capture": "/workspace/reports/kda_system/paper_clean_20261207/stage0_v5/load0/captures/l0_s9/prefill.pt",
+      "variant": "Shared",
+      "reference": "S1_same_algorithm",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "capture": "/workspace/reports/kda_system/paper_clean_20261207/stage0_v5/load0/captures/l0_s9/prefill.pt",
+      "variant": "Uniform1",
+      "reference": "S1_same_algorithm",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "capture": "/workspace/reports/kda_system/paper_clean_20261207/stage0_v5/load0/captures/l0_s9/prefill.pt",
+      "variant": "S1",
+      "reference": "G_cross_algorithm",
+      "errors": [
+        {
+          "bitwise": false,
+          "nrms": 0.00399611056603205,
+          "max_abs": 0.0029296875,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": false,
+          "nrms": 0.0009587205282725941,
+          "max_abs": 0.0033135414123535156,
+          "finite": true
+        }
+      ],
+      "nrms_limit": 0.02,
+      "scope": "formal main prefill"
+    },
+    {
+      "capture": "/workspace/reports/kda_system/paper_clean_20261207/stage0_v5/load0/captures/l0_s9/prefill.pt",
+      "variant": "S64",
+      "reference": "G_cross_algorithm",
+      "errors": [
+        {
+          "bitwise": false,
+          "nrms": 0.0038661547371002616,
+          "max_abs": 0.001953125,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": false,
+          "nrms": 0.0010016978307569296,
+          "max_abs": 0.00516819953918457,
+          "finite": true
+        }
+      ],
+      "nrms_limit": 0.02,
+      "scope": "formal main prefill"
+    }
+  ],
+  "binding": "OMP threads binding of Process 151800:\n\tOMP tid: 151800, core 8\n\tOMP tid: 151864, core 9\n\tOMP tid: 151865, core 10\n\tOMP tid: 151866, core 11\n\tOMP tid: 151867, core 12\n\tOMP tid: 151868, core 13\n\tOMP tid: 151869, core 14\n\tOMP tid: 151870, core 15\n\tOMP tid: 151871, core 16\n\tOMP tid: 151872, core 17\n\tOMP tid: 151873, core 18\n\tOMP tid: 151874, core 19\n\tOMP tid: 151875, core 20\n\tOMP tid: 151876, core 21\n\tOMP tid: 151877, core 22\n\tOMP tid: 151878, core 23\n\tOMP tid: 151879, core 24\n\tOMP tid: 151880, core 25\n\tOMP tid: 151881, core 26\n\tOMP tid: 151882, core 27\n\tOMP tid: 151883, core 28\n\tOMP tid: 151884, core 29\n\tOMP tid: 151885, core 48\n\tOMP tid: 151886, core 49\n\tOMP tid: 151887, core 50\n\tOMP tid: 151888, core 51\n\tOMP tid: 151889, core 52\n\tOMP tid: 151890, core 53\n\tOMP tid: 151891, core 54\n\tOMP tid: 151892, core 55\n\tOMP tid: 151893, core 56\n\tOMP tid: 151894, core 57\n\tOMP tid: 151895, core 58\n\tOMP tid: 151896, core 59\n\tOMP tid: 151897, core 60\n\tOMP tid: 151898, core 61\n\tOMP tid: 151899, core 62\n\tOMP tid: 151900, core 63\n\tOMP tid: 151901, core 64\n\tOMP tid: 151902, core 65\n\tOMP tid: 151903, core 66\n\tOMP tid: 151904, core 67\n\tOMP tid: 151905, core 68\n\tOMP tid: 151906, core 88\n\tOMP tid: 151907, core 89\n\tOMP tid: 151908, core 90\n\tOMP tid: 151909, core 91\n\tOMP tid: 151910, core 92\n\tOMP tid: 151911, core 93\n\tOMP tid: 151912, core 94\n\tOMP tid: 151913, core 95\n\tOMP tid: 151914, core 96\n\tOMP tid: 151915, core 97\n\tOMP tid: 151916, core 98\n\tOMP tid: 151917, core 99\n\tOMP tid: 151918, core 100\n\tOMP tid: 151919, core 101\n\tOMP tid: 151920, core 102\n\tOMP tid: 151921, core 103\n\tOMP tid: 151922, core 104\n\tOMP tid: 151923, core 105\n\tOMP tid: 151924, core 106\n\tOMP tid: 151925, core 107\n\tOMP tid: 151926, core 108\n",
+  "cores": 64,
+  "capture_sha256": {
+    "/workspace/reports/kda_system/paper_clean_20261207/stage0_v5/load0/captures/l0_s3/decode.pt": "ed4e1a27785dfa952fd12c69532ffcbbe150de786754e22112d935c36db44f1f",
+    "/workspace/reports/kda_system/paper_clean_20261207/stage0_v5/load0/captures/l0_s3/prefill.pt": "83f12d6c77b5a7af80ea3cbf043fd2879fd82c6bfdae58476f0d578db373ef72",
+    "/workspace/reports/kda_system/paper_clean_20261207/stage0_v5/load0/captures/l0_s7/decode.pt": "ab94a2bf0dea7e1eb37e7a1ed7660930c63b8f2353d617d31860e989c8983b0a",
+    "/workspace/reports/kda_system/paper_clean_20261207/stage0_v5/load0/captures/l0_s7/prefill.pt": "89c097001c9fb8838d158841c7e21ccd6ae37050282d7f1ac3a683ae1f1a4aa8",
+    "/workspace/reports/kda_system/paper_clean_20261207/stage0_v5/load0/captures/l0_s9/prefill.pt": "1f326073421bc2a6f4cb4fd53275cd4e5f4d8b85844b5a685cc1634d7a671a38"
+  }
+}

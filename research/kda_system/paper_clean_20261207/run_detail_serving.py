@@ -26,7 +26,7 @@ def get(path):
 def set_control(c):write(CONTROL,c)
 def tail(path,offset):
  with path.open() as f:f.seek(offset);return [json.loads(s) for s in f if s.strip()]
-status={"complete":False,"load":args.load,"config":CFG,"source_sha256":{x:sha(HERE/x) for x in ("run_serving.py","runtime_clean.py","moe_runtime_clean.py","ipc_cleanup.py","plugin/sitecustomize.py","run_detail_serving.py","detail_hooks.py","plugin_detail/sitecustomize.py")},
+status={"complete":False,"load":args.load,"config":CFG,"source_sha256":{x:sha(HERE/x) for x in ("run_serving.py","service_affinity.py","runtime_clean.py","moe_runtime_clean.py","ipc_cleanup.py","plugin/sitecustomize.py","run_detail_serving.py","detail_hooks.py","plugin_detail/sitecustomize.py")},
  "config_sha256":sha(args.config),"model_revision":PLAN["model_revision"],"pairs":[],"warmups":[],
  "image_digest":"sha256:803a155b27835721da96406a79bd12be027adb72eefacf7e2262a21239504503",
  "native_receipt":json.loads((HERE/"build_receipt.json").read_text()),"input_provenance":json.loads((HERE/"inputs/provenance.json").read_text()),
@@ -43,8 +43,10 @@ def generate(job,name,phase,arm,detail=False,capture=False):
  ids=[x["input_ids"] for x in PROMPTS[:B]] if decode else [(NATURAL if job.get("natural") else INPUTS)[str(L)]]
  key=job["id"];status["input_sha256"][key]=digest(ids)
  tokens=64 if decode else 1
- c={"variant":"G" if name.startswith("G_") else name,"case":key,"phase":phase,"arm":arm,"sample":sample,"detail":name=="G_detail" or detail,
- "capture":capture,"prefill_variant":job.get("prefill_variant",CFG.get("fixed_prefill","S3")) if decode else ("G" if name.startswith("G_") else name)}
+ detail=detail or name.endswith("_detail")
+ actual=name.removesuffix("_plain").removesuffix("_detail")
+ c={"variant":actual,"case":key,"phase":phase,"arm":arm,"sample":sample,"detail":detail,
+ "capture":capture,"prefill_variant":job.get("prefill_variant",CFG.get("fixed_prefill","S3")) if decode else actual}
  set_control(c);lo=TRACE.stat().st_size;mo=MTRACE.stat().st_size
  rids=[f"clean_{sample}_{i}" for i in range(B)]
  body={"rid":rids,"input_ids":ids,"sampling_params":{"max_new_tokens":tokens,"temperature":0,"ignore_eos":True},"stream":True}
@@ -106,6 +108,7 @@ try:
  else:raise RuntimeError("Port30000 occupied")
  from ipc_cleanup import cleanup
  status["ipc_cleanup_before"]=cleanup()
+ assert not status["ipc_cleanup_before"].get("deferred_unreadable_pids"),status["ipc_cleanup_before"]
  package=Path(importlib.util.find_spec("sglang").origin).parent
  status["installed_sglang_sha256"]={}
  for rel,expected_sha in PLAN["sglang_source_sha256"].items():
@@ -151,7 +154,9 @@ try:
    assert info["device"]=="cpu" and info["disable_radix_cache"] and info["chunked_prefill_size"]==-1,info
    break
   except Exception:time.sleep(3)
- status["server_info"]=info;write(STATUS,status)
+ status["server_info"]=info
+ from service_affinity import isolate
+ status["service_affinity"]=isolate(server.pid,cpus);write(STATUS,status)
  rng=random.Random(20261207+args.load)
  warm_jobs=list(CFG["jobs"]);rng.shuffle(warm_jobs)
  for j in warm_jobs:

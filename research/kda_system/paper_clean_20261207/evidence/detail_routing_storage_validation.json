@@ -1,0 +1,128 @@
+{
+  "complete": true,
+  "validation_only": true,
+  "token_parity": true,
+  "routing": [
+    {
+      "batch": 1,
+      "decode_frames": 126,
+      "routed_expert_union_mean": 8,
+      "routed_expert_union_median": 8.0,
+      "routed_expert_union_min": 8,
+      "routed_expert_union_max": 8,
+      "all_requests_same_route_frames": 126
+    },
+    {
+      "batch": 2,
+      "decode_frames": 126,
+      "routed_expert_union_mean": 15.603174603174603,
+      "routed_expert_union_median": 16.0,
+      "routed_expert_union_min": 13,
+      "routed_expert_union_max": 16,
+      "all_requests_same_route_frames": 0
+    },
+    {
+      "batch": 4,
+      "decode_frames": 126,
+      "routed_expert_union_mean": 30.88888888888889,
+      "routed_expert_union_median": 31.0,
+      "routed_expert_union_min": 26,
+      "routed_expert_union_max": 32,
+      "all_requests_same_route_frames": 0
+    },
+    {
+      "batch": 8,
+      "decode_frames": 126,
+      "routed_expert_union_mean": 54.82539682539682,
+      "routed_expert_union_median": 56.0,
+      "routed_expert_union_min": 47,
+      "routed_expert_union_max": 61,
+      "all_requests_same_route_frames": 0
+    },
+    {
+      "batch": 16,
+      "decode_frames": 126,
+      "routed_expert_union_mean": 94.06349206349206,
+      "routed_expert_union_median": 95.0,
+      "routed_expert_union_min": 82,
+      "routed_expert_union_max": 105,
+      "all_requests_same_route_frames": 0
+    }
+  ],
+  "raw_activations": {
+    "T": 8192,
+    "tensors": [
+      {
+        "name": "mixed_qkv",
+        "shape": [
+          8192,
+          12288
+        ],
+        "stride": [
+          12576,
+          1
+        ],
+        "dtype": "torch.bfloat16",
+        "logical_bytes": 201326592,
+        "storage_bytes": 206045184,
+        "storage_ptr": 140593832382528,
+        "storage_offset": 0
+      },
+      {
+        "name": "raw_gate",
+        "shape": [
+          8192,
+          4096
+        ],
+        "stride": [
+          4096,
+          1
+        ],
+        "dtype": "torch.bfloat16",
+        "logical_bytes": 67108864,
+        "storage_bytes": 134217728,
+        "storage_ptr": 140598576914496,
+        "storage_offset": 0
+      },
+      {
+        "name": "raw_beta",
+        "shape": [
+          8192,
+          32
+        ],
+        "stride": [
+          12576,
+          1
+        ],
+        "dtype": "torch.bfloat16",
+        "logical_bytes": 524288,
+        "storage_bytes": 206045184,
+        "storage_ptr": 140593832382528,
+        "storage_offset": 12288
+      },
+      {
+        "name": "raw_norm_gate",
+        "shape": [
+          8192,
+          4096
+        ],
+        "stride": [
+          4096,
+          1
+        ],
+        "dtype": "torch.bfloat16",
+        "logical_bytes": 67108864,
+        "storage_bytes": 134217728,
+        "storage_ptr": 140598576914496,
+        "storage_offset": 33554432
+      }
+    ],
+    "logical_bytes": 336068608,
+    "unique_storage_bytes": 340262912,
+    "unique_storages": 2,
+    "scaled_32k_logical_bytes": 1344274432,
+    "scaled_32k_storage_bytes": 1361051648,
+    "scope": "Actual 8K serving tensor storage metadata. 32K values scale the token dimension; they are not a separate 32K storage observation. Excludes convolution output, activated prefix and other workspaces."
+  },
+  "scope": "One diagnostic model load, two identical warm requests per arm. Per-step routed expert union at layer1 excludes the always-active shared expert. No latency or instrument-overhead claim."
+}

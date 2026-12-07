@@ -1,0 +1,148 @@
+{
+  "complete": true,
+  "source_sha256": "7141fa1cfa63b65802cbb4bc180ac4319e7fa0e3fd1cd8687bdc78895029512a",
+  "native_receipt": {
+    "complete": true,
+    "source_sha256": "da760bbc941eb8b3b04a0ce5b8348f222c3ce4db278bdd77296a29a5d74dcf97",
+    "builder_sha256": "8cde3f239ce17a921b896ae7950c3a4754d72fbac5b181e836f91f22bbe8e9a9",
+    "binary": "/workspace/.cache/torch_extensions/kda_paper_clean_20261207/kda_paper_clean_20261207.so",
+    "binary_sha256": "c5841f12ef82d40b4f979ad1ec8cd59c1c668f345728406c4c43048a445b244a",
+    "gpu_audit_source_sha256": "684256515eb5cd6e1e641799df09725b841f7cedd0e12cef67ec6d03d46d3f53",
+    "gpu_audit_binary_sha256": "1a9816315b063ac8b6f0a758b0ab4a76f984cce01c9adde35b6e9e7ffc8d7617",
+    "affinity_source_sha256": "4fb608f9d8ccff5aa9fd8fac6d5081e257e54c56c1b49fd5c68cf58da5b5361c",
+    "affinity_binary_sha256": "d733985aeb5bbe7a15f37404e7db1f3e84d51a71257d488cb027226b8363e453",
+    "flags": [
+      "-O3",
+      "-march=native",
+      "-DCPU_CAPABILITY_AVX512",
+      "-fopenmp"
+    ],
+    "dependencies": {
+      "kda_head_reuse_20261202/kda_head_reuse_20261202.so": "ed9b12266187f9466c07ee056b73717ccc03f3d4834cd50f2736db21cb34784d",
+      "kda_state_io_cw_20261202/kda_state_io_cw_20261202.so": "95cfc3135ec619e60332233bc81f5f7b7e026213b11b3087dd3c5cf2c24e9f30",
+      "kda_gpu_port_v7_20261201/kda_gpu_port_v7.so": "851c25a0a6ba82b95fa92516598214ae727acb56ad8979cb24a32e9d6f3bba26",
+      "kda_budget_team_20261204/kda_budget_team_20261204.so": "23e26cf987d332fbb86105195b4ca7e01da35dcbf3c903a31e253f515f2d4f8c",
+      "kda_decode_custom_20261202/kda_decode_custom_20261202.so": "348d340afe4f65427431163e34af3e80ad483fccb15b2afa36a3e68ffba6faf0"
+    }
+  },
+  "validation_only": true,
+  "kind": "l1",
+  "load": 0,
+  "wait_policy": "ACTIVE",
+  "worker_cpus": [
+    8,
+    48,
+    88,
+    9,
+    49,
+    89,
+    10,
+    50,
+    90,
+    11,
+    51,
+    91,
+    12,
+    52,
+    92,
+    13,
+    53,
+    93,
+    14,
+    54,
+    94,
+    15,
+    55,
+    95,
+    16,
+    56,
+    96,
+    17,
+    57,
+    97,
+    18,
+    58,
+    98,
+    19,
+    59,
+    99,
+    20,
+    60,
+    100,
+    21,
+    61,
+    101,
+    22,
+    62,
+    102,
+    23,
+    63,
+    103,
+    24,
+    64,
+    104,
+    25,
+    65,
+    105,
+    26,
+    66,
+    106,
+    27,
+    67,
+    107,
+    28,
+    68,
+    108,
+    29
+  ],
+  "rows": [],
+  "numerics": [
+    {
+      "variant": "Row1",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0
+        }
+      ]
+    },
+    {
+      "variant": "Alg1",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0
+        },
+        {
+          "bitwise": false,
+          "nrms": 1.5026170431301977e-07
+        }
+      ]
+    },
+    {
+      "variant": "Row2",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0
+        }
+      ]
+    }
+  ],
+  "l1_binary_sha256": "efd3ac6ef5ac28b6a8fb7fc9eafaee2d175c554acb201bbe6cbe0a1e229f12f1",
+  "scope": "Single CPU L1 resident 32x128 FP32 state tile, frozen native recurrence routines. Base scratch+state+operands below 48KiB L1D.",
+  "state_bytes": 16384,
+  "base_scratch_bytes": 16384,
+  "operand_bytes": 2048,
+  "loops": 50000,
+  "measurement_cpu": 8,
+  "fixture_seed": 31
+}

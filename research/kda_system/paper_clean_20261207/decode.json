@@ -1,7 +1,7 @@
 {
   "cores": 64,
   "pairs": 5,
-  "samples_per_arm": 3,
+  "samples_per_arm": 5,
   "wait_policy": "ACTIVE",
   "fixed_prefill": "S3",
   "capture": true,

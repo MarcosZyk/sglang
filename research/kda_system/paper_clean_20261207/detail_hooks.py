@@ -16,7 +16,7 @@ def install():
    if r is None:return
    start=r["_detail_starts"].pop(name)
    r.setdefault("detail_ms",{})[name]=(time.perf_counter_ns()-start)/1e6
-   if routing:
+   if routing and r["mode"]=="DECODE":
     ids=getattr(output,"topk_ids",None)
     if ids is None and hasattr(output,"__getitem__"):
      try:ids=output[1]
@@ -35,3 +35,18 @@ def install():
    self._clean_detail_hooks=True
   return previous(self,*args,**kwargs)
  model.KimiDecoderLayer.forward=layer
+ import torch
+ previous_operator=torch.ops.kda_graph_ab_v2.forward
+ names=("mixed_qkv","raw_gate","raw_beta","raw_norm_gate","conv_weight","conv_bias","A_log","dt_bias","norm_weight","norm_bias","conv_state","kda_state","cache_indices","cu","prefix_lengths")
+ def operator(*args,**kwargs):
+  r=record()
+  if r is not None:
+   tensors=[]
+   for name,value in zip(names,args):
+    if isinstance(value,torch.Tensor):
+     tensors.append({"name":name,"shape":list(value.shape),"stride":list(value.stride()),"dtype":str(value.dtype),
+      "logical_bytes":value.numel()*value.element_size(),"storage_bytes":value.untyped_storage().nbytes(),
+      "storage_ptr":value.untyped_storage().data_ptr(),"storage_offset":value.storage_offset()})
+   r["input_tensors"]=tensors
+  return previous_operator(*args,**kwargs)
+ torch.ops.kda_graph_ab_v2.forward=operator

@@ -1,0 +1,28 @@
+{
+  "complete": true,
+  "validation_only": true,
+  "validation": {
+    "base:False": {
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    "base:True": {
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    "detail:False": {
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    "detail:True": {
+      "output_bitwise": true,
+      "state_bitwise": true
+    },
+    "reconstructed_graph": {
+      "output_bitwise": true,
+      "state_bitwise": true
+    }
+  },
+  "capture_sha256": "1f326073421bc2a6f4cb4fd53275cd4e5f4d8b85844b5a685cc1634d7a671a38",
+  "safe_gate": false
+}

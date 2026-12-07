@@ -1,0 +1,289 @@
+{
+  "complete": true,
+  "records": [
+    {
+      "capture": "reports/kda_system/prefill_paper_20261203/captures/L16384.pt",
+      "variant": "G",
+      "reference": "frozen_paper",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "capture": "reports/kda_system/prefill_paper_20261203/captures/L16384.pt",
+      "variant": "S1",
+      "reference": "frozen_paper",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "capture": "reports/kda_system/prefill_paper_20261203/captures/L16384.pt",
+      "variant": "S2",
+      "reference": "frozen_paper",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "capture": "reports/kda_system/prefill_paper_20261203/captures/L16384.pt",
+      "variant": "S3",
+      "reference": "frozen_paper",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "capture": "reports/kda_system/prefill_paper_20261203/captures/L16384.pt",
+      "variant": "S64",
+      "reference": "frozen_paper",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "capture": "reports/kda_system/prefill_paper_20261203/captures/L16384.pt",
+      "variant": "S2",
+      "reference": "S1_same_algorithm",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "capture": "reports/kda_system/prefill_paper_20261203/captures/L16384.pt",
+      "variant": "S3",
+      "reference": "S1_same_algorithm",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "capture": "reports/kda_system/prefill_paper_20261203/captures/L16384.pt",
+      "variant": "Shared",
+      "reference": "S1_same_algorithm",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "capture": "reports/kda_system/prefill_paper_20261203/captures/L16384.pt",
+      "variant": "Uniform1",
+      "reference": "S1_same_algorithm",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "capture": "reports/kda_system/prefill_paper_20261203/captures/L16384.pt",
+      "variant": "S1",
+      "reference": "G_cross_algorithm",
+      "errors": [
+        {
+          "bitwise": false,
+          "nrms": 0.003985135804744645,
+          "max_abs": 0.0029296875,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": false,
+          "nrms": 0.0008159771832099393,
+          "max_abs": 0.0035573840141296387,
+          "finite": true
+        }
+      ],
+      "nrms_limit": 0.02,
+      "scope": "formal main prefill"
+    },
+    {
+      "capture": "reports/kda_system/prefill_paper_20261203/captures/L16384.pt",
+      "variant": "S64",
+      "reference": "G_cross_algorithm",
+      "errors": [
+        {
+          "bitwise": false,
+          "nrms": 0.0038610330090138915,
+          "max_abs": 0.001953125,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": false,
+          "nrms": 0.0008175327941259018,
+          "max_abs": 0.003421306610107422,
+          "finite": true
+        }
+      ],
+      "nrms_limit": 0.02,
+      "scope": "formal main prefill"
+    }
+  ],
+  "binding": "OMP threads binding of Process 152470:\n\tOMP tid: 152470, core 8\n\tOMP tid: 152502, core 9\n\tOMP tid: 152503, core 10\n\tOMP tid: 152504, core 11\n\tOMP tid: 152505, core 12\n\tOMP tid: 152506, core 13\n\tOMP tid: 152507, core 14\n\tOMP tid: 152508, core 15\n\tOMP tid: 152509, core 16\n\tOMP tid: 152510, core 17\n\tOMP tid: 152511, core 18\n\tOMP tid: 152512, core 48\n\tOMP tid: 152513, core 49\n\tOMP tid: 152514, core 50\n\tOMP tid: 152515, core 51\n\tOMP tid: 152516, core 52\n\tOMP tid: 152517, core 53\n\tOMP tid: 152518, core 54\n\tOMP tid: 152519, core 55\n\tOMP tid: 152520, core 56\n\tOMP tid: 152521, core 57\n\tOMP tid: 152522, core 58\n\tOMP tid: 152523, core 88\n\tOMP tid: 152524, core 89\n\tOMP tid: 152525, core 90\n\tOMP tid: 152526, core 91\n\tOMP tid: 152527, core 92\n\tOMP tid: 152528, core 93\n\tOMP tid: 152529, core 94\n\tOMP tid: 152530, core 95\n\tOMP tid: 152531, core 96\n\tOMP tid: 152532, core 97\n",
+  "cores": 32,
+  "capture_sha256": {
+    "reports/kda_system/prefill_paper_20261203/captures/L16384.pt": "e8c4a46d07663cfd09a4753988418ecd51e345ea450af9e22a3a7d2dd6d55f71"
+  }
+}

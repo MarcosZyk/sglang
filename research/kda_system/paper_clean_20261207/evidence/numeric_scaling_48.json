@@ -1,0 +1,289 @@
+{
+  "complete": true,
+  "records": [
+    {
+      "capture": "reports/kda_system/prefill_paper_20261203/captures/L16384.pt",
+      "variant": "G",
+      "reference": "frozen_paper",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "capture": "reports/kda_system/prefill_paper_20261203/captures/L16384.pt",
+      "variant": "S1",
+      "reference": "frozen_paper",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "capture": "reports/kda_system/prefill_paper_20261203/captures/L16384.pt",
+      "variant": "S2",
+      "reference": "frozen_paper",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "capture": "reports/kda_system/prefill_paper_20261203/captures/L16384.pt",
+      "variant": "S3",
+      "reference": "frozen_paper",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "capture": "reports/kda_system/prefill_paper_20261203/captures/L16384.pt",
+      "variant": "S64",
+      "reference": "frozen_paper",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "capture": "reports/kda_system/prefill_paper_20261203/captures/L16384.pt",
+      "variant": "S2",
+      "reference": "S1_same_algorithm",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "capture": "reports/kda_system/prefill_paper_20261203/captures/L16384.pt",
+      "variant": "S3",
+      "reference": "S1_same_algorithm",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "capture": "reports/kda_system/prefill_paper_20261203/captures/L16384.pt",
+      "variant": "Shared",
+      "reference": "S1_same_algorithm",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "capture": "reports/kda_system/prefill_paper_20261203/captures/L16384.pt",
+      "variant": "Uniform1",
+      "reference": "S1_same_algorithm",
+      "errors": [
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        }
+      ]
+    },
+    {
+      "capture": "reports/kda_system/prefill_paper_20261203/captures/L16384.pt",
+      "variant": "S1",
+      "reference": "G_cross_algorithm",
+      "errors": [
+        {
+          "bitwise": false,
+          "nrms": 0.003985135804744646,
+          "max_abs": 0.0029296875,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": false,
+          "nrms": 0.0008159771832099393,
+          "max_abs": 0.0035573840141296387,
+          "finite": true
+        }
+      ],
+      "nrms_limit": 0.02,
+      "scope": "formal main prefill"
+    },
+    {
+      "capture": "reports/kda_system/prefill_paper_20261203/captures/L16384.pt",
+      "variant": "S64",
+      "reference": "G_cross_algorithm",
+      "errors": [
+        {
+          "bitwise": false,
+          "nrms": 0.003861033009013892,
+          "max_abs": 0.001953125,
+          "finite": true
+        },
+        {
+          "bitwise": true,
+          "nrms": 0.0,
+          "max_abs": 0.0,
+          "finite": true
+        },
+        {
+          "bitwise": false,
+          "nrms": 0.0008175327940547829,
+          "max_abs": 0.003421306610107422,
+          "finite": true
+        }
+      ],
+      "nrms_limit": 0.02,
+      "scope": "formal main prefill"
+    }
+  ],
+  "binding": "OMP threads binding of Process 152533:\n\tOMP tid: 152533, core 8\n\tOMP tid: 152581, core 9\n\tOMP tid: 152582, core 10\n\tOMP tid: 152583, core 11\n\tOMP tid: 152584, core 12\n\tOMP tid: 152585, core 13\n\tOMP tid: 152586, core 14\n\tOMP tid: 152587, core 15\n\tOMP tid: 152588, core 16\n\tOMP tid: 152589, core 17\n\tOMP tid: 152590, core 18\n\tOMP tid: 152591, core 19\n\tOMP tid: 152592, core 20\n\tOMP tid: 152593, core 21\n\tOMP tid: 152594, core 22\n\tOMP tid: 152595, core 23\n\tOMP tid: 152596, core 48\n\tOMP tid: 152597, core 49\n\tOMP tid: 152598, core 50\n\tOMP tid: 152599, core 51\n\tOMP tid: 152600, core 52\n\tOMP tid: 152601, core 53\n\tOMP tid: 152602, core 54\n\tOMP tid: 152603, core 55\n\tOMP tid: 152604, core 56\n\tOMP tid: 152605, core 57\n\tOMP tid: 152606, core 58\n\tOMP tid: 152607, core 59\n\tOMP tid: 152608, core 60\n\tOMP tid: 152609, core 61\n\tOMP tid: 152610, core 62\n\tOMP tid: 152611, core 63\n\tOMP tid: 152612, core 88\n\tOMP tid: 152613, core 89\n\tOMP tid: 152614, core 90\n\tOMP tid: 152615, core 91\n\tOMP tid: 152616, core 92\n\tOMP tid: 152617, core 93\n\tOMP tid: 152618, core 94\n\tOMP tid: 152619, core 95\n\tOMP tid: 152620, core 96\n\tOMP tid: 152621, core 97\n\tOMP tid: 152622, core 98\n\tOMP tid: 152623, core 99\n\tOMP tid: 152624, core 100\n\tOMP tid: 152625, core 101\n\tOMP tid: 152626, core 102\n\tOMP tid: 152627, core 103\n",
+  "cores": 48,
+  "capture_sha256": {
+    "reports/kda_system/prefill_paper_20261203/captures/L16384.pt": "e8c4a46d07663cfd09a4753988418ecd51e345ea450af9e22a3a7d2dd6d55f71"
+  }
+}
