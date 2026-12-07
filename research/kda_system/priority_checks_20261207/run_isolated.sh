@@ -70,7 +70,7 @@ for n in $(seq 1 180); do
  sleep 1
 done
 test -f "$out/isolation/ready.json"
-if [ "$mode" = profile ] || [ "$config" = prefill_trend ] || [[ "$config" = decode_scaling* ]]; then
+if [ "$mode" = profile ] || [ "$config" = prefill_trend ] || [[ "$config" = decode_scaling* ]] || [[ "$config" = decode_capped* ]]; then
  msr_interval=1
  if [ "$mode" = profile ]; then msr_interval=0.1; fi
  sudo -n docker exec -e LD_PRELOAD= "$helper" python /workspace/research/kda_system/priority_checks_20261207/msr_sample.py \
@@ -99,6 +99,15 @@ elif [ "$mode" = profile ]; then
  --capture-root "/workspace/reports/kda_system/priority_checks_20261207/$capture_run/load0/captures" --out "/workspace/$out/profile.json"
 else
  campaign=run_campaign.py
+ if [[ "$config" = decode_capped* ]]; then
+  sudo -n docker exec -e LD_PRELOAD= -e OMP_NUM_THREADS=1 -e OMP_THREAD_LIMIT=1 -e OMP_PROC_BIND=false -e MKL_NUM_THREADS=1 \
+   -u 1458538:495 -w /workspace amx-a3b-bench-isolated taskset -c 116-119 \
+   python research/kda_system/priority_checks_20261207/build_capped.py
+  sudo -n docker exec -e LD_PRELOAD= -u 1458538:495 -w /workspace amx-a3b-bench-isolated taskset -c 119 \
+   python research/kda_system/priority_checks_20261207/validate_capped.py \
+   "reports/kda_system/priority_checks_20261207/scaling_b0_p${cores}/load0/captures" --output "/workspace/$out/capped_preflight.json" --cores "$cores"
+  campaign=run_campaign_capped.py
+ fi
  if [ "$config" = prefill_trend ]; then
   sudo -n docker exec -e LD_PRELOAD= -e OMP_NUM_THREADS=1 -e OMP_THREAD_LIMIT=1 -e OMP_PROC_BIND=false -e MKL_NUM_THREADS=1 \
    -u 1458538:495 -w /workspace amx-a3b-bench-isolated taskset -c 116-119 \

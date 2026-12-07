@@ -69,7 +69,7 @@ def audit(root,config,expected_loads=3):
  for rel,h in receipt["dependencies"].items():assert sha(Path("/workspace/.cache/torch_extensions")/rel)==h
  for name,expected in campaign["source_sha256"].items():
   assert sha(HERE/name)==expected
- statuses=[];images=set();revisions=set();balanced_numeric=[]
+ statuses=[];images=set();revisions=set();balanced_numeric=[];capped_numeric=[]
  for folder in sorted(root.glob("load[0-9]*")):
   s=json.loads((folder/"status.json").read_text());statuses.append(s)
   assert s["complete"] and s["main_executed"] and "error" not in s
@@ -83,6 +83,16 @@ def audit(root,config,expected_loads=3):
    assert len(bn["actual_head_owners"])==2 and all(r["active_cpus"]==worker[:32] and r["domains"]==[11,11,10] for r in bn["actual_head_owners"])
    for name,h in bn["capture_sha256"].items():assert sha(name)==h
    balanced_numeric.append({"load":s["load"],"records":len(bn["records"]),"source_sha256":bn["validation_source_sha256"]})
+  if "capped_native_receipt" in s:
+   cr=s["capped_native_receipt"];assert cr["complete"] and sha(cr["source"])==cr["source_sha256"] and sha(cr["binary"])==cr["binary_sha256"]
+   cn=json.loads((root/f"capped_numeric_load{s['load']}.json").read_text())
+   assert cn["complete"] and cn["native_receipt"]==cr and cn["validation_source_sha256"]==sha(HERE/"validate_capped.py")
+   assert {r["batch"] for r in cn["records"]}=={1,4}
+   for r in cn["records"]:
+    assert r["steps"]==64 and r["effective_threads"]==min(P,r["batch"]*32) and r["same_packed_cache_and_output_buffers"]
+    assert all(v==0 for v in r["workspace_counter_delta"].values()) and all(all(step[k] for k in ("output_bitwise","conv_state_bitwise","recurrent_state_bitwise","finite")) for step in r["step_checks"])
+   for name,h in cn["capture_sha256"].items():assert sha(name)==h
+   capped_numeric.append({"load":s["load"],"records":len(cn["records"]),"source_sha256":cn["validation_source_sha256"]})
   for name,h in s["source_sha256"].items():assert sha(CLEAN/name)==h
   assert s["environment"]["OMP_WAIT_POLICY"]=="ACTIVE"
   images.add(s["image_digest"]);revisions.add(s["model_revision"])
@@ -109,6 +119,7 @@ def audit(root,config,expected_loads=3):
    "cpu_exclusive":True,"max_kernel_bound_exceptions":kernel,"max_nonrunnable_userspace":nonrunnable,"verified_exit_frames":exit_frames,"verified_pf_exiting_cleanup_records":pf_cleanup_frames,"restore_complete":True},
   "source_and_binary_sha256":{"native":receipt,"measurement":campaign["source_sha256"],"config":campaign["config_sha256"],"image":sorted(images),"model_revision":sorted(revisions)},
   "input_provenance":statuses[0]["input_provenance"],"numeric":data["numeric"],
+  "capped_decode_fix":{"enabled":"capped_native_receipt" in statuses[0],"native_receipt":statuses[0].get("capped_native_receipt"),"additional_numeric":capped_numeric},
   "balanced_head_owner_fix":{"enabled":"balanced_native_receipt" in statuses[0],"native_receipt":statuses[0].get("balanced_native_receipt"),"additional_numeric":balanced_numeric,
    "actual_owner_domains":[11,11,10] if "balanced_native_receipt" in statuses[0] else None}}
  (root/"host_summary.json").write_text(json.dumps(host,indent=2)+"\n")

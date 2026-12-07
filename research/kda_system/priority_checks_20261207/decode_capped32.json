@@ -1,0 +1,30 @@
+{
+  "cores": 32,
+  "pairs": 3,
+  "samples_per_arm": 3,
+  "wait_policy": "ACTIVE",
+  "capture": true,
+  "fixed_prefill": "S3",
+  "quality_policy": "transparent_aa_no_auto_abort_15e5ef17de",
+  "study": "decode_capped",
+  "jobs": [
+    {
+      "id": "decodeB1_FuseRow1_Capped",
+      "kind": "decode",
+      "batch": 1,
+      "contrast": [
+        "FuseRow1",
+        "Capped"
+      ]
+    },
+    {
+      "id": "decodeB4_FuseRow1_Capped",
+      "kind": "decode",
+      "batch": 4,
+      "contrast": [
+        "FuseRow1",
+        "Capped"
+      ]
+    }
+  ]
+}
