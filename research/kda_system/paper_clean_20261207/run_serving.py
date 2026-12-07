@@ -26,7 +26,7 @@ def get(path):
 def set_control(c):write(CONTROL,c)
 def tail(path,offset):
  with path.open() as f:f.seek(offset);return [json.loads(s) for s in f if s.strip()]
-status={"complete":False,"load":args.load,"config":CFG,"source_sha256":{x:sha(HERE/x) for x in ("run_serving.py","runtime_clean.py","moe_runtime_clean.py","plugin/sitecustomize.py")},
+status={"complete":False,"load":args.load,"config":CFG,"source_sha256":{x:sha(HERE/x) for x in ("run_serving.py","runtime_clean.py","moe_runtime_clean.py","ipc_cleanup.py","plugin/sitecustomize.py")},
  "config_sha256":sha(args.config),"model_revision":PLAN["model_revision"],"pairs":[],"warmups":[],
  "image_digest":"sha256:803a155b27835721da96406a79bd12be027adb72eefacf7e2262a21239504503",
  "native_receipt":json.loads((HERE/"build_receipt.json").read_text()),"input_provenance":json.loads((HERE/"inputs/provenance.json").read_text()),
@@ -104,6 +104,8 @@ try:
  try:get("/get_model_info")
  except Exception:pass
  else:raise RuntimeError("Port30000 occupied")
+ from ipc_cleanup import cleanup
+ status["ipc_cleanup_before"]=cleanup()
  package=Path(importlib.util.find_spec("sglang").origin).parent
  status["installed_sglang_sha256"]={}
  for rel,expected_sha in PLAN["sglang_source_sha256"].items():
@@ -180,3 +182,6 @@ finally:
   os.killpg(server.pid,signal.SIGTERM)
   try:server.wait(timeout=45)
   except subprocess.TimeoutExpired:os.killpg(server.pid,signal.SIGKILL);server.wait()
+
+ if "cleanup" in globals():
+  status["ipc_cleanup_after"]=cleanup();write(STATUS,status)
