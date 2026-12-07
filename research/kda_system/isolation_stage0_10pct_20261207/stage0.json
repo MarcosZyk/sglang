@@ -1,0 +1,37 @@
+{
+  "cores": 64,
+  "pairs": 5,
+  "samples_per_arm": 5,
+  "wait_policy": "ACTIVE",
+  "capture": true,
+  "quality_policy": "user_authorized_10pct_20261207",
+  "jobs": [
+    {
+      "id": "prefill8k_G_S3",
+      "kind": "prefill",
+      "length": 8192,
+      "contrast": [
+        "G",
+        "S3"
+      ]
+    },
+    {
+      "id": "decodeB1_Base_FuseRow1",
+      "kind": "decode",
+      "batch": 1,
+      "contrast": [
+        "Base",
+        "FuseRow1"
+      ]
+    },
+    {
+      "id": "decodeB4_Base_FuseRow1",
+      "kind": "decode",
+      "batch": 4,
+      "contrast": [
+        "Base",
+        "FuseRow1"
+      ]
+    }
+  ]
+}
