@@ -6,7 +6,7 @@
 
 固定 Kimi-Linear-48B-A3B-Instruct、BF16、TP1、H32/D128、FP32 recurrent/conv state；使用 inputs/prompts_b16.json 前八条不同 prompt，各 128 tokens；64 输出 tokens，temperature=0、ignore_eos=true、无 radix cache、unchunked prefill，prefill 固定 S3。
 
-计时沿用 METRIC_CONTRACT.md 的 decode_operator_ms：完整 conv/SiLU、gate/beta/QK norm、recurrence、gated norm 和同步 dispatch，排除投影。每臂一个 B8 请求，取 63 次实际 DECODE 步的均值；首步 EXTEND 排除。只输出 kernel 主表和图。原始现有服务 trace 会保留其他时钟用于核验执行几何，不进行额外 layer/model 实验。
+计时沿用 METRIC_CONTRACT.md 的 decode_operator_ms：完整 conv/SiLU、gate/beta/QK norm、recurrence、gated norm 和同步 dispatch，排除投影。每臂一个 B8 请求，取 63 次实际 DECODE 步的均值；首步 EXTEND 排除。只输出 kernel 主表（CSV / LaTeX）。原始现有服务 trace 会保留其他时钟用于核验执行几何，不进行额外 layer/model 实验。
 
 每档一次独立模型进程，预热 Base/FuseRow1 各两次，然后三组 A/C/A；只扫描一轮 32→48→64→80。使用现有 run_isolated.sh / run_once.py，不增加 replicate block、模型重载或 A/A 门禁复跑。四档预计约 15–25 分钟，各档最多 1200 秒；四档完成且输入/输出、workspace、隔离恢复核验通过后停止。
 

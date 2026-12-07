@@ -152,23 +152,7 @@ for p in CORES:
 write("raw_manifest.json",{"archives":archives,
     "capture_files":[dict(path=str(path),bytes=path.stat().st_size,sha256=sha(path))
                      for path in sorted((args.run_root/"p32/load0/captures").rglob("*.pt"))]})
-# Exportable paper figure; points are medians, whiskers span the three candidate arm means.
-import matplotlib
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
-plt.rcParams.update({"font.size":10,"pdf.fonttype":42,"ps.fonttype":42})
-fig, ax = plt.subplots(figsize=(5.4,3.4))
-for field,label,marker in (("baseline_ms","Base","o"),("candidate_ms","FuseRow1","s")):
-    ax.plot(CORES,[r[field]*1000 for r in rows],marker=marker,label=label)
-ax.errorbar(CORES,[r["candidate_ms"]*1000 for r in rows],
-    yerr=[[1000*(r["candidate_ms"]-r["candidate_min_ms"]) for r in rows],
-          [1000*(r["candidate_max_ms"]-r["candidate_ms"]) for r in rows]],
-    fmt="none",capsize=3,color="C1",alpha=.65)
-ax.set(xlabel="Physical CPU cores",ylabel="Decode operator latency (µs / B8 step)",
-       xticks=CORES)
-ax.grid(alpha=.2); ax.legend(frameon=False); fig.tight_layout()
-for suffix in ("pdf","svg","png"): fig.savefig(args.dest/f"kernel_latency.{suffix}",dpi=180)
-plt.close(fig)
+# Export a paper table without adding plotting dependencies.
 latex = ["\\begin{tabular}{r r r r r}","\\toprule",
     "Cores & Base ($\\mu$s) & FuseRow1 ($\\mu$s) & Base/Fuse & Fuse scale \\\\",
     "\\midrule"]
