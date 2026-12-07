@@ -74,9 +74,12 @@ if [ "$mode" = warm ]; then
  python research/kda_system/priority_checks_20261207/run_protocol_check.py \
  --config "research/kda_system/priority_checks_20261207/$config.json" --load "$start_load" --loads "$loads" --dest "/workspace/$out"
 elif [ "$mode" = profile ]; then
+ # Diagnose both the short-input synchronization penalty and the long-input trend.
+ capture_run=$config
+ if [ "$capture_run" = prefill_trend_v1 ]; then capture_run=adjudication_v3; fi
  sudo -n docker exec -e LD_PRELOAD= -u 1458538:495 -w /workspace amx-a3b-bench-isolated taskset -c 119 \
  python research/kda_system/priority_checks_20261207/profile_prefill.py \
- --capture-root "/workspace/reports/kda_system/priority_checks_20261207/$config/load0/captures" --out "/workspace/$out/profile.json"
+ --capture-root "/workspace/reports/kda_system/priority_checks_20261207/$capture_run/load0/captures" --out "/workspace/$out/profile.json"
 else
  campaign=run_campaign.py
  if [ "$config" = prefill_trend ]; then

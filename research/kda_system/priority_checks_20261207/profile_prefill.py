@@ -38,7 +38,7 @@ try:
  for path_string in a.captures:
   path=Path(path_string);original=torch.load(path,map_location="cpu",weights_only=False)["args"]
   x,rawg,rawb,ng,cw,cb,al,dt,nw,nb,cs,initial,idx,cu,prefix,lower,eps,decode=original[:18]
-  assert not decode and cu.numel()==2 and x.size(0) in (8192,16384,32768)
+  assert not decode and cu.numel()==2 and x.size(0) in (1024,2048,4096,8192,16384,32768)
   T=x.size(0);H=initial.size(1);D=128;C=3*H*D
   # Match graph.cpp convolution_stage and activated gate_stage exactly.
   packed=cw.T.contiguous();bias=cb.float().contiguous() if cb is not None else torch.empty(0,dtype=torch.float32)
@@ -102,7 +102,12 @@ for T,name in sorted({(r["length"],r["variant"]) for r in rows}):
   "profile_overhead_ratio":statistics.median(r["profile_overhead_ratio"] for r in rs),
   "mean_worker_prep_ms":statistics.median(statistics.mean(w["prep_ms"] for w in r["worker_ms"]) for r in rs),
   "mean_worker_consume_ms":statistics.median(statistics.mean(w["consume_ms"] for w in r["worker_ms"]) for r in rs),
-  "mean_worker_wait_ms":statistics.median(statistics.mean(w["wait_ms"] for w in r["worker_ms"]) for r in rs)})
+  "mean_worker_wait_ms":statistics.median(statistics.mean(w["wait_ms"] for w in r["worker_ms"]) for r in rs),
+  "active_workers":sorted({sum(w["consume_chunks"]>0 for w in r["worker_ms"]) for r in rs}),
+  "active_worker_prep_ms":statistics.median(statistics.mean(w["prep_ms"] for w in r["worker_ms"] if w["consume_chunks"]>0) for r in rs),
+  "active_worker_consume_ms":statistics.median(statistics.mean(w["consume_ms"] for w in r["worker_ms"] if w["consume_chunks"]>0) for r in rs),
+  "active_worker_wait_ms":statistics.median(statistics.mean(w["wait_ms"] for w in r["worker_ms"] if w["consume_chunks"]>0) for r in rs),
+  "max_worker_loop_ms":statistics.median(max(w["loop_ms"] for w in r["worker_ms"]) for r in rs)})
 result={"complete":True,"diagnostic_only":True,"publication_accepted":False,"cores":P,"rows":rows,"summary":summary,"frequency":frequency,
  "source_sha256":hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
  "native_receipt":json.loads((HERE.parent/"paper_clean_20261207/build_receipt.json").read_text()),
