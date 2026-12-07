@@ -12,7 +12,7 @@ paired["studies"]["s3_t8"]=d;check["main_requests"]+=d["main_requests"];check["a
 for name in ("paired.json","publication_check.json"):
  path=root/name;check["source_sha256"][str(path)]=hashlib.sha256(path.read_bytes()).hexdigest()
 identities={}
-for run in ("adjudication_v3","prefill_trend_v1","s3_t8_v1"):
+for run in ("adjudication_v3","prefill_trend_v2","s3_t8_v1"):
  for path in (BASE/run).glob("load*/raw_samples.jsonl"):
   for line in path.read_text().splitlines():
    r=json.loads(line)

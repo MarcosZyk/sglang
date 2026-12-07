@@ -33,6 +33,9 @@ def sample_freq():
   stop.wait(.1)
 monitor=threading.Thread(target=sample_freq,daemon=True);monitor.start()
 from pmu_snapshot import snapshot,difference
+from isolation_watch import require_live
+isolation_folder=Path(a.out).parent/"isolation"
+require_live(isolation_folder)
 pmu_socket=Path(a.out).parent/"pmu.sock"
 rows=[]
 def bitwise(x,y):return torch.equal(x.contiguous().view(torch.uint8),y.contiguous().view(torch.uint8))
@@ -72,10 +75,12 @@ try:
   for name,rep in schedule:
    timings={};reference=None;profile_metrics=None;pmu_record=None
    for instrument in ((False,True) if rep%2==0 else (True,False)):
+    require_live(isolation_folder)
     state.copy_(initial)
     pmu_before=snapshot(pmu_socket) if not instrument else None
     begin=time.perf_counter_ns();got=call(name,instrument);finished=time.perf_counter_ns()
     pmu_after=snapshot(pmu_socket) if not instrument else None
+    require_live(isolation_folder)
     if not instrument:pmu_record=difference(pmu_before,pmu_after,begin,finished)
     timings[instrument]=(begin,finished)
     if instrument:profile_metrics=got[2]

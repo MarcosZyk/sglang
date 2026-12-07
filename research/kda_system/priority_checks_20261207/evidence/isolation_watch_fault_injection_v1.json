@@ -1,0 +1,28 @@
+{
+  "complete": true,
+  "records": [
+    {
+      "flag": "session_error",
+      "server_terminated": true,
+      "elapsed_seconds": 0.0604688823223114,
+      "failure": {
+        "unix": 1796648803.0014489,
+        "error": "RuntimeError('ISOLATION_NOT_LIVE: /workspace/.cache/kda-isolation-watch-_zflccj6/session_error')",
+        "controller": "/workspace/.cache/kda-isolation-watch-_zflccj6/session_error"
+      }
+    },
+    {
+      "flag": "restored",
+      "server_terminated": true,
+      "elapsed_seconds": 0.06081986613571644,
+      "failure": {
+        "unix": 1796648803.0719073,
+        "error": "RuntimeError('ISOLATION_NOT_LIVE: /workspace/.cache/kda-isolation-watch-_zflccj6/restored')",
+        "controller": "/workspace/.cache/kda-isolation-watch-_zflccj6/restored"
+      }
+    }
+  ],
+  "missing_ready_rejected": true,
+  "stale_heartbeat_rejected": true,
+  "scope": "Fake durable controller flags under Docker; real dedicated server process group terminated. No host process or affinity changes."
+}

@@ -5,6 +5,9 @@ assert Path("/.dockerenv").exists()
 HERE=Path(__file__).resolve().parent
 p=argparse.ArgumentParser();p.add_argument("--cores",type=int,choices=(32,48,64,80),required=True)
 p.add_argument("--out",required=True);a=p.parse_args()
+from isolation_watch import require_live
+isolation_folder=Path(a.out).parent/"isolation"
+require_live(isolation_folder)
 P=a.cores;ds=[range(8,40),range(48,80),range(88,120)]
 cpus=[ds[i%3][i//3] for i in range(P)]
 os.sched_setaffinity(0,cpus)
@@ -25,8 +28,10 @@ def check_workers(team):
 probes={str(n):check_workers(n) for n in sorted({P,32})}
 rows=[];raw=[]
 def sample(tasks,mode,team):
+ require_live(isolation_folder)
  reps=500 if mode==0 else 200
  begin=time.perf_counter_ns();elapsed,checksum=op.measure(P,team,tasks,reps,mode);end=time.perf_counter_ns()
+ require_live(isolation_folder)
  expected=0 if mode==0 else reps*(tasks+(P if mode==2 else 0))
  assert elapsed>0 and checksum==expected,(elapsed,checksum,expected)
  return {"team":team,"us":elapsed,"checksum":checksum,"reps":reps,"begin_perf_ns":begin,"end_perf_ns":end}

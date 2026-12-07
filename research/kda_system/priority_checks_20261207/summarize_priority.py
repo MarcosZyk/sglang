@@ -12,12 +12,12 @@ def csvfile(name,rows):
  with (OUT/name).open("w",newline="") as f:
   w=csv.DictWriter(f,fieldnames=list(rows[0]));w.writeheader();w.writerows(rows)
 adj=read("adjudication_v3","paired.json")
-trend=read("prefill_trend_v1","paired.json")
+trend=read("prefill_trend_v2","paired.json")
 sc=read("scaling_summary","paired.json")
 prof=read("prefill_profile_v1","profile.json")
 assert adj["collection_complete"] and trend["collection_complete"] and sc["publication_accepted"]
 assert read("adjudication_v3","publication_check.json")["publication_accepted"]
-assert read("prefill_trend_v1","publication_check.json")["publication_accepted"]
+assert read("prefill_trend_v2","publication_check.json")["publication_accepted"]
 assert prof["complete"] and {r["length"] for r in prof["rows"]}=={1024,2048,4096,8192,16384,32768}
 rec=read("adjudication_v3","final_recommendation.json")
 pairs={"adjudication":adj,"prefill_trend":trend,"decode_scaling":sc}
@@ -61,13 +61,13 @@ for study,data in (("adjudication",adj),("prefill_trend",trend),("decode_scaling
     "candidate_ms":r["candidate_ms"]*factor if r else (0 if not decode and label=="e2e_decode" else None),
     "paired_gm":r["paired_gm"] if r else None,"note":note})
 csvfile("seven_metrics.csv",seven)
-for run in ("adjudication_v3","prefill_trend_v1"):
+for run in ("adjudication_v3","prefill_trend_v2"):
  rows=read(run,"model_components.json")["summary"]
  csvfile(run+"_model_components.csv",[{k:v for k,v in r.items() if k!="per_load"} for r in rows])
-checks=[read(run,"publication_check.json") for run in ("adjudication_v3","prefill_trend_v1")]
+checks=[read(run,"publication_check.json") for run in ("adjudication_v3","prefill_trend_v2")]
 checks += [s["check"] for s in sc["sessions"]]
 sources={}
-for run in ("adjudication_v3","prefill_trend_v1","prefill_profile_v1","scaling_summary"):
+for run in ("adjudication_v3","prefill_trend_v2","prefill_profile_v1","scaling_summary"):
  for name in ("paired.json","publication_check.json","profile.json","final_recommendation.json"):
   path=BASE/run/name
   if path.exists():sources[str(path)]=hashlib.sha256(path.read_bytes()).hexdigest()

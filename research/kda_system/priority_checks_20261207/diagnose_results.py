@@ -47,7 +47,7 @@ for name in ("S1","S2","S3","Shared","T8"):
    "instructions_per_token":p["instructions_per_token"],
    "counter_interval_ratio":p["mean_counter_native_interval_ratio"]})
 csvfile("diagnostic_phase_normalized.csv",phase)
-account=read(BASE/"prefill_trend_v1/model_components.json")
+account=read(BASE/"prefill_trend_v2/model_components.json")
 amd=[]
 for L in (8192,16384,32768):
  r=next(r for r in account["summary"] if r["case"]==f"prefill{L}_G_S3")
@@ -192,7 +192,7 @@ for name,data in studies:
     "candidate_ms":r["candidate_ms"]*factor if r else (0 if not decode and label=="e2e_decode" else None),
     "paired_gm":r["paired_gm"] if r else None,"note":note})
 csvfile("seven_metrics.csv",seven);write("aa_summary.json",aa)
-checks=[read(BASE/run/"publication_check.json") for run in ("adjudication_v3","prefill_trend_v1","s3_t8_v1")]
+checks=[read(BASE/run/"publication_check.json") for run in ("adjudication_v3","prefill_trend_v2","s3_t8_v1")]
 checks += [s["check"] for s in sc["sessions"]]
 checks += [s["check"] for s in paired["studies"]["decode_capped"]]
 assert all(c["complete"] and c["token_parity"] and c["prompt_sha256"] and c["numerical_nrms_pass"]

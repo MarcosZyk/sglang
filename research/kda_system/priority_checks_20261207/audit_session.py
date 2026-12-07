@@ -75,6 +75,11 @@ def audit(root,config,expected_loads=3):
   assert s["complete"] and s["main_executed"] and "error" not in s
   assert s["config_sha256"]==campaign["config_sha256"] and s["native_receipt"]==receipt
   assert s["priority_runner_sha256"]==sha(HERE/s.get("priority_runner_name","run_serving_priority.py"))
+  if campaign.get("continuous_isolation_guard"):
+   guard=json.loads((root/f"load{s['load']}/guarded_runner_receipt.json").read_text())
+   assert guard["complete"] and not guard["failure"] and guard["checks"]>0 and guard["interval_seconds"]<=.2
+   for name,h in guard["source_sha256"].items():assert sha(HERE/name)==h
+
   for name,h in s.get("additional_source_sha256",{}).items():assert sha(HERE/name)==h
   if "balanced_native_receipt" in s:
    br=s["balanced_native_receipt"];assert br["complete"] and sha(br["source"])==br["source_sha256"] and sha(br["binary"])==br["binary_sha256"]
@@ -126,6 +131,7 @@ def audit(root,config,expected_loads=3):
    "cpu_exclusive":True,"max_kernel_bound_exceptions":kernel,"max_nonrunnable_userspace":nonrunnable,"verified_exit_frames":exit_frames,"verified_pf_exiting_cleanup_records":pf_cleanup_frames,"restore_complete":True},
   "source_and_binary_sha256":{"native":receipt,"measurement":campaign["source_sha256"],"config":campaign["config_sha256"],"image":sorted(images),"model_revision":sorted(revisions)},
   "input_provenance":statuses[0]["input_provenance"],"numeric":data["numeric"],
+  "continuous_isolation_guard":bool(campaign.get("continuous_isolation_guard")),
   "direct_t8_check":{"enabled":"t8_native_receipt" in statuses[0],"native_receipt":statuses[0].get("t8_native_receipt"),"additional_numeric":t8_numeric},
   "capped_decode_fix":{"enabled":"capped_native_receipt" in statuses[0],"native_receipt":statuses[0].get("capped_native_receipt"),"additional_numeric":capped_numeric},
   "balanced_head_owner_fix":{"enabled":"balanced_native_receipt" in statuses[0],"native_receipt":statuses[0].get("balanced_native_receipt"),"additional_numeric":balanced_numeric,
