@@ -33,10 +33,13 @@ for r in k:
  "load_min":r["load_min"],"load_max":r["load_max"]})
 phase=[]
 for name in ("S1","S2","S3","Shared","T8"):
- for L in (8192,16384,32768):
+ for L in (1024,2048,4096,8192,16384,32768):
   r=next(r for r in prof["summary"] if (r["length"],r["variant"])==(L,name))
   p=next(r for r in pmu["summary"] if (r["length"],r["variant"])==(L,name))
+  raw=[s for s in prof["rows"] if (s["length"],s["variant"])==(L,name)]
+  critical=[max((w for w in s["worker_ms"] if w["consume_chunks"]>0),key=lambda w:w["loop_ms"]) for s in raw]
   phase.append({"length":L,"variant":name,"replay_us_per_token":r["unprofiled_ms"]*1000/L,
+   **{"critical_"+key+"_us_per_token":statistics.median(w[key+"_ms"] for w in critical)*1000/L for key in ("prep","consume","wait","loop")},
    "active_workers":",".join(map(str,r["active_workers"])),
    "active_worker_prep_us_per_token":r["active_worker_prep_ms"]*1000/L,
    "active_worker_consume_us_per_token":r["active_worker_consume_ms"]*1000/L,
@@ -114,7 +117,7 @@ lines += ["",f"16K→32K的绝对摊销诊断：G变化{gchange*100:+.2f}%，S3�
  "private_shared":edge(trend,L,"S3","Shared")["paired_gm"]} for L in (8192,16384,32768)],
  [("length","L"),("W1_W8","S1→S2 ×"),("pv1_pv2","S2→S3 ×"),("private_shared","S3→Shared ×")]),"",
  "各实现独立重放的prep/consume/wait按实际消费worker求平均，再除以token数，避免把S1/S2的32个空闲worker平均进去。以下相位均值不是墙钟关键路径，也不能跨worker相加：",
- table(phase,[("length","L"),("variant","实现"),("replay_us_per_token","无插桩 µs/token"),
+ table([r for r in phase if r["length"]>=8192],[("length","L"),("variant","实现"),("replay_us_per_token","无插桩 µs/token"),
  ("active_worker_prep_us_per_token","active prep µs/token"),("active_worker_consume_us_per_token","active consume µs/token"),
  ("active_worker_wait_us_per_token","active wait µs/token"),("profile_overhead_ratio","插桩/无插桩"),("aperf_mperf_ratio","APERF/MPERF")]),""]
 phase_changes=[]
@@ -122,10 +125,16 @@ for name in ("S1","S2","S3","Shared","T8"):
  a=next(r for r in phase if (r["length"],r["variant"])==(16384,name))
  b=next(r for r in phase if (r["length"],r["variant"])==(32768,name))
  changes={"variant":name}
- for key in ("active_worker_prep_us_per_token","active_worker_consume_us_per_token","replay_us_per_token","aperf_mperf_ratio","cache_misses_per_token"):
+ for key in ("active_worker_prep_us_per_token","active_worker_consume_us_per_token","critical_prep_us_per_token","critical_consume_us_per_token","replay_us_per_token","aperf_mperf_ratio","cache_misses_per_token"):
   changes[key+"_change_pct"]=100*(b[key]/a[key]-1) if a[key]>0 else None
  phase_changes.append(changes)
-lines += ["16K/32K相位及硬件变化保存在diagnosis.json。解释限制：S1/S2/Shared按window插桩，S3/T8按chunk且包含线程CPU时钟；高插桩开销会改变缓存行为与线程配合。无插桩直接serving是性能结论的依据，相位计时只用于定位。","",
+lines += ["短输入S3/Shared的相位与开销如下（独立重放，非serving主收益）：",
+ table([r for r in phase if r["length"]<=4096 and r["variant"] in ("S3","Shared")],
+ [("length","L"),("variant","实现"),("replay_us_per_token","无插桩 µs/token"),
+ ("active_worker_prep_us_per_token","active prep µs/token"),("active_worker_consume_us_per_token","active consume µs/token"),
+ ("active_worker_wait_us_per_token","active wait µs/token"),("profile_overhead_ratio","插桩/无插桩")]),"",
+ "diagnostic_phase_normalized.csv还提供每次profile中loop最慢worker的同一条prep/consume/wait序列，再按15次重复取中位数。它避免仅看全体均值而遗漏尾部worker，但仍是插桩循环墙钟，不能直接当作无插桩kernel分解。","",
+ "16K/32K相位及硬件变化保存在diagnosis.json。解释限制：S1/S2/Shared按window插桩，S3/T8按chunk且包含线程CPU时钟；高插桩开销会改变缓存行为与线程配合。无插桩直接serving是性能结论的依据，相位计时只用于定位。","",
  "硬件计数采用实际消费worker，保留每个CPU的time_enabled/running和counter/native bracket比值。读计数RPC与ACTIVE等待进入硬件bracket，短调用尤其明显；cache_misses是通用事件计数，不能转换成DDR字节。本机IMC没有可验证读写event aliases，因此没有猜raw event，也没有测得DDR读写带宽。APERF/MPERF可观察频率变化，不能单凭它认定或排除热降频/AMX频档原因。",
  "32K每层一次preparation输入为Q256MiB+K256MiB+activated gate512MiB+beta4MiB=1028MiB。S3双成员重复这一份，Shared共享；V按value行分片不重复，norm gate属于公共输出阶段。1028MiB是逻辑输入量，不能称为实测DDR流量。当前W8仍逐chunk pack/decay/update state，不会把源state访问次数减少8倍，也不会形成八chunk合并GEMM。","",
  "## 模型层的收益对账","",
@@ -216,13 +225,13 @@ for run in valid_runs:
    if rec["phase"]=="main":sample_count+=1;individual_requests+=rec["job"].get("batch",1)
 assert sample_count==check["main_requests"]
 check["main_samples_unit"]="One generate call: single-request prefill or batch decode cohort; not count of individual request IDs."
-check["individual_request_ids"]=individual_requests
+check["individual_requests"]=individual_requests
 check["aa_summary"]="aa_summary.json";check["full_matrix_complete"]=False
 check["cause_analysis"]={"complete":True,"diagnostic_only":True,"report":"DIAGNOSIS_CN.md",
  "data":"diagnosis.json","runtime_diagnostics_performed":bool(runtime)}
 write("publication_check.json",check)
 report=(OUT/"REPORT_CN.md").read_text()
-link=f"\n本轮主计时样本={sample_count}（prefill单请求/decode batch cohort），对应独立request IDs={individual_requests}；forward窗口按实际batch调用计数。\n"+"\n实质问题诊断、相位/硬件计数边界、模型收益对账与decode任务/同步分析见[DIAGNOSIS_CN.md](DIAGNOSIS_CN.md)。\n"
+link=f"\n本轮主计时样本={sample_count}（prefill单请求/decode batch cohort），对应请求实例={individual_requests}；forward窗口按实际batch调用计数。\n"+"\n实质问题诊断、相位/硬件计数边界、模型收益对账与decode任务/同步分析见[DIAGNOSIS_CN.md](DIAGNOSIS_CN.md)。\n"
 if link.strip() not in report:(OUT/"REPORT_CN.md").write_text(report+link)
 write("cause_analysis_done.json",{"complete":True,"main_requests":check["main_requests"],
  "report_sha256":hashlib.sha256((OUT/"DIAGNOSIS_CN.md").read_bytes()).hexdigest()})
