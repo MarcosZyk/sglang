@@ -1,0 +1,163 @@
+{
+  "diagnostic_only": true,
+  "imc_devices": [
+    {
+      "name": "uncore_imc_0",
+      "type": "270",
+      "cpumask": "0",
+      "event_aliases": {},
+      "formats": {
+        "event": "config:0-7",
+        "edge": "config:18",
+        "inv": "config:23",
+        "umask": "config:8-15,32-55",
+        "thresh": "config:24-31"
+      }
+    },
+    {
+      "name": "uncore_imc_1",
+      "type": "271",
+      "cpumask": "0",
+      "event_aliases": {},
+      "formats": {
+        "event": "config:0-7",
+        "edge": "config:18",
+        "inv": "config:23",
+        "umask": "config:8-15,32-55",
+        "thresh": "config:24-31"
+      }
+    },
+    {
+      "name": "uncore_imc_2",
+      "type": "272",
+      "cpumask": "0",
+      "event_aliases": {},
+      "formats": {
+        "event": "config:0-7",
+        "edge": "config:18",
+        "inv": "config:23",
+        "umask": "config:8-15,32-55",
+        "thresh": "config:24-31"
+      }
+    },
+    {
+      "name": "uncore_imc_3",
+      "type": "273",
+      "cpumask": "0",
+      "event_aliases": {},
+      "formats": {
+        "event": "config:0-7",
+        "edge": "config:18",
+        "inv": "config:23",
+        "umask": "config:8-15,32-55",
+        "thresh": "config:24-31"
+      }
+    },
+    {
+      "name": "uncore_imc_4",
+      "type": "274",
+      "cpumask": "0",
+      "event_aliases": {},
+      "formats": {
+        "event": "config:0-7",
+        "edge": "config:18",
+        "inv": "config:23",
+        "umask": "config:8-15,32-55",
+        "thresh": "config:24-31"
+      }
+    },
+    {
+      "name": "uncore_imc_5",
+      "type": "275",
+      "cpumask": "0",
+      "event_aliases": {},
+      "formats": {
+        "event": "config:0-7",
+        "edge": "config:18",
+        "inv": "config:23",
+        "umask": "config:8-15,32-55",
+        "thresh": "config:24-31"
+      }
+    },
+    {
+      "name": "uncore_imc_6",
+      "type": "276",
+      "cpumask": "0",
+      "event_aliases": {},
+      "formats": {
+        "event": "config:0-7",
+        "edge": "config:18",
+        "inv": "config:23",
+        "umask": "config:8-15,32-55",
+        "thresh": "config:24-31"
+      }
+    },
+    {
+      "name": "uncore_imc_7",
+      "type": "277",
+      "cpumask": "0",
+      "event_aliases": {},
+      "formats": {
+        "event": "config:0-7",
+        "edge": "config:18",
+        "inv": "config:23",
+        "umask": "config:8-15,32-55",
+        "thresh": "config:24-31"
+      }
+    },
+    {
+      "name": "uncore_imc_8",
+      "type": "278",
+      "cpumask": "0",
+      "event_aliases": {},
+      "formats": {
+        "event": "config:0-7",
+        "edge": "config:18",
+        "inv": "config:23",
+        "umask": "config:8-15,32-55",
+        "thresh": "config:24-31"
+      }
+    },
+    {
+      "name": "uncore_imc_9",
+      "type": "279",
+      "cpumask": "0",
+      "event_aliases": {},
+      "formats": {
+        "event": "config:0-7",
+        "edge": "config:18",
+        "inv": "config:23",
+        "umask": "config:8-15,32-55",
+        "thresh": "config:24-31"
+      }
+    },
+    {
+      "name": "uncore_imc_10",
+      "type": "280",
+      "cpumask": "0",
+      "event_aliases": {},
+      "formats": {
+        "event": "config:0-7",
+        "edge": "config:18",
+        "inv": "config:23",
+        "umask": "config:8-15,32-55",
+        "thresh": "config:24-31"
+      }
+    },
+    {
+      "name": "uncore_imc_11",
+      "type": "281",
+      "cpumask": "0",
+      "event_aliases": {},
+      "formats": {
+        "event": "config:0-7",
+        "edge": "config:18",
+        "inv": "config:23",
+        "umask": "config:8-15,32-55",
+        "thresh": "config:24-31"
+      }
+    }
+  ],
+  "verified_measurement": "Generic CPU perf cycles/instructions/cache-references/cache-misses, plus APERF/MPERF. Functional receipts are separately preserved.",
+  "dram_scope": "IMC devices exist but no verified read/write event aliases were provided by this kernel. No raw vendor-event guesses or DRAM-byte claim in this study."
+}
