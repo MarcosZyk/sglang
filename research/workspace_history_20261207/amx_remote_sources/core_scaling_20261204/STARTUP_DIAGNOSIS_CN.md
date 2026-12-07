@@ -1,0 +1,21 @@
+# 试跑启动诊断
+
+两轮无效动态pilot、一轮无效48核静态pilot及两轮places启动兼容性失败均未进入主采样，已排除出campaign_runs.json聚合清单。
+
+首轮 pilot_99_20261204T005720Z：新插件使用通用模块名 runtime，而已有 MoE 插件占用 sys.modules["runtime"]。调用的是 MoE install，其重复安装保护会报错，实验 runtime 未安装；model/layer traces 为空。这轮不能作为核数有效性或性能证据。修正为 importlib 按路径加载并登记唯一名称 core_scaling_runtime，内部启动 DECODE 在 control 为 G/S3 时映射到 Base；主 decode 仍为 Base/FuseRow1。
+
+第二轮 pilot_99_20261204T010742Z：正确路由已安装，helper检查的80个OpenMP worker各绑定唯一CPU，但完整6-token启动prefill竟耗时66991.16ms，layer1为2451.21ms。进程maps只有Torch的一个libgomp运行库；现场ps记录显示原worker分散绑定，另有16个活跃worker集中CPU8。正确的主池探针不能证明完整服务所有线程行为正常，因此没有沿用动态变核方案。
+
+第三轮pilot_99_c48_20261204T011808Z：静态启动48核的初始worker绑定也正确，但6-token启动prefill耗时约16秒，某步DECODE为9884.35ms；现场新增4个worker集中CPU8。因此静态启动本身不能保证后续OpenMP worker的绑定。
+
+受控重现：在32/48/64/80各自进程中，先把n个worker手动绑定，再用n-4的team执行一次、恢复n。四档恢复后的CPU映射全部失败；改为启动时固定OMP_PLACES、OMP_PROC_BIND=true、OMP_THREAD_LIMIT=n，四档全部通过，见pool_recreation_validation.json。这验证了team缩扩后原有手动绑定会丢失，新worker继承主线程CPU8的约束。
+
+第四轮pilot_99_c48_20261204T012510Z：启用places后，OpenMP在导入Torch时将主线程收窄至CPU8；libnuma在这一mask下初始化，SGLang init_cpu_threads_env的numa_parse_cpustring拒绝其他CPU，随后直接访问空指针造成初始化SIGSEGV，没有模型采样。
+
+第五轮pilot_99_c48_20261204T013031Z：提前把torch.ops.sgl_kernel.init_cpu_threads_env替换成Python函数，触发Torch导入时的算子发现错误（函数没有default overload），没有模型采样。
+
+最终启动兼容性修正：先恢复完整CPU集合再导入Torch（子进程可能继承单CPU mask），随后再次恢复集合并加载sgl_kernel/libnuma；包装SGLang的Python bootstrap函数，在原生CPU初始化之前恢复同一集合，保持原始torch.ops对象完整。只调整启动顺序与进程mask，不修改native算子。bootstrap_validation.json及真实plugin_validation.json四档原生init与插件检查全部通过，48/80完整服务正常完成。
+
+最终方案：每档核数独立进程启动，OMP_PLACES按SGLang真实worker的CPU排序设置（不是balanced_affinity输入顺序），OMP_PROC_BIND=true，OMP_THREAD_LIMIT=n；等待策略仍unset/runtime default。模型路径只调用inspect_static，不再设置线程或手动重新绑定。32/64早期静态pilot仅作preflight，48/80在新配置下再做完整服务验证；全部主测量使用统一的最终places配置，保存Torch和OpenMP线程上限、唯一runtime及每个worker单核CPU映射。
+
+失败试跑通过SIGINT停止本轮driver，finally终结自己的server进程组，host trap恢复amx-explore。只清理此次新建且所有进程均未持有或映射的DeepSpeed IPC；保留错误状态、日志、stack及清理记录。独立binding_validation只证明helper绑定能力，完整serving绑定以正式trace为准。对额外线程的根因没有做进一步内核级定性，不将失败时延计入收益。

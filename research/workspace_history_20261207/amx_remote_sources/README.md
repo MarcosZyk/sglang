@@ -1,0 +1,33 @@
+# AMX KDA 当前实现
+
+实验执行规则见 [EXPERIMENT_STANDARD_CN.md](EXPERIMENT_STANDARD_CN.md)。优先级由当前任务决定，不预设 prefill/decode 顺序。默认每配置一次干净模型加载、3 组 A/C/A、每臂一次请求；已有数据或代码分析能够回答的问题不再测性能。没有多加载/多 block campaign 入口，没有 A/A 自动重跑门禁。
+
+当前目录只保留一份实现：`native/` 为已验证内核，`runtime/` 为直接 SGLang adapter 和公共工程支持，`bench/` 为一次运行及环境清理工具，`inputs/` 为固定输入和启动计划，`results/` 为有明确状态的数据。构建产物统一写入忽略的 `build/`。旧代码在 Git 历史中，不在当前工作树保留副本。
+
+## 实现和范围
+
+- Prefill：G 为修复 workspace 的 GPU-flow V7；S1/S2 为固定 head owner 的 C32、value=1、W1/W8；S3 为私有 C32、value=2、W8（P64 默认）；Shared 为按核心预算分配 value 任务、共享 preparation 的 policy4。保留 S64 参考模式。Shared 是可选方案，不将其宣称为所有负载均快于 S3。
+- Decode：仅保留 Base 三阶段与 FuseRow1 整 head 融合；已移除 Row1/Alg2/FuseAlg2/Team64、capped 和 T8 实验入口。
+- 两端共用 FP32 short-conv、activation pool、MoE workspace、均衡绑核。runtime 直接调用当前算子，不再安装旧 cooperative/graph runtime 后覆盖。
+- 支持同步 TP1、SGLang CPU 0.5.22、A3B H32/D128、BF16 输入、FP32 recurrent state，普通 EXTEND/DECODE；decode B1/2/4/8/16。speculative、track-state、ReplaySSM、prefill graph 不在已验证范围内。
+
+## 构建和执行
+
+所有构建、功能检查、实验必须在 Docker 中执行。保留的镜像为 `sha256:803a155b27835721da96406a79bd12be027adb72eefacf7e2262a21239504503`；AMX 主机项目挂载到 `/workspace`。
+
+```sh
+python /workspace/research/kda_system/native/build.py
+```
+
+一次实验配置必须明确 `question`、`time_budget_seconds`、`stop_when`、`cores` 和最小 `jobs`。没有默认负载矩阵。显式提高采样数量需在 `sampling_reason` 说明实际需要。隔离控制器必须保持运行；给容器分配所用物理核的全部 SMT 兄弟，worker 仍只绑一条逻辑核，辅助服务另占保留核。
+
+`bench/run_isolated.sh` 在 AMX 宿主机编排一次 Docker 运行，自动启动隔离控制器、运行后停止并验收恢复。它不发起实验队列或重复配置。也可以在已经准备好的隔离容器中直接运行：
+
+```sh
+taskset -c 119 /opt/.venv/bin/python /workspace/research/kda_system/bench/run_once.py --config CONFIG.json --dest RUN_DIR --isolation-dir ISOLATION_DIR
+python /workspace/research/kda_system/bench/analyze.py RUN_DIR/load0
+```
+
+一次运行包含必要的 workspace 预热，计时后停止自己的服务、清理无引用 IPC；异常或用户停止同样清理。结果是否完成在清理之后写入。禁止把功能检查的时钟作为性能收益。
+
+本次仅整理与功能核验，性能实验保持停止。已有结果及使用限制见 [results/README_CN.md](results/README_CN.md)，清理来源和检查记录见 [CLEANUP_CN.md](CLEANUP_CN.md)。

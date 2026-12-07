@@ -1,0 +1,17 @@
+# Decode 设计的消融边界
+
+线上方案第6节把原GPU结构忠实迁移和CPU定制设计分开，这是本轮实现与计量的边界。GPU已经把raw gate、beta和Q/K归一化放进递推kernel；CPU独立执行eager gate/norm不是GPU不可避免的设计负担，修掉这些属于迁移修复。
+
+D-Base保留三个同步完成的AVX-512/OpenMP阶段。Stage2的BV32网格保持每颗head四次独立preparation；32×128的FP32 tile放在固定栈数组，按decay→dot(k)→rank1→dot(q)的GPU顺序执行。逐行候选只修改这个阶段，保持任务几何与其余阶段不变。style0保持更新后读out，style2采用old_out+delta*kq；kq只在style2计算。unroll1/2单独比较。
+
+Whole-head候选让一个worker完成该head的conv、prepare、state更新和norm：preparation从四次变一次；三次并行区变一次；conv/core中间结果在head内消费。conv仍写入BF16量化点，core默认也先量化BF16再RMSNorm，所以避免全局中间张量不等于放宽精度。32head/B1有32个活跃owner；B≥2时64个worker都有head任务。
+
+这台机器单head的FP32state是64KiB。三路4-tap卷积的FP32history为4.5KiB，BF16history为2.25KiB；head-local FP32 conv输出为1.5KiB。线上文档的1.5KiB更接近conv输出，而非完整三路FP32history。总量仍远低于2MiB L2。
+
+D2并不比干净D-Base减少整个state的DRAM最低读写：两者最低都是每head64KiB读、64KiB写。D2减少tile在L1中的临时遍历和计算依赖；冷DRAM数据等待和并行区开销会掩盖这个差异。GPU一个SM的总寄存器容量不能当成单线程可用容量；CPU实际是否spill要看反汇编。
+
+B1/RV64两核对照共享一次preparation，分别更新64个V行。两核各自对BF16 core输出计算平方和，交换两项和后分别归一化自己的64行；无全局中间阶段barrier，但有head-local同步和一次并行区结束同步。它需要64个真实worker，避免spin partner没有被调度；本实现不支持少于64线程启用这一对照。
+
+冷缓存协议同时遍历超过2倍L3的1152MiB缓冲区、再对真实计时输入和state显式clflushopt。PASSIVE/ACTIVE等待策略分别测量，因为三阶段唤醒的成本与单区融合不同。两种策略的比值不能合并成一个总体GM。实际SGLang保留原启动配置，单独报告其算子/整层/E2E结果。
+
+七指标里的decode-kernel定义为recurrence core墙钟，而whole-head融合没有独立的同口径墙钟边界。因此该项为N/A，完整decode operator作为补充；stage2包含gate/norm或把某个worker的局部timer当全局kernel时间都会改变分母。
