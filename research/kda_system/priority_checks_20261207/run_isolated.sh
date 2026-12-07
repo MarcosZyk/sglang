@@ -16,7 +16,9 @@ case "$cores" in
 esac
 helper=amx-isolation-control
 monitor_pid=
+helper_started=false
 cleanup() {
+ if [ "$helper_started" != true ]; then return; fi
  touch "$out/isolation/STOP" 2>/dev/null || true
  if [ -n "$monitor_pid" ]; then kill "$monitor_pid" 2>/dev/null || true; wait "$monitor_pid" 2>/dev/null || true; fi
  for n in $(seq 1 120); do
@@ -49,6 +51,7 @@ sudo -n docker run -d --name "$helper" --privileged --user=0:0 --userns=host --p
  sha256:803a155b27835721da96406a79bd12be027adb72eefacf7e2262a21239504503 \
  /workspace/research/kda_system/priority_checks_20261207/isolation_control.py \
  --out "/workspace/$out/isolation" --wrapper-pid "$$" --max-seconds "$seconds" --cores "$cores"
+helper_started=true
 for n in $(seq 1 180); do
  if [ -f "$out/isolation/ready.json" ]; then break; fi
  if [ -f "$out/isolation/session_error.json" ]; then cat "$out/isolation/session_error.json"; exit 2; fi
