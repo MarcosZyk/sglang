@@ -106,6 +106,7 @@ try:
  else:raise RuntimeError("Port30000 occupied")
  from ipc_cleanup import cleanup
  status["ipc_cleanup_before"]=cleanup()
+ assert not status["ipc_cleanup_before"].get("deferred_unreadable_pids"),status["ipc_cleanup_before"]
  package=Path(importlib.util.find_spec("sglang").origin).parent
  status["installed_sglang_sha256"]={}
  for rel,expected_sha in PLAN["sglang_source_sha256"].items():

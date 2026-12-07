@@ -4,7 +4,7 @@ import json,os,time
 def cleanup():
  assert Path("/.dockerenv").exists()
  candidates={p.name:p for p in Path("/dev/shm").glob("deepspeed_allreduce_buffer_"+str(os.getuid())+"_*")}
- used=set()
+ used=set();unreadable=[]
  for proc in Path("/proc").iterdir():
   if not proc.name.isdigit():continue
   try:
@@ -17,7 +17,10 @@ def cleanup():
     for name in candidates:
      if target=="/dev/shm/"+name:used.add(name)
   except FileNotFoundError:continue
-  except PermissionError:raise RuntimeError("Cannot audit shared memory references")
+  except PermissionError:unreadable.append(proc.name)
+ if unreadable:
+  v=os.statvfs("/dev/shm")
+  return {"unix":time.time(),"removed":[],"deferred_unreadable_pids":unreadable,"available_bytes":v.f_bavail*v.f_frsize}
  removed=[]
  for name,path in candidates.items():
   if name in used:continue

@@ -44,6 +44,8 @@ for path in paths:
   vals=list(original);vals[10]=vals[10].clone();vals[11]=vals[11].clone();vals[-2]=variant;vals[-1]=False
   namespace.reserve_forward_workspace(vals[0],vals[0].size(0),vals[11].size(1))
   out,times=namespace.forward(*vals);assert times is None
+  if namespace is torch.ops.kda_paper_clean:
+   clocks=namespace.clocks();assert all(x>=0 for x in clocks) and clocks[3]>0,clocks
   return outputs(out,vals)
  if not decode:
   candidates={}

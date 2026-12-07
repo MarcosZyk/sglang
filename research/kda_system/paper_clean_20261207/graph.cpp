@@ -310,21 +310,21 @@ std::tuple<at::Tensor,c10::optional<at::Tensor>> forward(
   auto packed=packed_conv_weight(conv_weight);
   static thread_local at::Tensor empty_bias=at::empty({0},at::TensorOptions().device(at::kCPU).dtype(at::kFloat));
   auto bias=(conv_bias.has_value() && conv_bias->defined())?conv_bias->to(at::kFloat).contiguous():empty_bias;
-  const double prepared=profiling?now_ms():0;
+  const double prepared=now_ms();
   auto qkv=convolution_stage(mixed_qkv,packed,bias,conv_state,cache_indices,cu,prefix_lengths,is_decode);
-  const double convolved=profiling?now_ms():0;
+  const double convolved=now_ms();
   auto operands=gate_stage(raw_gate,raw_beta,A_log,dt_bias,boundaries,T,H,
                            lower_bound,is_decode,core_variant==0 && !is_decode);
-  const double gated=profiling?now_ms():0;
+  const double gated=now_ms();
   auto q=qkv.narrow(1,0,H*D).view({T,H,D});
   auto k=qkv.narrow(1,H*D,H*D).view({T,H,D});
   auto v=qkv.narrow(1,2*H*D,H*D).view({T,H,D});
   auto core=invoke_core(q,k,v,operands.first,operands.second,kda_state,idx,boundaries,
                         is_decode,!std::isnan(lower_bound),core_variant);
   TORCH_CHECK(core.state.data_ptr()==kda_state.data_ptr(),"state alias");
-  const double recurred=profiling?now_ms():0;
+  const double recurred=now_ms();
   auto output=output_norm_stage(core.output,raw_norm_gate,norm_weight,norm_bias,T,H,norm_eps,is_decode);
-  const double finished=profiling?now_ms():0;
+  const double finished=now_ms();
   last_clocks={prepared-started,convolved-prepared,gated-convolved,recurred-gated,finished-recurred};
   c10::optional<at::Tensor> times;
   if(profiling) {
