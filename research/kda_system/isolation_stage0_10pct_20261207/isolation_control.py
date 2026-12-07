@@ -76,6 +76,7 @@ assert bench_parent=="amxexperiment.slice","Experiment must use a separate root 
 snapshot={"started_unix":time.time(),"reserve":compact(RES),"housekeeping":compact(HK),"bench_group":bench_group,
  "helper_group":helper_group,"irq_changed":[],"containers":{n:{"id":v["Id"],"cpuset":v["HostConfig"]["CpusetCpus"],"paused":v["State"]["Paused"],"image":v["Image"]}
  for n,v in {a.bench_name:BENCH,**OTHERS}.items()},"groups":{},"threads":{},"irqs":{},"irqbalance_stopped":[],
+ "exempt_thread_provenance":{},
  "experiment_groups":{name:{"cpus":(CG/name/"cpuset.cpus").read_text().strip(),
  "exclusive":(CG/name/"cpuset.cpu_exclusive").read_text().strip()} for name in (bench_parent,bench_group)}}
 def capture_groups():
@@ -95,7 +96,8 @@ def capture_threads():
  for tid in tids():
   try:
    r=info(tid);path=group(tid)
-   if exempt(path):continue
+   if exempt(path):changed=exit_guard.observe(r,path) or changed;continue
+   if exit_guard.verify(r,path):continue
    key=f"{tid}:{r['start']}"
    if key in snapshot["threads"]:continue
    r.update(group=path,affinity=sorted(os.sched_getaffinity(tid)),original_affinity_observed=True)
@@ -176,15 +178,19 @@ def constrain_irq():
   except OSError as e:failures.append({"irq":name,"errno":e.errno})
  return failures
 def audit():
- external=[];kernel=[]
+ external=[];kernel=[];verified=[]
  for tid in tids():
   try:
    r=info(tid);path=group(tid)
-   if exempt(path):continue
+   if exempt(path):exit_guard.observe(r,path);continue
    mask=set(os.sched_getaffinity(tid));overlap=mask&RES
+   if overlap and not r["kernel"]:
+    transition=exit_guard.verify(r,path)
+    if transition:verified.append(transition);continue
    if overlap:(kernel if r["kernel"] else external).append({**r,"group":path,"overlap":compact(overlap)})
   except (FileNotFoundError,ProcessLookupError):continue
  return {"unix":time.time(),"outside_userspace_overlap":external,"kernel_overlap":kernel,
+         "verified_exempt_exit_transitions":verified,
          "bench_cpuset":api("GET",f"/containers/{a.bench_name}/json")["HostConfig"]["CpusetCpus"],
          "parent_cpuset":(CG/bench_parent/"cpuset.cpus").read_text().strip(),
          "parent_cpu_exclusive":(CG/bench_parent/"cpuset.cpu_exclusive").read_text().strip(),
@@ -243,6 +249,8 @@ def restore():
        "ended_unix":time.time(),
        "containers":{n:api("GET",f"/containers/{n}/json")["HostConfig"]["CpusetCpus"] for n in snapshot["containers"]}})
  if errors or mismatch:raise RuntimeError(("restoration not complete",errors,mismatch))
+from exempt_exit_guard import ExemptExitGuard
+exit_guard=ExemptExitGuard(info,group,exempt,snapshot["exempt_thread_provenance"],event)
 capture_groups();capture_threads();snapshot_irq()
 initial_group_names=set(snapshot["groups"])
 initial_affinity_by_tid={r["tid"]:set(r["affinity"]) for r in snapshot["threads"].values()}
