@@ -34,6 +34,19 @@ class ExitRaceTest(unittest.TestCase):
  def test_only_terminal_states_are_nonrunnable(self):
   for state in ("Z","X","x"):self.assertTrue(ExemptExitGuard.nonrunnable({"state":state}))
   for state in ("R","S","D","T","I"):self.assertFalse(ExemptExitGuard.nonrunnable({"state":state}))
+ def test_known_exempt_pf_exiting_is_kernel_cleanup(self):
+  g,r,e,c=self.make(["R"],[""]);g.observe(r,"experiment")
+  original=g.read_info
+  g.read_info=lambda tid:{**original(tid),"flags":4}
+  v=g.verify(r,"");self.assertEqual(v["verified_reason"],"pf_exiting_kernel_cleanup");self.assertEqual(v["verified_flags"],4)
+ def test_unknown_pf_exiting_is_not_exempted(self):
+  g,r,e,c=self.make(["R"],[""])
+  g.read_info=lambda tid:{"tid":tid,"start":100,"state":"R","flags":4}
+  self.assertIsNone(g.verify(r,""));self.assertEqual(e,[])
+ def test_reused_tid_with_pf_exiting_is_not_exempted(self):
+  g,r,e,c=self.make(["reused"],[""]);g.observe(r,"experiment")
+  original=g.read_info;g.read_info=lambda tid:{**original(tid),"flags":4}
+  self.assertIsNone(g.verify(r,""));self.assertEqual(e,[])
  def test_membership_is_revalidated(self):
   g,r,e,c=self.make(["R"],["experiment"]);g.observe(r,"experiment")
   self.assertEqual(g.verify(r,"")["verified_reason"],"membership_revalidated")

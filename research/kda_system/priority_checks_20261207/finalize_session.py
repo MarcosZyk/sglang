@@ -6,7 +6,7 @@ HERE=Path(__file__).resolve().parent;BASE=Path("/workspace/reports/kda_system/pr
 p=argparse.ArgumentParser();p.add_argument("--run",required=True);p.add_argument("--config",required=True);p.add_argument("--loads",type=int,default=3);p.add_argument("--diagnostic",action="store_true");a=p.parse_args()
 root=BASE/a.run;config=json.loads(Path(a.config).read_text())
 if a.diagnostic:
- data={};restore_path=root/"isolation/restored.json"
+ data=json.loads((root/"paired.json").read_text()) if (root/"paired.json").exists() else {};restore_path=root/"isolation/restored.json"
  restore=json.loads(restore_path.read_text()) if restore_path.exists() else None
  if restore:assert restore["complete"] and not restore["errors"] and not restore["affinity_mismatches"]
  check={"complete":False,"diagnostic_only":True,"publication_accepted":False,"restoration_complete":restore.get("complete") if restore else None}
@@ -46,5 +46,5 @@ if not a.diagnostic:
 (out/"REPORT_CN.md").write_text("\n".join(lines)+"\n")
 (out/"file_manifest.json").write_text(json.dumps({"complete":True,"diagnostic_only":a.diagnostic,"publication_accepted":check.get("publication_accepted",False),
  "scope":"All raw requests and host/helper evidence preserved without filtering. Activation .pt remains on server, with numeric SHA receipts.",
- "source_sha256":{x.name:sha(x.read_bytes()) for x in HERE.glob("*") if x.is_file()},"artifacts":manifest},indent=2)+"\n")
+ "archive_bundle_source_sha256":{x.name:sha(x.read_bytes()) for x in HERE.glob("*") if x.is_file()},"artifacts":manifest},indent=2)+"\n")
 print("PRIORITY_ARCHIVE_COMPLETE",a.run,len(manifest),check.get("publication_accepted",False),flush=True)

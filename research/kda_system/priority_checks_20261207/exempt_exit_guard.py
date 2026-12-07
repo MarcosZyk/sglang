@@ -27,9 +27,14 @@ class ExemptExitGuard:
     current=self.read_group(r["tid"])
     if self.exempt(current):reason="membership_revalidated";break
     if self.nonrunnable(now):reason="nonrunnable_exit";break
+    # Linux PF_EXITING: do_exit has begun and this task cannot return to
+    # userspace. Only an already observed exempt identity may use this proof.
+    if now.get("flags",0)&0x00000004:reason="pf_exiting_kernel_cleanup";break
    except (FileNotFoundError,ProcessLookupError):reason="exited";break
    if attempt<10:self.sleep(.01)
   if reason is None:return None
-  record={**self.provenance[key],"observed_root_state":r["state"],"verified_reason":reason,"verified_unix":time.time()}
+  record={**self.provenance[key],"observed_root_state":r["state"],"observed_root_flags":r.get("flags",0),
+   "verified_reason":reason,"verified_state":now["state"] if reason!="exited" else None,
+   "verified_flags":now.get("flags",0) if reason!="exited" else None,"verified_unix":time.time()}
   if key not in self.logged:self.emit("verified_exempt_exit",**record);self.logged.add(key)
   return record

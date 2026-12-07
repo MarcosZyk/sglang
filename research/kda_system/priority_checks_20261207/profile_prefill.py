@@ -1,6 +1,6 @@
 """Exact current S1/S2/S3/Shared replay diagnostics; separate from serving timing."""
 from pathlib import Path
-import argparse,ctypes,json,math,os,random,shutil,statistics,sys,threading,time
+import argparse,ctypes,hashlib,json,math,os,random,shutil,statistics,sys,threading,time
 assert Path("/.dockerenv").exists()
 HERE=Path(__file__).resolve().parent;ROOT=Path("/workspace")
 p=argparse.ArgumentParser();g=p.add_mutually_exclusive_group(required=True);g.add_argument("--captures",nargs="+");g.add_argument("--capture-root");p.add_argument("--out",required=True);p.add_argument("--reps",type=int,default=15);a=p.parse_args()
@@ -14,6 +14,9 @@ import torch,sgl_kernel
 torch.set_grad_enabled(False);torch.set_num_threads(P);torch.set_num_interop_threads(1)
 os.sched_setaffinity(0,cpus);torch.ops.sgl_kernel.init_cpu_threads_env(",".join(map(str,cpus)))
 bind=ctypes.CDLL(str(ROOT/".cache/torch_extensions/kda_paper_clean_20261207/affinity.so"));assert bind.bind_ordered((ctypes.c_int*P)(*cpus),P)==0
+sys.path.insert(0,str(ROOT/"research/kda_system/allocator_reuse_20261129/pool_plugin"))
+import pool_runtime
+pool=pool_runtime.install_allocator()
 os.environ["AMX_KDA_AB_CONTROL"]="/tmp/priority_profile_unused"
 sys.path.insert(0,str(ROOT/"research/kda_system/gpu_graph_ab_v2_20261201"));import runtime_ab;runtime_ab.load()
 for rel in ("kda_head_reuse_20261202/kda_head_reuse_20261202.so","kda_budget_team_20261204/kda_budget_team_20261204.so"):
@@ -30,6 +33,7 @@ def sample_freq():
   stop.wait(.1)
 monitor=threading.Thread(target=sample_freq,daemon=True);monitor.start()
 rows=[]
+def bitwise(x,y):return torch.equal(x.contiguous().view(torch.uint8),y.contiguous().view(torch.uint8))
 try:
  for path_string in a.captures:
   path=Path(path_string);original=torch.load(path,map_location="cpu",weights_only=False)["args"]
@@ -47,23 +51,30 @@ try:
    gate.copy_(torch.nn.functional.softplus(gate));gate.mul_(-factor)
   else:gate.mul_(factor).sigmoid_().mul_(lower)
   beta=rawb.float().reshape(T,H).sigmoid().contiguous();gate=gate.contiguous()
-  state=initial.clone()
-  def call(name,profile):
+  state=initial.clone();pool.reserve(T*H*D*2,2)
+  def core_call(name,profile):
    if name=="Shared":return torch.ops.kda_budget_team.forward(q,k,v,gate,beta,state,idx,cu,4,8,profile)
    pv=2 if name in ("S3","T8") else 1;W=1 if name=="S1" else 8;mode=0 if name=="T8" else (1 if W==1 else 2)
    op=torch.ops.kda_head_reuse.profile_prefill if profile else torch.ops.kda_head_reuse.prefill
    result=op(q,k,v,gate,beta,state,idx,cu,32,pv,W,0,mode,0,True)
    return result if profile else (*result,None)
+  def call(name,profile):
+   pool.activate()
+   try:return core_call(name,profile)
+   finally:pool.deactivate()
   for name in ("S1","S2","S3","Shared","T8"):
    for _ in range(2):state.copy_(initial);call(name,False)
   schedule=[(name,rep) for rep in range(a.reps) for name in ("S1","S2","S3","Shared","T8")]
   random.Random(20261207+T).shuffle(schedule)
   for name,rep in schedule:
-   state.copy_(initial);start=time.perf_counter_ns();un=call(name,False);end=time.perf_counter_ns()
-   out=un[0].clone();final=state.clone()
-   state.copy_(initial);ps=time.perf_counter_ns();got=call(name,True);pe=time.perf_counter_ns()
-   assert torch.equal(got[0],out) and torch.equal(state,final),(name,T,"profile correctness")
-   m=got[2].tolist()
+   timings={};reference=None;profile_metrics=None
+   for instrument in ((False,True) if rep%2==0 else (True,False)):
+    state.copy_(initial);begin=time.perf_counter_ns();got=call(name,instrument);finished=time.perf_counter_ns()
+    timings[instrument]=(begin,finished)
+    if instrument:profile_metrics=got[2]
+    if reference is None:reference=(got[0].clone(),state.clone())
+    else:assert bitwise(got[0],reference[0]) and bitwise(state,reference[1]),(name,T,"profile correctness")
+   start,end=timings[False];ps,pe=timings[True];m=profile_metrics.tolist()
    if name=="Shared":
     fields=[{"cpu":int(r[0]),"affinity_count":int(r[1]),"prepare_chunks":int(r[2]),"consume_chunks":int(r[3]),
      "prep_ms":r[8],"consume_ms":r[9],"wait_ms":r[7]*1e-6,"loop_ms":r[10]} for r in m]
@@ -80,7 +91,7 @@ try:
   refs=[]
   for name in ("S1","S2","S3","Shared","T8"):
    state.copy_(initial);got=call(name,False);refs.append((got[0].clone(),state.clone()))
-  assert all(torch.equal(o,refs[0][0]) and torch.equal(s,refs[0][1]) for o,s in refs)
+  assert all(bitwise(o,refs[0][0]) and bitwise(s,refs[0][1]) for o,s in refs)
   print("PRIORITY_PREFILL_PROFILE_CAPTURE",T,path_string,flush=True)
 finally:stop.set();monitor.join()
 summary=[]
@@ -92,6 +103,10 @@ for T,name in sorted({(r["length"],r["variant"]) for r in rows}):
   "mean_worker_consume_ms":statistics.median(statistics.mean(w["consume_ms"] for w in r["worker_ms"]) for r in rs),
   "mean_worker_wait_ms":statistics.median(statistics.mean(w["wait_ms"] for w in r["worker_ms"]) for r in rs)})
 result={"complete":True,"diagnostic_only":True,"publication_accepted":False,"cores":P,"rows":rows,"summary":summary,"frequency":frequency,
+ "source_sha256":hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+ "native_receipt":json.loads((HERE.parent/"paper_clean_20261207/build_receipt.json").read_text()),
+ "output_allocator":"Same production CPU activation pool, two reusable output slots per length; state reset and comparison clones outside timing.",
+ "pool_stats":dict(pool.stats()),"profile_order":"Alternating instrumented/uninstrumented order by repetition.",
  "frequency_scope":"scaling_cur_freq snapshots; not APERF/MPERF residency or a direct thermal-throttling detector.",
  "perf_available":shutil.which("perf") is not None,"timing_scope":"Standalone Layer1 capture replay, states reset outside timing; does not replace serving results.",
  "phase_scope":"S1/S2/S3 instrument each chunk with wall and thread CPU clocks. Shared instruments each W8 window with wall clocks. Per-worker sums cannot be added across workers as wall latency."}

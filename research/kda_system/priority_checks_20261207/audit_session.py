@@ -41,14 +41,18 @@ def audit(root,config,expected_loads=3):
  reserve=set(worker)|set(range(116,120));reserve|={c+120 for c in tuple(reserve)}
  assert expand(ready["audit"]["bench_cpuset"])==reserve
  assert snapshot["allocated_compute_cores"]==P and snapshot["worker_cpu_order"]==worker
- audits=[];kernel=nonrunnable=exit_frames=0
+ audits=[];kernel=nonrunnable=exit_frames=pf_cleanup_frames=0
  for line in (root/"isolation/audits.jsonl").read_text().splitlines():
   r=json.loads(line);audits.append(r)
   assert not r["outside_userspace_overlap"]
   assert expand(r["bench_cpuset"])==expand(r["parent_cpuset"])==reserve
   assert r["parent_cpu_exclusive"]==r["cpu_exclusive_flag"]=="1"
   kernel=max(kernel,len(r["kernel_overlap"]));nonrunnable=max(nonrunnable,len(r.get("nonrunnable_userspace",[])))
-  exit_frames+=bool(r.get("verified_exempt_exit_transitions"))
+  transitions=r.get("verified_exempt_exit_transitions",[])
+  exit_frames+=bool(transitions)
+  for transition in transitions:
+   if transition["verified_reason"]=="pf_exiting_kernel_cleanup":
+    assert transition["verified_flags"]&4;pf_cleanup_frames+=1
  assert audits and not (root/"isolation/session_error.json").exists()
  topology={}
  for cpu in reserve:
@@ -94,7 +98,7 @@ def audit(root,config,expected_loads=3):
   "omp_env":{"OMP_NUM_THREADS":str(P),"OMP_THREAD_LIMIT":str(P),"OMP_WAIT_POLICY":"ACTIVE","OMP_PROC_BIND":"true","OMP_PLACES":",".join("{"+str(c)+"}" for c in worker)},
   "host_idle_check":host,"load_host_checks":[{"load":s["load"],"before":s.get("host_before"),"after":s.get("host_after")} for s in statuses],
   "isolation":{"audit_frames":len(audits),"reserved_physical":P+4,"reserved_logical":len(reserve),"outside_userspace_overlap_zero":True,
-   "cpu_exclusive":True,"max_kernel_bound_exceptions":kernel,"max_nonrunnable_userspace":nonrunnable,"verified_exit_frames":exit_frames,"restore_complete":True},
+   "cpu_exclusive":True,"max_kernel_bound_exceptions":kernel,"max_nonrunnable_userspace":nonrunnable,"verified_exit_frames":exit_frames,"verified_pf_exiting_cleanup_records":pf_cleanup_frames,"restore_complete":True},
   "source_and_binary_sha256":{"native":receipt,"measurement":campaign["source_sha256"],"config":campaign["config_sha256"],"image":sorted(images),"model_revision":sorted(revisions)},
   "input_provenance":statuses[0]["input_provenance"],"numeric":data["numeric"]}
  (root/"host_summary.json").write_text(json.dumps(host,indent=2)+"\n")

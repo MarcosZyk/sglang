@@ -72,7 +72,7 @@ monitor_pid=$!
 if [ "$mode" = warm ]; then
  sudo -n docker exec -e LD_PRELOAD= -u 1458538:495 -w /workspace amx-a3b-bench-isolated taskset -c 119 \
  python research/kda_system/priority_checks_20261207/run_protocol_check.py \
- --config "research/kda_system/priority_checks_20261207/$config.json" --load "$start_load" --dest "/workspace/$out"
+ --config "research/kda_system/priority_checks_20261207/$config.json" --load "$start_load" --loads "$loads" --dest "/workspace/$out"
 elif [ "$mode" = profile ]; then
  sudo -n docker exec -e LD_PRELOAD= -u 1458538:495 -w /workspace amx-a3b-bench-isolated taskset -c 119 \
  python research/kda_system/priority_checks_20261207/profile_prefill.py \

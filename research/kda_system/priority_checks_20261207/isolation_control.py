@@ -54,7 +54,7 @@ def api(method,path,body=None):
 def info(tid):
  text=(PROC/str(tid)/"stat").read_text();rest=text[text.rfind(")")+2:].split()
  return {"tid":tid,"start":int(rest[19]),"comm":text[text.find("(")+1:text.rfind(")")],
-         "kernel":bool(int(rest[6])&0x00200000),"state":rest[0]}
+         "flags":int(rest[6]),"kernel":bool(int(rest[6])&0x00200000),"state":rest[0]}
 def group(tid):
  for line in (PROC/str(tid)/"cgroup").read_text().splitlines():
   _,controllers,path=line.split(":",2)
@@ -157,15 +157,26 @@ def constrain_threads():
  failures=[]
  for r in snapshot["threads"].values():
   try:
-   if info(r["tid"])["start"]!=r["start"]:continue
+   current=info(r["tid"])
+   if current["start"]!=r["start"]:continue
+   current_group=group(r["tid"])
+   if exempt(current_group):exit_guard.observe(current,current_group);continue
+   if not current["kernel"] and (exit_guard.nonrunnable(current) or exit_guard.verify(current,current_group)):continue
    desired=set(r["affinity"])&HK or HK
    os.sched_setaffinity(r["tid"],desired)
   except (FileNotFoundError,ProcessLookupError):continue
   except OSError as e:
    terminal=False
-   try:terminal=exit_guard.nonrunnable(info(r["tid"]))
+   try:
+    current=info(r["tid"])
+    if current["start"]!=r["start"]:continue
+    current_group=group(r["tid"])
+    if exempt(current_group):exit_guard.observe(current,current_group);continue
+    if not current["kernel"] and exit_guard.verify(current,current_group):continue
+    terminal=exit_guard.nonrunnable(current)
    except (FileNotFoundError,ProcessLookupError):continue
-   failures.append({"tid":r["tid"],"comm":r["comm"],"kernel":r["kernel"],"errno":e.errno,"nonrunnable":terminal})
+   failures.append({"tid":r["tid"],"comm":r["comm"],"kernel":r["kernel"],"errno":e.errno,"nonrunnable":terminal,
+                    "current_flags":current["flags"],"current_state":current["state"],"current_group":current_group})
  nonkernel=[r for r in failures if not r["kernel"] and not r["nonrunnable"]]
  if nonkernel:raise RuntimeError(("userspace affinity could not be isolated",nonkernel))
  return failures
