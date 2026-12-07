@@ -195,7 +195,15 @@ csvfile("seven_metrics.csv",seven);write("aa_summary.json",aa)
 checks=[read(BASE/run/"publication_check.json") for run in ("adjudication_v3","prefill_trend_v1","s3_t8_v1")]
 checks += [s["check"] for s in sc["sessions"]]
 checks += [s["check"] for s in paired["studies"]["decode_capped"]]
-check["source_and_binary_sha256"]=[c["source_and_binary_sha256"] for c in checks]
+assert all(c["complete"] and c["token_parity"] and c["prompt_sha256"] and c["numerical_nrms_pass"]
+ and c["steady_workspace_growth"]==0 and c["pool_miss"]==0 for c in checks)
+check["source_and_binary_sha256"]=[{"base":c["source_and_binary_sha256"],
+ "balanced":c["balanced_head_owner_fix"]["native_receipt"],
+ "capped":c["capped_decode_fix"]["native_receipt"],
+ "t8":c["direct_t8_check"]["native_receipt"]} for c in checks]
+check["sessions"]=[{k:c[k] for k in ("isolation","omp_env","host_idle_check","load_host_checks","worker_cpus_balanced")} for c in checks]
+check["host_idle_check"]=[c["host_idle_check"] for c in checks]
+check["omp_env"]=[c["omp_env"] for c in checks]
 check["worker_cpus_balanced"]={"all_main_sessions_audited":True,"prefix32_domain_counts":[11,11,10],
  "budgets":{str(P):{"worker_cpu_order":[[list(range(8,40)),list(range(48,80)),list(range(88,120))][i%3][i//3] for i in range(P)],
  "domain_counts":[sum(i%3==d for i in range(P)) for d in range(3)]} for P in (32,48,64,80)}}
