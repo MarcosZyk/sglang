@@ -1,6 +1,7 @@
 .experiment.lock
 !inputs/
 !inputs/*.json
+!results/**/*.csv
 build/
 runs/
 __pycache__/
