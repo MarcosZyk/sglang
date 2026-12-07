@@ -1,0 +1,19 @@
+{
+  "source_commit": "15e5ef17de00e75a8953008f1913f38d779e6c35",
+  "aa_auto_abort": false,
+  "record_thresholds_pct": [
+    5,
+    10
+  ],
+  "required_loads": 3,
+  "pairing": "arm medians; (A1+A2)/2/C; within-load median; three-load geometric mean",
+  "no_sample_filtering": true,
+  "mandatory": [
+    "token parity",
+    "numeric replay",
+    "zero workspace growth/pool misses",
+    "physical-worker binding",
+    "source/binary/image/model reconciliation",
+    "isolation/restoration"
+  ]
+}

@@ -1,0 +1,161 @@
+{
+  "cores": 64,
+  "pairs": 5,
+  "samples_per_arm": 3,
+  "wait_policy": "ACTIVE",
+  "capture": true,
+  "study": "prefill_trend",
+  "quality_policy": "transparent_aa_no_auto_abort_15e5ef17de",
+  "jobs": [
+    {
+      "id": "prefill8192_G_S3",
+      "kind": "prefill",
+      "length": 8192,
+      "contrast": [
+        "G",
+        "S3"
+      ],
+      "pairs": 5
+    },
+    {
+      "id": "prefill8192_G_S2",
+      "kind": "prefill",
+      "length": 8192,
+      "contrast": [
+        "G",
+        "S2"
+      ],
+      "pairs": 5
+    },
+    {
+      "id": "prefill8192_S1_S2",
+      "kind": "prefill",
+      "length": 8192,
+      "contrast": [
+        "S1",
+        "S2"
+      ],
+      "pairs": 5
+    },
+    {
+      "id": "prefill8192_S2_S3",
+      "kind": "prefill",
+      "length": 8192,
+      "contrast": [
+        "S2",
+        "S3"
+      ],
+      "pairs": 5
+    },
+    {
+      "id": "prefill8192_S3_Shared",
+      "kind": "prefill",
+      "length": 8192,
+      "contrast": [
+        "S3",
+        "Shared"
+      ],
+      "pairs": 5
+    },
+    {
+      "id": "prefill16384_G_S3",
+      "kind": "prefill",
+      "length": 16384,
+      "contrast": [
+        "G",
+        "S3"
+      ],
+      "pairs": 3
+    },
+    {
+      "id": "prefill16384_G_S2",
+      "kind": "prefill",
+      "length": 16384,
+      "contrast": [
+        "G",
+        "S2"
+      ],
+      "pairs": 3
+    },
+    {
+      "id": "prefill16384_S1_S2",
+      "kind": "prefill",
+      "length": 16384,
+      "contrast": [
+        "S1",
+        "S2"
+      ],
+      "pairs": 3
+    },
+    {
+      "id": "prefill16384_S2_S3",
+      "kind": "prefill",
+      "length": 16384,
+      "contrast": [
+        "S2",
+        "S3"
+      ],
+      "pairs": 3
+    },
+    {
+      "id": "prefill16384_S3_Shared",
+      "kind": "prefill",
+      "length": 16384,
+      "contrast": [
+        "S3",
+        "Shared"
+      ],
+      "pairs": 3
+    },
+    {
+      "id": "prefill32768_G_S3",
+      "kind": "prefill",
+      "length": 32768,
+      "contrast": [
+        "G",
+        "S3"
+      ],
+      "pairs": 3
+    },
+    {
+      "id": "prefill32768_G_S2",
+      "kind": "prefill",
+      "length": 32768,
+      "contrast": [
+        "G",
+        "S2"
+      ],
+      "pairs": 3
+    },
+    {
+      "id": "prefill32768_S1_S2",
+      "kind": "prefill",
+      "length": 32768,
+      "contrast": [
+        "S1",
+        "S2"
+      ],
+      "pairs": 3
+    },
+    {
+      "id": "prefill32768_S2_S3",
+      "kind": "prefill",
+      "length": 32768,
+      "contrast": [
+        "S2",
+        "S3"
+      ],
+      "pairs": 3
+    },
+    {
+      "id": "prefill32768_S3_Shared",
+      "kind": "prefill",
+      "length": 32768,
+      "contrast": [
+        "S3",
+        "Shared"
+      ],
+      "pairs": 3
+    }
+  ]
+}
