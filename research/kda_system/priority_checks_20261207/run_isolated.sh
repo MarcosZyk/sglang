@@ -27,7 +27,17 @@ cleanup() {
  if [ ! -f "$out/isolation/restored.json" ]; then
   sudo -n docker stop -t 60 "$helper" >>"$out/helper.log" 2>&1 || true
  fi
- if [ -f "$out/isolation/restored.json" ]; then sudo -n docker rm "$helper" >>"$out/helper.log" 2>&1 || true; fi
+ if [ -f "$out/isolation/restored.json" ]; then
+  # restored.json is committed before the helper logs its final event and exits.
+  # Wait for exit so a successful cleanup cannot leave a running named helper.
+  for n in $(seq 1 60); do
+   helper_running=$(sudo -n docker inspect -f '{{.State.Running}}' "$helper" 2>/dev/null || echo false)
+   if [ "$helper_running" != true ]; then break; fi
+   sleep 1
+  done
+  sudo -n docker logs "$helper" >"$out/helper.log" 2>&1 || true
+  sudo -n docker rm "$helper" >>"$out/helper.log" 2>&1 || true
+ fi
 }
 trap cleanup EXIT
 seconds=14400
