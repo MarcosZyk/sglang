@@ -4,7 +4,7 @@
 
 本轮优先完成：
 1. Private S3 / Shared policy=4 在 1K、2K、4K、8K、16K、32K 的同进程直接配对，3次独立加载，每加载5组、每臂5请求。
-2. 8K/16K/32K 的 G→S3、G→S2、S1→S2、S2→S3、S3→Shared 直接配对。8K每加载5组、16K/32K每加载3组，每臂3请求。记录各实现µs/token，并根据新数据判断32K趋势；若回落仍存在，追加16K/32K prep/consume及频率、可用硬件计数证据。
+2. 8K/16K/32K 的 G→S3、G→S2、S1→S2、S2→S3、S3→Shared 直接配对。源码审计发现pv1排序会使实际32个owner不均衡；正式消融前采用BALANCED_OWNER_FIX_CN.md的独立graph入口，S1/S2使用现有budget policy1 W1/W8，先完成六长度新旧graph逐位比对和实际owner 11/11/10核验。8K每加载5组、16K/32K每加载3组，每臂3请求。记录各实现µs/token，并根据新数据判断32K趋势；若回落仍存在，追加16K/32K prep/consume及频率、可用硬件计数证据。
 3. B1/B4 Decode 在32/48/64/80物理核的 Base→FuseRow1，3 replicate blocks，每核数每block独立加载，5组、每臂3请求。若B1增加核数仍稳定退化，再测按任务数裁剪OpenMP团队，保留B4对照及同步/频率证据。
 
 全部代码、构建、统计、测试在Docker。每个实际计算物理核和4个服务物理核的全部SMT线程临时预留；结束/异常恢复。OpenMP ACTIVE、交错均衡绑核，前32 worker保持11/11/10；辅线程隔离；真实互异ShareGPT输入，准确标明数据来源。

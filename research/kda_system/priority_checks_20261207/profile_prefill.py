@@ -53,7 +53,8 @@ try:
   beta=rawb.float().reshape(T,H).sigmoid().contiguous();gate=gate.contiguous()
   state=initial.clone();pool.reserve(T*H*D*2,2)
   def core_call(name,profile):
-   if name=="Shared":return torch.ops.kda_budget_team.forward(q,k,v,gate,beta,state,idx,cu,4,8,profile)
+   if name in ("S1","S2","Shared"):
+    return torch.ops.kda_budget_team.forward(q,k,v,gate,beta,state,idx,cu,4 if name=="Shared" else 1,1 if name=="S1" else 8,profile)
    pv=2 if name in ("S3","T8") else 1;W=1 if name=="S1" else 8;mode=0 if name=="T8" else (1 if W==1 else 2)
    op=torch.ops.kda_head_reuse.profile_prefill if profile else torch.ops.kda_head_reuse.prefill
    result=op(q,k,v,gate,beta,state,idx,cu,32,pv,W,0,mode,0,True)
@@ -75,7 +76,7 @@ try:
     if reference is None:reference=(got[0].clone(),state.clone())
     else:assert bitwise(got[0],reference[0]) and bitwise(state,reference[1]),(name,T,"profile correctness")
    start,end=timings[False];ps,pe=timings[True];m=profile_metrics.tolist()
-   if name=="Shared":
+   if name in ("S1","S2","Shared"):
     fields=[{"cpu":int(r[0]),"affinity_count":int(r[1]),"prepare_chunks":int(r[2]),"consume_chunks":int(r[3]),
      "prep_ms":r[8],"consume_ms":r[9],"wait_ms":r[7]*1e-6,"loop_ms":r[10]} for r in m]
    else:
@@ -109,6 +110,6 @@ result={"complete":True,"diagnostic_only":True,"publication_accepted":False,"cor
  "pool_stats":dict(pool.stats()),"profile_order":"Alternating instrumented/uninstrumented order by repetition.",
  "frequency_scope":"scaling_cur_freq snapshots; not APERF/MPERF residency or a direct thermal-throttling detector.",
  "perf_available":shutil.which("perf") is not None,"timing_scope":"Standalone Layer1 capture replay, states reset outside timing; does not replace serving results.",
- "phase_scope":"S1/S2/S3 instrument each chunk with wall and thread CPU clocks. Shared instruments each W8 window with wall clocks. Per-worker sums cannot be added across workers as wall latency."}
+ "phase_scope":"Balanced S1/S2 and Shared instrument each window with wall clocks (S1 W1, S2/Shared W8). S3/T8 instrument each chunk with wall and thread CPU clocks. Per-worker sums cannot be added across workers as wall latency."}
 Path(a.out).write_text(json.dumps(result,indent=2)+"\n")
 print("PRIORITY_PREFILL_PROFILE_COMPLETE",len(rows),flush=True)

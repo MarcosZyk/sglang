@@ -69,12 +69,20 @@ def audit(root,config,expected_loads=3):
  for rel,h in receipt["dependencies"].items():assert sha(Path("/workspace/.cache/torch_extensions")/rel)==h
  for name,expected in campaign["source_sha256"].items():
   assert sha(HERE/name)==expected
- statuses=[];images=set();revisions=set()
+ statuses=[];images=set();revisions=set();balanced_numeric=[]
  for folder in sorted(root.glob("load[0-9]*")):
   s=json.loads((folder/"status.json").read_text());statuses.append(s)
   assert s["complete"] and s["main_executed"] and "error" not in s
   assert s["config_sha256"]==campaign["config_sha256"] and s["native_receipt"]==receipt
-  assert s["priority_runner_sha256"]==sha(HERE/"run_serving_priority.py")
+  assert s["priority_runner_sha256"]==sha(HERE/s.get("priority_runner_name","run_serving_priority.py"))
+  for name,h in s.get("additional_source_sha256",{}).items():assert sha(HERE/name)==h
+  if "balanced_native_receipt" in s:
+   br=s["balanced_native_receipt"];assert br["complete"] and sha(br["source"])==br["source_sha256"] and sha(br["binary"])==br["binary_sha256"]
+   bn=json.loads((root/f"balanced_numeric_load{s['load']}.json").read_text());assert bn["complete"] and bn["native_receipt"]==br
+   assert all(e["bitwise"] and e["finite"] for r in bn["records"] for e in r["errors"])
+   assert len(bn["actual_head_owners"])==2 and all(r["active_cpus"]==worker[:32] and r["domains"]==[11,11,10] for r in bn["actual_head_owners"])
+   for name,h in bn["capture_sha256"].items():assert sha(name)==h
+   balanced_numeric.append({"load":s["load"],"records":len(bn["records"]),"source_sha256":bn["validation_source_sha256"]})
   for name,h in s["source_sha256"].items():assert sha(CLEAN/name)==h
   assert s["environment"]["OMP_WAIT_POLICY"]=="ACTIVE"
   images.add(s["image_digest"]);revisions.add(s["model_revision"])
@@ -100,7 +108,9 @@ def audit(root,config,expected_loads=3):
   "isolation":{"audit_frames":len(audits),"reserved_physical":P+4,"reserved_logical":len(reserve),"outside_userspace_overlap_zero":True,
    "cpu_exclusive":True,"max_kernel_bound_exceptions":kernel,"max_nonrunnable_userspace":nonrunnable,"verified_exit_frames":exit_frames,"verified_pf_exiting_cleanup_records":pf_cleanup_frames,"restore_complete":True},
   "source_and_binary_sha256":{"native":receipt,"measurement":campaign["source_sha256"],"config":campaign["config_sha256"],"image":sorted(images),"model_revision":sorted(revisions)},
-  "input_provenance":statuses[0]["input_provenance"],"numeric":data["numeric"]}
+  "input_provenance":statuses[0]["input_provenance"],"numeric":data["numeric"],
+  "balanced_head_owner_fix":{"enabled":"balanced_native_receipt" in statuses[0],"native_receipt":statuses[0].get("balanced_native_receipt"),"additional_numeric":balanced_numeric,
+   "actual_owner_domains":[11,11,10] if "balanced_native_receipt" in statuses[0] else None}}
  (root/"host_summary.json").write_text(json.dumps(host,indent=2)+"\n")
  (root/"publication_check.json").write_text(json.dumps(result,indent=2)+"\n")
  return data,result

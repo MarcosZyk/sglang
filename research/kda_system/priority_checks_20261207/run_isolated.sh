@@ -78,7 +78,17 @@ elif [ "$mode" = profile ]; then
  python research/kda_system/priority_checks_20261207/profile_prefill.py \
  --capture-root "/workspace/reports/kda_system/priority_checks_20261207/$config/load0/captures" --out "/workspace/$out/profile.json"
 else
+ campaign=run_campaign.py
+ if [ "$config" = prefill_trend ]; then
+  sudo -n docker exec -e LD_PRELOAD= -e OMP_NUM_THREADS=1 -e OMP_THREAD_LIMIT=1 -e OMP_PROC_BIND=false -e MKL_NUM_THREADS=1 \
+   -u 1458538:495 -w /workspace amx-a3b-bench-isolated taskset -c 116-119 \
+   python research/kda_system/priority_checks_20261207/build_balanced.py
+  sudo -n docker exec -e LD_PRELOAD= -u 1458538:495 -w /workspace amx-a3b-bench-isolated taskset -c 119 \
+   python research/kda_system/priority_checks_20261207/validate_balanced.py \
+   reports/kda_system/priority_checks_20261207/adjudication_v3/load0/captures --output "/workspace/$out/balanced_preflight.json" --cores "$cores"
+  campaign=run_campaign_balanced.py
+ fi
  sudo -n docker exec -e LD_PRELOAD= -u 1458538:495 -w /workspace amx-a3b-bench-isolated taskset -c 119 \
- python research/kda_system/priority_checks_20261207/run_campaign.py \
+ python "research/kda_system/priority_checks_20261207/$campaign" \
  --config "research/kda_system/priority_checks_20261207/$config.json" --dest "/workspace/$out" --loads "$loads" --start-load "$start_load"
 fi
