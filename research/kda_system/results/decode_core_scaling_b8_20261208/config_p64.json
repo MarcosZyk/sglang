@@ -1,0 +1,24 @@
+{
+  "question": "Fixed B8 decode: Base vs FuseRow1 full operator latency at 64 physical cores",
+  "time_budget_seconds": 1200,
+  "stop_when": "One clean configuration; 3 A/C/A pairs and restoration complete",
+  "cores": 64,
+  "pairs": 3,
+  "samples_per_arm": 1,
+  "wait_policy": "ACTIVE",
+  "fixed_prefill": "S3",
+  "capture": false,
+  "storage_audit": false,
+  "jobs": [
+    {
+      "id": "decode_B8_L128_O64",
+      "kind": "decode",
+      "length": 128,
+      "batch": 8,
+      "contrast": [
+        "Base",
+        "FuseRow1"
+      ]
+    }
+  ]
+}
