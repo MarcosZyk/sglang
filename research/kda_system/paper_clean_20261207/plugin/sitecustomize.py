@@ -5,6 +5,15 @@ import os
 import sys
 from pathlib import Path
 
+# OpenMP binds the launcher main thread before SGLang spawns children.
+# Restore the allowed balanced mask in every fresh interpreter before Torch loads.
+if os.environ.get("AMX_PAPER_CLEAN")=="1":
+    os.sched_setaffinity(0,list(map(int,os.environ["SGLANG_CPU_OMP_THREADS_BIND"].split(","))))
+    import ctypes
+    # libnuma caches its allowed CPU mask at library initialization.
+    # Load it before libgomp narrows the main thread to OpenMP place 0.
+    _clean_numa=ctypes.CDLL("libnuma.so.1")
+
 if os.environ.get("AMX_KDA_COOP_E2E") == "1":
     root = Path("/workspace/research/kda_system")
     sys.path.insert(0, str(root / "allocator_reuse_20261129/pool_plugin"))
@@ -56,3 +65,13 @@ if os.environ.get("AMX_PAPER_CLEAN")=="1":
     sys.path.insert(0,str(Path("/workspace/research/kda_system/paper_clean_20261207")))
     import runtime_clean
     runtime_clean.install()
+
+if os.environ.get("AMX_PAPER_CLEAN")=="1":
+    import torch,sgl_kernel
+    _clean_native_bind=torch.ops.sgl_kernel.init_cpu_threads_env
+    def _clean_bind(cpu_ids):
+        # libnuma parses against the calling thread's current allowed mask.
+        # Restore it before the unchecked native numa_parse_cpustring call.
+        os.sched_setaffinity(0,list(map(int,cpu_ids.split(","))))
+        return _clean_native_bind(cpu_ids)
+    torch.ops.sgl_kernel.init_cpu_threads_env=_clean_bind

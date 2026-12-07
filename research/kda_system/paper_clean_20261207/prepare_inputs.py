@@ -36,6 +36,7 @@ for index,r in enumerate(rows):
  text=next((x["value"] for x in conv if x.get("from") in ("human","user")),None)
  if not text:continue
  ids=tok.apply_chat_template([{"role":"user","content":text}],tokenize=True,add_generation_prompt=True)
+ if isinstance(ids,dict) or hasattr(ids,"keys"):ids=ids["input_ids"]
  if len(ids)<128:continue
  ids=ids[:128]
  digest=sha(json.dumps(ids,separators=(",",":")).encode())

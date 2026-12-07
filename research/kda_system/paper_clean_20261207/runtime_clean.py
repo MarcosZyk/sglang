@@ -65,8 +65,10 @@ def install():
   if r is not None and c.get("capture"):
    path=Path(os.environ["AMX_PAPER_CAPTURE_DIR"])/str(c["sample"])
    path.mkdir(parents=True,exist_ok=True)
-   torch.save({"args":[x.detach().clone() if isinstance(x,torch.Tensor) else x for x in values],
-    "mode":m["mode"],"control":c},path/("decode.pt" if decode else "prefill.pt"))
+   target=path/("decode.pt" if decode else "prefill.pt")
+   if not target.exists():
+    torch.save({"args":[x.detach().clone() if isinstance(x,torch.Tensor) else x for x in values],
+     "mode":m["mode"],"control":c},target)
   start=time.perf_counter_ns()
   if decode:
    output,times=decode_route.forward(values,c["variant"],detail)
