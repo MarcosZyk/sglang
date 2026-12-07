@@ -207,12 +207,22 @@ check["omp_env"]=[c["omp_env"] for c in checks]
 check["worker_cpus_balanced"]={"all_main_sessions_audited":True,"prefix32_domain_counts":[11,11,10],
  "budgets":{str(P):{"worker_cpu_order":[[list(range(8,40)),list(range(48,80)),list(range(88,120))][i%3][i//3] for i in range(P)],
  "domain_counts":[sum(i%3==d for i in range(P)) for d in range(3)]} for P in (32,48,64,80)}}
+valid_runs=["adjudication_v3","prefill_trend_v2","s3_t8_v1"]+[s["run"] for s in sc["sessions"]]+[f"decode_capped_p{s['cores']}_v1" for s in paired["studies"]["decode_capped"]]
+sample_count=individual_requests=0
+for run in valid_runs:
+ for raw in (BASE/run).glob("load*/raw_samples.jsonl"):
+  for line in raw.read_text().splitlines():
+   rec=json.loads(line)
+   if rec["phase"]=="main":sample_count+=1;individual_requests+=rec["job"].get("batch",1)
+assert sample_count==check["main_requests"]
+check["main_samples_unit"]="One generate call: single-request prefill or batch decode cohort; not count of individual request IDs."
+check["individual_request_ids"]=individual_requests
 check["aa_summary"]="aa_summary.json";check["full_matrix_complete"]=False
 check["cause_analysis"]={"complete":True,"diagnostic_only":True,"report":"DIAGNOSIS_CN.md",
  "data":"diagnosis.json","runtime_diagnostics_performed":bool(runtime)}
 write("publication_check.json",check)
 report=(OUT/"REPORT_CN.md").read_text()
-link="\n实质问题诊断、相位/硬件计数边界、模型收益对账与decode任务/同步分析见[DIAGNOSIS_CN.md](DIAGNOSIS_CN.md)。\n"
+link=f"\n本轮主计时样本={sample_count}（prefill单请求/decode batch cohort），对应独立request IDs={individual_requests}；forward窗口按实际batch调用计数。\n"+"\n实质问题诊断、相位/硬件计数边界、模型收益对账与decode任务/同步分析见[DIAGNOSIS_CN.md](DIAGNOSIS_CN.md)。\n"
 if link.strip() not in report:(OUT/"REPORT_CN.md").write_text(report+link)
 write("cause_analysis_done.json",{"complete":True,"main_requests":check["main_requests"],
  "report_sha256":hashlib.sha256((OUT/"DIAGNOSIS_CN.md").read_bytes()).hexdigest()})

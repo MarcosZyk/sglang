@@ -36,7 +36,7 @@ for r in rows:
  if r["metric"] not in ("prefill_kernel_ms","layer1_ms","model_forward_ms","ttft_ms"):continue
  lines.append(f"| {r['length']} | {r['metric']} | {r['baseline_ms']:.6f} | {r['candidate_ms']:.6f} | {r['paired_gm']:.4f} | {r['load_min']:.4f}–{r['load_max']:.4f} | {r['median_aa_pct']:.3f}/{r['max_aa_pct']:.3f} |")
 lines+=["","S3→T8与S3→Shared是不同直接边，不能相乘或倒数拼成T8→Shared主收益；kernel/layer/model/TTFT分别按同边配对报告。",
- f"本轮含所有条件对照的主请求总数={check['main_requests']}；forward窗口={check['audited_forward_windows']}。"]
+ f"本轮含所有条件对照的主计时样本数={check['main_requests']}；forward窗口={check['audited_forward_windows']}。"]
 (OUT/"REPORT_CN.md").write_text(report+"\n".join(lines)+"\n")
 (OUT/"all_priority_done.json").write_text(json.dumps({"complete":True,"main_requests":check["main_requests"]},indent=2)+"\n")
 print("PRIORITY_DIRECT_T8_SUMMARY_COMPLETE",check["main_requests"],flush=True)

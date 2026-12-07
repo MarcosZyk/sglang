@@ -55,7 +55,7 @@ else:
   lines.append(f"| {r['cores']} | {r['batch']} | {r['metric']} | {r['baseline_ms']:.6f} | {r['candidate_ms']:.6f} | {r['paired_gm']:.4f} | {r['load_min']:.4f}–{r['load_max']:.4f} | {r['median_aa_pct']:.3f}/{r['max_aa_pct']:.3f} |")
  lines+=["", "是否建议启用（针对已验证预算）："+json.dumps(recommendations,ensure_ascii=False),
   "此对照测量缩小OpenMP团队的整体效果，包含region调度/同步和可能的频率影响；不把全部差额冒称单次barrier耗时。"]
-lines+=["",f"包含条件诊断后的主cohort总数={check['main_requests']}；forward窗口={check['audited_forward_windows']}。"]
+lines+=["",f"包含条件诊断后的主计时样本数={check['main_requests']}；forward窗口={check['audited_forward_windows']}。"]
 (OUT/"REPORT_CN.md").write_text(report+"\n".join(lines)+"\n")
 (OUT/"primary_and_capped_done.json").write_text(json.dumps({"complete":True,"main_requests":check["main_requests"]},indent=2)+"\n")
 print("PRIORITY_CAPPED_SUMMARY_COMPLETE",len(studies),check["main_requests"],flush=True)
