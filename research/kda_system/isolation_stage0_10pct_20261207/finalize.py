@@ -49,6 +49,7 @@ for folder in ROOT.glob("load[0-9]*"):
  images.add(status["image_digest"]);revisions.add(status["model_revision"])
 snapshot=json.loads((ROOT/"isolation/snapshot.json").read_text())
 assert images=={snapshot["containers"]["amx-a3b-bench-isolated"]["image"]} and len(revisions)==1
+assert snapshot["containers"]["amx-a3b-bench-isolated"]["init"] is True
 topology={}
 for c in reserve:
  base=Path(f"/sys/devices/system/cpu/cpu{c}/topology")
@@ -65,7 +66,7 @@ data.update(publication_accepted=data["stage0_measurement_gate_pass"],pending_fi
  "compute_workers":64,"compute_physical":64,"cpu_exclusive":True,"max_kernel_bound_exceptions":kernel_exceptions,
  "max_nonrunnable_userspace":nonrunnable_max,"verified_exempt_exit_audit_frames":verified_exit_frames,
  "restore_complete":True,"new_thread_inherited_masks_released":restore["new_thread_inherited_masks_released"]},
- source_image_model_reconciled=True,full_paper_matrix_complete=False)
+ source_image_model_reconciled=True,container_init=True,full_paper_matrix_complete=False)
 (ROOT/"publication_check.json").write_text(json.dumps(data,indent=2)+"\n")
 # Report the actual 10-second CPU samples. IRQ/kernel activity can remain.
 frames={};columns=None
@@ -103,7 +104,7 @@ lines=["# 整物理核隔离与 10% Stage0 门禁","","本轮只验收 Stage0 �
  f"Stage0 publication_accepted={str(data['publication_accepted']).lower()}。三次完整加载={str(data['complete_three_loads']).lower()}；{data['main_requests']} 个主请求、{data['audited_forward_windows']} 个 forward 窗口；所有原始样本保留。",
  "",
  "预留64计算物理核及4服务物理核的全部SMT线程，共136逻辑线程。计算仍为64个worker，前32个按既定CPU编号三组11/11/10绑定。独立根cgroup父/子排他标记均为1，外部可运行用户线程无预留核覆盖；终止状态Z/X单独记录，内核固定线程/不可迁移IRQ例外保留。",
- f"实验使用原镜像及原容器venv只读挂载，未改变原kernel。源码/二进制/image/model与冻结配置已核对；已观测样本跨arm/跨load token一致，主窗口workspace增长/pool miss均0；真实capture数值重放完成 {len(data['numeric'])}/3 次加载。", 
+ f"实验容器启用--init回收退出子进程；使用原镜像及原容器venv只读挂载，未改变原kernel。源码/二进制/image/model与冻结配置已核对；已观测样本跨arm/跨load token一致，主窗口workspace增长/pool miss均0；真实capture数值重放完成 {len(data['numeric'])}/3 次加载。", 
  "",
  "| 负载 | 指标 | 基线 ms | 候选 ms | 配对 GM × | 3-load × 范围 | median A/A % | max A/A % | ≤10% pairs | 原5%/2%通过 |",
  "|---|---|---:|---:|---:|---|---:|---:|---|---|"]

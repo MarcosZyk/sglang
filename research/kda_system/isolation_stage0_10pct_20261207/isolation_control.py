@@ -74,7 +74,7 @@ def protected_group(path):return exempt(path) or ancestor(path,bench_group)
 bench_parent=bench_group.rsplit("/",1)[0]
 assert bench_parent=="amxexperiment.slice","Experiment must use a separate root cgroup branch"
 snapshot={"started_unix":time.time(),"reserve":compact(RES),"housekeeping":compact(HK),"bench_group":bench_group,
- "helper_group":helper_group,"irq_changed":[],"containers":{n:{"id":v["Id"],"cpuset":v["HostConfig"]["CpusetCpus"],"paused":v["State"]["Paused"],"image":v["Image"]}
+ "helper_group":helper_group,"irq_changed":[],"containers":{n:{"id":v["Id"],"cpuset":v["HostConfig"]["CpusetCpus"],"paused":v["State"]["Paused"],"image":v["Image"],"init":v["HostConfig"].get("Init",False)}
  for n,v in {a.bench_name:BENCH,**OTHERS}.items()},"groups":{},"threads":{},"irqs":{},"irqbalance_stopped":[],
  "exempt_thread_provenance":{},"nonrunnable_userspace":{},
  "experiment_groups":{name:{"cpus":(CG/name/"cpuset.cpus").read_text().strip(),
