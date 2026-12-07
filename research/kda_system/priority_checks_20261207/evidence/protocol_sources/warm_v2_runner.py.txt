@@ -1,0 +1,208 @@
+"""Pure Python client; server owns all Torch/OpenMP workers. Docker only."""
+from pathlib import Path
+import argparse,datetime,hashlib,json,os,random,signal,statistics,subprocess,sys,time,urllib.request,importlib.util
+assert Path("/.dockerenv").exists()
+ROOT=Path("/workspace");HERE=Path(__file__).resolve().parent.parent/"paper_clean_20261207"
+sys.path.insert(0,str(HERE))
+p=argparse.ArgumentParser();p.add_argument("--config",required=True);p.add_argument("--load",type=int,required=True)
+p.add_argument("--dest",required=True);p.add_argument("--warm-only",action="store_true")
+args=p.parse_args();CFG=json.loads(Path(args.config).read_text());P=CFG["cores"]
+DOMAINS=[list(range(8,40)),list(range(48,80)),list(range(88,120))]
+cpus=[DOMAINS[i%3][i//3] for i in range(P)]
+assert P in (32,48,64,80) and 119 not in cpus
+DEST=Path(args.dest)/("load"+str(args.load));DEST.mkdir(parents=True,exist_ok=False)
+CONTROL=DEST/"control.json";TRACE=DEST/"layer_trace.jsonl";MTRACE=DEST/"model_trace.jsonl"
+LOG=DEST/"server.log";STATUS=DEST/"status.json";RAW=DEST/"raw_samples.jsonl"
+BASE="http://127.0.0.1:30000";server=None
+PLAN=json.loads((ROOT/"reports/kda_system/short_conv_support_20261127/a3b_common_conv_warm_v4/plan.json").read_text())
+INPUTS=json.loads((HERE/"inputs/prefill_ids.json").read_text())
+NATURAL=json.loads((HERE/"inputs/natural_ids.json").read_text())
+PROMPTS=json.loads((HERE/"inputs/prompts_b16.json").read_text())
+sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+def digest(x):return hashlib.sha256(json.dumps(x,separators=(",",":")).encode()).hexdigest()
+def write(p,v):
+ tmp=p.with_suffix(p.suffix+".tmp");tmp.write_text(json.dumps(v,indent=2)+"\n");os.replace(tmp,p)
+def get(path):
+ with urllib.request.urlopen(BASE+path,timeout=5) as r:return json.load(r)
+def set_control(c):write(CONTROL,c)
+def tail(path,offset):
+ with path.open() as f:f.seek(offset);return [json.loads(s) for s in f if s.strip()]
+status={"complete":False,"main_executed":not args.warm_only,"load":args.load,"config":CFG,"priority_runner_sha256":sha(Path(__file__)),"source_sha256":{x:sha(HERE/x) for x in ("run_serving.py","service_affinity.py","runtime_clean.py","moe_runtime_clean.py","ipc_cleanup.py","plugin/sitecustomize.py")},
+ "config_sha256":sha(args.config),"model_revision":PLAN["model_revision"],"pairs":[],"warmups":[],
+ "image_digest":"sha256:803a155b27835721da96406a79bd12be027adb72eefacf7e2262a21239504503",
+ "native_receipt":json.loads((HERE/"build_receipt.json").read_text()),"input_provenance":json.loads((HERE/"inputs/provenance.json").read_text()),
+ "input_sha256":{},"output_sha256":{},"started_unix":time.time()}
+expected={};sample_count=0;captured_geometry=set()
+for path in (TRACE,MTRACE,RAW):path.write_text("")
+set_control({"variant":"G","case":"startup","phase":"startup","arm":"startup","sample":"startup"})
+AB=DEST/"ab.json";COOP=DEST/"coop.json";write(AB,{"variant":"amx"});write(COOP,{"variant":"coop"})
+def generate(job,name,phase,arm,detail=False,capture=False):
+ global sample_count
+ sample_count+=1
+ sample=f"l{args.load}_s{sample_count}"
+ L=int(job.get("length",128));B=int(job.get("batch",1));decode=job["kind"]=="decode"
+ ids=[x["input_ids"] for x in PROMPTS[:B]] if decode else [(NATURAL if job.get("natural") else INPUTS)[str(L)]]
+ key=job["id"];status["input_sha256"][key]=digest(ids)
+ tokens=64 if decode else 1
+ c={"variant":name,"case":key,"phase":phase,"arm":arm,"sample":sample,"detail":detail,
+ "storage_audit":phase=="warmup" and bool(CFG.get("storage_audit")),
+ "capture":capture,"prefill_variant":job.get("prefill_variant",CFG.get("fixed_prefill","S3")) if decode else name}
+ set_control(c);lo=TRACE.stat().st_size;mo=MTRACE.stat().st_size
+ rids=[f"clean_{sample}_{i}" for i in range(B)]
+ body={"rid":rids,"input_ids":ids,"sampling_params":{"max_new_tokens":tokens,"temperature":0,"ignore_eos":True},"stream":True}
+ req=urllib.request.Request(BASE+"/generate",data=json.dumps(body).encode(),headers={"Content-Type":"application/json"})
+ started=time.perf_counter_ns();first={};completed={};events={}
+ with urllib.request.urlopen(req,timeout=1800) as response:
+  for raw in response:
+   if not raw.startswith(b"data:"):continue
+   data=raw[5:].strip()
+   if data==b"[DONE]":break
+   event=json.loads(data)
+   if "error" in event:raise RuntimeError(str(event["error"]))
+   rid=event["meta_info"]["id"]
+   if event.get("output_ids"):
+    event_ns=time.perf_counter_ns();first.setdefault(rid,event_ns);events[rid]=event
+    if len(event["output_ids"])==tokens:completed[rid]=event_ns
+ finished=time.perf_counter_ns()
+ assert set(events)==set(completed)==set(rids),(events,completed,rids)
+ outputs=[]
+ for rid in rids:
+  e=events[rid];info=e["meta_info"]
+  assert info["prompt_tokens"]==L and info["completion_tokens"]==tokens and info.get("cached_tokens",0)==0,info
+  assert len(e["output_ids"])==tokens,e
+  outputs.append(e["output_ids"])
+ outsha=digest(outputs)
+ if key in expected:assert expected[key]==outputs,("TOKEN_PARITY_FAILURE",key,name,expected[key],outputs)
+ else:expected[key]=outputs
+ status["output_sha256"][key]=outsha
+ layers=tail(TRACE,lo);models=tail(MTRACE,mo)
+ assert len(layers)==len(models)==(64 if decode else 1),(key,len(layers),len(models))
+ assert all(x["control"]["sample"]==sample for x in layers+models)
+ assert all(m["kda_calls"]==20 and m["workers"]["worker_cpus"]==cpus for m in models)
+ if decode:
+  assert [x["mode"] for x in layers]==["EXTEND"]+["DECODE"]*63
+  assert layers[0]["tokens"]==128*B and layers[0]["batch_size"]==B and layers[0]["prefix_lens"]==[0]*B,layers[0]
+  assert all(x["tokens"]==x["batch_size"]==B for x in layers[1:]),[(x["tokens"],x["batch_size"]) for x in layers]
+  metric={"decode_operator_ms":statistics.mean(x["operator_ms"] for x in layers[1:]),
+   "layer1_ms":statistics.mean(x["layer_ms"] for x in layers[1:])}
+ else:
+  l,m=layers[0],models[0]
+  assert l["mode"]==m["mode"]=="EXTEND" and l["tokens"]==L and l["batch_size"]==B==1 and l["prefix_lens"]==[0],l
+  metric={"prefill_kernel_ms":l["operator_phase_ms"]["recurrence"],"layer1_ms":l["layer_ms"],
+   "model_forward_ms":m["model_ms"],"ttft_ms":statistics.median((first[rid]-started)/1e6 for rid in rids),
+   "prefill_operator_ms":l["operator_ms"],"all_kda_operator_ms":m["kda_operator_ms"]}
+ growth=[]
+ for m in models:
+  delta={k:m["counters_after"][k]-v for k,v in m["counters_before"].items()}
+  growth.append(delta)
+  if phase=="main":assert all(v==0 for v in delta.values()),("STEADY_WORKSPACE_FAILURE",sample,delta)
+ assert all(v>0 for v in metric.values()),metric
+ request_clocks=[{"rid":rid,"ttft_ms":(first[rid]-started)/1e6,
+  "e2e_ms":(completed[rid]-started)/1e6,"decode_e2e_ms":(completed[rid]-first[rid])/1e6} for rid in rids]
+ ranked=sorted(request_clocks,key=lambda r:(r["e2e_ms"],r["rid"]))
+ middle=ranked[B//2:B//2+1] if B%2 else ranked[B//2-1:B//2+1]
+ for metric_name,field in (("e2e_prefill_ms","ttft_ms"),("e2e_decode_ms","decode_e2e_ms"),("e2e_total_ms","e2e_ms")):
+  metric[metric_name]=statistics.mean(r[field] for r in middle)
+ assert abs(metric["e2e_total_ms"]-metric["e2e_prefill_ms"]-metric["e2e_decode_ms"])<1e-7
+ row={"sample":sample,"case":key,"job":job,"variant":name,"phase":phase,"arm":arm,
+ "metrics":metric,"input_sha256":digest(ids),"output_sha256":outsha,"output_ids":outputs,
+ "workspace_delta":growth,"coverage":{"extend":1,"decode":63 if decode else 0,"batch":B,"input_length":L,"cached_tokens":0},
+ "workers":models[-1]["workers"],"elapsed_ms":(finished-started)/1e6,
+ "request_clocks":request_clocks,"e2e_middle_rids":[r["rid"] for r in middle]}
+ if detail:row["detail"]=layers
+ if c["storage_audit"]:row["storage_audit"]=[x["raw_input_storage"] for x in layers]
+ with RAW.open("a") as f:f.write(json.dumps(row,separators=(",",":"))+"\n")
+ return row
+try:
+ try:get("/get_model_info")
+ except Exception:pass
+ else:raise RuntimeError("Port30000 occupied")
+ from ipc_cleanup import cleanup
+ status["ipc_cleanup_before"]=cleanup()
+ assert not status["ipc_cleanup_before"].get("deferred_unreadable_pids"),status["ipc_cleanup_before"]
+ package=Path(importlib.util.find_spec("sglang").origin).parent
+ status["installed_sglang_sha256"]={}
+ for rel,expected_sha in PLAN["sglang_source_sha256"].items():
+  actual=sha(package/rel);assert actual==expected_sha,(rel,actual,expected_sha)
+  status["installed_sglang_sha256"][rel]=actual
+ cmd=[sys.executable]+PLAN["original_command"][1:]
+ def option(key,value):
+  if key in cmd:cmd[cmd.index(key)+1]=str(value)
+  else:cmd.extend([key,str(value)])
+ max_tokens=max(8192,max((int(j.get("length",128))*int(j.get("batch",1)) for j in CFG["jobs"]),default=8192))
+ for k,v in (("--chunked-prefill-size",-1),("--max-prefill-tokens",max_tokens),
+ ("--max-running-requests",32),("--max-mamba-cache-size",32)):option(k,v)
+ env={**os.environ,"LD_PRELOAD":"","PYTHONPATH":str(HERE/"plugin"),"AMX_PAPER_CLEAN":"1",
+ "AMX_HEAD_ABLATION_CONTROL":str(CONTROL),"AMX_HEAD_ABLATION_TRACE":str(TRACE),"AMX_PAPER_MODEL_TRACE":str(MTRACE),
+ "AMX_PAPER_CAPTURE_DIR":str(DEST/"captures"),"AMX_KDA_COOP_E2E":"1","AMX_KDA_AB_CONTROL":str(AB),
+ "AMX_KDA_COOP_CONTROL":str(COOP),"AMX_KDA_COOP_TRACE":str(DEST/"unused.jsonl"),
+ "AMX_MOE_DEFAULT_VARIANT":"candidate","AMX_KDA_SCRATCH_AUDIT":"1","AMX_MOE_WORKSPACE_MAX_TOKENS":str(max_tokens),
+ "AMX_COOP_MAX_PREFILL_TOKENS":str(max_tokens),"AMX_POOL_MAX_BYTES":str(8<<30),
+ "SGLANG_CPU_OMP_THREADS_BIND":",".join(map(str,cpus)),"OMP_NUM_THREADS":str(P),"OMP_THREAD_LIMIT":str(P),
+ "OMP_PROC_BIND":"true","OMP_PLACES":",".join("{"+str(x)+"}" for x in cpus),
+ "OMP_WAIT_POLICY":CFG.get("wait_policy","ACTIVE"),"MKL_NUM_THREADS":str(P),
+ "OPENBLAS_NUM_THREADS":"1","NUMEXPR_NUM_THREADS":"1",
+ "SGLANG_ENABLE_HEALTH_ENDPOINT_GENERATION":"false","SGLANG_DIAG_BYPASS_HEALTH_GENERATE":"1"}
+ for k in ("AMX_HEAD_ABLATION","AMX_PAPER_PREFILL","AMX_DIAG_CONTROL","AMX_UNIFIED_TRACE",
+ "MALLOC_MMAP_THRESHOLD_","MALLOC_TRIM_THRESHOLD_","AMX_MOE_VARIANT_CONTROL","AMX_POOL_SERVING",
+ "AMX_MOE_WORKSPACE_SERVING","AMX_FUSED_GATE_E2E"):env.pop(k,None)
+ status.update(command=cmd,environment={k:v for k,v in env.items() if k.startswith(("AMX_","OMP_","MKL_","SGLANG_"))},client_cpus=sorted(os.sched_getaffinity(0)))
+ assert status["client_cpus"]==[119]
+ write(STATUS,status)
+ # Spawn while the launch thread has the full mask; immediately restore client CPU119.
+ os.sched_setaffinity(0,cpus)
+ try:
+  with LOG.open("w") as f:server=subprocess.Popen(cmd,cwd=ROOT,env=env,stdout=f,stderr=subprocess.STDOUT,start_new_session=True)
+ finally:os.sched_setaffinity(0,{119})
+ status["server_pid"]=server.pid;write(STATUS,status)
+ deadline=time.monotonic()+900
+ while True:
+  if server.poll() is not None:raise RuntimeError(f"server startup exit {server.returncode}")
+  if time.monotonic()>deadline:raise RuntimeError("server readiness timeout")
+  try:
+   info=get("/server_info")
+   if "The server is fired up and ready to roll!" not in LOG.read_text():time.sleep(3);continue
+   assert info["device"]=="cpu" and info["disable_radix_cache"] and info["chunked_prefill_size"]==-1,info
+   break
+  except Exception:time.sleep(3)
+ status["server_info"]=info
+ from service_affinity import isolate
+ status["service_affinity"]=isolate(server.pid,cpus);write(STATUS,status)
+ rng=random.Random(20261207+args.load)
+ warm_jobs=list(CFG["jobs"]);rng.shuffle(warm_jobs)
+ for j in warm_jobs:
+  names=list(set(j["contrast"]));rng.shuffle(names)
+  for name in names:
+   for rep in range(2):
+    geometry=(j["kind"],int(j.get("length",128)),int(j.get("batch",1)),bool(j.get("natural")))
+    capture=bool(CFG.get("capture") and name==j["contrast"][0] and rep==0 and geometry not in captured_geometry)
+    r=generate(j,name,"warmup",f"warm_{j['id']}_{name}_{rep}",capture=capture)
+    if capture:captured_geometry.add(geometry)
+    status["warmups"].append(r["sample"]);write(STATUS,status)
+   print("CLEAN_WARM",args.load,j["id"],name,r["metrics"],flush=True)
+ if not args.warm_only:
+  schedule=[(rep,j) for rep in range(max(j.get("pairs",CFG.get("pairs",5)) for j in CFG["jobs"]))
+   for j in CFG["jobs"] if rep<j.get("pairs",CFG.get("pairs",5))]
+  rng.shuffle(schedule)
+  for rep,j in schedule:
+   a,c=j["contrast"];arms=[]
+   for role,name in (("A1",a),("C",c),("A2",a)):
+    samples=[]
+    for n in range(j.get("samples_per_arm",CFG.get("samples_per_arm",3))):
+     r=generate(j,name,"main",f"{j['id']}_r{rep}_{role}")
+     samples.append(r["sample"])
+    arms.append({"role":role,"variant":name,"samples":samples})
+   status["pairs"].append({"case":j["id"],"round":rep,"arms":arms});write(STATUS,status)
+   print("CLEAN_PAIR",args.load,j["id"],rep,len(status["pairs"]),r["metrics"],flush=True)
+ status["complete"]=True;status["sample_count"]=sample_count;status["finished_unix"]=time.time();write(STATUS,status)
+ print("CLEAN_LOAD_COMPLETE",DEST,flush=True)
+except BaseException as e:
+ status["error"]=repr(e);write(STATUS,status);raise
+finally:
+ if server is not None and server.poll() is None:
+  os.killpg(server.pid,signal.SIGTERM)
+  try:server.wait(timeout=45)
+  except subprocess.TimeoutExpired:os.killpg(server.pid,signal.SIGKILL);server.wait()
+
+ if "cleanup" in globals():
+  status["ipc_cleanup_after"]=cleanup();write(STATUS,status)

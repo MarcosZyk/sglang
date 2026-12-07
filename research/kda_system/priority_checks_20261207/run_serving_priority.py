@@ -20,6 +20,9 @@ NATURAL=json.loads((HERE/"inputs/natural_ids.json").read_text())
 PROMPTS=json.loads((HERE/"inputs/prompts_b16.json").read_text())
 sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
 def digest(x):return hashlib.sha256(json.dumps(x,separators=(",",":")).encode()).hexdigest()
+def host_check():
+ return {"unix":time.time(),"loadavg":Path("/proc/loadavg").read_text().strip(),
+  "uptime":Path("/proc/uptime").read_text().strip(),"scope":"host kernel loadavg/uptime, read inside Docker"}
 def write(p,v):
  tmp=p.with_suffix(p.suffix+".tmp");tmp.write_text(json.dumps(v,indent=2)+"\n");os.replace(tmp,p)
 def get(path):
@@ -27,11 +30,11 @@ def get(path):
 def set_control(c):write(CONTROL,c)
 def tail(path,offset):
  with path.open() as f:f.seek(offset);return [json.loads(s) for s in f if s.strip()]
-status={"complete":False,"load":args.load,"config":CFG,"priority_runner_sha256":sha(Path(__file__)),"source_sha256":{x:sha(HERE/x) for x in ("run_serving.py","service_affinity.py","runtime_clean.py","moe_runtime_clean.py","ipc_cleanup.py","plugin/sitecustomize.py")},
+status={"complete":False,"main_executed":not args.warm_only,"load":args.load,"config":CFG,"priority_runner_sha256":sha(Path(__file__)),"source_sha256":{x:sha(HERE/x) for x in ("run_serving.py","service_affinity.py","runtime_clean.py","moe_runtime_clean.py","ipc_cleanup.py","plugin/sitecustomize.py")},
  "config_sha256":sha(args.config),"model_revision":PLAN["model_revision"],"pairs":[],"warmups":[],
  "image_digest":"sha256:803a155b27835721da96406a79bd12be027adb72eefacf7e2262a21239504503",
  "native_receipt":json.loads((HERE/"build_receipt.json").read_text()),"input_provenance":json.loads((HERE/"inputs/provenance.json").read_text()),
- "input_sha256":{},"output_sha256":{},"started_unix":time.time()}
+ "input_sha256":{},"output_sha256":{},"started_unix":time.time(),"host_before":host_check()}
 expected={};sample_count=0;captured_geometry=set()
 for path in (TRACE,MTRACE,RAW):path.write_text("")
 set_control({"variant":"G","case":"startup","phase":"startup","arm":"startup","sample":"startup"})
@@ -101,8 +104,8 @@ def generate(job,name,phase,arm,detail=False,capture=False):
   "e2e_ms":(completed[rid]-started)/1e6,"decode_e2e_ms":(completed[rid]-first[rid])/1e6} for rid in rids]
  ranked=sorted(request_clocks,key=lambda r:(r["e2e_ms"],r["rid"]))
  middle=ranked[B//2:B//2+1] if B%2 else ranked[B//2-1:B//2+1]
- for key,field in (("e2e_prefill_ms","ttft_ms"),("e2e_decode_ms","decode_e2e_ms"),("e2e_total_ms","e2e_ms")):
-  metric[key]=statistics.mean(r[field] for r in middle)
+ for metric_name,field in (("e2e_prefill_ms","ttft_ms"),("e2e_decode_ms","decode_e2e_ms"),("e2e_total_ms","e2e_ms")):
+  metric[metric_name]=statistics.mean(r[field] for r in middle)
  assert abs(metric["e2e_total_ms"]-metric["e2e_prefill_ms"]-metric["e2e_decode_ms"])<1e-7
  row={"sample":sample,"case":key,"job":job,"variant":name,"phase":phase,"arm":arm,
  "metrics":metric,"input_sha256":digest(ids),"output_sha256":outsha,"output_ids":outputs,
@@ -194,7 +197,7 @@ try:
     arms.append({"role":role,"variant":name,"samples":samples})
    status["pairs"].append({"case":j["id"],"round":rep,"arms":arms});write(STATUS,status)
    print("CLEAN_PAIR",args.load,j["id"],rep,len(status["pairs"]),r["metrics"],flush=True)
- status["complete"]=True;status["sample_count"]=sample_count;status["finished_unix"]=time.time();write(STATUS,status)
+ status["complete"]=True;status["sample_count"]=sample_count;status["finished_unix"]=time.time();status["host_after"]=host_check();write(STATUS,status)
  print("CLEAN_LOAD_COMPLETE",DEST,flush=True)
 except BaseException as e:
  status["error"]=repr(e);write(STATUS,status);raise

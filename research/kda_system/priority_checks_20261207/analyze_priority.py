@@ -19,7 +19,8 @@ def analyze(root,config):
   indexed={r["sample"]:r for r in raw};assert len(indexed)==len(raw)
   main=[r for r in raw if r["phase"]=="main"];main_count+=len(main)
   for r in raw:
-   j=jobs[r["case"]];decode=j["kind"]=="decode";L=int(j.get("length",128));B=int(j.get("batch",1))
+   j=jobs[r["case"]];assert r["case"]==r["job"]["id"]
+   decode=j["kind"]=="decode";L=int(j.get("length",128));B=int(j.get("batch",1))
    ids=[p["input_ids"] for p in prompts[:B]] if decode else [(natural if j.get("natural") else inputs)[str(L)]]
    assert all(len(x)==L for x in ids)
    if decode:assert len({digest(x) for x in ids})==B
@@ -60,7 +61,7 @@ def analyze(root,config):
       "baseline":j["contrast"][0],"candidate":j["contrast"][1],"A1_ms":x,"C_ms":c,"A2_ms":y,
       "ratio":.5*(x+y)/c,"aa_pct":200*abs(x-y)/(x+y)})
   assert len(used)==len(set(used))
-  if status["complete"]:
+  if status["complete"] and status["main_executed"]:
    assert counts=={k:j.get("pairs",config["pairs"]) for k,j in jobs.items()},counts
    assert set(used)=={r["sample"] for r in main}
   numeric_path=root/f"numeric_load{status['load']}.json"
@@ -89,7 +90,7 @@ def analyze(root,config):
    "original_5pct_2pct_gate":max(aa)<=5 and statistics.median(aa)<=2,"per_load":per,
    "baseline_us_per_token":statistics.median(r["baseline_ms"] for r in per)*1000/L if j["kind"]=="prefill" else None,
    "candidate_us_per_token":statistics.median(r["candidate_ms"] for r in per)*1000/L if j["kind"]=="prefill" else None})
- complete=len(load_status)==3 and all(s["complete"] for s in load_status) and len(numeric)==3
+ complete=len(load_status)==3 and all(s["complete"] and s["main_executed"] for s in load_status) and len(numeric)==3
  result={"complete_three_loads":complete,"collection_complete":complete,"publication_accepted":False,
  "publication_scope":config.get("study"),"policy":json.loads((HERE/"quality_policy.json").read_text()),
  "main_requests":main_count,"audited_forward_windows":windows,"token_parity":True,"input_parity":True,
