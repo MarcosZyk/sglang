@@ -1,0 +1,175 @@
+"""Reconcile the historical 1.45x isolated core result with real A3B layer1."""
+from pathlib import Path
+import argparse
+import datetime
+import hashlib
+import importlib.util
+import json
+import math
+import random
+import statistics
+import sys
+import time
+
+assert Path("/.dockerenv").exists()
+parser = argparse.ArgumentParser()
+parser.add_argument("--rep", type=int, required=True)
+args = parser.parse_args()
+assert args.rep in (0, 1, 2)
+ROOT = Path("/workspace")
+OUT = ROOT / "reports/kda_system/head_graph_ablation_20261201/reconcile_ratio"
+OUT.mkdir(parents=True, exist_ok=True)
+DEST = OUT / f"rep{args.rep}.json"
+assert not DEST.exists(), DEST
+OLD = ROOT / "reports/kimi_linear_e2e/trained_text_layer0_t4096_b1.pt"
+REAL = (ROOT / "reports/kda_system/cooperative_head_20261130/fused_gate_20261201" /
+        "capture_20261201T021443Z/raw_a3b_layer1_4096.pt")
+sys.path.insert(0, str(ROOT / "research/kda_system"))
+from balanced_affinity import configure, verify
+cpus = configure(64)
+import torch
+torch.set_grad_enabled(False)
+torch.set_num_threads(64)
+torch.set_num_interop_threads(1)
+for rel in (
+    ".cache/torch_extensions/kda_cache_vecnorm_20261201/kda_cache_vecnorm.so",
+    ".cache/torch_extensions/kda_cache_team_only_e2e_20261201/kda_cache_team_only_e2e_20261201.so",
+):
+    torch.ops.load_library(str(ROOT / rel))
+pool_so = ROOT / ".cache/torch_extensions/cpu_activation_pool_20261129/cpu_activation_pool_20261129.so"
+spec = importlib.util.spec_from_file_location("cpu_activation_pool_20261129", pool_so)
+pool = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(pool)
+assert pool.install(1 << 20, 512 << 20)
+assert pool.reserve(4096 * 32 * 128 * 2, 6)
+pool.activate()
+
+
+def digest(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+
+def make_old():
+    data = torch.load(OLD, map_location="cpu", weights_only=True)
+    q, k, v = (data[name].contiguous() for name in ("q", "k", "v"))
+    g = data["g"].float().contiguous()
+    beta = data["beta"].float().contiguous()
+    state = torch.empty((1, 32, 128, 128), dtype=torch.float32)
+    initial = torch.zeros_like(state)
+    idx = torch.tensor([0], dtype=torch.int32)
+    cu = torch.tensor([0, 4096], dtype=torch.int32)
+    return q, k, v, g, beta, state, initial, idx, cu
+
+
+def make_real():
+    data = torch.load(REAL, map_location="cpu", weights_only=False)
+    q, k, v = (data[name].contiguous() for name in ("q", "k", "v"))
+    H, D = 32, 128
+    raw = data["raw_gate"].reshape(4096, H, D).float()
+    bias = data["dt_bias"].reshape(1, H, D).float()
+    factor = data["A_log"].reshape(1, H, 1).float().exp()
+    g = (-torch.nn.functional.softplus(raw + bias) * factor).contiguous()
+    beta = data["raw_beta"].float().sigmoid().contiguous()
+    state = data["initial_state"].clone()
+    initial = state.clone()
+    idx = data["idx"].to(torch.int32).contiguous()
+    cu = data["cu"].to(torch.int32).contiguous()
+    return q, k, v, g, beta, state, initial, idx, cu
+
+
+def run_case(name, values):
+    q, k, v, g, beta, state, initial, idx, cu = values
+    assert q.shape == (4096, 32, 128) and q.stride() == (4096, 128, 1)
+    assert g.shape == q.shape and beta.shape == (4096, 32)
+    arms = ("owner_mode8", "owner_mode7", "team_w8")
+    def call(arm):
+        state.copy_(initial)
+        if arm == "owner_mode8":
+            return torch.ops.kda_cache_vecnorm.reference_output(
+                q, k, v, g, beta, state, idx, cu, 32, 8, 447, 0)
+        if arm == "owner_mode7":
+            return torch.ops.kda_cache_vecnorm.reference(
+                q, k, v, g, beta, state, idx, cu, 32, 7, 447)
+        return torch.ops.kda_cache_team.prefill(
+            q, k, v, g, beta, state, idx, cu, 32, 2, 8, 0, 0, 0, True)
+    ref_output, _ = call("owner_mode8")
+    ref_state = state.clone()
+    parity = {}
+    for arm in arms:
+        output, _ = call(arm)
+        parity[arm] = (bool(torch.equal(output, ref_output)),
+                       bool(torch.equal(state, ref_state)))
+        assert all(parity[arm]), (name, arm, parity[arm])
+    for _ in range(4):
+        for arm in arms:
+            call(arm)
+    rng = random.Random(5701 + args.rep * 17 + (0 if name == "old_layer0" else 1))
+    rounds = []
+    for step in range(30):
+        order = list(arms)
+        rng.shuffle(order)
+        times = {}
+        for arm in order:
+            state.copy_(initial)
+            start = time.perf_counter_ns()
+            if arm == "owner_mode8":
+                output, returned = torch.ops.kda_cache_vecnorm.reference_output(
+                    q, k, v, g, beta, state, idx, cu, 32, 8, 447, 0)
+            elif arm == "owner_mode7":
+                output, returned = torch.ops.kda_cache_vecnorm.reference(
+                    q, k, v, g, beta, state, idx, cu, 32, 7, 447)
+            else:
+                output, returned = torch.ops.kda_cache_team.prefill(
+                    q, k, v, g, beta, state, idx, cu, 32, 2, 8, 0, 0, 0, True)
+            times[arm] = (time.perf_counter_ns() - start) / 1e6
+            assert returned.data_ptr() == state.data_ptr()
+            del output
+        rounds.append({"order": order, "ms": times})
+    medians = {arm: statistics.median(r["ms"][arm] for r in rounds) for arm in arms}
+    ratios = {
+        "owner8_over_team": statistics.median(
+            r["ms"]["owner_mode8"] / r["ms"]["team_w8"] for r in rounds),
+        "owner7_over_team": statistics.median(
+            r["ms"]["owner_mode7"] / r["ms"]["team_w8"] for r in rounds),
+        "mode7_over_mode8": statistics.median(
+            r["ms"]["owner_mode7"] / r["ms"]["owner_mode8"] for r in rounds),
+    }
+    return {
+        "trace_sha256": digest(OLD if name == "old_layer0" else REAL),
+        "input_strides": {n: list(t.stride()) for n, t in
+                          (("q", q), ("k", k), ("v", v), ("g", g), ("beta", beta))},
+        "gate_mean": float(g.mean()),
+        "gate_min": float(g.min()),
+        "gate_max": float(g.max()),
+        "beta_mean": float(beta.mean()),
+        "initial_active_state_rms": float(initial[int(idx[0])].square().mean().sqrt()),
+        "parity": parity,
+        "rounds": rounds,
+        "medians_ms": medians,
+        "ratios": ratios,
+    }
+
+
+result = {
+    "complete": False,
+    "rep": args.rep,
+    "started_utc": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+    "affinity": verify(64, cpus),
+    "binary_sha256": {
+        "owner": digest(ROOT / ".cache/torch_extensions/kda_cache_vecnorm_20261201/kda_cache_vecnorm.so"),
+        "team": digest(ROOT / ".cache/torch_extensions/kda_cache_team_only_e2e_20261201/kda_cache_team_only_e2e_20261201.so"),
+    },
+    "cases": {},
+}
+for name, maker in (("old_layer0", make_old), ("real_layer1", make_real)):
+    result["cases"][name] = run_case(name, maker())
+    DEST.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n")
+    print("RATIO_RECONCILE", args.rep, name,
+          result["cases"][name]["medians_ms"],
+          result["cases"][name]["ratios"], flush=True)
+result["complete"] = True
+result["finished_utc"] = datetime.datetime.now(datetime.timezone.utc).isoformat()
+result["pool_stats"] = dict(pool.stats())
+pool.deactivate()
+DEST.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n")
+print("RATIO_RECONCILE_COMPLETE", DEST, flush=True)

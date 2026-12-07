@@ -3,6 +3,8 @@
 本文档面向 `cache_tuning_20261111` 路线（当前 frozen 配置：`kda_cache.cpp` canonical mode 8，`C=32`，`TUNING=447`），给出将 **方案 B（Head 内 $P_v$-Core Cooperative Team）** 与 **方案 C（Macro-Window Shared-Prep + Value-Row Split）** 统一为**一套实现 + 参数化调优**的工程设计，供 coding worker 实现与验证。
 
 > 实现与首轮验证见 [实验报告](../cooperative_head_20261130/REPORT_CN.md)。本方案关于同 L3 配对“必须”且跨域会严重退化的判断未获实测支持；以下内容保留为原始设计假设。
+>
+> **真实 serving 后验复核（2026-12-01）：** 固定实现的 A→T prefill-kernel 约 1.00×，旧的约 1.4× 是独立 core 的 O→T 结果。T 的 critical worker 可在 barrier 累计等待约 0.7 ms/4K，但同款空 barrier 17 次交接只需约 2.5 µs；主要问题是搭档工作完成时间不均。W16 减少 barrier 次数后仍没有稳定 serving 收益。详见[同步诊断](../head_graph_ablation_20261201/sync_diagnosis_20261201/SYNC_DIAGNOSIS_CN.md)。
 
 ---
 

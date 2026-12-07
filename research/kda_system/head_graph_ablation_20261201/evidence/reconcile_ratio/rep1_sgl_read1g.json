@@ -1,0 +1,608 @@
+{
+  "complete": true,
+  "cache_evict_read_bytes": 1073741824,
+  "rep": 1,
+  "started_utc": "2026-12-01T03:41:14.503851+00:00",
+  "affinity": {
+    "worker_cpus": [
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      67,
+      68,
+      88,
+      89,
+      90,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99,
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108
+    ],
+    "worker_affinity_counts": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "binding_map": "OMP threads binding of Process 73478:\n\tOMP tid: 73478, core 8\n\tOMP tid: 73547, core 9\n\tOMP tid: 73548, core 10\n\tOMP tid: 73549, core 11\n\tOMP tid: 73550, core 12\n\tOMP tid: 73551, core 13\n\tOMP tid: 73552, core 14\n\tOMP tid: 73553, core 15\n\tOMP tid: 73554, core 16\n\tOMP tid: 73555, core 17\n\tOMP tid: 73556, core 18\n\tOMP tid: 73557, core 19\n\tOMP tid: 73558, core 20\n\tOMP tid: 73559, core 21\n\tOMP tid: 73560, core 22\n\tOMP tid: 73561, core 23\n\tOMP tid: 73562, core 24\n\tOMP tid: 73563, core 25\n\tOMP tid: 73564, core 26\n\tOMP tid: 73565, core 27\n\tOMP tid: 73566, core 28\n\tOMP tid: 73567, core 29\n\tOMP tid: 73568, core 48\n\tOMP tid: 73569, core 49\n\tOMP tid: 73570, core 50\n\tOMP tid: 73571, core 51\n\tOMP tid: 73572, core 52\n\tOMP tid: 73573, core 53\n\tOMP tid: 73574, core 54\n\tOMP tid: 73575, core 55\n\tOMP tid: 73576, core 56\n\tOMP tid: 73577, core 57\n\tOMP tid: 73578, core 58\n\tOMP tid: 73579, core 59\n\tOMP tid: 73580, core 60\n\tOMP tid: 73581, core 61\n\tOMP tid: 73582, core 62\n\tOMP tid: 73583, core 63\n\tOMP tid: 73584, core 64\n\tOMP tid: 73585, core 65\n\tOMP tid: 73586, core 66\n\tOMP tid: 73587, core 67\n\tOMP tid: 73588, core 68\n\tOMP tid: 73589, core 88\n\tOMP tid: 73590, core 89\n\tOMP tid: 73591, core 90\n\tOMP tid: 73592, core 91\n\tOMP tid: 73593, core 92\n\tOMP tid: 73594, core 93\n\tOMP tid: 73595, core 94\n\tOMP tid: 73596, core 95\n\tOMP tid: 73597, core 96\n\tOMP tid: 73598, core 97\n\tOMP tid: 73599, core 98\n\tOMP tid: 73600, core 99\n\tOMP tid: 73601, core 100\n\tOMP tid: 73602, core 101\n\tOMP tid: 73603, core 102\n\tOMP tid: 73604, core 103\n\tOMP tid: 73605, core 104\n\tOMP tid: 73606, core 105\n\tOMP tid: 73607, core 106\n\tOMP tid: 73608, core 107\n\tOMP tid: 73609, core 108\n"
+  },
+  "binary_sha256": {
+    "owner": "cd61237401404a5d7cea83792927d94590d4de1dc9baa4ced1f5f7f570033700",
+    "team": "d6eebe27977dd217e303314929159498f90290e6b922443091feb60808a613e8"
+  },
+  "cases": {
+    "real_layer1_interleaved": {
+      "trace_sha256": "d8f1da08e7a139f2a63714458a9f71adbd090bee5757297e440271e14d0b9398",
+      "input_strides": {
+        "q": [
+          12288,
+          128,
+          1
+        ],
+        "k": [
+          12288,
+          128,
+          1
+        ],
+        "v": [
+          12288,
+          128,
+          1
+        ],
+        "g": [
+          4096,
+          128,
+          1
+        ],
+        "beta": [
+          32,
+          1
+        ]
+      },
+      "gate_mean": -0.8278871774673462,
+      "gate_min": -70.83834838867188,
+      "gate_max": -4.555742805223417e-08,
+      "beta_mean": 0.6480969786643982,
+      "initial_active_state_rms": 0.0,
+      "parity": {
+        "owner_mode8": [
+          true,
+          true
+        ],
+        "owner_mode7": [
+          true,
+          true
+        ],
+        "team_w8": [
+          true,
+          true
+        ]
+      },
+      "rounds": [
+        {
+          "order": [
+            "team_w8",
+            "owner_mode7",
+            "owner_mode8"
+          ],
+          "ms": {
+            "team_w8": 4.762156,
+            "owner_mode7": 6.565924,
+            "owner_mode8": 6.498095
+          }
+        },
+        {
+          "order": [
+            "owner_mode7",
+            "owner_mode8",
+            "team_w8"
+          ],
+          "ms": {
+            "owner_mode7": 6.446984,
+            "owner_mode8": 6.408133,
+            "team_w8": 7.35001
+          }
+        },
+        {
+          "order": [
+            "team_w8",
+            "owner_mode8",
+            "owner_mode7"
+          ],
+          "ms": {
+            "team_w8": 4.759517,
+            "owner_mode8": 6.75937,
+            "owner_mode7": 7.238952
+          }
+        },
+        {
+          "order": [
+            "team_w8",
+            "owner_mode7",
+            "owner_mode8"
+          ],
+          "ms": {
+            "team_w8": 4.584063,
+            "owner_mode7": 6.140798,
+            "owner_mode8": 6.309509
+          }
+        },
+        {
+          "order": [
+            "team_w8",
+            "owner_mode8",
+            "owner_mode7"
+          ],
+          "ms": {
+            "team_w8": 4.247458,
+            "owner_mode8": 6.751705,
+            "owner_mode7": 6.465964
+          }
+        },
+        {
+          "order": [
+            "team_w8",
+            "owner_mode8",
+            "owner_mode7"
+          ],
+          "ms": {
+            "team_w8": 3.960683,
+            "owner_mode8": 5.814931,
+            "owner_mode7": 6.604128
+          }
+        },
+        {
+          "order": [
+            "owner_mode8",
+            "team_w8",
+            "owner_mode7"
+          ],
+          "ms": {
+            "owner_mode8": 6.658111,
+            "team_w8": 4.850983,
+            "owner_mode7": 6.56417
+          }
+        },
+        {
+          "order": [
+            "owner_mode8",
+            "owner_mode7",
+            "team_w8"
+          ],
+          "ms": {
+            "owner_mode8": 5.923537,
+            "owner_mode7": 6.829717,
+            "team_w8": 4.92694
+          }
+        },
+        {
+          "order": [
+            "team_w8",
+            "owner_mode8",
+            "owner_mode7"
+          ],
+          "ms": {
+            "team_w8": 4.911886,
+            "owner_mode8": 6.710642,
+            "owner_mode7": 7.622742
+          }
+        },
+        {
+          "order": [
+            "owner_mode8",
+            "team_w8",
+            "owner_mode7"
+          ],
+          "ms": {
+            "owner_mode8": 7.376118,
+            "team_w8": 5.143904,
+            "owner_mode7": 6.660863
+          }
+        },
+        {
+          "order": [
+            "team_w8",
+            "owner_mode7",
+            "owner_mode8"
+          ],
+          "ms": {
+            "team_w8": 3.684195,
+            "owner_mode7": 6.647916,
+            "owner_mode8": 6.577208
+          }
+        },
+        {
+          "order": [
+            "team_w8",
+            "owner_mode8",
+            "owner_mode7"
+          ],
+          "ms": {
+            "team_w8": 4.782981,
+            "owner_mode8": 6.661849,
+            "owner_mode7": 7.343161
+          }
+        },
+        {
+          "order": [
+            "team_w8",
+            "owner_mode7",
+            "owner_mode8"
+          ],
+          "ms": {
+            "team_w8": 4.35788,
+            "owner_mode7": 6.63974,
+            "owner_mode8": 6.856658
+          }
+        },
+        {
+          "order": [
+            "team_w8",
+            "owner_mode8",
+            "owner_mode7"
+          ],
+          "ms": {
+            "team_w8": 4.024275,
+            "owner_mode8": 6.802179,
+            "owner_mode7": 6.66069
+          }
+        },
+        {
+          "order": [
+            "owner_mode7",
+            "owner_mode8",
+            "team_w8"
+          ],
+          "ms": {
+            "owner_mode7": 6.728572,
+            "owner_mode8": 12.64733,
+            "team_w8": 4.286235
+          }
+        },
+        {
+          "order": [
+            "owner_mode8",
+            "team_w8",
+            "owner_mode7"
+          ],
+          "ms": {
+            "owner_mode8": 6.636718,
+            "team_w8": 5.090777,
+            "owner_mode7": 6.771307
+          }
+        },
+        {
+          "order": [
+            "owner_mode7",
+            "team_w8",
+            "owner_mode8"
+          ],
+          "ms": {
+            "owner_mode7": 6.505588,
+            "team_w8": 4.90922,
+            "owner_mode8": 5.899648
+          }
+        },
+        {
+          "order": [
+            "owner_mode7",
+            "team_w8",
+            "owner_mode8"
+          ],
+          "ms": {
+            "owner_mode7": 6.635548,
+            "team_w8": 3.616045,
+            "owner_mode8": 6.0601
+          }
+        },
+        {
+          "order": [
+            "team_w8",
+            "owner_mode7",
+            "owner_mode8"
+          ],
+          "ms": {
+            "team_w8": 4.830864,
+            "owner_mode7": 20.935624,
+            "owner_mode8": 5.971874
+          }
+        },
+        {
+          "order": [
+            "owner_mode8",
+            "team_w8",
+            "owner_mode7"
+          ],
+          "ms": {
+            "owner_mode8": 6.741762,
+            "team_w8": 4.617897,
+            "owner_mode7": 6.08439
+          }
+        },
+        {
+          "order": [
+            "owner_mode8",
+            "owner_mode7",
+            "team_w8"
+          ],
+          "ms": {
+            "owner_mode8": 6.602197,
+            "owner_mode7": 6.265088,
+            "team_w8": 4.913116
+          }
+        },
+        {
+          "order": [
+            "owner_mode8",
+            "team_w8",
+            "owner_mode7"
+          ],
+          "ms": {
+            "owner_mode8": 6.604414,
+            "team_w8": 4.359821,
+            "owner_mode7": 6.818541
+          }
+        },
+        {
+          "order": [
+            "owner_mode8",
+            "owner_mode7",
+            "team_w8"
+          ],
+          "ms": {
+            "owner_mode8": 6.670118,
+            "owner_mode7": 6.60783,
+            "team_w8": 4.971737
+          }
+        },
+        {
+          "order": [
+            "team_w8",
+            "owner_mode7",
+            "owner_mode8"
+          ],
+          "ms": {
+            "team_w8": 3.907623,
+            "owner_mode7": 6.81489,
+            "owner_mode8": 7.166618
+          }
+        },
+        {
+          "order": [
+            "owner_mode8",
+            "owner_mode7",
+            "team_w8"
+          ],
+          "ms": {
+            "owner_mode8": 6.472782,
+            "owner_mode7": 7.563743,
+            "team_w8": 4.911048
+          }
+        },
+        {
+          "order": [
+            "owner_mode7",
+            "owner_mode8",
+            "team_w8"
+          ],
+          "ms": {
+            "owner_mode7": 5.965504,
+            "owner_mode8": 7.499234,
+            "team_w8": 4.849884
+          }
+        },
+        {
+          "order": [
+            "owner_mode8",
+            "team_w8",
+            "owner_mode7"
+          ],
+          "ms": {
+            "owner_mode8": 6.791029,
+            "team_w8": 4.482778,
+            "owner_mode7": 5.85583
+          }
+        },
+        {
+          "order": [
+            "owner_mode7",
+            "team_w8",
+            "owner_mode8"
+          ],
+          "ms": {
+            "owner_mode7": 6.511181,
+            "team_w8": 3.723212,
+            "owner_mode8": 6.060723
+          }
+        },
+        {
+          "order": [
+            "owner_mode8",
+            "team_w8",
+            "owner_mode7"
+          ],
+          "ms": {
+            "owner_mode8": 6.733412,
+            "team_w8": 4.454064,
+            "owner_mode7": 6.799857
+          }
+        },
+        {
+          "order": [
+            "owner_mode8",
+            "owner_mode7",
+            "team_w8"
+          ],
+          "ms": {
+            "owner_mode8": 6.519087,
+            "owner_mode7": 6.777111,
+            "team_w8": 4.260968
+          }
+        }
+      ],
+      "medians_ms": {
+        "owner_mode8": 6.6474145,
+        "owner_mode7": 6.643828,
+        "team_w8": 4.688707
+      },
+      "ratios": {
+        "owner8_over_team": 1.4469368349225276,
+        "owner7_over_team": 1.5229654024763266,
+        "mode7_over_mode8": 1.0101531220045532
+      }
+    }
+  },
+  "finished_utc": "2026-12-01T03:43:14.574749+00:00",
+  "pool_stats": {
+    "enabled": true,
+    "cached_bytes": 524288000,
+    "peak_cached_bytes": 524288000,
+    "live_bytes": 1073741824,
+    "peak_live_bytes": 9969860608,
+    "hits": 115,
+    "misses": 99,
+    "reserved_blocks": 6,
+    "total_upstream_bytes": 774811680768,
+    "max_cached_bytes": 536870912,
+    "min_bytes": 1048576,
+    "classes": 5,
+    "requests_by_size": {
+      "2097152": 1,
+      "18874368": 4,
+      "33554432": 111,
+      "67108864": 5,
+      "100663296": 2,
+      "1073741824": 1,
+      "8589934592": 90
+    },
+    "misses_by_size": {
+      "2097152": 1,
+      "18874368": 2,
+      "67108864": 3,
+      "100663296": 2,
+      "1073741824": 1,
+      "8589934592": 90
+    },
+    "peak_live_by_capacity": {
+      "2097152": 1,
+      "18874368": 2,
+      "33554432": 6,
+      "67108864": 3,
+      "100663296": 2,
+      "1073741824": 1,
+      "8589934592": 1
+    }
+  }
+}

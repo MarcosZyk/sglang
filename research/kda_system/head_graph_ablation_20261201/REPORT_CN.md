@@ -80,6 +80,38 @@ MoE/FFN 的 T 中位约 44.69 ms，其中 routed experts 38.37 ms、shared exper
 
 同一详细诊断的 31 次 decode 累计中，T 的选定层约 55.95 ms，其中 recurrence 1.61 ms（约 3%）、MoE/FFN 22.36 ms、输入投影 9.99 ms。decode core 已很小，因而不预期双核 prefill 方案带来可见的 decode layer 收益。
 
+## 口径核对：为什么此前 O→T 约 1.4×，本次 serving 为 1.19×
+
+此前报告中的 4K **1.474×** 来自训练后 A3B layer0 trace 上连续重复调用的**独立 recurrent core**：O 4.805 ms、T 3.261 ms；该实验的 A/A 超过 5%，原报告已标为探索性结果。本次正式七指标中的 **1.186×（4K）/1.188×（8K）** 来自真实 serving 选定 layer 1 的 prefill-kernel。8K 请求实际上由两次 4K EXTEND 组成。二者不是相同执行环境下的两个估计值，不能将 1.474× 填入 serving 表格。
+
+使用本次 serving 图所依赖的**相同 owner/team 二进制**（SHA256 分别为 `cd612374…`/`d6eebe27…`），另做三进程、每进程 30 轮顺序随机的 4K 对照。下表 O 采用与集成路径对应的 mode7；毫秒为三进程各自中位数的范围，加速为各进程配对中位比的范围，不能与正式 serving 指标合并：
+
+| 4K 测量条件 | O (ms) | T (ms) | O→T |
+|---|---:|---:|---:|
+| 真实 layer1 输入，独立 core 连续调用，Q/K/V 连续 | 4.62–4.67 | 3.16–3.21 | 1.42–1.47× |
+| 同一输入，改为真实 operator 的交错 Q/K/V 行步长 | 4.63–4.70 | 3.17–3.33 | 1.38–1.48× |
+| 交错输入，每次 core 调用前空档 20 ms，OpenMP PASSIVE | 5.63–5.67 | 4.17–4.33 | 1.29–1.34× |
+| 真实 layer1 输入，运行完整 C++ KDA graph 后读取 core 阶段时钟 | 5.72–6.07 | 4.42–4.50 | 1.29–1.39× |
+| 真实 A3B serving，8K 请求内两次 4K，合计 | 12.46 | 10.50 | **1.188×** |
+
+独立调用的真实输入、mode7/mode8 与交错布局都仍能复现约 1.4×，所以它们不能单独解释下降。20 ms 空档和完整 graph 均使两条路径变慢，并使 T 相对 O 损失更多；这说明调用前的执行状态对双核方案影响较大。把空档实验改成 OpenMP ACTIVE 后，O→T 为 1.21–1.24×，**没有恢复 1.4×**。目前尚未把剩余从约 1.3× 到 serving 1.19× 的差距单因素归因于线程唤醒、缓存、频率或其它层间计算；也不能把空档实验等同于真实 serving 的因果机制。正式收益仍以本报告的配对 serving 数据为准。
+
+追加排查把可疑因素进一步缩小。用 **SGLang 的实际线程绑定方式**运行独立 core，O→T 为 1.53–1.56×；在同一绑定下，每次调用前写入 **1 GiB**（超过机器 504 MiB L3）驱逐缓冲，仍为 1.55–1.56×。再改为每次调用前**读取并求和 1 GiB 缓冲**，O/T 均显著变慢，但配对 O→T 仍为 1.40–1.52×（三进程），没有降到 serving 的 1.19×。这些单因素对照未复现下降，不能据此把它直接归因于绑定方式或单纯的 LLC 容量效应。完整 graph 前加 20 ms 空档为 1.25–1.37×，也没有稳定复现 serving 的 1.19×。这些对照源自 [reconcile_ratio 原始记录](evidence/reconcile_ratio/)；辅助脚本 `reconcile_sgl_binding.py`、`reconcile_sgl_cachecold.py`、`reconcile_sgl_cache_read.py`、`reconcile_full_graph_idle.py` 在本目录。
+
+进一步在**真实 A3B serving 进程、选定 layer1 的输入投影之后**，对同一份 post-convolution layer1 数据紧挨着调用 O/T，并交替顺序。8 次调用中，O 处于首位时为 6.51–7.79 ms、处于第二位时为 4.78–5.01 ms；T 处于首位时为 4.90–5.50 ms、处于第二位时为 3.83–5.23 ms。两条路径均存在显著的首调用惩罚；随后真实 graph 的主请求 core 时钟约为 O 5.58–5.92 ms、T 4.50–4.72 ms。这轮预热探针改变了请求的运行状态，**不能覆盖正式 serving 1.19× 数据**，但证实了真实进程中调用顺序会改变核内延迟。证据见 [in-serving probe](evidence/inserving_probe/)；仅测试 4K、一个模型加载。
+
+为定位这项惩罚，在同一 team 二进制的 worker 插桩入口上对比 20 ms 间隔调用与紧接重复调用：三进程中，team 调用包络分别为 **4.50–4.95 / 3.46–3.61 ms**。变慢的约 0.92–1.11 ms 落在最大 worker loop 内，包络减去该 loop 的部分仅增加约 0.14–0.17 ms；64 worker 的 consume 时间总和也升高。因而不能简单称为一次 OpenMP 启动/唤醒开销，计算与局部同步期间的 worker 服务时间本身在变长。300 次调用控制的进程 CPU 服务时间也从连续调用约 191 ms/次增至间隔调用 242–257 ms/次；对应 [worker 与 PMU 收据](evidence/reconcile_ratio/) 不能单独区分频率、缓存层级、AMX 执行状态和调度，系统范围 PMU 还包含间隔时段。
+
+**当前可确认的近端原因**是：旧的连续独立调用让双核 team 处于有利的热执行状态；真实 model forward 中，使用 64 worker 且有局部同步的 T 路径比只分配 32 个 head 任务的 O 路径受到更大的服务时间惩罚。真实布局、二进制版本、绑核方式及上述 LLC 驱逐控制均未单独复现下降。剩余差距尚不能严谨归因到某一个 AMX CPU 硬件事件；论文不能把「线程唤醒」「降频」或「cache miss」单独写成已证实结论。
+
+三进程的独立算子与 graph 复核均通过输出及最终 state 一致性检查。原始记录见 [reconcile_ratio](evidence/reconcile_ratio/)；脚本为 `reconcile_ratio.py`、`reconcile_layout.py`、`reconcile_idle.py`、`reconcile_idle_active.py`、`reconcile_full_graph.py`，源文件在本目录。
+
+作为方法学复核，另做了每次独立模型加载**固定只执行 O 或 T**的 8K serving 测试：三组配对 prefill-kernel 为 1.184×、1.173×、1.191×，几何平均 **1.183×**，与本报告同进程按请求切换的 1.188× 一致。故请求间切换实现不能解释约 1.4× 到 1.19× 的差距。该固定实现复核的 prefill-kernel 最大 A/A 为 9.7%，只作方法学交叉验证；完整七指标、输出一致性和原始 trace 见 [固定实现复核](SINGLE_ARM_RECHECK_CN.md)。
+
 ## 正确性、复现与材料
 
 三进程共 **36 个主请求、18 个详细诊断请求**；同长度的 G/O/T 在每个进程中 32/32 生成 token IDs 完全一致。选定层的调用记录核对了 4K 一次、8K 两次 prefill，以及每请求 31 次 decode。实验所用完整图二进制 SHA256 `1db1c93f2919ac13cb96f590b774f7504691e7e3b759ea87485eb5483e51f5ea`，GPU-flow、AMX owner、team core 的依赖哈希见 [汇总 JSON](summary.json)。实验源、模型 revision、镜像、绑定 CPU、请求原始时钟与输出 IDs 见 [seed 0](evidence/seed0_status.json)、[seed 1](evidence/seed1_status.json)、[seed 2](evidence/seed2_status.json) 及同目录的 `seed*_trace.jsonl`。复现入口为 [run_host.sh](run_host.sh)，聚合脚本为 [aggregate.py](aggregate.py)。主机原始报告位于 `/home/zhouyukun.zyk/agent-benchmark/projects/amx-auto-research/reports/kda_system/head_graph_ablation_20261201/`。
+
+## 追加复核：value-only 与共享 preparation 的实际增量
+
+在同一个新 graph 二进制上补了固定实现的 O、value-only（双核各自重复 preparation）、T（双核共享 preparation，W8）三路径 8K serving 对照。三进程配对的 **prefill-kernel** 为 O→value-only **1.204×**、value-only→T **0.999×**、O→T **1.203×**；A/T 三组比值为 1.001/0.996/1.001×。这轮数据表明 value 维度并行已拿到几乎全部 O→T 的 kernel 收益，旧独立 core 的约 1.17× 共享 preparation 增量未在真实 serving 复现。最大 prefill-kernel A/A 为 15.1%，仍未满足论文正式门槛；layer 和 e2e 有更大非 core 波动，不能归因到 preparation。七指标、正确性与原始数据见 [固定实现三路径复核](value_only_serving_20261201/REPORT_CN.md)。 随后针对自旋同步的 worker 与 W8/W16 对照发现：空 barrier 17 次仅约 2.5 µs，但 T 的 critical worker 在真实计算中累计等待约 0.7 ms/4K；W16 没有稳定收益。等待主要暴露两核工作时间不均，不能等同于原子自旋指令开销。详见[同步诊断](sync_diagnosis_20261201/SYNC_DIAGNOSIS_CN.md)。

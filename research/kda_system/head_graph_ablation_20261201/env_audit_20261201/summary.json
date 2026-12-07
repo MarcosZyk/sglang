@@ -1,0 +1,1596 @@
+{
+  "status_count": 4,
+  "all_outputs_equal": true,
+  "per_process": {
+    "head_team_0": {
+      "path": "/Users/zhouyukun/Desktop/aone-workspace/amx-research/sglang/research/kda_system/head_graph_ablation_20261201/env_audit_20261201/evidence/single_arm_8k_head_team_0_20261201T150448Z/status.json",
+      "rows": [
+        {
+          "arm": "main_8192_0",
+          "started_epoch_s": 1796137606.0414822,
+          "finished_epoch_s": 1796137610.969851,
+          "metrics": {
+            "prefill_kernel_ms": 10.443290710449219,
+            "prefill_layer_ms": 87.142538,
+            "e2e_prefill_ms": 2538.668053,
+            "decode_kernel_ms": 1.4303436279296875,
+            "decode_layer_ms": 53.986902,
+            "e2e_decode_ms": 2389.699367,
+            "e2e_total_ms": 4928.36742
+          },
+          "host_prefill": {
+            "sample_count": 6,
+            "duration_covered_s": 2.538668155670166,
+            "target_guest_core_equiv_mean": 0.0,
+            "target_guest_core_equiv_max": 0.0,
+            "target_max_guest_pct_max": 0.0,
+            "target_busy_core_equiv_mean": 61.32447612363121,
+            "sibling_busy_core_equiv_mean": 0.703286102312082,
+            "sibling_busy_core_equiv_max": 1.009411764705882,
+            "sibling_guest_core_equiv_mean": 0.04624383689582455,
+            "qemu_core_equiv_mean": 0.5267340326240625,
+            "qemu_core_equiv_max": 0.7562694134321425,
+            "pouchd_core_equiv_mean": 0.4195844754857245,
+            "host_load1_mean": 42.52000000000001,
+            "mem_available_gib_min": 185.38306045532227,
+            "vmstat_delta": {
+              "pgmajfault": 0,
+              "pgscan_kswapd": 0,
+              "pgscan_direct": 0,
+              "pswpin": 0,
+              "pswpout": 0
+            }
+          },
+          "host_total": {
+            "sample_count": 11,
+            "duration_covered_s": 4.928368806838989,
+            "target_guest_core_equiv_mean": 0.0019606594425482676,
+            "target_guest_core_equiv_max": 0.019230769230769232,
+            "target_max_guest_pct_max": 1.9230769230769231,
+            "target_busy_core_equiv_mean": 62.05397452510026,
+            "sibling_busy_core_equiv_mean": 0.8900867257917042,
+            "sibling_busy_core_equiv_max": 2.69759780835411,
+            "sibling_guest_core_equiv_mean": 0.03398473495123202,
+            "qemu_core_equiv_mean": 0.604483852914806,
+            "qemu_core_equiv_max": 0.8355020816318399,
+            "pouchd_core_equiv_mean": 0.4921279038323111,
+            "host_load1_mean": 43.34295988738274,
+            "mem_available_gib_min": 185.3624725341797,
+            "vmstat_delta": {
+              "pgmajfault": 0,
+              "pgscan_kswapd": 0,
+              "pgscan_direct": 0,
+              "pswpin": 0,
+              "pswpout": 0
+            }
+          }
+        },
+        {
+          "arm": "main_8192_1",
+          "started_epoch_s": 1796137610.9711382,
+          "finished_epoch_s": 1796137615.9117687,
+          "metrics": {
+            "prefill_kernel_ms": 10.481435775756836,
+            "prefill_layer_ms": 89.49448000000001,
+            "e2e_prefill_ms": 2550.336743,
+            "decode_kernel_ms": 1.5316600799560547,
+            "decode_layer_ms": 54.016257,
+            "e2e_decode_ms": 2390.292075,
+            "e2e_total_ms": 4940.628818
+          },
+          "host_prefill": {
+            "sample_count": 6,
+            "duration_covered_s": 2.5503368377685547,
+            "target_guest_core_equiv_mean": 0.003863678233644527,
+            "target_guest_core_equiv_max": 0.0196078431372549,
+            "target_max_guest_pct_max": 1.9607843137254901,
+            "target_busy_core_equiv_mean": 61.20386260091204,
+            "sibling_busy_core_equiv_mean": 0.7863558356322374,
+            "sibling_busy_core_equiv_max": 1.3039517345399694,
+            "sibling_guest_core_equiv_mean": 0.06684913958860093,
+            "qemu_core_equiv_mean": 0.6529568975576011,
+            "qemu_core_equiv_max": 0.8756209599362319,
+            "pouchd_core_equiv_mean": 0.7015148889462433,
+            "host_load1_mean": 44.48,
+            "mem_available_gib_min": 185.38411712646484,
+            "vmstat_delta": {
+              "pgmajfault": 2,
+              "pgscan_kswapd": 0,
+              "pgscan_direct": 0,
+              "pswpin": 0,
+              "pswpout": 0
+            }
+          },
+          "host_total": {
+            "sample_count": 10,
+            "duration_covered_s": 4.9406304359436035,
+            "target_guest_core_equiv_mean": 0.0019944177279202302,
+            "target_guest_core_equiv_max": 0.0196078431372549,
+            "target_max_guest_pct_max": 1.9607843137254901,
+            "target_busy_core_equiv_mean": 61.97482813769901,
+            "sibling_busy_core_equiv_mean": 0.8553938995701366,
+            "sibling_busy_core_equiv_max": 2.492450826484439,
+            "sibling_guest_core_equiv_mean": 0.049958458631452915,
+            "qemu_core_equiv_mean": 0.5463955496829895,
+            "qemu_core_equiv_max": 0.8756209599362319,
+            "pouchd_core_equiv_mean": 0.4887438492958905,
+            "host_load1_mean": 45.10703241779734,
+            "mem_available_gib_min": 185.38411712646484,
+            "vmstat_delta": {
+              "pgmajfault": 2,
+              "pgscan_kswapd": 0,
+              "pgscan_direct": 0,
+              "pswpin": 0,
+              "pswpout": 0
+            }
+          }
+        },
+        {
+          "arm": "main_8192_2",
+          "started_epoch_s": 1796137615.913113,
+          "finished_epoch_s": 1796137620.8513992,
+          "metrics": {
+            "prefill_kernel_ms": 10.360946655273438,
+            "prefill_layer_ms": 86.946394,
+            "e2e_prefill_ms": 2550.072345,
+            "decode_kernel_ms": 1.3927688598632812,
+            "decode_layer_ms": 52.060927,
+            "e2e_decode_ms": 2388.212014,
+            "e2e_total_ms": 4938.284359
+          },
+          "host_prefill": {
+            "sample_count": 7,
+            "duration_covered_s": 2.550072431564331,
+            "target_guest_core_equiv_mean": 0.011823256632359364,
+            "target_guest_core_equiv_max": 0.06,
+            "target_max_guest_pct_max": 6.0,
+            "target_busy_core_equiv_mean": 61.20149881059704,
+            "sibling_busy_core_equiv_mean": 0.6823949915510361,
+            "sibling_busy_core_equiv_max": 1.2863065226090433,
+            "sibling_guest_core_equiv_mean": 0.05172163711777311,
+            "qemu_core_equiv_mean": 0.5520847625319288,
+            "qemu_core_equiv_max": 0.8557968200461981,
+            "pouchd_core_equiv_mean": 0.9768552915276166,
+            "host_load1_mean": 46.04,
+            "mem_available_gib_min": 185.4091033935547,
+            "vmstat_delta": {
+              "pgmajfault": 6,
+              "pgscan_kswapd": 0,
+              "pgscan_direct": 0,
+              "pswpin": 0,
+              "pswpout": 0
+            }
+          },
+          "host_total": {
+            "sample_count": 11,
+            "duration_covered_s": 4.938286066055298,
+            "target_guest_core_equiv_mean": 0.0061053896809938535,
+            "target_guest_core_equiv_max": 0.06,
+            "target_max_guest_pct_max": 6.0,
+            "target_busy_core_equiv_mean": 62.04730777076155,
+            "sibling_busy_core_equiv_mean": 0.9336097812324887,
+            "sibling_busy_core_equiv_max": 2.084879182442207,
+            "sibling_guest_core_equiv_mean": 0.055041957466926805,
+            "qemu_core_equiv_mean": 0.5974413016370932,
+            "qemu_core_equiv_max": 1.0547302515147345,
+            "pouchd_core_equiv_mean": 0.9541222409278381,
+            "host_load1_mean": 46.59416194713256,
+            "mem_available_gib_min": 185.39736938476562,
+            "vmstat_delta": {
+              "pgmajfault": 6,
+              "pgscan_kswapd": 0,
+              "pgscan_direct": 0,
+              "pswpin": 0,
+              "pswpout": 0
+            }
+          }
+        },
+        {
+          "arm": "main_8192_3",
+          "started_epoch_s": 1796137620.8527796,
+          "finished_epoch_s": 1796137625.8260987,
+          "metrics": {
+            "prefill_kernel_ms": 10.707178115844727,
+            "prefill_layer_ms": 88.86713900000001,
+            "e2e_prefill_ms": 2590.024792,
+            "decode_kernel_ms": 1.46844482421875,
+            "decode_layer_ms": 54.535457,
+            "e2e_decode_ms": 2383.292549,
+            "e2e_total_ms": 4973.317341
+          },
+          "host_prefill": {
+            "sample_count": 6,
+            "duration_covered_s": 2.590024709701538,
+            "target_guest_core_equiv_mean": 0.0038812719942492883,
+            "target_guest_core_equiv_max": 0.02,
+            "target_max_guest_pct_max": 2.0,
+            "target_busy_core_equiv_mean": 60.7715339884596,
+            "sibling_busy_core_equiv_mean": 1.00458924545073,
+            "sibling_busy_core_equiv_max": 2.013051374395912,
+            "sibling_guest_core_equiv_mean": 0.04540273676484393,
+            "qemu_core_equiv_mean": 0.7078960447998427,
+            "qemu_core_equiv_max": 1.0743499538227506,
+            "pouchd_core_equiv_mean": 1.0725784416067972,
+            "host_load1_mean": 47.48,
+            "mem_available_gib_min": 185.39736938476562,
+            "vmstat_delta": {
+              "pgmajfault": 0,
+              "pgscan_kswapd": 0,
+              "pgscan_direct": 0,
+              "pswpin": 0,
+              "pswpout": 0
+            }
+          },
+          "host_total": {
+            "sample_count": 11,
+            "duration_covered_s": 4.973319053649902,
+            "target_guest_core_equiv_mean": 0.011855489244684212,
+            "target_guest_core_equiv_max": 0.14285714285714288,
+            "target_max_guest_pct_max": 14.285714285714286,
+            "target_busy_core_equiv_mean": 61.79283008681907,
+            "sibling_busy_core_equiv_mean": 0.9349729259786267,
+            "sibling_busy_core_equiv_max": 2.013051374395912,
+            "sibling_guest_core_equiv_mean": 0.04156017104919618,
+            "qemu_core_equiv_mean": 0.6222568235296815,
+            "qemu_core_equiv_max": 1.0743499538227506,
+            "pouchd_core_equiv_mean": 1.1117852158972994,
+            "host_load1_mean": 48.00066451667461,
+            "mem_available_gib_min": 185.39736938476562,
+            "vmstat_delta": {
+              "pgmajfault": 0,
+              "pgscan_kswapd": 0,
+              "pgscan_direct": 0,
+              "pswpin": 0,
+              "pswpout": 0
+            }
+          }
+        },
+        {
+          "arm": "main_8192_4",
+          "started_epoch_s": 1796137625.8275867,
+          "finished_epoch_s": 1796137630.7145724,
+          "metrics": {
+            "prefill_kernel_ms": 14.165151596069336,
+            "prefill_layer_ms": 92.184709,
+            "e2e_prefill_ms": 2538.852918,
+            "decode_kernel_ms": 1.3719978332519531,
+            "decode_layer_ms": 52.605905,
+            "e2e_decode_ms": 2348.131329,
+            "e2e_total_ms": 4886.984247
+          },
+          "host_prefill": {
+            "sample_count": 6,
+            "duration_covered_s": 2.5388529300689697,
+            "target_guest_core_equiv_mean": 0.012808881149264057,
+            "target_guest_core_equiv_max": 0.14285714285714288,
+            "target_max_guest_pct_max": 14.285714285714286,
+            "target_busy_core_equiv_mean": 61.33217270504101,
+            "sibling_busy_core_equiv_mean": 0.6896724431915883,
+            "sibling_busy_core_equiv_max": 1.4198962661987868,
+            "sibling_guest_core_equiv_mean": 0.034524033107689034,
+            "qemu_core_equiv_mean": 0.5240913588817249,
+            "qemu_core_equiv_max": 0.8158394039036041,
+            "pouchd_core_equiv_mean": 0.5871085261807537,
+            "host_load1_mean": 48.88,
+            "mem_available_gib_min": 185.40662002563477,
+            "vmstat_delta": {
+              "pgmajfault": 0,
+              "pgscan_kswapd": 0,
+              "pgscan_direct": 0,
+              "pswpin": 0,
+              "pswpout": 0
+            }
+          },
+          "host_total": {
+            "sample_count": 11,
+            "duration_covered_s": 4.886985778808594,
+            "target_guest_core_equiv_mean": 0.02076836634689314,
+            "target_guest_core_equiv_max": 0.14285714285714288,
+            "target_max_guest_pct_max": 14.285714285714286,
+            "target_busy_core_equiv_mean": 62.030721017081355,
+            "sibling_busy_core_equiv_mean": 0.8899745240348519,
+            "sibling_busy_core_equiv_max": 1.6194200176442122,
+            "sibling_guest_core_equiv_mean": 0.03214324751175376,
+            "qemu_core_equiv_mean": 0.6144030017931369,
+            "qemu_core_equiv_max": 1.0150321721008098,
+            "pouchd_core_equiv_mean": 1.0014436382901772,
+            "host_load1_mean": 49.30423550984549,
+            "mem_available_gib_min": 185.38153457641602,
+            "vmstat_delta": {
+              "pgmajfault": 0,
+              "pgscan_kswapd": 0,
+              "pgscan_direct": 0,
+              "pswpin": 0,
+              "pswpout": 0
+            }
+          }
+        },
+        {
+          "arm": "main_8192_5",
+          "started_epoch_s": 1796137630.716231,
+          "finished_epoch_s": 1796137635.6602674,
+          "metrics": {
+            "prefill_kernel_ms": 10.354721069335938,
+            "prefill_layer_ms": 86.575705,
+            "e2e_prefill_ms": 2546.580036,
+            "decode_kernel_ms": 1.460073471069336,
+            "decode_layer_ms": 55.905637,
+            "e2e_decode_ms": 2397.454348,
+            "e2e_total_ms": 4944.034384
+          },
+          "host_prefill": {
+            "sample_count": 6,
+            "duration_covered_s": 2.5465800762176514,
+            "target_guest_core_equiv_mean": 0.0,
+            "target_guest_core_equiv_max": 0.0,
+            "target_max_guest_pct_max": 0.0,
+            "target_busy_core_equiv_mean": 61.37748257100111,
+            "sibling_busy_core_equiv_mean": 0.7574189952603431,
+            "sibling_busy_core_equiv_max": 1.349019607843137,
+            "sibling_guest_core_equiv_mean": 0.021733633734068784,
+            "qemu_core_equiv_mean": 0.6732490243529421,
+            "qemu_core_equiv_max": 0.9155048781726153,
+            "pouchd_core_equiv_mean": 0.7425726673702399,
+            "host_load1_mean": 50.09,
+            "mem_available_gib_min": 185.37836837768555,
+            "vmstat_delta": {
+              "pgmajfault": 0,
+              "pgscan_kswapd": 0,
+              "pgscan_direct": 0,
+              "pswpin": 0,
+              "pswpout": 0
+            }
+          },
+          "host_total": {
+            "sample_count": 11,
+            "duration_covered_s": 4.944036245346069,
+            "target_guest_core_equiv_mean": 0.0005037839627692654,
+            "target_guest_core_equiv_max": 0.0196078431372549,
+            "target_max_guest_pct_max": 1.9607843137254901,
+            "target_busy_core_equiv_mean": 60.8001731107961,
+            "sibling_busy_core_equiv_mean": 1.204449438925324,
+            "sibling_busy_core_equiv_max": 3.5373167728629897,
+            "sibling_guest_core_equiv_mean": 0.02816978978055367,
+            "qemu_core_equiv_mean": 0.5901256671809721,
+            "qemu_core_equiv_max": 0.9155048781726153,
+            "pouchd_core_equiv_mean": 1.0185350625617744,
+            "host_load1_mean": 50.566108991019874,
+            "mem_available_gib_min": 185.37836837768555,
+            "vmstat_delta": {
+              "pgmajfault": 1,
+              "pgscan_kswapd": 0,
+              "pgscan_direct": 0,
+              "pswpin": 0,
+              "pswpout": 0
+            }
+          }
+        }
+      ],
+      "median_metrics_ms": {
+        "prefill_kernel_ms": 10.462363243103027,
+        "prefill_layer_ms": 88.0048385,
+        "e2e_prefill_ms": 2548.3261905,
+        "decode_kernel_ms": 1.4452085494995117,
+        "decode_layer_ms": 54.001579500000005,
+        "e2e_decode_ms": 2388.9556905,
+        "e2e_total_ms": 4939.4565885
+      },
+      "max_aa": {
+        "prefill_kernel_ms": 0.3108034514477295,
+        "prefill_layer_ms": 0.06275443063138127,
+        "e2e_prefill_ms": 0.015545405440846677,
+        "decode_kernel_ms": 0.06841075300252489,
+        "decode_layer_ms": 0.06081808329661372,
+        "e2e_decode_ms": 0.020786904865736505,
+        "e2e_total_ms": 0.011606149706624286
+      }
+    },
+    "head_team_1": {
+      "path": "/Users/zhouyukun/Desktop/aone-workspace/amx-research/sglang/research/kda_system/head_graph_ablation_20261201/env_audit_20261201/evidence/single_arm_8k_head_team_1_20261201T150722Z/status.json",
+      "rows": [
+        {
+          "arm": "main_8192_0",
+          "started_epoch_s": 1796137760.2027771,
+          "finished_epoch_s": 1796137765.063633,
+          "metrics": {
+            "prefill_kernel_ms": 10.583070755004883,
+            "prefill_layer_ms": 87.381383,
+            "e2e_prefill_ms": 2566.18721,
+            "decode_kernel_ms": 1.4478282928466797,
+            "decode_layer_ms": 54.744108,
+            "e2e_decode_ms": 2294.667081,
+            "e2e_total_ms": 4860.854291
+          },
+          "host_prefill": {
+            "sample_count": 6,
+            "duration_covered_s": 2.5661871433258057,
+            "target_guest_core_equiv_mean": 0.0,
+            "target_guest_core_equiv_max": 0.0,
+            "target_max_guest_pct_max": 0.0,
+            "target_busy_core_equiv_mean": 60.94299251260442,
+            "sibling_busy_core_equiv_mean": 0.99132059240466,
+            "sibling_busy_core_equiv_max": 1.969835934373749,
+            "sibling_guest_core_equiv_mean": 0.04162838852208964,
+            "qemu_core_equiv_mean": 0.9584437554627383,
+            "qemu_core_equiv_max": 1.5908455258341947,
+            "pouchd_core_equiv_mean": 1.2116887302734254,
+            "host_load1_mean": 41.65,
+            "mem_available_gib_min": 185.14133071899414,
+            "vmstat_delta": {
+              "pgmajfault": 0,
+              "pgscan_kswapd": 0,
+              "pgscan_direct": 0,
+              "pswpin": 0,
+              "pswpout": 0
+            }
+          },
+          "host_total": {
+            "sample_count": 10,
+            "duration_covered_s": 4.8608558177948,
+            "target_guest_core_equiv_mean": 0.0,
+            "target_guest_core_equiv_max": 0.0,
+            "target_max_guest_pct_max": 0.0,
+            "target_busy_core_equiv_mean": 61.81399570824802,
+            "sibling_busy_core_equiv_mean": 1.180569232880152,
+            "sibling_busy_core_equiv_max": 2.5813177578723785,
+            "sibling_guest_core_equiv_mean": 0.04285473689575571,
+            "qemu_core_equiv_mean": 0.7440345200259351,
+            "qemu_core_equiv_max": 1.5908455258341947,
+            "pouchd_core_equiv_mean": 1.1734220241690811,
+            "host_load1_mean": 41.98811751152288,
+            "mem_available_gib_min": 185.12630081176758,
+            "vmstat_delta": {
+              "pgmajfault": 1,
+              "pgscan_kswapd": 0,
+              "pgscan_direct": 0,
+              "pswpin": 0,
+              "pswpout": 0
+            }
+          }
+        },
+        {
+          "arm": "main_8192_1",
+          "started_epoch_s": 1796137765.0649729,
+          "finished_epoch_s": 1796137769.9643888,
+          "metrics": {
+            "prefill_kernel_ms": 10.503362655639648,
+            "prefill_layer_ms": 87.271469,
+            "e2e_prefill_ms": 2552.930323,
+            "decode_kernel_ms": 1.3861446380615234,
+            "decode_layer_ms": 54.837065,
+            "e2e_decode_ms": 2346.484153,
+            "e2e_total_ms": 4899.414476
+          },
+          "host_prefill": {
+            "sample_count": 6,
+            "duration_covered_s": 2.5529303550720215,
+            "target_guest_core_equiv_mean": 0.0,
+            "target_guest_core_equiv_max": 0.0,
+            "target_max_guest_pct_max": 0.0,
+            "target_busy_core_equiv_mean": 60.89334293166186,
+            "sibling_busy_core_equiv_mean": 0.9627244697893904,
+            "sibling_busy_core_equiv_max": 2.097201957706159,
+            "sibling_guest_core_equiv_mean": 0.058374899884373097,
+            "qemu_core_equiv_mean": 0.6783736068459929,
+            "qemu_core_equiv_max": 1.0547637816758029,
+            "pouchd_core_equiv_mean": 1.1819107850439965,
+            "host_load1_mean": 43.44,
+            "mem_available_gib_min": 185.11090087890625,
+            "vmstat_delta": {
+              "pgmajfault": 2,
+              "pgscan_kswapd": 0,
+              "pgscan_direct": 0,
+              "pswpin": 0,
+              "pswpout": 0
+            }
+          },
+          "host_total": {
+            "sample_count": 11,
+            "duration_covered_s": 4.899415969848633,
+            "target_guest_core_equiv_mean": 0.0032426368539789506,
+            "target_guest_core_equiv_max": 0.02,
+            "target_max_guest_pct_max": 2.0,
+            "target_busy_core_equiv_mean": 61.82503944348402,
+            "sibling_busy_core_equiv_mean": 0.7509356459964959,
+            "sibling_busy_core_equiv_max": 2.097201957706159,
+            "sibling_guest_core_equiv_mean": 0.0607828654931521,
+            "qemu_core_equiv_mean": 0.5905791962771832,
+            "qemu_core_equiv_max": 1.0547637816758029,
+            "pouchd_core_equiv_mean": 0.9363200401688275,
+            "host_load1_mean": 44.49871902622138,
+            "mem_available_gib_min": 185.11090087890625,
+            "vmstat_delta": {
+              "pgmajfault": 2,
+              "pgscan_kswapd": 0,
+              "pgscan_direct": 7672,
+              "pswpin": 0,
+              "pswpout": 0
+            }
+          }
+        },
+        {
+          "arm": "main_8192_2",
+          "started_epoch_s": 1796137769.9656935,
+          "finished_epoch_s": 1796137774.8859096,
+          "metrics": {
+            "prefill_kernel_ms": 10.680513381958008,
+            "prefill_layer_ms": 86.673272,
+            "e2e_prefill_ms": 2566.159555,
+            "decode_kernel_ms": 2.091156005859375,
+            "decode_layer_ms": 62.615929,
+            "e2e_decode_ms": 2354.055373,
+            "e2e_total_ms": 4920.214928
+          },
+          "host_prefill": {
+            "sample_count": 6,
+            "duration_covered_s": 2.56615948677063,
+            "target_guest_core_equiv_mean": 0.08234013788196111,
+            "target_guest_core_equiv_max": 0.1,
+            "target_max_guest_pct_max": 10.0,
+            "target_busy_core_equiv_mean": 61.04932206345421,
+            "sibling_busy_core_equiv_mean": 1.087224197273756,
+            "sibling_busy_core_equiv_max": 2.5065392310770456,
+            "sibling_guest_core_equiv_mean": 0.03102259791198977,
+            "qemu_core_equiv_mean": 0.8094838853681285,
+            "qemu_core_equiv_max": 1.1541367279531418,
+            "pouchd_core_equiv_mean": 1.0689903878233018,
+            "host_load1_mean": 49.97,
+            "mem_available_gib_min": 185.24457550048828,
+            "vmstat_delta": {
+              "pgmajfault": 0,
+              "pgscan_kswapd": 0,
+              "pgscan_direct": 0,
+              "pswpin": 0,
+              "pswpout": 0
+            }
+          },
+          "host_total": {
+            "sample_count": 11,
+            "duration_covered_s": 4.920216083526611,
+            "target_guest_core_equiv_mean": 0.049555283692217324,
+            "target_guest_core_equiv_max": 0.1,
+            "target_max_guest_pct_max": 10.0,
+            "target_busy_core_equiv_mean": 61.86981883031426,
+            "sibling_busy_core_equiv_mean": 1.3704427556171153,
+            "sibling_busy_core_equiv_max": 3.280384153661464,
+            "sibling_guest_core_equiv_mean": 0.07215100146666438,
+            "qemu_core_equiv_mean": 0.7180109212855744,
+            "qemu_core_equiv_max": 1.1541367279531418,
+            "pouchd_core_equiv_mean": 1.1429851102258333,
+            "host_load1_mean": 50.13844277153884,
+            "mem_available_gib_min": 185.21802139282227,
+            "vmstat_delta": {
+              "pgmajfault": 0,
+              "pgscan_kswapd": 0,
+              "pgscan_direct": 0,
+              "pswpin": 0,
+              "pswpout": 0
+            }
+          }
+        },
+        {
+          "arm": "main_8192_3",
+          "started_epoch_s": 1796137774.8873487,
+          "finished_epoch_s": 1796137779.745558,
+          "metrics": {
+            "prefill_kernel_ms": 10.480657577514648,
+            "prefill_layer_ms": 90.712031,
+            "e2e_prefill_ms": 2561.507374,
+            "decode_kernel_ms": 1.4467658996582031,
+            "decode_layer_ms": 55.283094,
+            "e2e_decode_ms": 2296.700041,
+            "e2e_total_ms": 4858.207415
+          },
+          "host_prefill": {
+            "sample_count": 6,
+            "duration_covered_s": 2.5615074634552,
+            "target_guest_core_equiv_mean": 0.0,
+            "target_guest_core_equiv_max": 0.0,
+            "target_max_guest_pct_max": 0.0,
+            "target_busy_core_equiv_mean": 61.101727551857856,
+            "sibling_busy_core_equiv_mean": 0.7122197222230378,
+            "sibling_busy_core_equiv_max": 1.344074245082648,
+            "sibling_guest_core_equiv_mean": 0.1524182222944565,
+            "qemu_core_equiv_mean": 0.6039718794937216,
+            "qemu_core_equiv_max": 0.9149010071887862,
+            "pouchd_core_equiv_mean": 0.42912700764579753,
+            "host_load1_mean": 51.17,
+            "mem_available_gib_min": 185.21157836914062,
+            "vmstat_delta": {
+              "pgmajfault": 0,
+              "pgscan_kswapd": 0,
+              "pgscan_direct": 0,
+              "pswpin": 0,
+              "pswpout": 0
+            }
+          },
+          "host_total": {
+            "sample_count": 11,
+            "duration_covered_s": 4.8582093715667725,
+            "target_guest_core_equiv_mean": 0.002028194959833597,
+            "target_guest_core_equiv_max": 0.0196078431372549,
+            "target_max_guest_pct_max": 1.9607843137254901,
+            "target_busy_core_equiv_mean": 61.84692173445779,
+            "sibling_busy_core_equiv_mean": 0.8351986835237963,
+            "sibling_busy_core_equiv_max": 1.3843589743589737,
+            "sibling_guest_core_equiv_mean": 0.10661516913795083,
+            "qemu_core_equiv_mean": 0.5473016453615362,
+            "qemu_core_equiv_max": 0.9149010071887862,
+            "pouchd_core_equiv_mean": 0.9076552237729029,
+            "host_load1_mean": 51.38785077858371,
+            "mem_available_gib_min": 185.1772689819336,
+            "vmstat_delta": {
+              "pgmajfault": 0,
+              "pgscan_kswapd": 0,
+              "pgscan_direct": 0,
+              "pswpin": 0,
+              "pswpout": 0
+            }
+          }
+        },
+        {
+          "arm": "main_8192_4",
+          "started_epoch_s": 1796137779.7471654,
+          "finished_epoch_s": 1796137784.6552935,
+          "metrics": {
+            "prefill_kernel_ms": 10.291419982910156,
+            "prefill_layer_ms": 86.76328,
+            "e2e_prefill_ms": 2576.847559,
+            "decode_kernel_ms": 1.4205360412597656,
+            "decode_layer_ms": 54.935389,
+            "e2e_decode_ms": 2331.278834,
+            "e2e_total_ms": 4908.126393
+          },
+          "host_prefill": {
+            "sample_count": 6,
+            "duration_covered_s": 2.576847553253174,
+            "target_guest_core_equiv_mean": 0.003823351639931644,
+            "target_guest_core_equiv_max": 0.0196078431372549,
+            "target_max_guest_pct_max": 1.9607843137254901,
+            "target_busy_core_equiv_mean": 61.01631611329574,
+            "sibling_busy_core_equiv_mean": 1.1435528243179365,
+            "sibling_busy_core_equiv_max": 2.8205097423584813,
+            "sibling_guest_core_equiv_mean": 0.025063580017547733,
+            "qemu_core_equiv_mean": 0.6992337321912652,
+            "qemu_core_equiv_max": 1.0338481374230848,
+            "pouchd_core_equiv_mean": 1.0629414371835526,
+            "host_load1_mean": 52.20000000000001,
+            "mem_available_gib_min": 185.18536758422852,
+            "vmstat_delta": {
+              "pgmajfault": 0,
+              "pgscan_kswapd": 0,
+              "pgscan_direct": 0,
+              "pswpin": 0,
+              "pswpout": 0
+            }
+          },
+          "host_total": {
+            "sample_count": 10,
+            "duration_covered_s": 4.908128023147583,
+            "target_guest_core_equiv_mean": 0.002007322195370559,
+            "target_guest_core_equiv_max": 0.0196078431372549,
+            "target_max_guest_pct_max": 1.9607843137254901,
+            "target_busy_core_equiv_mean": 61.82467966283777,
+            "sibling_busy_core_equiv_mean": 0.9646993966651322,
+            "sibling_busy_core_equiv_max": 2.8205097423584813,
+            "sibling_guest_core_equiv_mean": 0.028354546788301474,
+            "qemu_core_equiv_mean": 0.5972742454410624,
+            "qemu_core_equiv_max": 1.0338481374230848,
+            "pouchd_core_equiv_mean": 0.7806736939050942,
+            "host_load1_mean": 52.40626590721222,
+            "mem_available_gib_min": 185.16577911376953,
+            "vmstat_delta": {
+              "pgmajfault": 0,
+              "pgscan_kswapd": 0,
+              "pgscan_direct": 0,
+              "pswpin": 0,
+              "pswpout": 0
+            }
+          }
+        },
+        {
+          "arm": "main_8192_5",
+          "started_epoch_s": 1796137784.656877,
+          "finished_epoch_s": 1796137789.5922284,
+          "metrics": {
+            "prefill_kernel_ms": 10.300365447998047,
+            "prefill_layer_ms": 86.987502,
+            "e2e_prefill_ms": 2588.496458,
+            "decode_kernel_ms": 1.452535629272461,
+            "decode_layer_ms": 54.754648,
+            "e2e_decode_ms": 2346.853279,
+            "e2e_total_ms": 4935.349737
+          },
+          "host_prefill": {
+            "sample_count": 6,
+            "duration_covered_s": 2.588496446609497,
+            "target_guest_core_equiv_mean": 0.01180581998376966,
+            "target_guest_core_equiv_max": 0.060816326530612246,
+            "target_max_guest_pct_max": 2.0408163265306123,
+            "target_busy_core_equiv_mean": 60.7178497864194,
+            "sibling_busy_core_equiv_mean": 1.502035163877845,
+            "sibling_busy_core_equiv_max": 3.702388339951364,
+            "sibling_guest_core_equiv_mean": 0.07157214563059767,
+            "qemu_core_equiv_mean": 0.49783486404639027,
+            "qemu_core_equiv_max": 0.537328923213719,
+            "pouchd_core_equiv_mean": 0.7519204687131527,
+            "host_load1_mean": 53.31,
+            "mem_available_gib_min": 185.16685104370117,
+            "vmstat_delta": {
+              "pgmajfault": 0,
+              "pgscan_kswapd": 0,
+              "pgscan_direct": 0,
+              "pswpin": 0,
+              "pswpout": 0
+            }
+          },
+          "host_total": {
+            "sample_count": 11,
+            "duration_covered_s": 4.935351371765137,
+            "target_guest_core_equiv_mean": 0.006191924500477777,
+            "target_guest_core_equiv_max": 0.060816326530612246,
+            "target_max_guest_pct_max": 2.0408163265306123,
+            "target_busy_core_equiv_mean": 60.37418463379881,
+            "sibling_busy_core_equiv_mean": 1.1445806663853006,
+            "sibling_busy_core_equiv_max": 3.702388339951364,
+            "sibling_guest_core_equiv_mean": 0.07993805895299708,
+            "qemu_core_equiv_mean": 0.49066228957716246,
+            "qemu_core_equiv_max": 0.7760865425171286,
+            "pouchd_core_equiv_mean": 0.9566824356920857,
+            "host_load1_mean": 53.4652526829963,
+            "mem_available_gib_min": 185.16685104370117,
+            "vmstat_delta": {
+              "pgmajfault": 0,
+              "pgscan_kswapd": 0,
+              "pgscan_direct": 0,
+              "pswpin": 0,
+              "pswpout": 0
+            }
+          }
+        }
+      ],
+      "median_metrics_ms": {
+        "prefill_kernel_ms": 10.492010116577148,
+        "prefill_layer_ms": 87.1294855,
+        "e2e_prefill_ms": 2566.1733825,
+        "decode_kernel_ms": 1.4472970962524414,
+        "decode_layer_ms": 54.886227000000005,
+        "e2e_decode_ms": 2338.8814935,
+        "e2e_total_ms": 4903.7704345
+      },
+      "max_aa": {
+        "prefill_kernel_ms": 0.018888917331287402,
+        "prefill_layer_ms": 0.04553656849462888,
+        "e2e_prefill_ms": 0.005179364183197786,
+        "decode_kernel_ms": 0.36427604871447905,
+        "decode_layer_ms": 0.12439178567238852,
+        "e2e_decode_ms": 0.02466495306433248,
+        "e2e_total_ms": 0.012682518881870405
+      }
+    },
+    "head_value_only_0": {
+      "path": "/Users/zhouyukun/Desktop/aone-workspace/amx-research/sglang/research/kda_system/head_graph_ablation_20261201/env_audit_20261201/evidence/single_arm_8k_head_value_only_0_20261201T150158Z/status.json",
+      "rows": [
+        {
+          "arm": "main_8192_0",
+          "started_epoch_s": 1796137451.5935867,
+          "finished_epoch_s": 1796137456.703121,
+          "metrics": {
+            "prefill_kernel_ms": 10.585733413696289,
+            "prefill_layer_ms": 88.06401,
+            "e2e_prefill_ms": 2593.880869,
+            "decode_kernel_ms": 1.6070137023925781,
+            "decode_layer_ms": 57.662262,
+            "e2e_decode_ms": 2515.651775,
+            "e2e_total_ms": 5109.532644
+          },
+          "host_prefill": {
+            "sample_count": 7,
+            "duration_covered_s": 2.5938808917999268,
+            "target_guest_core_equiv_mean": 0.004739087414202366,
+            "target_guest_core_equiv_max": 0.04,
+            "target_max_guest_pct_max": 4.0,
+            "target_busy_core_equiv_mean": 61.16862907636458,
+            "sibling_busy_core_equiv_mean": 0.8947958106302543,
+            "sibling_busy_core_equiv_max": 1.5847662141779781,
+            "sibling_guest_core_equiv_mean": 0.16083452909130178,
+            "qemu_core_equiv_mean": 1.5948025764797598,
+            "qemu_core_equiv_max": 2.786167157913117,
+            "pouchd_core_equiv_mean": 0.9705690596820854,
+            "host_load1_mean": 35.4157171273562,
+            "mem_available_gib_min": 185.40873336791992,
+            "vmstat_delta": {
+              "pgmajfault": 3,
+              "pgscan_kswapd": 0,
+              "pgscan_direct": 0,
+              "pswpin": 0,
+              "pswpout": 0
+            }
+          },
+          "host_total": {
+            "sample_count": 12,
+            "duration_covered_s": 5.10953426361084,
+            "target_guest_core_equiv_mean": 0.0024058216765106897,
+            "target_guest_core_equiv_max": 0.04,
+            "target_max_guest_pct_max": 4.0,
+            "target_busy_core_equiv_mean": 62.074656501468,
+            "sibling_busy_core_equiv_mean": 1.020641498724782,
+            "sibling_busy_core_equiv_max": 2.3805636100594074,
+            "sibling_guest_core_equiv_mean": 0.17989129282136906,
+            "qemu_core_equiv_mean": 1.5868406313541203,
+            "qemu_core_equiv_max": 2.786167157913117,
+            "pouchd_core_equiv_mean": 0.94483542952208,
+            "host_load1_mean": 35.368591283443465,
+            "mem_available_gib_min": 185.40873336791992,
+            "vmstat_delta": {
+              "pgmajfault": 3,
+              "pgscan_kswapd": 0,
+              "pgscan_direct": 0,
+              "pswpin": 0,
+              "pswpout": 0
+            }
+          }
+        },
+        {
+          "arm": "main_8192_1",
+          "started_epoch_s": 1796137456.7043972,
+          "finished_epoch_s": 1796137461.7177134,
+          "metrics": {
+            "prefill_kernel_ms": 10.967266082763672,
+            "prefill_layer_ms": 89.11499,
+            "e2e_prefill_ms": 2581.118946,
+            "decode_kernel_ms": 1.5204792022705078,
+            "decode_layer_ms": 56.572833,
+            "e2e_decode_ms": 2432.195518,
+            "e2e_total_ms": 5013.314464
+          },
+          "host_prefill": {
+            "sample_count": 6,
+            "duration_covered_s": 2.5811190605163574,
+            "target_guest_core_equiv_mean": 0.0,
+            "target_guest_core_equiv_max": 0.0,
+            "target_max_guest_pct_max": 0.0,
+            "target_busy_core_equiv_mean": 61.36313556216982,
+            "sibling_busy_core_equiv_mean": 0.8083783670244973,
+            "sibling_busy_core_equiv_max": 1.4428826915381532,
+            "sibling_guest_core_equiv_mean": 0.2914381266058722,
+            "qemu_core_equiv_mean": 1.5880166049913715,
+            "qemu_core_equiv_max": 1.730955443501525,
+            "pouchd_core_equiv_mean": 0.6302686965730094,
+            "host_load1_mean": 35.870420059194544,
+            "mem_available_gib_min": 185.40885543823242,
+            "vmstat_delta": {
+              "pgmajfault": 0,
+              "pgscan_kswapd": 0,
+              "pgscan_direct": 0,
+              "pswpin": 0,
+              "pswpout": 0
+            }
+          },
+          "host_total": {
+            "sample_count": 11,
+            "duration_covered_s": 5.0133161544799805,
+            "target_guest_core_equiv_mean": 5.321730171511685e-05,
+            "target_guest_core_equiv_max": 0.02,
+            "target_max_guest_pct_max": 2.0,
+            "target_busy_core_equiv_mean": 62.08027250514814,
+            "sibling_busy_core_equiv_mean": 0.8777738384475358,
+            "sibling_busy_core_equiv_max": 1.6564761289131036,
+            "sibling_guest_core_equiv_mean": 0.23490586665866797,
+            "qemu_core_equiv_mean": 1.6129535218511506,
+            "qemu_core_equiv_max": 1.8902170107675216,
+            "pouchd_core_equiv_mean": 0.8844931762197393,
+            "host_load1_mean": 36.75803593620734,
+            "mem_available_gib_min": 185.40885543823242,
+            "vmstat_delta": {
+              "pgmajfault": 1,
+              "pgscan_kswapd": 0,
+              "pgscan_direct": 0,
+              "pswpin": 0,
+              "pswpout": 0
+            }
+          }
+        },
+        {
+          "arm": "main_8192_2",
+          "started_epoch_s": 1796137461.7190986,
+          "finished_epoch_s": 1796137466.7609198,
+          "metrics": {
+            "prefill_kernel_ms": 10.565446853637695,
+            "prefill_layer_ms": 88.249279,
+            "e2e_prefill_ms": 2605.081059,
+            "decode_kernel_ms": 1.572042465209961,
+            "decode_layer_ms": 57.240425,
+            "e2e_decode_ms": 2436.739045,
+            "e2e_total_ms": 5041.820104
+          },
+          "host_prefill": {
+            "sample_count": 6,
+            "duration_covered_s": 2.605081081390381,
+            "target_guest_core_equiv_mean": 0.0037466995384250147,
+            "target_guest_core_equiv_max": 0.02,
+            "target_max_guest_pct_max": 2.0,
+            "target_busy_core_equiv_mean": 61.31419963982824,
+            "sibling_busy_core_equiv_mean": 1.254441703232549,
+            "sibling_busy_core_equiv_max": 2.876217563948656,
+            "sibling_guest_core_equiv_mean": 0.20208651713104908,
+            "qemu_core_equiv_mean": 1.5400325770134418,
+            "qemu_core_equiv_max": 1.6716558772454237,
+            "pouchd_core_equiv_mean": 1.0810031871558894,
+            "host_load1_mean": 38.2100666361476,
+            "mem_available_gib_min": 185.40990447998047,
+            "vmstat_delta": {
+              "pgmajfault": 45,
+              "pgscan_kswapd": 0,
+              "pgscan_direct": 0,
+              "pswpin": 0,
+              "pswpout": 0
+            }
+          },
+          "host_total": {
+            "sample_count": 11,
+            "duration_covered_s": 5.041821241378784,
+            "target_guest_core_equiv_mean": 0.0019358988781870996,
+            "target_guest_core_equiv_max": 0.02,
+            "target_max_guest_pct_max": 2.0,
+            "target_busy_core_equiv_mean": 62.03864860396972,
+            "sibling_busy_core_equiv_mean": 1.023628917064636,
+            "sibling_busy_core_equiv_max": 2.876217563948656,
+            "sibling_guest_core_equiv_mean": 0.16524021075351747,
+            "qemu_core_equiv_mean": 1.4627905976355924,
+            "qemu_core_equiv_max": 1.6716558772454237,
+            "pouchd_core_equiv_mean": 0.9189192775741701,
+            "host_load1_mean": 39.017154689727796,
+            "mem_available_gib_min": 185.40633010864258,
+            "vmstat_delta": {
+              "pgmajfault": 45,
+              "pgscan_kswapd": 0,
+              "pgscan_direct": 0,
+              "pswpin": 0,
+              "pswpout": 0
+            }
+          }
+        },
+        {
+          "arm": "main_8192_3",
+          "started_epoch_s": 1796137466.7623374,
+          "finished_epoch_s": 1796137471.8559363,
+          "metrics": {
+            "prefill_kernel_ms": 10.991641998291016,
+            "prefill_layer_ms": 97.801774,
+            "e2e_prefill_ms": 2616.93766,
+            "decode_kernel_ms": 1.5333995819091797,
+            "decode_layer_ms": 56.231327,
+            "e2e_decode_ms": 2476.659351,
+            "e2e_total_ms": 5093.597011
+          },
+          "host_prefill": {
+            "sample_count": 6,
+            "duration_covered_s": 2.6169376373291016,
+            "target_guest_core_equiv_mean": 0.0038479871781135822,
+            "target_guest_core_equiv_max": 0.02,
+            "target_max_guest_pct_max": 2.0,
+            "target_busy_core_equiv_mean": 61.372439578937616,
+            "sibling_busy_core_equiv_mean": 1.3367586150484707,
+            "sibling_busy_core_equiv_max": 2.831951242035275,
+            "sibling_guest_core_equiv_mean": 0.17646391882943807,
+            "qemu_core_equiv_mean": 1.5459786320829716,
+            "qemu_core_equiv_max": 1.747775624816509,
+            "pouchd_core_equiv_mean": 1.2180967073281899,
+            "host_load1_mean": 40.411452547650235,
+            "mem_available_gib_min": 185.3607406616211,
+            "vmstat_delta": {
+              "pgmajfault": 143,
+              "pgscan_kswapd": 25076,
+              "pgscan_direct": 0,
+              "pswpin": 0,
+              "pswpout": 0
+            }
+          },
+          "host_total": {
+            "sample_count": 11,
+            "duration_covered_s": 5.09359884262085,
+            "target_guest_core_equiv_mean": 0.001976979888974505,
+            "target_guest_core_equiv_max": 0.02,
+            "target_max_guest_pct_max": 2.0,
+            "target_busy_core_equiv_mean": 62.07407417536574,
+            "sibling_busy_core_equiv_mean": 1.048522505760019,
+            "sibling_busy_core_equiv_max": 2.831951242035275,
+            "sibling_guest_core_equiv_mean": 0.14532930562284183,
+            "qemu_core_equiv_mean": 1.5831023388135659,
+            "qemu_core_equiv_max": 1.9102970864463682,
+            "pouchd_core_equiv_mean": 1.0813878021478092,
+            "host_load1_mean": 41.2130259825571,
+            "mem_available_gib_min": 185.3607406616211,
+            "vmstat_delta": {
+              "pgmajfault": 234,
+              "pgscan_kswapd": 58234,
+              "pgscan_direct": 0,
+              "pswpin": 0,
+              "pswpout": 0
+            }
+          }
+        },
+        {
+          "arm": "main_8192_4",
+          "started_epoch_s": 1796137471.857451,
+          "finished_epoch_s": 1796137477.0552444,
+          "metrics": {
+            "prefill_kernel_ms": 10.743843078613281,
+            "prefill_layer_ms": 89.326124,
+            "e2e_prefill_ms": 2685.385591,
+            "decode_kernel_ms": 1.513936996459961,
+            "decode_layer_ms": 56.787636,
+            "e2e_decode_ms": 2512.406202,
+            "e2e_total_ms": 5197.791793
+          },
+          "host_prefill": {
+            "sample_count": 6,
+            "duration_covered_s": 2.6853857040405273,
+            "target_guest_core_equiv_mean": 0.0037440936618710428,
+            "target_guest_core_equiv_max": 0.02,
+            "target_max_guest_pct_max": 2.0,
+            "target_busy_core_equiv_mean": 60.83183469975177,
+            "sibling_busy_core_equiv_mean": 1.7092061960103293,
+            "sibling_busy_core_equiv_max": 3.834932280604549,
+            "sibling_guest_core_equiv_mean": 0.18894215649539572,
+            "qemu_core_equiv_mean": 1.558376275495626,
+            "qemu_core_equiv_max": 1.7514081160080477,
+            "pouchd_core_equiv_mean": 1.0075321858145907,
+            "host_load1_mean": 42.6584353517665,
+            "mem_available_gib_min": 185.85097122192383,
+            "vmstat_delta": {
+              "pgmajfault": 35,
+              "pgscan_kswapd": 0,
+              "pgscan_direct": 0,
+              "pswpin": 0,
+              "pswpout": 0
+            }
+          },
+          "host_total": {
+            "sample_count": 11,
+            "duration_covered_s": 5.197793483734131,
+            "target_guest_core_equiv_mean": 0.0019343468773126674,
+            "target_guest_core_equiv_max": 0.02,
+            "target_max_guest_pct_max": 2.0,
+            "target_busy_core_equiv_mean": 61.770572914377944,
+            "sibling_busy_core_equiv_mean": 1.374450330649548,
+            "sibling_busy_core_equiv_max": 3.834932280604549,
+            "sibling_guest_core_equiv_mean": 0.17182567138471458,
+            "qemu_core_equiv_mean": 1.4855105855328234,
+            "qemu_core_equiv_max": 1.7514081160080477,
+            "pouchd_core_equiv_mean": 0.9744368784368526,
+            "host_load1_mean": 43.36973149735477,
+            "mem_available_gib_min": 185.84056091308594,
+            "vmstat_delta": {
+              "pgmajfault": 75,
+              "pgscan_kswapd": 0,
+              "pgscan_direct": 0,
+              "pswpin": 0,
+              "pswpout": 0
+            }
+          }
+        },
+        {
+          "arm": "main_8192_5",
+          "started_epoch_s": 1796137477.0569348,
+          "finished_epoch_s": 1796137482.0905876,
+          "metrics": {
+            "prefill_kernel_ms": 10.862428665161133,
+            "prefill_layer_ms": 88.446047,
+            "e2e_prefill_ms": 2640.114283,
+            "decode_kernel_ms": 1.5476837158203125,
+            "decode_layer_ms": 59.942931,
+            "e2e_decode_ms": 2393.5371,
+            "e2e_total_ms": 5033.651383
+          },
+          "host_prefill": {
+            "sample_count": 6,
+            "duration_covered_s": 2.6401143074035645,
+            "target_guest_core_equiv_mean": 0.002988158160618114,
+            "target_guest_core_equiv_max": 0.0196078431372549,
+            "target_max_guest_pct_max": 1.9607843137254901,
+            "target_busy_core_equiv_mean": 60.72444227305742,
+            "sibling_busy_core_equiv_mean": 1.1529609020081468,
+            "sibling_busy_core_equiv_max": 3.303311478437528,
+            "sibling_guest_core_equiv_mean": 0.2076661536465661,
+            "qemu_core_equiv_mean": 1.5834693448279527,
+            "qemu_core_equiv_max": 1.7507999916515349,
+            "pouchd_core_equiv_mean": 0.9115319311576794,
+            "host_load1_mean": 44.702281918305076,
+            "mem_available_gib_min": 185.85052871704102,
+            "vmstat_delta": {
+              "pgmajfault": 7,
+              "pgscan_kswapd": 0,
+              "pgscan_direct": 0,
+              "pswpin": 0,
+              "pswpout": 0
+            }
+          },
+          "host_total": {
+            "sample_count": 11,
+            "duration_covered_s": 5.0336527824401855,
+            "target_guest_core_equiv_mean": 0.0019568595261406875,
+            "target_guest_core_equiv_max": 0.0196078431372549,
+            "target_max_guest_pct_max": 1.9607843137254901,
+            "target_busy_core_equiv_mean": 60.30396114008342,
+            "sibling_busy_core_equiv_mean": 1.4827002042270243,
+            "sibling_busy_core_equiv_max": 3.597373410902822,
+            "sibling_guest_core_equiv_mean": 0.31096164408513566,
+            "qemu_core_equiv_mean": 1.5748360075278336,
+            "qemu_core_equiv_max": 2.1497532778903046,
+            "pouchd_core_equiv_mean": 0.9235782540525149,
+            "host_load1_mean": 45.22425484270819,
+            "mem_available_gib_min": 185.85052871704102,
+            "vmstat_delta": {
+              "pgmajfault": 8,
+              "pgscan_kswapd": 0,
+              "pgscan_direct": 0,
+              "pswpin": 0,
+              "pswpout": 0
+            }
+          }
+        }
+      ],
+      "median_metrics_ms": {
+        "prefill_kernel_ms": 10.803135871887207,
+        "prefill_layer_ms": 88.7805185,
+        "e2e_prefill_ms": 2611.0093595,
+        "decode_kernel_ms": 1.540541648864746,
+        "decode_layer_ms": 57.014030500000004,
+        "e2e_decode_ms": 2456.699198,
+        "e2e_total_ms": 5067.7085575
+      },
+      "max_aa": {
+        "prefill_kernel_ms": 0.039541066753564794,
+        "prefill_layer_ms": 0.1026868146776895,
+        "e2e_prefill_ms": 0.01700171216640998,
+        "decode_kernel_ms": 0.05533793537503957,
+        "decode_layer_ms": 0.05406116120381737,
+        "e2e_decode_ms": 0.04845922371403717,
+        "e2e_total_ms": 0.03208548533701009
+      }
+    },
+    "head_value_only_1": {
+      "path": "/Users/zhouyukun/Desktop/aone-workspace/amx-research/sglang/research/kda_system/head_graph_ablation_20261201/env_audit_20261201/evidence/single_arm_8k_head_value_only_1_20261201T150955Z/status.json",
+      "rows": [
+        {
+          "arm": "main_8192_0",
+          "started_epoch_s": 1796137919.0761764,
+          "finished_epoch_s": 1796137923.946992,
+          "metrics": {
+            "prefill_kernel_ms": 10.472227096557617,
+            "prefill_layer_ms": 88.66185100000001,
+            "e2e_prefill_ms": 2604.762183,
+            "decode_kernel_ms": 1.4160633087158203,
+            "decode_layer_ms": 52.908286,
+            "e2e_decode_ms": 2266.051994,
+            "e2e_total_ms": 4870.814177
+          },
+          "host_prefill": {
+            "sample_count": 6,
+            "duration_covered_s": 2.604762077331543,
+            "target_guest_core_equiv_mean": 0.0,
+            "target_guest_core_equiv_max": 0.0,
+            "target_max_guest_pct_max": 0.0,
+            "target_busy_core_equiv_mean": 61.55904304644768,
+            "sibling_busy_core_equiv_mean": 1.1228842851737115,
+            "sibling_busy_core_equiv_max": 1.7432625357835427,
+            "sibling_guest_core_equiv_mean": 0.16044518227348706,
+            "qemu_core_equiv_mean": 0.9262088606445406,
+            "qemu_core_equiv_max": 1.910627035645143,
+            "pouchd_core_equiv_mean": 1.1262073420515863,
+            "host_load1_mean": 44.89,
+            "mem_available_gib_min": 185.12295532226562,
+            "vmstat_delta": {
+              "pgmajfault": 0,
+              "pgscan_kswapd": 0,
+              "pgscan_direct": 0,
+              "pswpin": 0,
+              "pswpout": 0
+            }
+          },
+          "host_total": {
+            "sample_count": 11,
+            "duration_covered_s": 4.8708155155181885,
+            "target_guest_core_equiv_mean": 0.0,
+            "target_guest_core_equiv_max": 0.0,
+            "target_max_guest_pct_max": 0.0,
+            "target_busy_core_equiv_mean": 62.07926602780094,
+            "sibling_busy_core_equiv_mean": 0.8939111440090414,
+            "sibling_busy_core_equiv_max": 1.7432625357835427,
+            "sibling_guest_core_equiv_mean": 0.13266856513607742,
+            "qemu_core_equiv_mean": 0.847574701621855,
+            "qemu_core_equiv_max": 1.910627035645143,
+            "pouchd_core_equiv_mean": 0.9922279334404561,
+            "host_load1_mean": 44.90029375838027,
+            "mem_available_gib_min": 184.94125366210938,
+            "vmstat_delta": {
+              "pgmajfault": 0,
+              "pgscan_kswapd": 0,
+              "pgscan_direct": 0,
+              "pswpin": 0,
+              "pswpout": 0
+            }
+          }
+        },
+        {
+          "arm": "main_8192_1",
+          "started_epoch_s": 1796137923.9482982,
+          "finished_epoch_s": 1796137928.8353481,
+          "metrics": {
+            "prefill_kernel_ms": 10.865045547485352,
+            "prefill_layer_ms": 89.519983,
+            "e2e_prefill_ms": 2584.927399,
+            "decode_kernel_ms": 1.4457530975341797,
+            "decode_layer_ms": 54.234771,
+            "e2e_decode_ms": 2302.120817,
+            "e2e_total_ms": 4887.048216
+          },
+          "host_prefill": {
+            "sample_count": 6,
+            "duration_covered_s": 2.5849273204803467,
+            "target_guest_core_equiv_mean": 0.0,
+            "target_guest_core_equiv_max": 0.0,
+            "target_max_guest_pct_max": 0.0,
+            "target_busy_core_equiv_mean": 61.61449629730294,
+            "sibling_busy_core_equiv_mean": 1.0960227710915535,
+            "sibling_busy_core_equiv_max": 2.0260698125404,
+            "sibling_guest_core_equiv_mean": 0.09388018671962464,
+            "qemu_core_equiv_mean": 0.6158920552806354,
+            "qemu_core_equiv_max": 1.0341858998493083,
+            "pouchd_core_equiv_mean": 0.5645781922469447,
+            "host_load1_mean": 46.5,
+            "mem_available_gib_min": 184.9391212463379,
+            "vmstat_delta": {
+              "pgmajfault": 0,
+              "pgscan_kswapd": 0,
+              "pgscan_direct": 0,
+              "pswpin": 0,
+              "pswpout": 0
+            }
+          },
+          "host_total": {
+            "sample_count": 10,
+            "duration_covered_s": 4.887049913406372,
+            "target_guest_core_equiv_mean": 0.0,
+            "target_guest_core_equiv_max": 0.0,
+            "target_max_guest_pct_max": 0.0,
+            "target_busy_core_equiv_mean": 62.178824241922534,
+            "sibling_busy_core_equiv_mean": 1.0158843909034887,
+            "sibling_busy_core_equiv_max": 2.0260698125404,
+            "sibling_guest_core_equiv_mean": 0.08812102547875401,
+            "qemu_core_equiv_mean": 0.5800728486750665,
+            "qemu_core_equiv_max": 1.0341858998493083,
+            "pouchd_core_equiv_mean": 0.8468010287258211,
+            "host_load1_mean": 46.5,
+            "mem_available_gib_min": 184.9391212463379,
+            "vmstat_delta": {
+              "pgmajfault": 0,
+              "pgscan_kswapd": 0,
+              "pgscan_direct": 0,
+              "pswpin": 0,
+              "pswpout": 0
+            }
+          }
+        },
+        {
+          "arm": "main_8192_2",
+          "started_epoch_s": 1796137928.836789,
+          "finished_epoch_s": 1796137933.8213527,
+          "metrics": {
+            "prefill_kernel_ms": 10.642963409423828,
+            "prefill_layer_ms": 89.109408,
+            "e2e_prefill_ms": 2598.775308,
+            "decode_kernel_ms": 1.577524185180664,
+            "decode_layer_ms": 55.338,
+            "e2e_decode_ms": 2385.786531,
+            "e2e_total_ms": 4984.561839
+          },
+          "host_prefill": {
+            "sample_count": 6,
+            "duration_covered_s": 2.5987753868103027,
+            "target_guest_core_equiv_mean": 0.0,
+            "target_guest_core_equiv_max": 0.0,
+            "target_max_guest_pct_max": 0.0,
+            "target_busy_core_equiv_mean": 61.195549877868395,
+            "sibling_busy_core_equiv_mean": 0.7480933454401387,
+            "sibling_busy_core_equiv_max": 1.228723489395758,
+            "sibling_guest_core_equiv_mean": 0.11637612617403943,
+            "qemu_core_equiv_mean": 0.7657933813159896,
+            "qemu_core_equiv_max": 0.9749151886304664,
+            "pouchd_core_equiv_mean": 0.8150641993349262,
+            "host_load1_mean": 48.226806087382684,
+            "mem_available_gib_min": 184.93642807006836,
+            "vmstat_delta": {
+              "pgmajfault": 0,
+              "pgscan_kswapd": 0,
+              "pgscan_direct": 0,
+              "pswpin": 0,
+              "pswpout": 0
+            }
+          },
+          "host_total": {
+            "sample_count": 11,
+            "duration_covered_s": 4.984563827514648,
+            "target_guest_core_equiv_mean": 0.0,
+            "target_guest_core_equiv_max": 0.0,
+            "target_max_guest_pct_max": 0.0,
+            "target_busy_core_equiv_mean": 62.02723742084381,
+            "sibling_busy_core_equiv_mean": 0.806318280057375,
+            "sibling_busy_core_equiv_max": 1.4691288823221595,
+            "sibling_guest_core_equiv_mean": 0.08748705030031469,
+            "qemu_core_equiv_mean": 0.7063305107374277,
+            "qemu_core_equiv_max": 0.9749151886304664,
+            "pouchd_core_equiv_mean": 0.9846544440049549,
+            "host_load1_mean": 48.26183928119763,
+            "mem_available_gib_min": 184.91444396972656,
+            "vmstat_delta": {
+              "pgmajfault": 0,
+              "pgscan_kswapd": 0,
+              "pgscan_direct": 0,
+              "pswpin": 0,
+              "pswpout": 0
+            }
+          }
+        },
+        {
+          "arm": "main_8192_3",
+          "started_epoch_s": 1796137933.822797,
+          "finished_epoch_s": 1796137938.7731478,
+          "metrics": {
+            "prefill_kernel_ms": 10.735275268554688,
+            "prefill_layer_ms": 90.388579,
+            "e2e_prefill_ms": 2586.533611,
+            "decode_kernel_ms": 1.458526611328125,
+            "decode_layer_ms": 54.585781,
+            "e2e_decode_ms": 2363.815705,
+            "e2e_total_ms": 4950.349316
+          },
+          "host_prefill": {
+            "sample_count": 6,
+            "duration_covered_s": 2.586533546447754,
+            "target_guest_core_equiv_mean": 0.0,
+            "target_guest_core_equiv_max": 0.0,
+            "target_max_guest_pct_max": 0.0,
+            "target_busy_core_equiv_mean": 61.608048297411024,
+            "sibling_busy_core_equiv_mean": 0.8526334200076977,
+            "sibling_busy_core_equiv_max": 2.062947640594699,
+            "sibling_guest_core_equiv_mean": 0.10184004514373995,
+            "qemu_core_equiv_mean": 0.5393138981644716,
+            "qemu_core_equiv_max": 0.7562582893323363,
+            "pouchd_core_equiv_mean": 0.582702241476363,
+            "host_load1_mean": 49.5633653518926,
+            "mem_available_gib_min": 184.94308853149414,
+            "vmstat_delta": {
+              "pgmajfault": 0,
+              "pgscan_kswapd": 0,
+              "pgscan_direct": 0,
+              "pswpin": 0,
+              "pswpout": 0
+            }
+          },
+          "host_total": {
+            "sample_count": 11,
+            "duration_covered_s": 4.950350761413574,
+            "target_guest_core_equiv_mean": 0.0011319706967243513,
+            "target_guest_core_equiv_max": 0.02,
+            "target_max_guest_pct_max": 2.0,
+            "target_busy_core_equiv_mean": 62.21821936680388,
+            "sibling_busy_core_equiv_mean": 1.0545890224925907,
+            "sibling_busy_core_equiv_max": 2.9385270741097598,
+            "sibling_guest_core_equiv_mean": 0.08164658698931133,
+            "qemu_core_equiv_mean": 0.5983728924562977,
+            "qemu_core_equiv_max": 0.8560454139849253,
+            "pouchd_core_equiv_mean": 0.8132199764880073,
+            "host_load1_mean": 49.59995877914449,
+            "mem_available_gib_min": 184.94308853149414,
+            "vmstat_delta": {
+              "pgmajfault": 1,
+              "pgscan_kswapd": 0,
+              "pgscan_direct": 0,
+              "pswpin": 0,
+              "pswpout": 0
+            }
+          }
+        },
+        {
+          "arm": "main_8192_4",
+          "started_epoch_s": 1796137938.7745786,
+          "finished_epoch_s": 1796137943.6257777,
+          "metrics": {
+            "prefill_kernel_ms": 10.732109069824219,
+            "prefill_layer_ms": 96.937218,
+            "e2e_prefill_ms": 2604.713246,
+            "decode_kernel_ms": 1.4086742401123047,
+            "decode_layer_ms": 53.312182,
+            "e2e_decode_ms": 2246.484569,
+            "e2e_total_ms": 4851.197815
+          },
+          "host_prefill": {
+            "sample_count": 6,
+            "duration_covered_s": 2.604713201522827,
+            "target_guest_core_equiv_mean": 0.005549954008980721,
+            "target_guest_core_equiv_max": 0.02,
+            "target_max_guest_pct_max": 2.0,
+            "target_busy_core_equiv_mean": 61.46211125036659,
+            "sibling_busy_core_equiv_mean": 0.9714586279161952,
+            "sibling_busy_core_equiv_max": 1.655962384953981,
+            "sibling_guest_core_equiv_mean": 0.3248108274316476,
+            "qemu_core_equiv_mean": 0.9552266136229128,
+            "qemu_core_equiv_max": 1.5537801435921401,
+            "pouchd_core_equiv_mean": 0.9186557485408312,
+            "host_load1_mean": 50.692515002573465,
+            "mem_available_gib_min": 184.94630432128906,
+            "vmstat_delta": {
+              "pgmajfault": 1,
+              "pgscan_kswapd": 0,
+              "pgscan_direct": 0,
+              "pswpin": 0,
+              "pswpout": 0
+            }
+          },
+          "host_total": {
+            "sample_count": 11,
+            "duration_covered_s": 4.851199150085449,
+            "target_guest_core_equiv_mean": 0.0029798897195927303,
+            "target_guest_core_equiv_max": 0.02,
+            "target_max_guest_pct_max": 2.0,
+            "target_busy_core_equiv_mean": 62.11884587349992,
+            "sibling_busy_core_equiv_mean": 0.7773542266278854,
+            "sibling_busy_core_equiv_max": 1.655962384953981,
+            "sibling_guest_core_equiv_mean": 0.20108541497090313,
+            "qemu_core_equiv_mean": 0.8579365797706753,
+            "qemu_core_equiv_max": 1.5537801435921401,
+            "pouchd_core_equiv_mean": 0.693507962987792,
+            "host_load1_mean": 50.737658207405715,
+            "mem_available_gib_min": 184.91426849365234,
+            "vmstat_delta": {
+              "pgmajfault": 1,
+              "pgscan_kswapd": 0,
+              "pgscan_direct": 0,
+              "pswpin": 0,
+              "pswpout": 0
+            }
+          }
+        },
+        {
+          "arm": "main_8192_5",
+          "started_epoch_s": 1796137943.627399,
+          "finished_epoch_s": 1796137948.5618885,
+          "metrics": {
+            "prefill_kernel_ms": 10.512245178222656,
+            "prefill_layer_ms": 89.74652599999999,
+            "e2e_prefill_ms": 2594.901859,
+            "decode_kernel_ms": 1.5282535552978516,
+            "decode_layer_ms": 55.651814,
+            "e2e_decode_ms": 2339.586167,
+            "e2e_total_ms": 4934.488026
+          },
+          "host_prefill": {
+            "sample_count": 6,
+            "duration_covered_s": 2.5949018001556396,
+            "target_guest_core_equiv_mean": 0.0014501647930260245,
+            "target_guest_core_equiv_max": 0.0196078431372549,
+            "target_max_guest_pct_max": 1.9607843137254901,
+            "target_busy_core_equiv_mean": 61.49484973676029,
+            "sibling_busy_core_equiv_mean": 1.4126878400565914,
+            "sibling_busy_core_equiv_max": 3.2822024194293085,
+            "sibling_guest_core_equiv_mean": 0.04957523650708332,
+            "qemu_core_equiv_mean": 0.5606570433166311,
+            "qemu_core_equiv_max": 0.955196126202081,
+            "pouchd_core_equiv_mean": 1.4089824391290087,
+            "host_load1_mean": 51.893685171925604,
+            "mem_available_gib_min": 184.91456985473633,
+            "vmstat_delta": {
+              "pgmajfault": 0,
+              "pgscan_kswapd": 0,
+              "pgscan_direct": 0,
+              "pswpin": 0,
+              "pswpout": 0
+            }
+          },
+          "host_total": {
+            "sample_count": 11,
+            "duration_covered_s": 4.934489488601685,
+            "target_guest_core_equiv_mean": 0.016173201167876135,
+            "target_guest_core_equiv_max": 0.06,
+            "target_max_guest_pct_max": 6.0,
+            "target_busy_core_equiv_mean": 61.9579518951789,
+            "sibling_busy_core_equiv_mean": 1.2510604111424413,
+            "sibling_busy_core_equiv_max": 3.2822024194293085,
+            "sibling_guest_core_equiv_mean": 0.081706881840912,
+            "qemu_core_equiv_mean": 0.8130244193110712,
+            "qemu_core_equiv_max": 2.1691900039998044,
+            "pouchd_core_equiv_mean": 1.2948220372379946,
+            "host_load1_mean": 51.98676384924028,
+            "mem_available_gib_min": 184.89648818969727,
+            "vmstat_delta": {
+              "pgmajfault": 1,
+              "pgscan_kswapd": 0,
+              "pgscan_direct": 0,
+              "pswpin": 0,
+              "pswpout": 0
+            }
+          }
+        }
+      ],
+      "median_metrics_ms": {
+        "prefill_kernel_ms": 10.687536239624023,
+        "prefill_layer_ms": 89.63325449999999,
+        "e2e_prefill_ms": 2596.8385835,
+        "decode_kernel_ms": 1.4521398544311523,
+        "decode_layer_ms": 54.410275999999996,
+        "e2e_decode_ms": 2320.853492,
+        "e2e_total_ms": 4910.768121
+      },
+      "max_aa": {
+        "prefill_kernel_ms": 0.03681993078317843,
+        "prefill_layer_ms": 0.0770360808705445,
+        "e2e_prefill_ms": 0.007643919231236853,
+        "decode_kernel_ms": 0.08143156625942657,
+        "decode_layer_ms": 0.04294321217808498,
+        "e2e_decode_ms": 0.04060190230785823,
+        "e2e_total_ms": 0.017022866328087253
+      }
+    }
+  },
+  "speedup_A_to_T": {
+    "prefill_kernel_ms": {
+      "paired": [
+        1.032571286320882,
+        1.018635716213993
+      ],
+      "geomean": 1.025579831989434,
+      "max_aa_pct": 31.08034514477295
+    },
+    "prefill_layer_ms": {
+      "paired": [
+        1.0088140608314393,
+        1.0287361848360737
+      ],
+      "geomean": 1.018726424585483,
+      "max_aa_pct": 10.26868146776895
+    },
+    "e2e_prefill_ms": {
+      "paired": [
+        1.0245977807839823,
+        1.0119497775205373
+      ],
+      "geomean": 1.0182541413185546,
+      "max_aa_pct": 1.7001712166409981
+    },
+    "decode_kernel_ms": {
+      "paired": [
+        1.0659649428438887,
+        1.0033460705415982
+      ],
+      "geomean": 1.0341816749186359,
+      "max_aa_pct": 36.427604871447905
+    },
+    "decode_layer_ms": {
+      "paired": [
+        1.055784497933065,
+        0.991328407398089
+      ],
+      "geomean": 1.0230489552761277,
+      "max_aa_pct": 12.439178567238853
+    },
+    "e2e_decode_ms": {
+      "paired": [
+        1.0283569543668771,
+        0.9922920414950045
+      ],
+      "geomean": 1.010163561822685,
+      "max_aa_pct": 4.845922371403717
+    },
+    "e2e_total_ms": {
+      "paired": [
+        1.0259647932322342,
+        1.001427001241895
+      ],
+      "geomean": 1.013621648479509,
+      "max_aa_pct": 3.208548533701009
+    }
+  }
+}

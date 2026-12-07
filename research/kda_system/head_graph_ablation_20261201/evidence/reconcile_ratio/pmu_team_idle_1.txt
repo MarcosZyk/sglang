@@ -1,0 +1,15 @@
+Events disabled
+PMU_READY idle
+Events enabled
+PMU_TEAM_MODE {"mode": "idle", "complete": true, "median_wall_ms": 4.4887025000000005, "median_process_cpu_ms": 241.576023, "mean_wall_ms": 4.6456625166666665, "mean_process_cpu_ms": 253.40624866666667}
+
+ Performance counter stats for 'CPU(s) 8-29,48-68,88-108':
+
+   535,651,347,324      cycles                                                      
+   479,345,910,736      ref-cycles                                                  
+   178,703,547,431      instructions              #    0.33  insn per cycle         
+       132,464,938      cache-misses              #    2.770 % of all cache refs    
+     4,782,621,218      cache-references                                            
+
+      15.764611485 seconds time elapsed
+
