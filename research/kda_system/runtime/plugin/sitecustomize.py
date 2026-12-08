@@ -20,6 +20,10 @@ if os.environ.get("AMX_KDA_ENABLED") == "1":
         sys.path.insert(0,str(package / "bench"))
         from diagnose_decode import install as install_decode_diagnostics
         install_decode_diagnostics()
+    if os.environ.get("AMX_DECODE_COST_DIAGNOSTICS") == "1":
+        sys.path.insert(0,str(package / "bench"))
+        from diagnose_decode_cost import install as install_decode_cost
+        install_decode_cost()
     import torch
     import sgl_kernel
     native_bind = torch.ops.sgl_kernel.init_cpu_threads_env

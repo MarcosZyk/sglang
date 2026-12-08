@@ -1,0 +1,21 @@
+{
+  "cores": 80,
+  "pairs": 1,
+  "samples_per_arm": 1,
+  "wait_policy": "ACTIVE",
+  "fixed_prefill": "S3",
+  "capture": false,
+  "decode_cost_diagnostics": true,
+  "jobs": [
+    {
+      "id": "decode_B8_L128_O64",
+      "kind": "decode",
+      "length": 128,
+      "batch": 8,
+      "contrast": [
+        "FuseRow1",
+        "FuseRow1GuardedBmm"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "cores": 64,
+  "wait_policy": "ACTIVE",
+  "samples": 128,
+  "capture": "runs/decode_core_scaling_b8_20261208/p32/load0/captures/l0_s1/decode.pt"
+}

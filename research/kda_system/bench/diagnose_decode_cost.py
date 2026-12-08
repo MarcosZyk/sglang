@@ -1,0 +1,250 @@
+"""Docker-only quantitative decode runtime diagnosis; production native unchanged."""
+from pathlib import Path
+import argparse, collections, hashlib, json, os, statistics, subprocess, sys, time
+PACKAGE=Path(__file__).resolve().parent.parent
+BUILD=PACKAGE/"build/native/decode_cost"
+def build():
+    assert Path("/.dockerenv").exists()
+    import torch
+    from torch.utils.cpp_extension import load
+    BUILD.mkdir(parents=True,exist_ok=True)
+    source=(PACKAGE/"native/decode.cpp").read_text().replace("kda_decode_custom","kda_decode_cost")
+    extra=r"""
+constexpr int COST_WORKERS=128;
+struct alignas(64) CostWorker { int64_t entry,done,tid,cpu; };
+struct CostStage {int64_t start,finish;CostWorker workers[COST_WORKERS];};
+CostStage cost_stages[3]{};
+int cost_n=0;
+int64_t cost_ns(){return std::chrono::duration_cast<std::chrono::nanoseconds>(
+ std::chrono::steady_clock::now().time_since_epoch()).count();}
+void cost_entry(int stage){int i=omp_get_thread_num();cost_stages[stage].workers[i]={
+ cost_ns(),0,syscall(SYS_gettid),sched_getcpu()};}
+void cost_done(int stage){cost_stages[stage].workers[omp_get_thread_num()].done=cost_ns();}
+void empty_region(){
+ cost_n=1;cost_stages[0].start=cost_ns();
+ #pragma omp parallel
+ {cost_entry(0);cost_done(0);}
+ cost_stages[0].finish=cost_ns();
+}
+at::Tensor cost_report(){
+ auto result=at::zeros({3,129,4},at::TensorOptions().dtype(at::kLong));
+ auto* ptr=result.data_ptr<int64_t>();
+ for(int s=0;s<cost_n;++s){
+  ptr[(s*129)*4]=cost_stages[s].start;ptr[(s*129)*4+1]=cost_stages[s].finish;
+  ptr[(s*129)*4+2]=omp_get_max_threads();
+  for(int i=0;i<omp_get_max_threads();++i){
+   auto& w=cost_stages[s].workers[i];int64_t* row=ptr+(s*129+i+1)*4;
+   row[0]=w.entry;row[1]=w.done;row[2]=w.tid;row[3]=w.cpu;
+  }
+ }
+ return result;
+}
+at::Tensor guarded_bmm(const at::Tensor& x,const at::Tensor& w,at::Tensor out){
+ #pragma omp parallel
+ {
+  #pragma omp master
+  {at::bmm_out(out,x,w);}
+ }
+ return out;
+}
+"""
+    source=source.replace("#include <omp.h>","#include <omp.h>\n#include <sched.h>\n#include <unistd.h>\n#include <sys/syscall.h>")
+    source=source.replace("constexpr int D=128;","constexpr int D=128;\n"+extra)
+    marker=" std::array<double,4> times{};"
+    assert source.count(marker)==1
+    source=source.replace(marker," cost_n=mode==0?3:1;\n"+marker)
+    for begin,end,stage in [
+      ("  #pragma omp parallel for schedule(static)\n  for(int job=0;job<B*H;++job)", "  if(profile){times[0]",0),
+      ("  #pragma omp parallel for schedule(static)\n  for(int job=0;job<B*H*4;++job)", "  if(profile){times[1]",1),
+      ("  #pragma omp parallel for schedule(static)\n  for(int job=0;job<B*H;++job)", "  if(profile)times[2]",2),
+      ("  #pragma omp parallel for schedule(static)\n  for(int job=0;job<B*H;++job)", " }\n if(profile)times[3]",0)]:
+        start=source.index(begin);stop=source.index(end,start)
+        old=source[start:stop]
+        body=old.replace("  #pragma omp parallel for schedule(static)",
+          f"  cost_stages[{stage}].start=cost_ns();\n  #pragma omp parallel\n  {{cost_entry({stage});\n  #pragma omp for schedule(static) nowait",1)
+        source=source[:start]+body+f"  cost_done({stage});}}\n  cost_stages[{stage}].finish=cost_ns();\n"+source[stop:]
+    marker="TORCH_LIBRARY(kda_decode_cost,m){"
+    source=source.replace(marker,marker+"""
+ m.def("empty_region() -> ()");m.impl("empty_region",kda_decode_cost::empty_region);
+ m.def("cost_report() -> Tensor");m.impl("cost_report",kda_decode_cost::cost_report);
+ m.def("guarded_bmm(Tensor x, Tensor w, Tensor(a!) out) -> Tensor(a!)");
+""")
+    marker="TORCH_LIBRARY_IMPL(kda_decode_cost,CPU,m){"
+    source=source.replace(marker,marker+'\n m.impl("guarded_bmm",kda_decode_cost::guarded_bmm);')
+    path=BUILD/"cost.cpp";path.write_text(source)
+    os.environ["MAX_JOBS"]="2"
+    binary=load(name="decode_cost",sources=[str(path)],build_directory=str(BUILD),
+       extra_cflags=["-O3","-march=native","-DCPU_CAPABILITY_AVX512","-fopenmp","-ffp-contract=off"],
+       extra_ldflags=["-fopenmp"],is_python_module=False,verbose=True)
+    (BUILD/"manifest.json").write_text(json.dumps({
+       "production_source_sha256":hashlib.sha256((PACKAGE/"native/decode.cpp").read_bytes()).hexdigest(),
+       "diagnostic_source_sha256":hashlib.sha256(path.read_bytes()).hexdigest(),
+       "binary_sha256":hashlib.sha256(Path(binary).read_bytes()).hexdigest(),
+       "scope":"Per-worker entry/work/return clocks and empty/guarded BMM controls; diagnostic only"},indent=2)+"\n")
+def run(config,dest):
+    assert Path("/.dockerenv").exists()
+    cfg=json.loads(config.read_text());P=cfg["cores"];dest.mkdir(parents=True,exist_ok=True)
+    domains=[range(8,40),range(48,80),range(88,120)]
+    cpus=[domains[i%3][i//3] for i in range(P)]
+    os.sched_setaffinity(0,cpus)
+    assert os.sched_getaffinity(0)==set(cpus)
+    os.environ.update(OMP_NUM_THREADS=str(P),OMP_THREAD_LIMIT=str(P),OMP_PROC_BIND="true",
+       OMP_PLACES=",".join("{"+str(c)+"}" for c in cpus),OMP_WAIT_POLICY=cfg["wait_policy"],
+       MKL_NUM_THREADS=str(P),OPENBLAS_NUM_THREADS="1",NUMEXPR_NUM_THREADS="1",LD_PRELOAD="")
+    import torch
+    sys.path.insert(0,str(PACKAGE))
+    from runtime import decode
+    torch.set_num_threads(P);torch.set_num_interop_threads(1)
+    torch.ops.load_library(str(BUILD/"decode_cost.so"));cost=torch.ops.kda_decode_cost
+    original_op=decode.OP
+    fixture=PACKAGE/cfg["capture"]
+    original=torch.load(fixture,weights_only=False)["args"]
+    assert original[0].shape==torch.Size([8,12288])
+    values=list(original)
+    for index in (10,11):values[index]=values[index].clone()
+    # Use the exact service BMM shape/strides and persistent outputs.
+    gen=torch.Generator().manual_seed(42)
+    storage=torch.randn(8,12576,generator=gen,dtype=torch.bfloat16)
+    x=storage[:,12320:].view(8,2,128).transpose(0,1)
+    w=torch.randn(2,4096,128,generator=gen,dtype=torch.bfloat16).transpose(1,2)
+    out=torch.empty(2,8,4096,dtype=torch.bfloat16)
+    def bmm(guard):
+        if guard:return cost.guarded_bmm(x,w,out)
+        return torch.bmm(x,w,out=out)
+    bmm(False);ref=out.clone();bmm(True);equal=torch.equal(ref,out)
+    error=(ref.float()-out.float()).abs().max().item()
+    def native(name,op=original_op):
+        decode.OP=op
+        return decode.forward(values,name,False)[0]
+    # Validate instrumented arithmetic against production from the same states.
+    validated={}
+    for name in ("Base","FuseRow1"):
+        snapshots=[values[i].clone() for i in (10,11)]
+        reference=native(name).clone();state_ref=[values[i].clone() for i in (10,11)]
+        for i,s in zip((10,11),snapshots):values[i].copy_(s)
+        candidate=native(name,cost).clone()
+        validated[name]=bool(torch.equal(reference,candidate) and all(
+            torch.equal(values[i],r) for i,r in zip((10,11),state_ref)))
+        assert validated[name]
+    decode.OP=original_op
+    def elapsed(fn):
+        t=time.perf_counter_ns();fn();return (time.perf_counter_ns()-t)/1000
+    rows=[]
+    # One interleaved pass, fixed counts. No model, no replicate blocks.
+    for name in ("Base","FuseRow1"):
+        for i in range(cfg.get("samples",128)+8):
+            for kind in ("steady","bmm","guarded_bmm"):
+                native(name);native(name) # Explicit steady-team control precondition, outside diagnostic timer.
+                start=time.perf_counter_ns()
+                bmm_us=0.
+                if kind!="steady":bmm_us=elapsed(lambda:bmm(kind=="guarded_bmm"))
+                kda_us=elapsed(lambda:native(name))
+                combined_us=(time.perf_counter_ns()-start)/1000
+                if i>=8:rows.append({"variant":name,"kind":kind,"index":i-8,
+                    "bmm_us":bmm_us,"kda_us":kda_us,"combined_us":combined_us})
+        print("COST_NATIVE",P,name,flush=True)
+    breakdown=[]
+    for kind in ("steady","bmm","guarded_bmm"):
+        for operation in ("empty","Base","FuseRow1"):
+            for i in range(16):
+                native("FuseRow1");native("FuseRow1")
+                bmm_us=elapsed(lambda:bmm(kind=="guarded_bmm")) if kind!="steady" else 0.
+                fn=cost.empty_region if operation=="empty" else lambda:native(operation,cost)
+                elapsed_us=elapsed(fn)
+                reports=cost.cost_report().tolist()
+                stages=[]
+                for r in reports:
+                    if r[0][0]==0:continue
+                    workers=r[1:1+P];t0,t1=r[0][:2]
+                    assert len({z[2] for z in workers})==P
+                    assert [z[3] for z in workers]==cpus
+                    entries=[z[0] for z in workers];done=[z[1] for z in workers]
+                    work=[(z[1]-z[0])/1000 for z in workers]
+                    stages.append({"parallel_us":(t1-t0)/1000,
+                        "latest_entry_us":(max(entries)-t0)/1000,
+                        "entry_skew_us":(max(entries)-min(entries))/1000,
+                        "max_worker_work_us":max(work),"mean_worker_work_us":statistics.mean(work),
+                        "after_last_worker_us":(t1-max(done))/1000,
+                        "latest_done_us":(max(done)-t0)/1000,
+                        "worker_tids":[z[2] for z in workers],
+                        "workers":[{"entry_us":(z[0]-t0)/1000,"done_us":(z[1]-t0)/1000,
+                            "work_us":(z[1]-z[0])/1000} for z in workers]})
+                breakdown.append({"kind":kind,"operation":operation,"index":i,
+                    "bmm_us":bmm_us,"elapsed_us":elapsed_us,"stages":stages})
+    with (dest/"samples.jsonl").open("w") as f:
+        for r in rows:f.write(json.dumps(r,separators=(",",":"))+"\n")
+    with (dest/"breakdown.jsonl").open("w") as f:
+        for r in breakdown:f.write(json.dumps(r,separators=(",",":"))+"\n")
+    summary=[]
+    for name in ("Base","FuseRow1"):
+        for kind in ("steady","bmm","guarded_bmm"):
+            selected=[r for r in rows if r["variant"]==name and r["kind"]==kind]
+            summary.append({"variant":name,"kind":kind,"samples":len(selected),**{
+                field:{"mean":statistics.mean(r[field] for r in selected),
+                    "median":statistics.median(r[field] for r in selected)}
+                for field in ("bmm_us","kda_us","combined_us")}})
+    status={"complete":True,"config":cfg,"model_loads":0,"scope":"Hot captured-input causal microdiagnosis; not a paper table",
+        "summary":summary,"guarded_bmm_bitwise":equal,"guarded_bmm_max_abs_error":error,
+        "diagnostic_math_bitwise":validated,"worker_cpu_order":cpus,
+        "torch_version":torch.__version__,
+        "omp_environment":{k:v for k,v in os.environ.items() if k.startswith(("OMP_","MKL_","OPENBLAS_"))},
+        "mapped_openmp_libraries":sorted({line.split()[-1] for line in Path("/proc/self/maps").read_text().splitlines() if "libgomp" in line or "libomp." in line}),
+        "fixture_sha256":hashlib.sha256(fixture.read_bytes()).hexdigest(),
+        "manifest":json.loads((BUILD/"manifest.json").read_text()),
+        "production_binary_sha256":hashlib.sha256((PACKAGE/"build/native/kda_decode_custom_20261202/kda_decode_custom_20261202.so").read_bytes()).hexdigest()}
+    (dest/"status.json").write_text(json.dumps(status,indent=2)+"\n")
+    print(json.dumps(status["summary"],indent=2),flush=True)
+def install():
+    """Record only Layer1; transfer native clocks after the model timer stops."""
+    import torch
+    from runtime import decode,serving
+    from sglang.srt.layers.linear import ColumnParallelBatchedLinear
+    torch.ops.load_library(str(BUILD/"decode_cost.so"));cost=torch.ops.kda_decode_cost
+    stock=decode.OP
+    decode.CONFIGS["FuseRow1GuardedBmm"]=(2,0,1)
+    class Probe:
+        def pack(self,*args):return stock.pack(*args)
+        def forward(self,*args):
+            row=serving._LAYER.get()
+            active=row is not None and row["mode"]=="DECODE" and row["batch_size"]==8
+            start=time.perf_counter_ns()
+            result=(cost if active else stock).forward(*args)
+            if active:
+                row["cost_native_us"]=(time.perf_counter_ns()-start)/1000
+                row["cost_pending"]=True
+            return result
+    decode.OP=Probe()
+    old_bmm=ColumnParallelBatchedLinear.forward
+    def bmm(self,x):
+        row=serving._LAYER.get()
+        active=row is not None and row["mode"]=="DECODE" and row["batch_size"]==8
+        if not active:return old_bmm(self,x)
+        guarded=serving.control()["variant"]=="FuseRow1GuardedBmm"
+        if guarded:
+            # Reuse an output of the same shape; never allocate in a timed main step.
+            shape=(x.size(0),x.size(1),self.weight.size(1))
+            buffer=getattr(self,"_decode_cost_output",None)
+            if buffer is None or tuple(buffer.shape)!=shape:
+                self._decode_cost_output=torch.empty(shape,dtype=x.dtype,device=x.device)
+            start=time.perf_counter_ns()
+            result=cost.guarded_bmm(x,self.weight.transpose(-1,-2),self._decode_cost_output)
+        else:
+            start=time.perf_counter_ns();result=old_bmm(self,x)
+        row["gate_bmm_us"]=(time.perf_counter_ns()-start)/1000
+        row["gate_bmm_guarded"]=guarded
+        row["gate_bmm_shape"]=[list(x.shape),list(self.weight.transpose(-1,-2).shape)]
+        row["gate_bmm_stride"]=[list(x.stride()),list(self.weight.transpose(-1,-2).stride())]
+        return result
+    ColumnParallelBatchedLinear.forward=bmm
+    old_append=serving.append
+    def append(path,row):
+        if path==serving.TRACE and row.pop("cost_pending",False):
+            row["cost_report"]=cost.cost_report().tolist()
+        old_append(path,row)
+    serving.append=append
+
+if __name__=="__main__":
+    p=argparse.ArgumentParser();p.add_argument("--build",action="store_true")
+    p.add_argument("--config",type=Path);p.add_argument("--dest",type=Path);a=p.parse_args()
+    if a.build:build()
+    else:run(a.config,a.dest)

@@ -171,6 +171,7 @@ try:
  "AMX_HEAD_ABLATION_CONTROL":str(CONTROL),"AMX_HEAD_ABLATION_TRACE":str(TRACE),"AMX_PAPER_MODEL_TRACE":str(MTRACE),
  "AMX_PAPER_CAPTURE_DIR":str(DEST/"captures"),"AMX_MOE_DEFAULT_VARIANT":"candidate",
  "AMX_KDA_SCRATCH_AUDIT":"1","AMX_DECODE_DIAGNOSTICS":"1" if CFG.get("decode_diagnostics") else "0",
+ "AMX_DECODE_COST_DIAGNOSTICS":"1" if CFG.get("decode_cost_diagnostics") else "0",
  "AMX_MOE_WORKSPACE_MAX_TOKENS":str(max_tokens),
  "AMX_COOP_MAX_PREFILL_TOKENS":str(max_tokens),"AMX_POOL_MAX_BYTES":str(8<<30),
  "SGLANG_CPU_OMP_THREADS_BIND":",".join(map(str,cpus)),"OMP_NUM_THREADS":str(P),"OMP_THREAD_LIMIT":str(P),
