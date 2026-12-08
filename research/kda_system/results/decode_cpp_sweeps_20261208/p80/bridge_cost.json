@@ -1,0 +1,24 @@
+{
+  "complete": true,
+  "pairs": [
+    {
+      "case": "decode_B8_cpp",
+      "round": 0,
+      "base_outer_minus_cpp_us": 44.784142857142875,
+      "fuse_outer_minus_cpp_us": 44.41893650793651
+    },
+    {
+      "case": "decode_B8_cpp",
+      "round": 1,
+      "base_outer_minus_cpp_us": 45.185031746031754,
+      "fuse_outer_minus_cpp_us": 44.508015873015864
+    },
+    {
+      "case": "decode_B8_cpp",
+      "round": 2,
+      "base_outer_minus_cpp_us": 44.80834126984128,
+      "fuse_outer_minus_cpp_us": 44.415730158730156
+    }
+  ],
+  "scope": "Same-request outer minus complete C++ time; no separate phase probes"
+}

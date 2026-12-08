@@ -1,0 +1,15 @@
+{
+  "complete": true,
+  "matplotlib_version": "3.11.2",
+  "source_matrix_sha256": "82cdcd1ed5c91e6d1ec9b0e825c546147a3a28797b3fb73ae87419526ab7e1a0",
+  "files": {
+    "batch64_table.tex": "647734164f4cdc37d516cacb1d1472dfac237f9ecfdccd502534cf9b5a3b794d",
+    "core_b8_table.tex": "166a389bc76ff52e0ab4e2d482ecd75de62aaa43d47ea740ea6ae5f58b5fe3ac",
+    "cpp_kernel_scaling.pdf": "571de67f9e117763b293badca8fc41782ee4a4143150a621e796ea5aa2e6d256",
+    "cpp_kernel_scaling.svg": "c819640ac0f7eabccf538e31072a7798728db9e900ca2f1c9728a4d0c12e5de4",
+    "cpp_kernel_scaling.png": "133f0e295c8ccdf829a462eb9ec924c4e9265b95112ca523d284297b3e7360a7"
+  },
+  "latency_statistic": "Per-workload median of paired baseline means and candidate times, zero-based y axes",
+  "speedup_statistic": "Direct paired speedups in the tables; not the ratio of absolute medians",
+  "no_new_performance_samples": true
+}

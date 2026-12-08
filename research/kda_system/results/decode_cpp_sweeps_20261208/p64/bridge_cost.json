@@ -1,0 +1,96 @@
+{
+  "complete": true,
+  "pairs": [
+    {
+      "case": "decode_B1_cpp",
+      "round": 0,
+      "base_outer_minus_cpp_us": 43.62242857142858,
+      "fuse_outer_minus_cpp_us": 43.242317460317466
+    },
+    {
+      "case": "decode_B1_cpp",
+      "round": 1,
+      "base_outer_minus_cpp_us": 44.33349206349206,
+      "fuse_outer_minus_cpp_us": 44.15188888888889
+    },
+    {
+      "case": "decode_B1_cpp",
+      "round": 2,
+      "base_outer_minus_cpp_us": 44.160928571428585,
+      "fuse_outer_minus_cpp_us": 43.890301587301586
+    },
+    {
+      "case": "decode_B2_cpp",
+      "round": 0,
+      "base_outer_minus_cpp_us": 44.45695238095237,
+      "fuse_outer_minus_cpp_us": 44.42863492063492
+    },
+    {
+      "case": "decode_B2_cpp",
+      "round": 1,
+      "base_outer_minus_cpp_us": 44.86967460317461,
+      "fuse_outer_minus_cpp_us": 44.48888888888889
+    },
+    {
+      "case": "decode_B2_cpp",
+      "round": 2,
+      "base_outer_minus_cpp_us": 44.12557936507937,
+      "fuse_outer_minus_cpp_us": 44.58003174603174
+    },
+    {
+      "case": "decode_B4_cpp",
+      "round": 0,
+      "base_outer_minus_cpp_us": 41.87803174603175,
+      "fuse_outer_minus_cpp_us": 42.86176190476191
+    },
+    {
+      "case": "decode_B4_cpp",
+      "round": 1,
+      "base_outer_minus_cpp_us": 42.464365079365095,
+      "fuse_outer_minus_cpp_us": 42.911873015873006
+    },
+    {
+      "case": "decode_B4_cpp",
+      "round": 2,
+      "base_outer_minus_cpp_us": 42.016079365079364,
+      "fuse_outer_minus_cpp_us": 42.157666666666664
+    },
+    {
+      "case": "decode_B8_cpp",
+      "round": 0,
+      "base_outer_minus_cpp_us": 44.56832539682541,
+      "fuse_outer_minus_cpp_us": 43.75928571428572
+    },
+    {
+      "case": "decode_B8_cpp",
+      "round": 1,
+      "base_outer_minus_cpp_us": 44.134055555555555,
+      "fuse_outer_minus_cpp_us": 44.28225396825397
+    },
+    {
+      "case": "decode_B8_cpp",
+      "round": 2,
+      "base_outer_minus_cpp_us": 44.34886507936508,
+      "fuse_outer_minus_cpp_us": 43.48009523809523
+    },
+    {
+      "case": "decode_B16_cpp",
+      "round": 0,
+      "base_outer_minus_cpp_us": 43.406301587301606,
+      "fuse_outer_minus_cpp_us": 43.20573015873016
+    },
+    {
+      "case": "decode_B16_cpp",
+      "round": 1,
+      "base_outer_minus_cpp_us": 43.40438888888892,
+      "fuse_outer_minus_cpp_us": 43.26531746031746
+    },
+    {
+      "case": "decode_B16_cpp",
+      "round": 2,
+      "base_outer_minus_cpp_us": 43.456785714285736,
+      "fuse_outer_minus_cpp_us": 43.704365079365076
+    }
+  ],
+  "scope": "Same-request outer minus complete C++ time; no separate phase probes"
+}

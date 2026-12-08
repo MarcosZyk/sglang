@@ -1,0 +1,105 @@
+{
+  "all_samples_preserved": true,
+  "rows": [
+    {
+      "cores": 64,
+      "batch": 1,
+      "variant": "Base",
+      "steps": 378,
+      "mean_us": 25.28792328042328,
+      "median_us": 25.028,
+      "max_us": 38.446,
+      "steps_over_1ms": 0
+    },
+    {
+      "cores": 64,
+      "batch": 1,
+      "variant": "FuseRow1",
+      "steps": 189,
+      "mean_us": 18.259126984126983,
+      "median_us": 17.856,
+      "max_us": 29.671,
+      "steps_over_1ms": 0
+    },
+    {
+      "cores": 64,
+      "batch": 2,
+      "variant": "Base",
+      "steps": 378,
+      "mean_us": 31.782838624338623,
+      "median_us": 31.455,
+      "max_us": 46.364999999999995,
+      "steps_over_1ms": 0
+    },
+    {
+      "cores": 64,
+      "batch": 2,
+      "variant": "FuseRow1",
+      "steps": 189,
+      "mean_us": 19.45614814814815,
+      "median_us": 19.150999999999996,
+      "max_us": 30.612000000000002,
+      "steps_over_1ms": 0
+    },
+    {
+      "cores": 64,
+      "batch": 4,
+      "variant": "Base",
+      "steps": 378,
+      "mean_us": 49.83006878306878,
+      "median_us": 49.6375,
+      "max_us": 63.830999999999996,
+      "steps_over_1ms": 0
+    },
+    {
+      "cores": 64,
+      "batch": 4,
+      "variant": "FuseRow1",
+      "steps": 189,
+      "mean_us": 36.411338624338626,
+      "median_us": 35.644999999999996,
+      "max_us": 47.534,
+      "steps_over_1ms": 0
+    },
+    {
+      "cores": 64,
+      "batch": 8,
+      "variant": "Base",
+      "steps": 378,
+      "mean_us": 69.38503439153439,
+      "median_us": 68.58099999999999,
+      "max_us": 87.18299999999999,
+      "steps_over_1ms": 0
+    },
+    {
+      "cores": 64,
+      "batch": 8,
+      "variant": "FuseRow1",
+      "steps": 189,
+      "mean_us": 52.01714285714286,
+      "median_us": 50.626,
+      "max_us": 243.667,
+      "steps_over_1ms": 0
+    },
+    {
+      "cores": 64,
+      "batch": 16,
+      "variant": "Base",
+      "steps": 378,
+      "mean_us": 115.28295502645503,
+      "median_us": 114.1065,
+      "max_us": 188.896,
+      "steps_over_1ms": 0
+    },
+    {
+      "cores": 64,
+      "batch": 16,
+      "variant": "FuseRow1",
+      "steps": 189,
+      "mean_us": 98.00930687830687,
+      "median_us": 92.40799999999999,
+      "max_us": 193.773,
+      "steps_over_1ms": 0
+    }
+  ]
+}

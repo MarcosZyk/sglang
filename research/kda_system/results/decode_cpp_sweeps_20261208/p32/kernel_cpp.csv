@@ -1,0 +1,2 @@
+cores,batch,cpp_base_us,cpp_fuse_us,cpp_paired_speedup,cpp_paired_saved_us,cpp_aa_median_pct,cpp_aa_max_pct,outer_base_us,outer_fuse_us,outer_paired_speedup,pairs
+32,8,101.76362698412697,81.84250793650793,1.2469162746833646,20.24215873015872,0.5633503160958753,0.7549491623541661,147.657246031746,127.10280952380954,1.1592941821749845,3

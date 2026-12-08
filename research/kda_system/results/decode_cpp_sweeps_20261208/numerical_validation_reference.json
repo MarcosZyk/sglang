@@ -1,0 +1,157 @@
+{
+  "complete": true,
+  "reused_without_model_load": true,
+  "scope": "Current B8 clock-on/off output/state equality; existing five-batch arithmetic/state equality. Sweep itself checks actual-service token parity and timing/workspace/affinity.",
+  "references": [
+    {
+      "path": "results/decode_cpp_clock_20261208/numerical_validation.json",
+      "sha256": "eb55802a61efe4d427f47079530879b01ce2545e2abb8a86d31d52b943642b50",
+      "validation": {
+        "complete": true,
+        "batch": 8,
+        "model_loads": 0,
+        "performance_samples": 0,
+        "reference": "Clock-disabled current Base, identical fresh captured state",
+        "checks": [
+          {
+            "variant": "FuseRow1",
+            "clock": false,
+            "bitwise": [
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "variant": "Base",
+            "clock": true,
+            "recorded_calls": 1,
+            "bitwise": [
+              true,
+              true,
+              true
+            ],
+            "finite": [
+              true,
+              true,
+              true
+            ]
+          },
+          {
+            "variant": "FuseRow1",
+            "clock": true,
+            "recorded_calls": 2,
+            "bitwise": [
+              true,
+              true,
+              true
+            ],
+            "finite": [
+              true,
+              true,
+              true
+            ]
+          }
+        ],
+        "clock_reset_clears_stale_entries": true,
+        "steady_workspace_growth_zero": true,
+        "timing_tensor_returned": false,
+        "python_syntax_passed": true,
+        "capture": "runs/decode_core_scaling_b8_20261208/p32/load0/captures/l0_s1/decode.pt"
+      }
+    },
+    {
+      "path": "results/decode_batch64_iomp_20261208/numerical_validation.json",
+      "sha256": "3e8124890e9d42cc52c09113ffbd018e24bf9c6c910e4460be6c1202d6d0fcc9",
+      "validation": {
+        "complete": true,
+        "model_loads": 0,
+        "performance_samples": 0,
+        "cores_setting": 64,
+        "runtime": "iomp",
+        "wait_policy": "PASSIVE",
+        "reference": "Base/P64 on identical constructed input and fresh state",
+        "capture_path": "research/kda_system/runs/decode_core_scaling_b8_20261208/p32/load0/captures/l0_s1/decode.pt",
+        "capture_sha256": "e2dc4abd41ac742add45ad40c1e9a81a3e15a3305cfcdca397d17fa912087818",
+        "checks": [
+          {
+            "batch": 1,
+            "output_conv_state_recurrent_state_bitwise": [
+              true,
+              true,
+              true
+            ],
+            "finite": [
+              true,
+              true,
+              true
+            ],
+            "workspace_growth_zero": true,
+            "fixture_construction": "Real B8 prefix"
+          },
+          {
+            "batch": 2,
+            "output_conv_state_recurrent_state_bitwise": [
+              true,
+              true,
+              true
+            ],
+            "finite": [
+              true,
+              true,
+              true
+            ],
+            "workspace_growth_zero": true,
+            "fixture_construction": "Real B8 prefix"
+          },
+          {
+            "batch": 4,
+            "output_conv_state_recurrent_state_bitwise": [
+              true,
+              true,
+              true
+            ],
+            "finite": [
+              true,
+              true,
+              true
+            ],
+            "workspace_growth_zero": true,
+            "fixture_construction": "Real B8 prefix"
+          },
+          {
+            "batch": 8,
+            "output_conv_state_recurrent_state_bitwise": [
+              true,
+              true,
+              true
+            ],
+            "finite": [
+              true,
+              true,
+              true
+            ],
+            "workspace_growth_zero": true,
+            "fixture_construction": "Real B8 prefix"
+          },
+          {
+            "batch": 16,
+            "output_conv_state_recurrent_state_bitwise": [
+              true,
+              true,
+              true
+            ],
+            "finite": [
+              true,
+              true,
+              true
+            ],
+            "workspace_growth_zero": true,
+            "fixture_construction": "Two real B8 copies with independent mutable state slots"
+          }
+        ],
+        "scope": "Batch task/arithmetic validation; no physical-core performance or full-service tensor parity claim"
+      }
+    }
+  ]
+}

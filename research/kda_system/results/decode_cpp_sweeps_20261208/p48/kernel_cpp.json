@@ -1,0 +1,24 @@
+{
+  "complete": true,
+  "rows": [
+    {
+      "cores": 48,
+      "batch": 8,
+      "cpp_base_us": 103.07897619047618,
+      "cpp_fuse_us": 85.5074126984127,
+      "cpp_paired_speedup": 1.2027182457215722,
+      "cpp_paired_saved_us": 17.333912698412696,
+      "cpp_aa_median_pct": 0.42369169888548885,
+      "cpp_aa_max_pct": 1.8051962160929031,
+      "outer_base_us": 151.10957936507936,
+      "outer_fuse_us": 132.07119047619048,
+      "outer_paired_speedup": 1.1381469009626686,
+      "pairs": 3
+    }
+  ],
+  "primary_metric": "decode_cpp_kernel_ms",
+  "scope": "C++ forward body, including checks, all stages and OpenMP fork/join; Python and torch.ops/C10 bridge excluded",
+  "timer": "two steady_clock timestamps, fixed thread-local storage, read after model timer",
+  "aa_is_descriptive": true,
+  "automatic_reruns": false
+}

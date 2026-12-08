@@ -1,0 +1,25 @@
+{
+  "all_samples_preserved": true,
+  "rows": [
+    {
+      "cores": 48,
+      "batch": 8,
+      "variant": "Base",
+      "steps": 378,
+      "mean_us": 103.2827328042328,
+      "median_us": 102.037,
+      "max_us": 200.291,
+      "steps_over_1ms": 0
+    },
+    {
+      "cores": 48,
+      "batch": 8,
+      "variant": "FuseRow1",
+      "steps": 189,
+      "mean_us": 86.03286772486773,
+      "median_us": 84.942,
+      "max_us": 178.17,
+      "steps_over_1ms": 0
+    }
+  ]
+}

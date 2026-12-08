@@ -1,0 +1,18 @@
+{
+  "complete": true,
+  "source_commit": "8c4a58e440571cb0bf93051f5c8a1cd3b14f57f2",
+  "measurement_code_commit": "3d2485547aa93db8b3f9f2b5e6ca1cc98b86635b",
+  "successful_model_loads": 4,
+  "unique_workloads": 8,
+  "warmup_requests": 32,
+  "main_requests": 72,
+  "effective_decode_batch_steps": 4536,
+  "all_restorations_passed": true,
+  "source_binary_model_and_openmp_identical": true,
+  "b8_input_output_hashes_equal_across_cores": true,
+  "outside_userspace_overlap_max": 0,
+  "all_archives_verified": true,
+  "publication_plot_generated": true,
+  "cross_core_timings_are_independent_configurations": true,
+  "model_load_and_sampling_seconds": 933.4175503253937
+}
