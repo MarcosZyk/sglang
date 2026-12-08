@@ -1,0 +1,58 @@
+{
+  "archives": [
+    {
+      "path": "raw/p32.tar.gz",
+      "bytes": 790770,
+      "sha256": "f835016e1a0e4a44f5fed4a821d76c453aa2906f3ccc5937f3e3d34f919f5198",
+      "captures_excluded": true,
+      "excluded_from_performance": false
+    },
+    {
+      "path": "raw/p48.tar.gz",
+      "bytes": 835225,
+      "sha256": "595216f2dd804c9a6087b95eea5ded68b0027cdaa9489370e3023e26c5248911",
+      "captures_excluded": true,
+      "excluded_from_performance": false
+    },
+    {
+      "path": "raw/p64.tar.gz",
+      "bytes": 868081,
+      "sha256": "6499dbae9ad41e3414a90409a7bf153217e99dbd81a9e2380dd94781ae6a57d7",
+      "captures_excluded": true,
+      "excluded_from_performance": false
+    },
+    {
+      "path": "raw/p80.tar.gz",
+      "bytes": 916956,
+      "sha256": "4c9c6bc674e03cd0f23b38af1fbc731f8f898dc3dc2d159574ee4581c7955590",
+      "captures_excluded": true,
+      "excluded_from_performance": false
+    },
+    {
+      "path": "raw/failed_scope_p48.tar.gz",
+      "bytes": 766869,
+      "sha256": "b2ab255f81674dbceb89689c0f28cadb8ea1e9ad90a2acadfddf605072f094f9",
+      "captures_excluded": true,
+      "excluded_from_performance": true
+    },
+    {
+      "path": "raw/failed_startup_p32.tar.gz",
+      "bytes": 703252,
+      "sha256": "9869ffe8f148ea78370b50ff39b40ca6d515ac2504cbd8b94fc37e2def10ecb6",
+      "captures_excluded": true,
+      "excluded_from_performance": true
+    }
+  ],
+  "capture_files": [
+    {
+      "path": "/workspace/research/kda_system/runs/decode_core_scaling_b8_20261208/p32/load0/captures/l0_s1/decode.pt",
+      "bytes": 72184809,
+      "sha256": "e2dc4abd41ac742add45ad40c1e9a81a3e15a3305cfcdca397d17fa912087818"
+    },
+    {
+      "path": "/workspace/research/kda_system/runs/decode_core_scaling_b8_20261208/p32/load0/captures/l0_s1/prefill.pt",
+      "bytes": 113865276,
+      "sha256": "f120096fab6754f058eb59c6d7a9aa4282125b1c4707c65dea59cf3ab4ed8f3a"
+    }
+  ]
+}

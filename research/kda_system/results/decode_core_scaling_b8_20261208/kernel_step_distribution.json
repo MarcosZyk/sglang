@@ -1,0 +1,45 @@
+{
+  "scope": "Existing main FuseRow1 traces only; pooled step distribution for diagnosis, not replacement for median of arm means; no new performance samples",
+  "rows": [
+    {
+      "cores": 32,
+      "steps": 189,
+      "mean_ms": 0.1291498201058201,
+      "median_ms": 0.127591,
+      "p95_ms": 0.137963,
+      "max_ms": 0.157716,
+      "above1ms": 0,
+      "above10ms": 0
+    },
+    {
+      "cores": 48,
+      "steps": 189,
+      "mean_ms": 0.2745032751322751,
+      "median_ms": 0.271142,
+      "p95_ms": 0.308962,
+      "max_ms": 0.324967,
+      "above1ms": 0,
+      "above10ms": 0
+    },
+    {
+      "cores": 64,
+      "steps": 189,
+      "mean_ms": 0.10481577777777777,
+      "median_ms": 0.103787,
+      "p95_ms": 0.112446,
+      "max_ms": 0.118334,
+      "above1ms": 0,
+      "above10ms": 0
+    },
+    {
+      "cores": 80,
+      "steps": 189,
+      "mean_ms": 1.5255143015873016,
+      "median_ms": 1.26966,
+      "p95_ms": 1.413582,
+      "max_ms": 26.344724,
+      "above1ms": 188,
+      "above10ms": 3
+    }
+  ]
+}
