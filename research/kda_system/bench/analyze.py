@@ -10,6 +10,7 @@ import tarfile
 assert Path("/.dockerenv").exists()
 parser = argparse.ArgumentParser()
 parser.add_argument("folder", help="run_once output load0 directory")
+parser.add_argument("--kernel-export", type=Path, help="Export C++ decode kernel and outer operator paired results")
 parser.add_argument("--decode-export", type=Path, help="Export one fixed-core decode batch sweep after isolation restoration")
 parser.add_argument("--capture", type=Path, help="Existing B8 fixture for untimed batch arithmetic/state validation")
 args = parser.parse_args()
@@ -60,6 +61,55 @@ if rows:
         writer.writeheader()
         writer.writerows(rows)
 print("PAIR_SUMMARY_COMPLETE", len(rows), flush=True)
+
+if args.kernel_export:
+    dest=args.kernel_export;dest.mkdir(parents=True,exist_ok=True)
+    run=root.parent
+    restored=json.loads((run/"isolation/restored.json").read_text())
+    assert restored["complete"] and not restored["errors"] and not restored["affinity_mismatches"]
+    assert status["config"]["decode_cpp_clock"] and not any(status["config"].get(k)
+        for k in ("decode_diagnostics","decode_cost_diagnostics","decode_design_diagnostics"))
+    traces=[json.loads(x) for x in (root/"layer_trace.jsonl").read_text().splitlines()]
+    exported=[]
+    for job in status["config"]["jobs"]:
+        assert job["kind"]=="decode" and job["contrast"]==["Base","FuseRow1"]
+        for sample in (r for r in raw if r["case"]==job["id"] and r["phase"]=="main"):
+            ts=[t for t in traces if t["control"]["sample"]==sample["sample"]]
+            assert [t["mode"] for t in ts]==["EXTEND"]+["DECODE"]*63
+            assert all(t["tokens"]==t["batch_size"]==job["batch"] and t["operator_calls"]==1
+                and t["decode_cpp_recorded_calls"]==20 and 0<t["decode_cpp_kernel_ms"]<=t["operator_ms"] for t in ts[1:])
+            assert all("cost_report" not in t and "design_report" not in t and "decode_native_diagnostic_ms" not in t for t in ts)
+            assert abs(statistics.mean(t["decode_cpp_kernel_ms"] for t in ts[1:])-sample["metrics"]["decode_cpp_kernel_ms"])<1e-12
+        cpp=next(r for r in rows if r["case"]==job["id"] and r["metric"]=="decode_cpp_kernel_ms")
+        outer=next(r for r in rows if r["case"]==job["id"] and r["metric"]=="decode_operator_ms")
+        saved=statistics.median(((p["A1"]+p["A2"])/2-p["C"])*1000 for p in records
+            if p["case"]==job["id"] and p["metric"]=="decode_cpp_kernel_ms")
+        exported.append({"cores":status["config"]["cores"],"batch":job["batch"],
+            "cpp_base_us":cpp["baseline_ms"]*1000,"cpp_fuse_us":cpp["candidate_ms"]*1000,
+            "cpp_paired_speedup":cpp["paired_ratio"],"cpp_paired_saved_us":saved,
+            "cpp_aa_median_pct":cpp["median_aa_pct"],"cpp_aa_max_pct":cpp["max_aa_pct"],
+            "outer_base_us":outer["baseline_ms"]*1000,"outer_fuse_us":outer["candidate_ms"]*1000,
+            "outer_paired_speedup":outer["paired_ratio"],"pairs":cpp["pairs"]})
+    (dest/"kernel_cpp.json").write_text(json.dumps({"complete":True,"rows":exported,
+        "primary_metric":"decode_cpp_kernel_ms","scope":"C++ forward body, including checks, all stages and OpenMP fork/join; Python and torch.ops/C10 bridge excluded",
+        "timer":"two steady_clock timestamps, fixed thread-local storage, read after model timer",
+        "aa_is_descriptive":True,"automatic_reruns":False},indent=2)+"\n")
+    for name,values in (("kernel_cpp.csv",exported),("kernel_pairs.csv",[p for p in records
+            if p["metric"] in ("decode_cpp_kernel_ms","decode_operator_ms")])):
+        with (dest/name).open("w",newline="") as f:
+            w=csv.DictWriter(f,fieldnames=list(values[0]));w.writeheader();w.writerows(values)
+    (dest/"provenance.json").write_text(json.dumps({"config":status["config"],
+        "source_sha256":status["source_sha256"],"native_receipt":status["native_receipt"],
+        "openmp_library_sha256":status["openmp_library_sha256"],
+        "input_sha256":status["input_sha256"],"output_sha256":status["output_sha256"],
+        "model_revision":status["model_revision"],"image_digest":status["image_digest"],
+        "analyzer_sha256":hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+        "restoration_complete":True},indent=2)+"\n")
+    archive=dest/f'raw_p{status["config"]["cores"]}.tar.gz'
+    with tarfile.open(archive,"w:gz") as tar:tar.add(run,arcname=run.name)
+    (dest/"raw_manifest.json").write_text(json.dumps({"archives":[{"path":archive.name,
+        "bytes":archive.stat().st_size,"sha256":hashlib.sha256(archive.read_bytes()).hexdigest()}]},indent=2)+"\n")
+    print(json.dumps({"complete":True,"kernel_cpp_rows":exported},indent=2),flush=True)
 
 if args.decode_export:
     assert args.capture, "Existing B8 fixture required for batch validation"

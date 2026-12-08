@@ -52,6 +52,7 @@ def install():
               "kda_short_conv_20261127","kda_short_conv_fused_v2_20261128","kda_cache_vecnorm"):
   torch.ops.load_library(str(BUILD/name/(name+".so")))
  graph=torch.ops.kda_paper_balanced_20261207
+ cpp_clock=os.environ.get("AMX_DECODE_CPP_CLOCK")=="1"
  def operator(*args,**kwargs):
   assert not kwargs and len(args)==20
   c=control();r=_LAYER.get();m=_MODEL.get();values=list(args)
@@ -83,6 +84,7 @@ def install():
   if m is not None:m["kda_calls"]+=1;m["kda_operator_ms"]+=elapsed
   if r is not None:
    r["operator_calls"]+=1;r["operator_ms"]+=elapsed
+   if decode and cpp_clock:r["decode_cpp_call_index"]=m["kda_calls"]-1
    if not decode:
     r["operator_phase_ms"]={k:float(v) for k,v in zip(PHASES,graph.clocks())}
    elif times is not None:r["decode_native_diagnostic_ms"]=times.tolist()
@@ -114,6 +116,7 @@ def install():
   r={"control":c,"mode":forward_batch.forward_mode.name,"tokens":int(positions.numel()),
    "batch_size":int(forward_batch.batch_size),"kda_calls":0,"kda_operator_ms":0.,
    "counters_before":before,"workers":WORKERS,"layers":[]}
+  if cpp_clock:decode_route.OP.reset_cpp_clocks(r["mode"]=="DECODE")
   token=_MODEL.set(r);start=time.perf_counter_ns()
   try:return oldmodel(self,input_ids,positions,forward_batch,*args,**kwargs)
   finally:
@@ -123,7 +126,12 @@ def install():
     from . import pool as pool_runtime
     r["pool_diagnostic"]=dict(pool_runtime.POOL.stats())
    if sys.exc_info()[0] is None:assert r["kda_calls"]==20 and len(r["layers"])==1,r
-   for item in r.pop("layers"):append(TRACE,item)
+   for item in r.pop("layers"):
+    if cpp_clock and r["mode"]=="DECODE":
+     value,n=decode_route.OP.read_cpp_clock(item.pop("decode_cpp_call_index"))
+     assert n==r["kda_calls"]==20,(n,r["kda_calls"])
+     item["decode_cpp_kernel_ms"]=float(value);item["decode_cpp_recorded_calls"]=n
+    append(TRACE,item)
    append(MTRACE,r)
  model.KimiLinearForCausalLM.forward=whole
  print("PAPER_CLEAN_INSTRUMENTATION_READY",flush=True)

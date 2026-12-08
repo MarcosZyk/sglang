@@ -14,6 +14,9 @@ assert CFG.get("jobs"),"Explicit minimal jobs required"
 assert float(CFG["time_budget_seconds"])>0,"Time budget must be positive"
 assert P in (32,48,64,80),"Supported physical core counts: 32,48,64,80"
 assert not any(k in CFG for k in ("loads","blocks","start_load","replicate_blocks")),"One process per configuration"
+diagnostic=any(CFG.get(k) for k in ("decode_diagnostics","decode_cost_diagnostics","decode_design_diagnostics"))
+CFG.setdefault("decode_cpp_clock",not diagnostic)
+assert not (CFG["decode_cpp_clock"] and diagnostic),"Production C++ clocks cannot use a diagnostic replacement operator"
 for job in CFG["jobs"]:
  assert job["kind"] in ("prefill","decode") and len(job["contrast"])==2
  allowed={"G","S1","S2","S3","S64","Shared"} if job["kind"]=="prefill" else {"Base","FuseRow1"}
@@ -123,6 +126,9 @@ def generate(job,name,phase,arm,detail=False,capture=False):
   assert all(x["tokens"]==x["batch_size"]==B for x in layers[1:]),[(x["tokens"],x["batch_size"]) for x in layers]
   metric={"decode_operator_ms":statistics.mean(x["operator_ms"] for x in layers[1:]),
    "layer1_ms":statistics.mean(x["layer_ms"] for x in layers[1:])}
+  if CFG["decode_cpp_clock"]:
+   assert all(0<x["decode_cpp_kernel_ms"]<=x["operator_ms"] for x in layers[1:])
+   metric["decode_cpp_kernel_ms"]=statistics.mean(x["decode_cpp_kernel_ms"] for x in layers[1:])
  else:
   l,m=layers[0],models[0]
   assert l["mode"]==m["mode"]=="EXTEND" and l["tokens"]==L and l["batch_size"]==B==1 and l["prefix_lens"]==[0],l
@@ -178,6 +184,7 @@ try:
  "AMX_KDA_SCRATCH_AUDIT":"1","AMX_DECODE_DIAGNOSTICS":"1" if CFG.get("decode_diagnostics") else "0",
  "AMX_DECODE_COST_DIAGNOSTICS":"1" if CFG.get("decode_cost_diagnostics") else "0",
  "AMX_DECODE_DESIGN_DIAGNOSTICS":"1" if CFG.get("decode_design_diagnostics") else "0",
+ "AMX_DECODE_CPP_CLOCK":"1" if CFG["decode_cpp_clock"] else "0",
  "AMX_MOE_WORKSPACE_MAX_TOKENS":str(max_tokens),
  "AMX_COOP_MAX_PREFILL_TOKENS":str(max_tokens),"AMX_POOL_MAX_BYTES":str(8<<30),
  "SGLANG_CPU_OMP_THREADS_BIND":",".join(map(str,cpus)),"OMP_NUM_THREADS":str(P),"OMP_THREAD_LIMIT":str(P),

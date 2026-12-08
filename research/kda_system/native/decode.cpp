@@ -15,6 +15,16 @@ using V=at::vec::Vectorized<float>;
 constexpr int D=128;
 using Time=std::chrono::steady_clock;
 double ms(){return std::chrono::duration<double,std::milli>(Time::now().time_since_epoch()).count();}
+// Benchmark clock: fixed storage, two timestamps per complete C++ invocation.
+// Reset/read on the model's calling thread outside its timed forward.
+struct CppClockBook {bool enabled=false;int64_t count=0;std::array<int64_t,32> elapsed_ns{};};
+thread_local CppClockBook cpp_clocks;
+int64_t clock_ns(){return std::chrono::duration_cast<std::chrono::nanoseconds>(Time::now().time_since_epoch()).count();}
+void reset_cpp_clocks(bool enabled){cpp_clocks.enabled=enabled;cpp_clocks.count=0;}
+std::tuple<double,int64_t> read_cpp_clock(int64_t index){
+ TORCH_CHECK(index>=0 && index<cpp_clocks.count,"recorded C++ call index");
+ return {double(cpp_clocks.elapsed_ns[index])*1e-6,cpp_clocks.count};
+}
 inline __m512 loadbf(const BF* p){
  return _mm512_castsi512_ps(_mm512_slli_epi32(_mm512_cvtepu16_epi32(_mm256_loadu_si256((const __m256i*)p)),16));
 }
@@ -187,6 +197,7 @@ std::tuple<at::Tensor,c10::optional<at::Tensor>> forward(const at::Tensor& x,con
  const at::Tensor& state,const at::Tensor& idx,const at::Tensor& qkv,const at::Tensor& core,
  const at::Tensor& output,double lower,double eps,int64_t mode,int64_t style,int64_t unroll,
  bool preserve,bool profile){
+ const int64_t cpp_started=cpp_clocks.enabled?clock_ns():0;
  TORCH_CHECK(x.device().is_cpu() && x.scalar_type()==at::kBFloat16 && x.dim()==2 && x.stride(1)==1,"BF16 x [B,3HD]");
  int64_t B=x.size(0),H=state.size(1),C=3*H*D;
  TORCH_CHECK(B>0 && B<=16 && H==32 && x.size(1)==C,"A3B B1..16 H32 D128 only");
@@ -261,11 +272,18 @@ std::tuple<at::Tensor,c10::optional<at::Tensor>> forward(const at::Tensor& x,con
  if(profile)times[3]=ms()-t+times[0]+times[1]; // staged total; fused total
  c10::optional<at::Tensor> timing;
  if(profile){timing=at::empty({4},state.options());std::copy(times.begin(),times.end(),timing->data_ptr<float>());}
+ if(cpp_clocks.enabled){
+  const int64_t finished=clock_ns();
+  TORCH_CHECK(cpp_clocks.count<int64_t(cpp_clocks.elapsed_ns.size()),"C++ clock call capacity");
+  cpp_clocks.elapsed_ns[cpp_clocks.count++]=finished-cpp_started;
+ }
  return {output,timing};
 }
 
 }
 TORCH_LIBRARY(kda_decode_custom,m){
+ m.def("reset_cpp_clocks(bool enabled) -> ()",kda_decode_custom::reset_cpp_clocks);
+ m.def("read_cpp_clock(int index) -> (float,int)",kda_decode_custom::read_cpp_clock);
  m.def("pack(Tensor weight, Tensor? conv_bias, Tensor A_log, Tensor dt_bias, Tensor? norm_weight, Tensor? norm_bias) -> Tensor[]");
  m.def("forward(Tensor mixed, Tensor raw_gate, Tensor raw_beta, Tensor raw_norm_gate, Tensor[] constants, Tensor(a!) conv_state, Tensor(b!) state, Tensor indices, Tensor(c!) conv_out, Tensor(d!) core_out, Tensor(e!) output, float lower_bound, float eps, int mode, int style, int unroll, bool preserve_bf16_round, bool profile) -> (Tensor(e!), Tensor?)");
 }
