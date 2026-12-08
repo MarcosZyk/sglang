@@ -1,0 +1,25 @@
+{
+  "complete": true,
+  "model_loads": 0,
+  "performance_samples": 0,
+  "functional_checks": 20,
+  "production_source_sha256": "2d31376553591f80f3ca5d226401bbfa13ae4ac73d04e11a7d59cc8143143c8e",
+  "production_binary_sha256": "d233b341504687fc2a4d89a96e41994d91c634bff6aa6199abbd2833569aedc7",
+  "source_sha256": {
+    "bench/decode_cache.py": "9a9719463b500446326e323b015a23e59f50378c7337b532b9e6acfa598c0e75",
+    "bench/verify_decode.py": "62f60d2ed0c8acee74302bdaa638f394336ecc8338d42c776fd536d65fa1d1f6",
+    "bench/run_once.py": "fb430edd65d6c1afe8cf3b051ff47bc19cd04bf476e096921e4d4d805763a333",
+    "bench/analyze.py": "5685fc5ef91e05864b2b5b97affdb330d756e3e7fb16b23b18bf4805f168464d",
+    "bench/openmp_config.py": "424c72790bff8ffa32b86b595ede3cee53b8badc9234937ccd51039447a976a6",
+    "bench/diagnose_decode_workload.py": "9c8f09adb740dcffd343a3832f9eb31ad56a4db0db1112694e5bd025db8109bc",
+    "bench/diagnose_decode_cost.py": "400ddd2912c7371054a2d10416131f3992d03b9a6de23108284a8b8bd6513c86",
+    "runtime/decode.py": "5e9dffb8819023193b622bad3ff549edc0564a7936651d689d6af104d2b63d98",
+    "runtime/serving.py": "995652451614188725527c484906429870333c61eb6e246ecfdd06955e11f476"
+  },
+  "python_and_bash_syntax_passed": true,
+  "serving_hook_import_passed": true,
+  "no_host_isolation_or_container_configuration_changed": true,
+  "no_new_performance_claims": true,
+  "historical_numbers_preserved": true,
+  "cold_policy": "cold_all"
+}

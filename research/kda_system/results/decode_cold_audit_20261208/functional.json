@@ -1,0 +1,446 @@
+{
+  "complete": true,
+  "model_loads": 0,
+  "performance_samples": 0,
+  "reference": "Independent dense Torch equations; FP64 recurrence/norm, original FP32 conv and BF16 boundaries",
+  "tolerance": {
+    "state_rtol": 2e-05,
+    "state_atol": 2e-05,
+    "output_rtol": 0.0078125,
+    "output_atol": 0.001
+  },
+  "checks": [
+    {
+      "case": "real_B1",
+      "batch": 1,
+      "workers": 64,
+      "variant": "Base",
+      "conv_state_bitwise": true,
+      "cold_warm_bitwise": true,
+      "workspace_growth_zero": true,
+      "state_max_abs": 2.384185791015625e-07,
+      "output_max_abs": 0.0,
+      "cold_event": {
+        "policy": "cold_all",
+        "calls": 1,
+        "ranges": 14,
+        "flushed_bytes": 2466560,
+        "active_slots": 1,
+        "preparation_ns": 381466,
+        "outside_cpp_clock": true,
+        "no_team_prime": true
+      }
+    },
+    {
+      "case": "real_B1",
+      "batch": 1,
+      "workers": 64,
+      "variant": "FuseRow1",
+      "conv_state_bitwise": true,
+      "cold_warm_bitwise": true,
+      "workspace_growth_zero": true,
+      "state_max_abs": 2.384185791015625e-07,
+      "output_max_abs": 0.0,
+      "cold_event": {
+        "policy": "cold_all",
+        "calls": 2,
+        "ranges": 14,
+        "flushed_bytes": 2466560,
+        "active_slots": 1,
+        "preparation_ns": 396456,
+        "outside_cpp_clock": true,
+        "no_team_prime": true
+      }
+    },
+    {
+      "case": "synthetic_B1",
+      "batch": 1,
+      "workers": 64,
+      "variant": "Base",
+      "conv_state_bitwise": true,
+      "cold_warm_bitwise": true,
+      "workspace_growth_zero": true,
+      "state_max_abs": 1.4901161193847656e-08,
+      "output_max_abs": 0.00048828125,
+      "cold_event": {
+        "policy": "cold_all",
+        "calls": 3,
+        "ranges": 13,
+        "flushed_bytes": 2540288,
+        "active_slots": 1,
+        "preparation_ns": 308760,
+        "outside_cpp_clock": true,
+        "no_team_prime": true
+      }
+    },
+    {
+      "case": "synthetic_B1",
+      "batch": 1,
+      "workers": 64,
+      "variant": "FuseRow1",
+      "conv_state_bitwise": true,
+      "cold_warm_bitwise": true,
+      "workspace_growth_zero": true,
+      "state_max_abs": 1.4901161193847656e-08,
+      "output_max_abs": 0.00048828125,
+      "cold_event": {
+        "policy": "cold_all",
+        "calls": 4,
+        "ranges": 13,
+        "flushed_bytes": 2540288,
+        "active_slots": 1,
+        "preparation_ns": 329769,
+        "outside_cpp_clock": true,
+        "no_team_prime": true
+      }
+    },
+    {
+      "case": "synthetic_B2",
+      "batch": 2,
+      "workers": 64,
+      "variant": "Base",
+      "conv_state_bitwise": true,
+      "cold_warm_bitwise": true,
+      "workspace_growth_zero": true,
+      "state_max_abs": 1.4901161193847656e-08,
+      "output_max_abs": 6.103515625e-05,
+      "cold_event": {
+        "policy": "cold_all",
+        "calls": 5,
+        "ranges": 13,
+        "flushed_bytes": 4867392,
+        "active_slots": 2,
+        "preparation_ns": 537316,
+        "outside_cpp_clock": true,
+        "no_team_prime": true
+      }
+    },
+    {
+      "case": "synthetic_B2",
+      "batch": 2,
+      "workers": 64,
+      "variant": "FuseRow1",
+      "conv_state_bitwise": true,
+      "cold_warm_bitwise": true,
+      "workspace_growth_zero": true,
+      "state_max_abs": 1.4901161193847656e-08,
+      "output_max_abs": 6.103515625e-05,
+      "cold_event": {
+        "policy": "cold_all",
+        "calls": 6,
+        "ranges": 13,
+        "flushed_bytes": 4867392,
+        "active_slots": 2,
+        "preparation_ns": 462076,
+        "outside_cpp_clock": true,
+        "no_team_prime": true
+      }
+    },
+    {
+      "case": "synthetic_B4",
+      "batch": 4,
+      "workers": 64,
+      "variant": "Base",
+      "conv_state_bitwise": true,
+      "cold_warm_bitwise": true,
+      "workspace_growth_zero": true,
+      "state_max_abs": 2.9802322387695312e-08,
+      "output_max_abs": 0.0001220703125,
+      "cold_event": {
+        "policy": "cold_all",
+        "calls": 7,
+        "ranges": 15,
+        "flushed_bytes": 9571264,
+        "active_slots": 4,
+        "preparation_ns": 997767,
+        "outside_cpp_clock": true,
+        "no_team_prime": true
+      }
+    },
+    {
+      "case": "synthetic_B4",
+      "batch": 4,
+      "workers": 64,
+      "variant": "FuseRow1",
+      "conv_state_bitwise": true,
+      "cold_warm_bitwise": true,
+      "workspace_growth_zero": true,
+      "state_max_abs": 2.9802322387695312e-08,
+      "output_max_abs": 0.0001220703125,
+      "cold_event": {
+        "policy": "cold_all",
+        "calls": 8,
+        "ranges": 15,
+        "flushed_bytes": 9571264,
+        "active_slots": 4,
+        "preparation_ns": 1113518,
+        "outside_cpp_clock": true,
+        "no_team_prime": true
+      }
+    },
+    {
+      "case": "synthetic_B8",
+      "batch": 8,
+      "workers": 32,
+      "variant": "Base",
+      "conv_state_bitwise": true,
+      "cold_warm_bitwise": true,
+      "workspace_growth_zero": true,
+      "state_max_abs": 2.9802322387695312e-08,
+      "output_max_abs": 0.0001220703125,
+      "cold_event": {
+        "policy": "cold_all",
+        "calls": 9,
+        "ranges": 13,
+        "flushed_bytes": 18830016,
+        "active_slots": 8,
+        "preparation_ns": 1543777,
+        "outside_cpp_clock": true,
+        "no_team_prime": true
+      }
+    },
+    {
+      "case": "synthetic_B8",
+      "batch": 8,
+      "workers": 32,
+      "variant": "FuseRow1",
+      "conv_state_bitwise": true,
+      "cold_warm_bitwise": true,
+      "workspace_growth_zero": true,
+      "state_max_abs": 2.9802322387695312e-08,
+      "output_max_abs": 0.0001220703125,
+      "cold_event": {
+        "policy": "cold_all",
+        "calls": 10,
+        "ranges": 13,
+        "flushed_bytes": 18830016,
+        "active_slots": 8,
+        "preparation_ns": 1542639,
+        "outside_cpp_clock": true,
+        "no_team_prime": true
+      }
+    },
+    {
+      "case": "synthetic_B8",
+      "batch": 8,
+      "workers": 48,
+      "variant": "Base",
+      "conv_state_bitwise": true,
+      "cold_warm_bitwise": true,
+      "workspace_growth_zero": true,
+      "state_max_abs": 2.9802322387695312e-08,
+      "output_max_abs": 0.0001220703125,
+      "cold_event": {
+        "policy": "cold_all",
+        "calls": 11,
+        "ranges": 13,
+        "flushed_bytes": 18830016,
+        "active_slots": 8,
+        "preparation_ns": 1638880,
+        "outside_cpp_clock": true,
+        "no_team_prime": true
+      }
+    },
+    {
+      "case": "synthetic_B8",
+      "batch": 8,
+      "workers": 48,
+      "variant": "FuseRow1",
+      "conv_state_bitwise": true,
+      "cold_warm_bitwise": true,
+      "workspace_growth_zero": true,
+      "state_max_abs": 2.9802322387695312e-08,
+      "output_max_abs": 0.0001220703125,
+      "cold_event": {
+        "policy": "cold_all",
+        "calls": 12,
+        "ranges": 13,
+        "flushed_bytes": 18830016,
+        "active_slots": 8,
+        "preparation_ns": 1526688,
+        "outside_cpp_clock": true,
+        "no_team_prime": true
+      }
+    },
+    {
+      "case": "synthetic_B8",
+      "batch": 8,
+      "workers": 64,
+      "variant": "Base",
+      "conv_state_bitwise": true,
+      "cold_warm_bitwise": true,
+      "workspace_growth_zero": true,
+      "state_max_abs": 2.9802322387695312e-08,
+      "output_max_abs": 0.0001220703125,
+      "cold_event": {
+        "policy": "cold_all",
+        "calls": 13,
+        "ranges": 13,
+        "flushed_bytes": 18830016,
+        "active_slots": 8,
+        "preparation_ns": 1696374,
+        "outside_cpp_clock": true,
+        "no_team_prime": true
+      }
+    },
+    {
+      "case": "synthetic_B8",
+      "batch": 8,
+      "workers": 64,
+      "variant": "FuseRow1",
+      "conv_state_bitwise": true,
+      "cold_warm_bitwise": true,
+      "workspace_growth_zero": true,
+      "state_max_abs": 2.9802322387695312e-08,
+      "output_max_abs": 0.0001220703125,
+      "cold_event": {
+        "policy": "cold_all",
+        "calls": 14,
+        "ranges": 13,
+        "flushed_bytes": 18830016,
+        "active_slots": 8,
+        "preparation_ns": 1655757,
+        "outside_cpp_clock": true,
+        "no_team_prime": true
+      }
+    },
+    {
+      "case": "synthetic_B8",
+      "batch": 8,
+      "workers": 80,
+      "variant": "Base",
+      "conv_state_bitwise": true,
+      "cold_warm_bitwise": true,
+      "workspace_growth_zero": true,
+      "state_max_abs": 2.9802322387695312e-08,
+      "output_max_abs": 0.0001220703125,
+      "cold_event": {
+        "policy": "cold_all",
+        "calls": 15,
+        "ranges": 13,
+        "flushed_bytes": 18830016,
+        "active_slots": 8,
+        "preparation_ns": 1527104,
+        "outside_cpp_clock": true,
+        "no_team_prime": true
+      }
+    },
+    {
+      "case": "synthetic_B8",
+      "batch": 8,
+      "workers": 80,
+      "variant": "FuseRow1",
+      "conv_state_bitwise": true,
+      "cold_warm_bitwise": true,
+      "workspace_growth_zero": true,
+      "state_max_abs": 2.9802322387695312e-08,
+      "output_max_abs": 0.0001220703125,
+      "cold_event": {
+        "policy": "cold_all",
+        "calls": 16,
+        "ranges": 13,
+        "flushed_bytes": 18830016,
+        "active_slots": 8,
+        "preparation_ns": 1412789,
+        "outside_cpp_clock": true,
+        "no_team_prime": true
+      }
+    },
+    {
+      "case": "synthetic_B16",
+      "batch": 16,
+      "workers": 64,
+      "variant": "Base",
+      "conv_state_bitwise": true,
+      "cold_warm_bitwise": true,
+      "workspace_growth_zero": true,
+      "state_max_abs": 2.9802322387695312e-08,
+      "output_max_abs": 0.000244140625,
+      "cold_event": {
+        "policy": "cold_all",
+        "calls": 17,
+        "ranges": 13,
+        "flushed_bytes": 37446912,
+        "active_slots": 16,
+        "preparation_ns": 3247502,
+        "outside_cpp_clock": true,
+        "no_team_prime": true
+      }
+    },
+    {
+      "case": "synthetic_B16",
+      "batch": 16,
+      "workers": 64,
+      "variant": "FuseRow1",
+      "conv_state_bitwise": true,
+      "cold_warm_bitwise": true,
+      "workspace_growth_zero": true,
+      "state_max_abs": 2.9802322387695312e-08,
+      "output_max_abs": 0.000244140625,
+      "cold_event": {
+        "policy": "cold_all",
+        "calls": 18,
+        "ranges": 13,
+        "flushed_bytes": 37446912,
+        "active_slots": 16,
+        "preparation_ns": 3318571,
+        "outside_cpp_clock": true,
+        "no_team_prime": true
+      }
+    },
+    {
+      "case": "bounded_gate_B2",
+      "batch": 2,
+      "workers": 64,
+      "variant": "Base",
+      "conv_state_bitwise": true,
+      "cold_warm_bitwise": true,
+      "workspace_growth_zero": true,
+      "state_max_abs": 1.4901161193847656e-08,
+      "output_max_abs": 0.0,
+      "cold_event": {
+        "policy": "cold_all",
+        "calls": 19,
+        "ranges": 15,
+        "flushed_bytes": 4917056,
+        "active_slots": 2,
+        "preparation_ns": 458351,
+        "outside_cpp_clock": true,
+        "no_team_prime": true
+      }
+    },
+    {
+      "case": "bounded_gate_B2",
+      "batch": 2,
+      "workers": 64,
+      "variant": "FuseRow1",
+      "conv_state_bitwise": true,
+      "cold_warm_bitwise": true,
+      "workspace_growth_zero": true,
+      "state_max_abs": 1.4901161193847656e-08,
+      "output_max_abs": 0.0,
+      "cold_event": {
+        "policy": "cold_all",
+        "calls": 20,
+        "ranges": 15,
+        "flushed_bytes": 4917056,
+        "active_slots": 2,
+        "preparation_ns": 498519,
+        "outside_cpp_clock": true,
+        "no_team_prime": true
+      }
+    }
+  ],
+  "base_native_all_bitwise": true,
+  "cpp_clock_one_call": true,
+  "unaligned_range_coverage": true,
+  "inactive_slots_rejected": true,
+  "cache_control": {
+    "source_sha256": "cf5613016ecd85621ee31402205b0caff6e47faafbd0aae4aa9ed558c8d5b583",
+    "binary_sha256": "5e34abc343ff9a9eb756ebf39c918ebb6689ddf3a2d1994c98f2d4487a1e205c",
+    "scope": "Aligned CLFLUSHOPT data ranges, MFENCE before/SFENCE after; benchmark preparation outside kernel clock"
+  },
+  "production_source_sha256": "2d31376553591f80f3ca5d226401bbfa13ae4ac73d04e11a7d59cc8143143c8e",
+  "production_binary_sha256": "d233b341504687fc2a4d89a96e41994d91c634bff6aa6199abbd2833569aedc7",
+  "verification_source_sha256": "62f60d2ed0c8acee74302bdaa638f394336ecc8338d42c776fd536d65fa1d1f6"
+}

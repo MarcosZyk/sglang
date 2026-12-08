@@ -1,0 +1,41 @@
+{
+  "scope": "Untimed backend identification, not a latency sample",
+  "model_loads": 0,
+  "performance_samples": 0,
+  "torch_version": "2.14.0+cpu",
+  "openmp_dynamic_readback": 0,
+  "torch_thread_budget": 48,
+  "input_shapes": [
+    [
+      2,
+      8,
+      128
+    ],
+    [
+      2,
+      128,
+      4096
+    ]
+  ],
+  "input_strides": [
+    [
+      128,
+      12576,
+      1
+    ],
+    [
+      524288,
+      1,
+      128
+    ]
+  ],
+  "onednn_amx_matmul_observed": true,
+  "actual_bmm_team_size_measured": false,
+  "log_sha256": "740af1da2274231fea50ea0fdba1ecb44aa98c503de9514d0e687e33c192be8e",
+  "functional_affinity": "CPUs 116-119, PASSIVE; worker counts verify task partition only, no physical-core performance claims",
+  "serving_hook_import_passed": true,
+  "functional_checks": 20,
+  "max_state_abs_error": 2.384185791015625e-07,
+  "max_output_abs_error": 0.00048828125,
+  "production_unchanged": true
+}

@@ -1,5 +1,7 @@
 # Decode C++ kernel：固定核数与固定负载扫描
 
+> 2026-12-08 缓存协议更新：本表为自然 serving cache 条件，没有逐调用 cold_all 保证。原始值和图表不改，待同协议重测前不作为冷缓存论文结果。原因及新执行入口见[冷缓存审计](../decode_cold_audit_20261208/REPORT_CN.md)。
+
 固定64物理核，CPU-native FuseRow1相对GPU-design CPU Base的完整C++ kernel配对收益为 **1.184–1.639×**，B2最高。固定B8，**64核最快，核数扩展仍非单调**；这次非单调发生在C++函数内部的完整时延中。本轮只采数据，没有修改计算/并行代码，也没有新增阶段或worker探针。
 
 | Batch（64核） | GPU-design CPU Base (μs) | CPU-native FuseRow1 (μs) | 直接配对收益 | C++ A/A median / max |
