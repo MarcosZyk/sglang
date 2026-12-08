@@ -1,6 +1,6 @@
 """Docker-only quantitative decode runtime diagnosis; production native unchanged."""
 from pathlib import Path
-import argparse, collections, hashlib, json, os, statistics, subprocess, sys, time
+import argparse, collections, csv, hashlib, json, os, statistics, subprocess, sys, time
 PACKAGE=Path(__file__).resolve().parent.parent
 BUILD=PACKAGE/"build/native/decode_cost"
 def build():
@@ -259,17 +259,22 @@ def install():
         old_append(path,row)
     serving.append=append
 
-def summarize(runs,out):
+def summarize(runs,out,service80_run=None):
     assert Path("/.dockerenv").exists()
     os.sched_setaffinity(0,{118})
     def read(p):return json.loads(p.read_text())
     def lines(p):return [json.loads(x) for x in p.read_text().splitlines()]
-    result={"scope":"Quantitative diagnosis; not paper scaling replacement","micro":{},"service":{}}
+    runtime=read(runs/"p48/status.json").get("openmp_runtime","gomp")
+    result={"scope":"Quantitative runtime validation; not paper scaling replacement","openmp_runtime":runtime,"micro":{},"service":{}}
     for P in (48,64,80):
         d=runs/("p"+str(P));status=read(d/"status.json")
         assert status["complete"] and all(status["diagnostic_math_bitwise"].values())
         restored=read(d/"isolation/restored.json");assert restored["complete"] and not restored["errors"]
         rows=lines(d/"breakdown.jsonl");groups=[]
+        if runtime=="iomp":
+            assert status["worker_retention"]["new_workers_after_bmm"]==0
+            retained=set(status["worker_retention"]["before_worker_tids"])
+            assert all(set(s["worker_tids"])==retained for r in rows for s in r["stages"])
         for kind in ("steady","bmm","guarded_bmm"):
             for op in ("empty","Base","FuseRow1"):
                 selected=[r for r in rows if r["kind"]==kind and r["operation"]==op]
@@ -285,51 +290,108 @@ def summarize(runs,out):
             "guarded_bmm_max_abs_error":status["guarded_bmm_max_abs_error"],
             "diagnostic_math_bitwise":status["diagnostic_math_bitwise"],
             "production_binary_sha256":status["production_binary_sha256"],
-            "isolation_restored":restored["complete"]}
+            "isolation_restored":restored["complete"],
+            "worker_retention":status.get("worker_retention"),
+            "openmp_runtime":status.get("openmp_runtime","gomp"),
+            "preloaded_library_sha256":status.get("preloaded_library_sha256"),
+            "worker_cpu_order":status["worker_cpu_order"]}
         if P==64:continue # Existing P64 service reference plus this micro control is sufficient.
-        d=runs/("service"+str(P));status=read(d/"load0/status.json")
+        d=runs/(service80_run if P==80 and service80_run else "service"+str(P));status=read(d/"load0/status.json")
         assert status["complete"] and status["server_exited"]
         restored=read(d/"isolation/restored.json");assert restored["complete"] and not restored["errors"]
         rows=[r for r in lines(d/"load0/layer_trace.jsonl") if r["control"]["phase"]=="main" and r["mode"]=="DECODE"]
         assert len(rows)==189 and all(r["batch_size"]==8 and r["tokens"]==8 for r in rows)
         groups={}
-        for variant in ("FuseRow1","FuseRow1GuardedBmm"):
+        variants=status["config"]["jobs"][0]["contrast"]
+        domains=[range(8,40),range(48,80),range(88,120)]
+        cpus=[domains[i%3][i//3] for i in range(P)]
+        stable_tids=None;tid_changes=0
+        for row in rows:
+            for raw in row["cost_report"]:
+                if raw[0][0]==0:continue
+                workers=raw[1:1+P];tids={w[2] for w in workers}
+                assert len(tids)==P and [w[3] for w in workers]==cpus
+                if stable_tids is None:stable_tids=tids
+                tid_changes+=len(tids-stable_tids)
+                if runtime=="iomp":assert tids==stable_tids
+        for variant in variants:
             selected=[r for r in rows if r["control"]["variant"]==variant]
-            costs=[]
+            assert len(selected)==(126 if variant==variants[0] else 63)
+            costs=[];per_stage=[]
             for r in selected:
-                raw=r["cost_report"][0];t0,t1=raw[0][:2];workers=raw[1:1+P]
-                assert len({w[2] for w in workers})==P
-                domains=[range(8,40),range(48,80),range(88,120)]
-                assert [w[3] for w in workers]==[domains[i%3][i//3] for i in range(P)]
-                latest_entry=max(w[0] for w in workers);latest_done=max(w[1] for w in workers)
-                prefix=44 if P==48 else 64 # Fixed index groups matching the prior structural BMM check.
-                phase=(t1-t0)/1000;native=r["cost_native_us"];operator=r["operator_ms"]*1000
+                stages=[]
+                for raw in r["cost_report"]:
+                    if raw[0][0]==0:continue
+                    t0,t1=raw[0][:2];workers=raw[1:1+P]
+                    latest_entry=max(w[0] for w in workers);latest_done=max(w[1] for w in workers)
+                    stages.append({"parallel_us":(t1-t0)/1000,
+                        "latest_entry_us":(latest_entry-t0)/1000,
+                        "tail_after_latest_entry_us":(latest_done-latest_entry)/1000,
+                        "after_last_worker_us":(t1-latest_done)/1000,
+                        "max_worker_work_us":max((w[1]-w[0])/1000 for w in workers)})
+                assert len(stages)==(3 if variant=="Base" else 1)
+                per_stage.append(stages)
+                phase=sum(s["parallel_us"] for s in stages)
+                native=r["cost_native_us"];operator=r["operator_ms"]*1000
                 costs.append({"operator_us":operator,"native_us":native,"parallel_us":phase,
-                   "latest_entry_us":(latest_entry-t0)/1000,
-                   "tail_after_latest_entry_us":(latest_done-latest_entry)/1000,
-                   "after_last_worker_us":(t1-latest_done)/1000,
-                   "max_worker_work_us":max((w[1]-w[0])/1000 for w in workers),
+                   "latest_entry_us":stages[0]["latest_entry_us"],
+                   "tail_after_latest_entry_us":sum(s["tail_after_latest_entry_us"] for s in stages),
+                   "after_last_worker_us":sum(s["after_last_worker_us"] for s in stages),
+                   "max_worker_work_us":max(s["max_worker_work_us"] for s in stages),
                    "native_outside_parallel_us":native-phase,
                    "outside_native_us":operator-native,"bmm_us":r["gate_bmm_us"],
-                   "bmm_plus_operator_us":r["gate_bmm_us"]+operator,
-                   "early_workers_entry_us":statistics.mean((w[0]-t0)/1000 for w in workers[:prefix]),
-                   "late_workers_entry_us":statistics.mean((w[0]-t0)/1000 for w in workers[prefix:]) if P>prefix else 0.})
+                   "bmm_plus_operator_us":r["gate_bmm_us"]+operator})
             groups[variant]={"steps":len(selected),
                 "mean":{k:statistics.mean(r[k] for r in costs) for k in costs[0]},
-                "median":{k:statistics.median(r[k] for r in costs) for k in costs[0]}}
+                "median":{k:statistics.median(r[k] for r in costs) for k in costs[0]},
+                "stages_mean":[{k:statistics.mean(s[i][k] for s in per_stage)
+                    for k in per_stage[0][i]} for i in range(len(per_stage[0]))]}
         audits=lines(d/"isolation/audits.jsonl")
         result["service"][str(P)]={"groups":groups,
             "outside_userspace_overlap_max":max(len(r["outside_userspace_overlap"]) for r in audits),
             "input_sha256":status["input_sha256"],"output_sha256":status["output_sha256"],
+            "openmp_runtime":status.get("openmp_runtime","gomp"),
+            "openmp_library_sha256":status.get("openmp_library_sha256"),
+            "worker_tid_changes_from_first_main_stage":tid_changes,
+            "all_worker_cpus_match":True,"server_exited":status["server_exited"],
             "paired":read(d/"load0/paired.json"),"isolation_restored":restored["complete"],
             "native_receipt":status["native_receipt"],"source_sha256":status["source_sha256"]}
+    if runtime=="iomp":
+        reference=read(PACKAGE/"results/decode_overhead_20261208/summary.json")
+        comparisons=[]
+        for scope in ("micro","service"):
+            for P,current in result[scope].items():
+                if scope=="micro":
+                    cur=next(r for r in current["summary"] if r["variant"]=="FuseRow1" and r["kind"]=="bmm")
+                    prev=next(r for r in reference[scope][P]["summary"] if r["variant"]=="FuseRow1" and r["kind"]=="bmm")
+                    old={k:prev[k]["mean"] for k in ("kda_us","bmm_us","combined_us")}
+                    new={k:cur[k]["mean"] for k in old}
+                else:
+                    assert current["input_sha256"]==reference[scope][P]["input_sha256"]
+                    assert current["output_sha256"]==reference[scope][P]["output_sha256"]
+                    current["cross_runtime_input_and_output_token_ids_equal"]=True
+                    keys=("operator_us","bmm_us","bmm_plus_operator_us")
+                    old={k:reference[scope][P]["groups"]["FuseRow1"]["mean"][k] for k in keys}
+                    new={k:current["groups"]["FuseRow1"]["mean"][k] for k in keys}
+                comparisons.append({"scope":scope,"cores":int(P),
+                    "comparison":"Independent processes; common runtime repair, not algorithm gain",
+                    "old_gomp":old,"new_iomp":new,
+                    "latency_reduction_pct":{k:100*(old[k]-new[k])/old[k] for k in old}})
+        result["runtime_comparisons"]=comparisons
+        with Path(out).with_name("runtime_comparison.csv").open("w") as f:
+            writer=csv.writer(f);writer.writerow(("scope","cores","metric","gomp_mean_us","iomp_mean_us","latency_reduction_pct","comparison"))
+            for row in comparisons:
+                for key,old in row["old_gomp"].items():
+                    writer.writerow((row["scope"],row["cores"],key,old,row["new_iomp"][key],
+                        row["latency_reduction_pct"][key],row["comparison"]))
     Path(out).write_text(json.dumps(result,indent=2)+"\n")
     print(json.dumps({P:r["groups"] for P,r in result["service"].items()},indent=2))
 
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--build",action="store_true")
     p.add_argument("--config",type=Path);p.add_argument("--dest",type=Path)
-    p.add_argument("--summarize",type=Path);p.add_argument("--out",type=Path);a=p.parse_args()
+    p.add_argument("--summarize",type=Path);p.add_argument("--out",type=Path)
+    p.add_argument("--service80-run",help="Explicit run directory name when setup failed before any model/sample");a=p.parse_args()
     if a.build:build()
-    elif a.summarize:summarize(a.summarize,a.out)
+    elif a.summarize:summarize(a.summarize,a.out,a.service80_run)
     else:run(a.config,a.dest)

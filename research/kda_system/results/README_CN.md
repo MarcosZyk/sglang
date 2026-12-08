@@ -1,5 +1,7 @@
 # 保留结果及使用范围
 
+新增修复验证：[预创建并固定 OpenMP worker](persistent_workers_20261208/REPORT_CN.md)。通过共享 Intel runtime 保留并逐核绑定 worker，BMM 继续正常并行；记录剩余 team 调度成本。Base/FuseRow1 共享工程修复，数据用于运行时验证，未覆盖论文主表。
+
 新增定量诊断：[P48/P80 decode 的线程组启动开销](decode_overhead_20261208/REPORT_CN.md)。真实服务反事实把P48/P80的入口增量量到155/1373 μs，解释97.3%/99.5%的operator差值；计算工作时间基本不变。固定team的诊断对照在P48使BMM+KDA更慢，在P80更快，未作为生产优化或新论文主表。
 
 新增诊断：[B8 decode scaling 的线程组重建问题](decode_scaling_diagnosis_20261208/REPORT_CN.md)。已确认前置 BMM 改变 OpenMP 线程组，真实 P80 KDA 调用新建 16 个 worker；任务覆盖与绑核正确，等待策略对照不足以单独解决问题。

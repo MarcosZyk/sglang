@@ -1,0 +1,177 @@
+{
+  "complete": true,
+  "scope": "ELF actual function bindings; no performance samples",
+  "torch_and_native_parallel_owner": "libiomp5.so",
+  "bindings": [
+    {
+      "origin": "/opt/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so",
+      "owner": "/opt/.venv/lib/libiomp5.so",
+      "symbol": "omp_get_max_threads"
+    },
+    {
+      "origin": "/opt/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so",
+      "owner": "/opt/.venv/lib/libiomp5.so",
+      "symbol": "omp_set_num_threads"
+    },
+    {
+      "origin": "/opt/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so",
+      "owner": "/opt/.venv/lib/libiomp5.so",
+      "symbol": "omp_in_parallel"
+    },
+    {
+      "origin": "/opt/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so",
+      "owner": "/opt/.venv/lib/libiomp5.so",
+      "symbol": "omp_get_num_threads"
+    },
+    {
+      "origin": "/opt/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so",
+      "owner": "/opt/.venv/lib/libiomp5.so",
+      "symbol": "omp_get_thread_num"
+    },
+    {
+      "origin": "/opt/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so",
+      "owner": "/opt/.venv/lib/libiomp5.so",
+      "symbol": "GOMP_parallel"
+    },
+    {
+      "origin": "/opt/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so",
+      "owner": "/opt/.venv/lib/libiomp5.so",
+      "symbol": "GOMP_barrier"
+    },
+    {
+      "origin": "/opt/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so",
+      "owner": "/opt/.venv/lib/libiomp5.so",
+      "symbol": "omp_get_num_procs"
+    },
+    {
+      "origin": "/opt/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so",
+      "owner": "/opt/.venv/lib/libiomp5.so",
+      "symbol": "GOMP_loop_dynamic_start"
+    },
+    {
+      "origin": "/opt/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so",
+      "owner": "/opt/.venv/lib/libiomp5.so",
+      "symbol": "GOMP_loop_dynamic_next"
+    },
+    {
+      "origin": "/opt/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so",
+      "owner": "/opt/.venv/lib/libiomp5.so",
+      "symbol": "GOMP_loop_end"
+    },
+    {
+      "origin": "/opt/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so",
+      "owner": "/opt/.venv/lib/libiomp5.so",
+      "symbol": "GOMP_critical_start"
+    },
+    {
+      "origin": "/opt/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so",
+      "owner": "/opt/.venv/lib/libiomp5.so",
+      "symbol": "GOMP_critical_end"
+    },
+    {
+      "origin": "/opt/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so",
+      "owner": "/opt/.venv/lib/libiomp5.so",
+      "symbol": "GOMP_critical_name_start"
+    },
+    {
+      "origin": "/opt/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so",
+      "owner": "/opt/.venv/lib/libiomp5.so",
+      "symbol": "GOMP_critical_name_end"
+    },
+    {
+      "origin": "/opt/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so",
+      "owner": "/opt/.venv/lib/libiomp5.so",
+      "symbol": "GOMP_atomic_start"
+    },
+    {
+      "origin": "/opt/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so",
+      "owner": "/opt/.venv/lib/libiomp5.so",
+      "symbol": "GOMP_atomic_end"
+    },
+    {
+      "origin": "/opt/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so",
+      "owner": "/opt/.venv/lib/libiomp5.so",
+      "symbol": "GOMP_single_start"
+    },
+    {
+      "origin": "/opt/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so",
+      "owner": "/opt/.venv/lib/libiomp5.so",
+      "symbol": "GOMP_loop_ordered_dynamic_start"
+    },
+    {
+      "origin": "/opt/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so",
+      "owner": "/opt/.venv/lib/libiomp5.so",
+      "symbol": "GOMP_ordered_start"
+    },
+    {
+      "origin": "/opt/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so",
+      "owner": "/opt/.venv/lib/libiomp5.so",
+      "symbol": "GOMP_ordered_end"
+    },
+    {
+      "origin": "/opt/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so",
+      "owner": "/opt/.venv/lib/libiomp5.so",
+      "symbol": "GOMP_loop_ordered_dynamic_next"
+    },
+    {
+      "origin": "/opt/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so",
+      "owner": "/opt/.venv/lib/libiomp5.so",
+      "symbol": "GOMP_sections_start"
+    },
+    {
+      "origin": "/opt/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so",
+      "owner": "/opt/.venv/lib/libiomp5.so",
+      "symbol": "GOMP_sections_next"
+    },
+    {
+      "origin": "/opt/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so",
+      "owner": "/opt/.venv/lib/libiomp5.so",
+      "symbol": "GOMP_sections_end_nowait"
+    },
+    {
+      "origin": "/opt/.venv/lib/python3.12/site-packages/torch/lib/libtorch_cpu.so",
+      "owner": "/opt/.venv/lib/libiomp5.so",
+      "symbol": "GOMP_loop_end_nowait"
+    },
+    {
+      "origin": "/workspace/research/kda_system/build/native/kda_decode_custom_20261202/kda_decode_custom_20261202.so",
+      "owner": "/opt/.venv/lib/libiomp5.so",
+      "symbol": "omp_get_num_threads"
+    },
+    {
+      "origin": "/workspace/research/kda_system/build/native/kda_decode_custom_20261202/kda_decode_custom_20261202.so",
+      "owner": "/opt/.venv/lib/libiomp5.so",
+      "symbol": "omp_get_thread_num"
+    },
+    {
+      "origin": "/workspace/research/kda_system/build/native/kda_decode_custom_20261202/kda_decode_custom_20261202.so",
+      "owner": "/opt/.venv/lib/libiomp5.so",
+      "symbol": "GOMP_parallel"
+    },
+    {
+      "origin": "/workspace/research/kda_system/build/native/affinity/affinity.so",
+      "owner": "/opt/.venv/lib/libiomp5.so",
+      "symbol": "omp_get_thread_num"
+    },
+    {
+      "origin": "/workspace/research/kda_system/build/native/affinity/affinity.so",
+      "owner": "/opt/.venv/lib/libiomp5.so",
+      "symbol": "GOMP_parallel"
+    },
+    {
+      "origin": "/workspace/research/kda_system/build/native/decode_task_audit/decode_task_audit.so",
+      "owner": "/opt/.venv/lib/libiomp5.so",
+      "symbol": "omp_get_num_threads"
+    },
+    {
+      "origin": "/workspace/research/kda_system/build/native/decode_task_audit/decode_task_audit.so",
+      "owner": "/opt/.venv/lib/libiomp5.so",
+      "symbol": "omp_get_thread_num"
+    },
+    {
+      "origin": "/workspace/research/kda_system/build/native/decode_task_audit/decode_task_audit.so",
+      "owner": "/opt/.venv/lib/libiomp5.so",
+      "symbol": "GOMP_parallel"
+    }
+  ]
+}

@@ -32,4 +32,6 @@ python /workspace/research/kda_system/bench/analyze.py RUN_DIR/load0
 
 一次运行包含必要的 workspace 预热，计时后停止自己的服务、清理无引用 IPC；异常或用户停止同样清理。结果是否完成在清理之后写入。禁止把功能检查的时钟作为性能收益。
 
-本次仅整理与功能核验，性能实验保持停止。已有结果及使用限制见 [results/README_CN.md](results/README_CN.md)，清理来源和检查记录见 [CLEANUP_CN.md](CLEANUP_CN.md)。
+可选配置 `openmp_runtime: "iomp"` 会在服务启动、Torch 导入之前预加载容器已有的 `/opt/.venv/lib/libiomp5.so`。现有 `bind_ordered` 预创建并逐核绑定 worker；小 team 的空闲 worker 留在可复用池中。Base/FuseRow1 共用该设置，BMM 保持正常并行。默认仍为 `gomp`；当前 B8 线程生命周期和性能验证见 [常驻 worker 报告](results/persistent_workers_20261208/REPORT_CN.md)。
+
+已有结果及使用限制见 [results/README_CN.md](results/README_CN.md)，清理来源和检查记录见 [CLEANUP_CN.md](CLEANUP_CN.md)。
