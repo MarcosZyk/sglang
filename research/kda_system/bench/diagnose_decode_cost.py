@@ -222,7 +222,8 @@ def install():
         def pack(self,*args):return stock.pack(*args)
         def forward(self,*args):
             row=serving._LAYER.get()
-            active=row is not None and row["mode"]=="DECODE" and row["batch_size"]==8
+            active=row is not None and row["mode"]=="DECODE"
+            if active:cost.reset_cpp_clocks(True)
             start=time.perf_counter_ns()
             result=(cost if active else stock).forward(*args)
             if active:
@@ -233,7 +234,7 @@ def install():
     old_bmm=ColumnParallelBatchedLinear.forward
     def bmm(self,x):
         row=serving._LAYER.get()
-        active=row is not None and row["mode"]=="DECODE" and row["batch_size"]==8
+        active=row is not None and row["mode"]=="DECODE"
         if not active:return old_bmm(self,x)
         guarded=serving.control()["variant"]=="FuseRow1GuardedBmm"
         if guarded:
@@ -255,6 +256,9 @@ def install():
     old_append=serving.append
     def append(path,row):
         if path==serving.TRACE and row.pop("cost_pending",False):
+            value,n=cost.read_cpp_clock(0)
+            assert n==1,n
+            row["cost_cpp_us"]=value*1000
             row["cost_report"]=cost.cost_report().tolist()
         old_append(path,row)
     serving.append=append

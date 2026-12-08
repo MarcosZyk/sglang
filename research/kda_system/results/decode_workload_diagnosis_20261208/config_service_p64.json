@@ -1,0 +1,48 @@
+{
+  "question": "Close B2/B8/B16 latency explanations with real-service C++ region critical paths",
+  "cores": 64,
+  "time_budget_seconds": 600,
+  "stop_when": "One model load, one diagnostic A/C/A per B2/B8/B16, 63 steps per request; no core scan or automatic rerun",
+  "pairs": 1,
+  "samples_per_arm": 1,
+  "wait_policy": "ACTIVE",
+  "openmp_runtime": "iomp",
+  "fixed_prefill": "S3",
+  "decode_cpp_clock": false,
+  "decode_cost_diagnostics": true,
+  "decode_diagnostics": false,
+  "decode_design_diagnostics": false,
+  "capture": true,
+  "jobs": [
+    {
+      "id": "profile_B2",
+      "kind": "decode",
+      "length": 128,
+      "batch": 2,
+      "contrast": [
+        "Base",
+        "FuseRow1"
+      ]
+    },
+    {
+      "id": "profile_B8",
+      "kind": "decode",
+      "length": 128,
+      "batch": 8,
+      "contrast": [
+        "Base",
+        "FuseRow1"
+      ]
+    },
+    {
+      "id": "profile_B16",
+      "kind": "decode",
+      "length": 128,
+      "batch": 16,
+      "contrast": [
+        "Base",
+        "FuseRow1"
+      ]
+    }
+  ]
+}
