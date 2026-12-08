@@ -1,4 +1,7 @@
 {
+  "question": "Quantify actual B8 decode parallel entry/work/return cost and guarded BMM counterfactual",
+  "time_budget_seconds": 900,
+  "stop_when": "One A/C/A with native phase clocks, output check and clean isolation restoration",
   "cores": 80,
   "pairs": 1,
   "samples_per_arm": 1,

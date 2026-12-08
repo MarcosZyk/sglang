@@ -243,8 +243,75 @@ def install():
         old_append(path,row)
     serving.append=append
 
+def summarize(runs,out):
+    assert Path("/.dockerenv").exists()
+    os.sched_setaffinity(0,{118})
+    def read(p):return json.loads(p.read_text())
+    def lines(p):return [json.loads(x) for x in p.read_text().splitlines()]
+    result={"scope":"Quantitative diagnosis; not paper scaling replacement","micro":{},"service":{}}
+    for P in (48,64,80):
+        d=runs/("p"+str(P));status=read(d/"status.json")
+        assert status["complete"] and all(status["diagnostic_math_bitwise"].values())
+        restored=read(d/"isolation/restored.json");assert restored["complete"] and not restored["errors"]
+        rows=lines(d/"breakdown.jsonl");groups=[]
+        for kind in ("steady","bmm","guarded_bmm"):
+            for op in ("empty","Base","FuseRow1"):
+                selected=[r for r in rows if r["kind"]==kind and r["operation"]==op]
+                stages=[]
+                for i in range(len(selected[0]["stages"])):
+                    stages.append({k:statistics.mean(r["stages"][i][k] for r in selected)
+                       for k in ("parallel_us","latest_entry_us","entry_skew_us","max_worker_work_us",
+                          "mean_worker_work_us","after_last_worker_us","latest_done_us")})
+                groups.append({"kind":kind,"operation":op,
+                    "elapsed_us":statistics.mean(r["elapsed_us"] for r in selected),"stages":stages})
+        result["micro"][str(P)]={"summary":status["summary"],"breakdown":groups,
+            "guarded_bmm_bitwise":status["guarded_bmm_bitwise"],
+            "guarded_bmm_max_abs_error":status["guarded_bmm_max_abs_error"],
+            "diagnostic_math_bitwise":status["diagnostic_math_bitwise"],
+            "production_binary_sha256":status["production_binary_sha256"],
+            "isolation_restored":restored["complete"]}
+        d=runs/("service"+str(P));status=read(d/"load0/status.json")
+        assert status["complete"] and status["server_exited"]
+        restored=read(d/"isolation/restored.json");assert restored["complete"] and not restored["errors"]
+        rows=[r for r in lines(d/"load0/layer_trace.jsonl") if r["control"]["phase"]=="main" and r["mode"]=="DECODE"]
+        assert len(rows)==189 and all(r["batch_size"]==8 and r["tokens"]==8 for r in rows)
+        groups={}
+        for variant in ("FuseRow1","FuseRow1GuardedBmm"):
+            selected=[r for r in rows if r["control"]["variant"]==variant]
+            costs=[]
+            for r in selected:
+                raw=r["cost_report"][0];t0,t1=raw[0][:2];workers=raw[1:1+P]
+                assert len({w[2] for w in workers})==P
+                domains=[range(8,40),range(48,80),range(88,120)]
+                assert [w[3] for w in workers]==[domains[i%3][i//3] for i in range(P)]
+                latest_entry=max(w[0] for w in workers);latest_done=max(w[1] for w in workers)
+                phase=(t1-t0)/1000;native=r["cost_native_us"];operator=r["operator_ms"]*1000
+                costs.append({"operator_us":operator,"native_us":native,"parallel_us":phase,
+                   "latest_entry_us":(latest_entry-t0)/1000,
+                   "tail_after_latest_entry_us":(latest_done-latest_entry)/1000,
+                   "after_last_worker_us":(t1-latest_done)/1000,
+                   "max_worker_work_us":max((w[1]-w[0])/1000 for w in workers),
+                   "native_outside_parallel_us":native-phase,
+                   "outside_native_us":operator-native,"bmm_us":r["gate_bmm_us"],
+                   "bmm_plus_operator_us":r["gate_bmm_us"]+operator,
+                   "early_workers_entry_us":statistics.mean((w[0]-t0)/1000 for w in workers[:min(P,64)]),
+                   "late_workers_entry_us":statistics.mean((w[0]-t0)/1000 for w in workers[64:]) if P>64 else 0.})
+            groups[variant]={"steps":len(selected),
+                "mean":{k:statistics.mean(r[k] for r in costs) for k in costs[0]},
+                "median":{k:statistics.median(r[k] for r in costs) for k in costs[0]}}
+        audits=lines(d/"isolation/audits.jsonl")
+        result["service"][str(P)]={"groups":groups,
+            "outside_userspace_overlap_max":max(len(r["outside_userspace_overlap"]) for r in audits),
+            "input_sha256":status["input_sha256"],"output_sha256":status["output_sha256"],
+            "paired":read(d/"load0/paired.json"),"isolation_restored":restored["complete"],
+            "native_receipt":status["native_receipt"],"source_sha256":status["source_sha256"]}
+    Path(out).write_text(json.dumps(result,indent=2)+"\n")
+    print(json.dumps({P:r["groups"] for P,r in result["service"].items()},indent=2))
+
 if __name__=="__main__":
     p=argparse.ArgumentParser();p.add_argument("--build",action="store_true")
-    p.add_argument("--config",type=Path);p.add_argument("--dest",type=Path);a=p.parse_args()
+    p.add_argument("--config",type=Path);p.add_argument("--dest",type=Path)
+    p.add_argument("--summarize",type=Path);p.add_argument("--out",type=Path);a=p.parse_args()
     if a.build:build()
+    elif a.summarize:summarize(a.summarize,a.out)
     else:run(a.config,a.dest)

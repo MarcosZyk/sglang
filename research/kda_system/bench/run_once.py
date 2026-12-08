@@ -17,6 +17,7 @@ assert not any(k in CFG for k in ("loads","blocks","start_load","replicate_block
 for job in CFG["jobs"]:
  assert job["kind"] in ("prefill","decode") and len(job["contrast"])==2
  allowed={"G","S1","S2","S3","S64","Shared"} if job["kind"]=="prefill" else {"Base","FuseRow1"}
+ if job["kind"]=="decode" and CFG.get("decode_cost_diagnostics"):allowed.add("FuseRow1GuardedBmm")
  assert all(name in allowed for name in job["contrast"]),("unsupported variant",job["contrast"])
  assert job.get("pairs",CFG.get("pairs",3))>0
  assert job.get("samples_per_arm",CFG.get("samples_per_arm",1))>0
