@@ -1,0 +1,26 @@
+{
+  "decode_snapshots_retained_on_amx": [
+    {
+      "path": "runs/decode_workload_diagnosis_20261208/service_p64/load0/captures/l0_s1/decode.pt",
+      "bytes": 71938665,
+      "sha256": "6cf2329bd4b5d3cf6d03beca18010e11eccf588615d9348702ebf12e82cc8ac8"
+    },
+    {
+      "path": "runs/decode_workload_diagnosis_20261208/service_p64/load0/captures/l0_s5/decode.pt",
+      "bytes": 72184809,
+      "sha256": "62d4fbf829ccd659a05fec9f5d7fe986b817f835072c0d50e6c20e1c167af0cc"
+    },
+    {
+      "path": "runs/decode_workload_diagnosis_20261208/service_p64/load0/captures/l0_s9/decode.pt",
+      "bytes": 72513065,
+      "sha256": "aaa8a174b26b879a1a6f94ceb9ae2c28b11e85e32c4a6975997cb5b53c19a7eb"
+    }
+  ],
+  "snapshots_not_duplicated_in_git_archive": true,
+  "unused_prefill_snapshots_removed": [
+    "runs/decode_workload_diagnosis_20261208/service_p64/load0/captures/l0_s1/prefill.pt",
+    "runs/decode_workload_diagnosis_20261208/service_p64/load0/captures/l0_s5/prefill.pt",
+    "runs/decode_workload_diagnosis_20261208/service_p64/load0/captures/l0_s9/prefill.pt"
+  ],
+  "all_measured_logs_and_tokens_in_raw_archive": true
+}

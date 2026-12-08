@@ -1,0 +1,155 @@
+{
+  "config": {
+    "question": "Close B2/B8/B16 latency explanations with real-service C++ region critical paths",
+    "cores": 64,
+    "time_budget_seconds": 600,
+    "stop_when": "One model load, one diagnostic A/C/A per B2/B8/B16, 63 steps per request; no core scan or automatic rerun",
+    "pairs": 1,
+    "samples_per_arm": 1,
+    "wait_policy": "ACTIVE",
+    "openmp_runtime": "iomp",
+    "fixed_prefill": "S3",
+    "decode_cpp_clock": false,
+    "decode_cost_diagnostics": true,
+    "decode_diagnostics": false,
+    "decode_design_diagnostics": false,
+    "capture": true,
+    "jobs": [
+      {
+        "id": "profile_B2",
+        "kind": "decode",
+        "length": 128,
+        "batch": 2,
+        "contrast": [
+          "Base",
+          "FuseRow1"
+        ]
+      },
+      {
+        "id": "profile_B8",
+        "kind": "decode",
+        "length": 128,
+        "batch": 8,
+        "contrast": [
+          "Base",
+          "FuseRow1"
+        ]
+      },
+      {
+        "id": "profile_B16",
+        "kind": "decode",
+        "length": 128,
+        "batch": 16,
+        "contrast": [
+          "Base",
+          "FuseRow1"
+        ]
+      }
+    ]
+  },
+  "source_sha256": {
+    "bench/run_once.py": "c13ce541d3eb1ca0d54c8ebe8f59264c3716c94d1692707aed6df3aea4ad6482",
+    "bench/service_affinity.py": "022e53a0698cf82a77e1a6980c1b79bdb886884acb0cb7e115f5e7b3839ba2ad",
+    "runtime/serving.py": "3d7c3149823200c125f9d8482d4b0599082fc205315407c8e76b3f9a18443901",
+    "runtime/moe.py": "5aa4408d8cceb71d694cc89a8c0918e158994ac5af2745f205a2d7f7ca07a558",
+    "bench/ipc_cleanup.py": "a7fcc0848fdf7b04cc4ce15cd4fea29ee449b0425e05c1066678a258e57510bb",
+    "runtime/plugin/sitecustomize.py": "1600f9abba3878d28a4208b593ce5e6825319bed25b062ebece8fbc9635be55c",
+    "bench/openmp_config.py": "18a8d414ff7c50cfd78748fa94a9ac16d4966927e66063ed1fc335fdfd18a106"
+  },
+  "native_receipt": {
+    "libraries": {
+      "kda_head_reuse_20261202": {
+        "binary_sha256": "ed9b12266187f9466c07ee056b73717ccc03f3d4834cd50f2736db21cb34784d",
+        "source_sha256": "15cac009213a276796461ef5085bc4598e6c97c9b7a2d19b554776dd58aeec20",
+        "source_unchanged": true,
+        "origin": "verified existing build; copied once during cleanup"
+      },
+      "kda_budget_team_20261204": {
+        "binary_sha256": "23e26cf987d332fbb86105195b4ca7e01da35dcbf3c903a31e253f515f2d4f8c",
+        "source_sha256": "f0970e71da0e3714bf5fc05d0c0698fd0b7113b3e3846ef4ae0aa16c15dc58d0",
+        "source_unchanged": true,
+        "origin": "verified existing build; copied once during cleanup"
+      },
+      "kda_state_io_cw_20261202": {
+        "binary_sha256": "95cfc3135ec619e60332233bc81f5f7b7e026213b11b3087dd3c5cf2c24e9f30",
+        "source_sha256": "80d592dd01cf7943363c8a67863a6b6e1aff53986e0fb48f1e5c3121d8974f79",
+        "source_unchanged": true,
+        "origin": "verified existing build; copied once during cleanup"
+      },
+      "kda_cache_vecnorm": {
+        "binary_sha256": "cd61237401404a5d7cea83792927d94590d4de1dc9baa4ced1f5f7f570033700",
+        "source_sha256": "9604e9756dc527735c2a5858797083a0b5d8468c8d848cd7f14d07a5e343692f",
+        "source_unchanged": true,
+        "origin": "verified existing build; copied once during cleanup"
+      },
+      "kda_short_conv_20261127": {
+        "binary_sha256": "d8d229df9f850b94041efe06dca4b96428da434ec2e2b7d213dcfddb16a16cac",
+        "source_sha256": "0b5e3afb3dad0180651b83c7d761f5e7cb9a66f939dcc9cac5e729a3a3fcc91e",
+        "source_unchanged": true,
+        "origin": "verified existing build; copied once during cleanup"
+      },
+      "kda_short_conv_fused_v2_20261128": {
+        "binary_sha256": "d74456353f145933eaf19befff6df5d41b5fc10141892e8d8cc6e40546a6694a",
+        "source_sha256": "c468e5ce5c9ab03d493405f5bc2cb7611fdeaefecb54f10beb15bb81cebac8d6",
+        "source_unchanged": true,
+        "origin": "verified existing build; copied once during cleanup"
+      },
+      "kda_paper_gpu_v7_audit": {
+        "binary_sha256": "58d47409e5b9eba6dd40c64d5e851e4b10d876a0452586687b38e5d05e7e8f73",
+        "source_sha256": "dbbb7d8871bf305844eba7410b2a27717de6eb1ee5aac70afc0d4594cfbf3990",
+        "source_unchanged": true,
+        "origin": "verified existing build; copied once during cleanup"
+      },
+      "kda_paper_balanced_20261207": {
+        "binary_sha256": "75c86c3bf46dc8dced8107a677b077e985f2a88ffdddf61091640748de823320",
+        "source_sha256": "9df4ce126c9e0d1025f21496a0e5efbeaee9c52bd275a8fdefb7c5d5fb804ccf",
+        "source_unchanged": true,
+        "origin": "verified existing build; copied once during cleanup"
+      },
+      "cpu_activation_pool_20261129": {
+        "binary_sha256": "d50da959b6e6c2804419b205f472d2c5b35dfa5b3b558c08fd6d0dd4d8f498b2",
+        "source_sha256": "c5d2a618b9f1435ad57e904364fed51eee8d4530deddd43eaaa1bd1169cb6741",
+        "source_unchanged": true,
+        "origin": "verified existing build; copied once during cleanup"
+      },
+      "sgl_moe_workspace_20261129": {
+        "binary_sha256": "902583d30cac639fd6a6c3f5fe8141b58028e90a42ed907b85ed0e2c95fc3b55",
+        "builder_sha256": "f9ebae3f1bb79c4a7dc44edb43e8f252c6eb39a4e59be2942ebc276d0c4e32e6",
+        "origin": "existing validated MoE allocation repair"
+      },
+      "kda_decode_custom_20261202": {
+        "source_sha256": "2d31376553591f80f3ca5d226401bbfa13ae4ac73d04e11a7d59cc8143143c8e",
+        "binary_sha256": "d233b341504687fc2a4d89a96e41994d91c634bff6aa6199abbd2833569aedc7",
+        "flags": [
+          "-O3",
+          "-march=native",
+          "-DCPU_CAPABILITY_AVX512",
+          "-fopenmp",
+          "-ffp-contract=off"
+        ]
+      },
+      "affinity": {
+        "source_sha256": "4fb608f9d8ccff5aa9fd8fac6d5081e257e54c56c1b49fd5c68cf58da5b5361c",
+        "binary_sha256": "d733985aeb5bbe7a15f37404e7db1f3e84d51a71257d488cb027226b8363e453"
+      },
+      "affinity_probe": {
+        "source_sha256": "1d1d05f6309eec95ff8fa38f651fc2d2f12f9a5f3152782e43cd008e4f5f0413",
+        "binary_sha256": "8117fc034693bc50e4c4ed54f75b0eff1e1f1f5c9d425b14c512765faf4d735f"
+      }
+    },
+    "torch_version": "2.14.0+cpu",
+    "builder_sha256": "56d245dfdfcd7aada064f90cfb2f4651b7f66470df85e36ad88e57955d6f1107"
+  },
+  "openmp_runtime": "iomp",
+  "openmp_library_sha256": "31023e22f5705be758d3c4460674b6766f4b6c0b223a2ad5f9ca3e2bb2a82fe9",
+  "input_sha256": {
+    "profile_B2": "ce9abb7af956891d9372dd333f70880711d0244245240991bc2a91281428da2e",
+    "profile_B8": "7038e06cbca3b5d8a65d8d08a7f94ab78910cc27996958a9dc96b3400b9ae077",
+    "profile_B16": "cbc1d7957f8b2c78cacf4e6797af16261f7ba00cfbf9031ebc5e6a0c2ae3b00d"
+  },
+  "output_sha256": {
+    "profile_B2": "398c2a70e90b565f94d98722a925f1e0be29134c522073c175123fdc07cc1a61",
+    "profile_B8": "1124539654748af48d0f5d48ff5cd88cca0abb159cfc8ed557391fcf34af0c8d",
+    "profile_B16": "7d1a2fecabf15cf893cde931a690f8db89ee552a8abaa6f7d76ae6c49dd74170"
+  }
+}

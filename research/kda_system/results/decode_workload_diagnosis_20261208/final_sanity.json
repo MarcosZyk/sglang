@@ -1,0 +1,59 @@
+{
+  "complete": true,
+  "production_source_sha256": "2d31376553591f80f3ca5d226401bbfa13ae4ac73d04e11a7d59cc8143143c8e",
+  "production_binary_sha256": "d233b341504687fc2a4d89a96e41994d91c634bff6aa6199abbd2833569aedc7",
+  "production_unchanged": true,
+  "all_restorations_passed": true,
+  "configurations": {
+    "p64": {
+      "complete": true,
+      "records": 864,
+      "numeric_checks": 6,
+      "outside_userspace_overlap_max": 0,
+      "restored": true,
+      "worker_tids_preserved": true
+    },
+    "p32": {
+      "complete": true,
+      "records": 288,
+      "numeric_checks": 2,
+      "outside_userspace_overlap_max": 0,
+      "restored": true,
+      "worker_tids_preserved": true
+    },
+    "p48": {
+      "complete": true,
+      "records": 288,
+      "numeric_checks": 2,
+      "outside_userspace_overlap_max": 0,
+      "restored": true,
+      "worker_tids_preserved": true
+    },
+    "cold_p64": {
+      "complete": true,
+      "records": 432,
+      "numeric_checks": 6,
+      "outside_userspace_overlap_max": 0,
+      "restored": true,
+      "worker_tids_preserved": true
+    },
+    "service_p64": {
+      "complete": true,
+      "model_loads": 1,
+      "requests": 21,
+      "main_requests": 9,
+      "decode_steps": 567,
+      "outside_userspace_overlap_max": 0,
+      "restored": true
+    }
+  },
+  "successful_model_loads": 1,
+  "publication_tables_unchanged": true,
+  "profiles_are_diagnostics": true,
+  "cold_control_only_flushes_recurrent_state_outside_clock": true,
+  "experiment_lock_free": true,
+  "port_30000_free": true,
+  "all_archive_hashes_verified": true,
+  "large_decode_snapshots_retained_on_amx": 3,
+  "unused_prefill_snapshots_removed": 3
+}

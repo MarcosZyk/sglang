@@ -1,0 +1,30 @@
+{
+  "archives": [
+    {
+      "path": "p64_raw.tar.gz",
+      "bytes": 1451006,
+      "sha256": "418e0398d45abb0c49deec5f81d5ce0c9a6749859f374f8d327668ad67a7540d"
+    },
+    {
+      "path": "p32_raw.tar.gz",
+      "bytes": 893350,
+      "sha256": "524ed9617d5debc482020581b852e77a2bc01f0083ca59e0aa5e98d4a0ed6593"
+    },
+    {
+      "path": "p48_raw.tar.gz",
+      "bytes": 962289,
+      "sha256": "c08327ddd9bd9e744e58fde2aa27ea184045acc3d2e6930105b912e915d35265"
+    },
+    {
+      "path": "cold_p64_raw.tar.gz",
+      "bytes": 1137341,
+      "sha256": "0dbd13c7c6fb6a29b043bf94391e1c5278d86c6235191feda1de4f7cd017a85b"
+    },
+    {
+      "path": "service_p64_raw.tar.gz",
+      "bytes": 2936010,
+      "sha256": "b6993c980380443810c8e8dd107c66d271a8158a298b6af7d71a5f01372e123e"
+    }
+  ],
+  "all_restored": true
+}
