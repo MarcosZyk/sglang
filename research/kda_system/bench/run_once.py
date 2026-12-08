@@ -53,6 +53,9 @@ status={"complete":False,"main_executed":not args.warm_only,"load":args.load,"co
  "image_digest":"sha256:803a155b27835721da96406a79bd12be027adb72eefacf7e2262a21239504503",
  "native_receipt":json.loads((PACKAGE/"build/native/manifest.json").read_text()),"input_provenance":json.loads((PACKAGE/"inputs/provenance.json").read_text()),
  "input_sha256":{},"output_sha256":{},"started_unix":time.time(),"host_before":host_check()}
+status["source_sha256"]["bench/openmp_config.py"]=sha(HERE/"openmp_config.py")
+status["openmp_runtime"]=CFG.get("openmp_runtime","gomp")
+if status["openmp_runtime"]=="iomp":status["openmp_library_sha256"]=sha("/opt/.venv/lib/libiomp5.so")
 expected={};sample_count=0;captured_geometry=set()
 for path in (TRACE,MTRACE,RAW):path.write_text("")
 set_control({"variant":"Base","prefill_variant":CFG.get("fixed_prefill","S3"),
@@ -180,6 +183,8 @@ try:
  "OMP_WAIT_POLICY":CFG.get("wait_policy","ACTIVE"),"MKL_NUM_THREADS":str(P),
  "OPENBLAS_NUM_THREADS":"1","NUMEXPR_NUM_THREADS":"1",
  "SGLANG_ENABLE_HEALTH_ENDPOINT_GENERATION":"false","SGLANG_DIAG_BYPASS_HEALTH_GENERATE":"1"}
+ from openmp_config import configure
+ configure(env,cpus,CFG.get("openmp_runtime","gomp"))
  for k in ("AMX_HEAD_ABLATION","AMX_PAPER_PREFILL","AMX_DIAG_CONTROL","AMX_UNIFIED_TRACE",
  "MALLOC_MMAP_THRESHOLD_","MALLOC_TRIM_THRESHOLD_","AMX_MOE_VARIANT_CONTROL","AMX_POOL_SERVING",
  "AMX_MOE_WORKSPACE_SERVING","AMX_FUSED_GATE_E2E"):env.pop(k,None)

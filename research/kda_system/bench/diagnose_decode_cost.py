@@ -88,13 +88,21 @@ def run(config,dest):
     cpus=[domains[i%3][i//3] for i in range(P)]
     os.sched_setaffinity(0,cpus)
     assert os.sched_getaffinity(0)==set(cpus)
-    os.environ.update(OMP_NUM_THREADS=str(P),OMP_THREAD_LIMIT=str(P),OMP_PROC_BIND="true",
+    selected_runtime=cfg.get("openmp_runtime","gomp")
+    from openmp_config import configure,pin
+    env=configure(dict(os.environ),cpus,selected_runtime)
+    env.update(OMP_NUM_THREADS=str(P),OMP_THREAD_LIMIT=str(P),OMP_PROC_BIND="true",
        OMP_PLACES=",".join("{"+str(c)+"}" for c in cpus),OMP_WAIT_POLICY=cfg["wait_policy"],
-       MKL_NUM_THREADS=str(P),OPENBLAS_NUM_THREADS="1",NUMEXPR_NUM_THREADS="1",LD_PRELOAD="")
+       MKL_NUM_THREADS=str(P),OPENBLAS_NUM_THREADS="1",NUMEXPR_NUM_THREADS="1")
+    if selected_runtime=="iomp" and os.environ.get("AMX_OPENMP_EXEC_READY")!="1":
+        env["AMX_OPENMP_EXEC_READY"]="1"
+        os.execve(sys.executable,[sys.executable,str(Path(__file__).resolve()),"--config",str(config),"--dest",str(dest)],env)
+    os.environ.clear();os.environ.update(env)
     import torch
     sys.path.insert(0,str(PACKAGE))
     from runtime import decode
     torch.set_num_threads(P);torch.set_num_interop_threads(1)
+    if selected_runtime=="iomp":pin(cpus,PACKAGE/"build/native")
     torch.ops.load_library(str(BUILD/"decode_cost.so"));cost=torch.ops.kda_decode_cost
     original_op=decode.OP
     fixture=PACKAGE/cfg["capture"]
@@ -129,6 +137,12 @@ def run(config,dest):
     decode.OP=original_op
     def elapsed(fn):
         t=time.perf_counter_ns();fn();return (time.perf_counter_ns()-t)/1000
+    cost.empty_region();before=[r[2] for r in cost.cost_report().tolist()[0][1:1+P]]
+    bmm(False)
+    cost.empty_region();after=[r[2] for r in cost.cost_report().tolist()[0][1:1+P]]
+    retention={"before_worker_tids":before,"after_bmm_worker_tids":after,
+        "new_workers_after_bmm":len(set(after)-set(before))}
+    if selected_runtime=="iomp":assert set(before)==set(after),retention
     rows=[]
     # One interleaved pass, fixed counts. No model, no replicate blocks.
     for name in ("Base","FuseRow1"):
@@ -184,11 +198,13 @@ def run(config,dest):
                     "median":statistics.median(r[field] for r in selected)}
                 for field in ("bmm_us","kda_us","combined_us")}})
     status={"complete":True,"config":cfg,"model_loads":0,"scope":"Hot captured-input causal microdiagnosis; not a paper table",
+        "worker_retention":retention,"openmp_runtime":selected_runtime,
+        "preloaded_library_sha256":hashlib.sha256(Path(env["LD_PRELOAD"]).read_bytes()).hexdigest() if env["LD_PRELOAD"] else None,
         "summary":summary,"guarded_bmm_bitwise":equal,"guarded_bmm_max_abs_error":error,
         "diagnostic_math_bitwise":validated,"worker_cpu_order":cpus,
         "torch_version":torch.__version__,
         "omp_environment":{k:v for k,v in os.environ.items() if k.startswith(("OMP_","MKL_","OPENBLAS_"))},
-        "mapped_openmp_libraries":sorted({line.split()[-1] for line in Path("/proc/self/maps").read_text().splitlines() if "libgomp" in line or "libomp." in line}),
+        "mapped_openmp_libraries":sorted({line.split()[-1] for line in Path("/proc/self/maps").read_text().splitlines() if "libgomp" in line or "libomp." in line or "libiomp" in line}),
         "fixture_sha256":hashlib.sha256(fixture.read_bytes()).hexdigest(),
         "manifest":json.loads((BUILD/"manifest.json").read_text()),
         "production_binary_sha256":hashlib.sha256((PACKAGE/"build/native/kda_decode_custom_20261202/kda_decode_custom_20261202.so").read_bytes()).hexdigest()}

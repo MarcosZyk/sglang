@@ -115,6 +115,11 @@ def bmm_rebuild(cores,capture,out):
     sys.path.insert(0,str(PACKAGE))
     from runtime import decode
     torch.set_num_threads(cores);torch.set_num_interop_threads(1)
+    if os.environ.get("KMP_AFFINITY")=="disabled":
+        import ctypes
+        lib=ctypes.CDLL(str(PACKAGE/"build/native/affinity/affinity.so"))
+        ids=(ctypes.c_int*cores)(*cpus)
+        assert lib.bind_ordered(ids,cores)==0
     torch.ops.load_library(str(AUDIT/"decode_task_audit.so"))
     auditor=torch.ops.kda_decode_task_audit
     decode.OP=auditor
