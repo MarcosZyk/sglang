@@ -1,0 +1,111 @@
+{
+  "scope": "Clocks enabled only in BaseTimed/FuseTimed; per-worker phase means are not additive wall-time partitions",
+  "profile_includes_clock_overhead": true,
+  "latest_entry_contains_compute_overlap": true,
+  "variants": {
+    "BaseTimed": {
+      "steps": 126,
+      "mean": {
+        "operator_us": 142.01719047619048,
+        "c10_native_call_us": 110.56861904761905,
+        "cpp_body_us": 89.00873015873016,
+        "parallel_regions_us": 82.18514285714286,
+        "cpp_outside_regions_us": 6.823587301587301,
+        "c10_call_outside_cpp_us": 21.55988888888889,
+        "python_route_outside_call_us": 31.448571428571427,
+        "conv_worker_mean_us": 10.33062078373016,
+        "preparation_worker_mean_us": 7.835615823412699,
+        "consume_worker_mean_us": 27.908297123015874,
+        "norm_worker_mean_us": 2.3677433035714284
+      },
+      "stages_mean": [
+        {
+          "stage": 0,
+          "region_us": 20.024142857142856,
+          "first_entry_us": 1.9210793650793652,
+          "latest_entry_us": 3.63334126984127,
+          "after_last_done_us": 1.4031190476190476,
+          "mean_worker_span_us": 12.24789099702381,
+          "max_worker_span_us": 15.818547619047619,
+          "conv_worker_mean_us": 10.33062078373016,
+          "preparation_worker_mean_us": 0.0,
+          "consume_worker_mean_us": 0.0,
+          "norm_worker_mean_us": 0.0,
+          "conv_calls": 256,
+          "preparation_calls": 0,
+          "consume_calls": 0,
+          "norm_calls": 0
+        },
+        {
+          "stage": 1,
+          "region_us": 50.189547619047616,
+          "first_entry_us": 1.633388888888889,
+          "latest_entry_us": 4.132071428571429,
+          "after_last_done_us": 1.5604047619047619,
+          "mean_worker_span_us": 41.19459598214286,
+          "max_worker_span_us": 46.04668253968254,
+          "conv_worker_mean_us": 0.0,
+          "preparation_worker_mean_us": 7.835615823412699,
+          "consume_worker_mean_us": 27.908297123015874,
+          "norm_worker_mean_us": 0.0,
+          "conv_calls": 0,
+          "preparation_calls": 1024,
+          "consume_calls": 1024,
+          "norm_calls": 0
+        },
+        {
+          "stage": 2,
+          "region_us": 11.971452380952382,
+          "first_entry_us": 1.629857142857143,
+          "latest_entry_us": 5.404269841269842,
+          "after_last_done_us": 1.620095238095238,
+          "mean_worker_span_us": 4.916768229166666,
+          "max_worker_span_us": 7.8303095238095235,
+          "conv_worker_mean_us": 0.0,
+          "preparation_worker_mean_us": 0.0,
+          "consume_worker_mean_us": 0.0,
+          "norm_worker_mean_us": 2.3677433035714284,
+          "conv_calls": 0,
+          "preparation_calls": 0,
+          "consume_calls": 0,
+          "norm_calls": 256
+        }
+      ]
+    },
+    "FuseTimed": {
+      "steps": 63,
+      "mean": {
+        "operator_us": 114.93387301587302,
+        "c10_native_call_us": 83.10025396825397,
+        "cpp_body_us": 61.451793650793654,
+        "parallel_regions_us": 55.37539682539683,
+        "cpp_outside_regions_us": 6.076396825396825,
+        "c10_call_outside_cpp_us": 21.648460317460316,
+        "python_route_outside_call_us": 31.83361904761905,
+        "conv_worker_mean_us": 9.272871031746032,
+        "preparation_worker_mean_us": 2.3329434523809525,
+        "consume_worker_mean_us": 30.52494642857143,
+        "norm_worker_mean_us": 1.2020808531746032
+      },
+      "stages_mean": [
+        {
+          "stage": 0,
+          "region_us": 55.37539682539683,
+          "first_entry_us": 1.8833968253968254,
+          "latest_entry_us": 3.532825396825397,
+          "after_last_done_us": 1.6863492063492063,
+          "mean_worker_span_us": 46.76791418650794,
+          "max_worker_span_us": 51.251825396825396,
+          "conv_worker_mean_us": 9.272871031746032,
+          "preparation_worker_mean_us": 2.3329434523809525,
+          "consume_worker_mean_us": 30.52494642857143,
+          "norm_worker_mean_us": 1.2020808531746032,
+          "conv_calls": 256,
+          "preparation_calls": 256,
+          "consume_calls": 256,
+          "norm_calls": 256
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "scope": "Existing raw traces, no new sampling; timed variants have inner probes",
+  "rows": [
+    {
+      "case": "reference_B8",
+      "variant": "Base",
+      "steps": 126,
+      "implementation": "production",
+      "operator_mean_us": 119.8409126984127,
+      "native_call_mean_us": 89.01673015873016,
+      "python_route_outside_call_mean_us": 30.82418253968254
+    },
+    {
+      "case": "reference_B8",
+      "variant": "FuseRow1",
+      "steps": 63,
+      "implementation": "production",
+      "operator_mean_us": 101.53968253968254,
+      "native_call_mean_us": 71.29988888888889,
+      "python_route_outside_call_mean_us": 30.23979365079365
+    },
+    {
+      "case": "deduplicate_B8",
+      "variant": "Base",
+      "steps": 378,
+      "implementation": "counterfactual",
+      "operator_mean_us": 124.82569312169312,
+      "native_call_mean_us": 93.48823544973546,
+      "python_route_outside_call_mean_us": 31.337457671957672
+    },
+    {
+      "case": "deduplicate_B8",
+      "variant": "HeadStaged",
+      "steps": 189,
+      "implementation": "counterfactual",
+      "operator_mean_us": 121.14419576719577,
+      "native_call_mean_us": 89.64421693121693,
+      "python_route_outside_call_mean_us": 31.499978835978837
+    },
+    {
+      "case": "fuse_stages_B8",
+      "variant": "HeadStaged",
+      "steps": 378,
+      "implementation": "counterfactual",
+      "operator_mean_us": 120.59461904761905,
+      "native_call_mean_us": 89.57548148148148,
+      "python_route_outside_call_mean_us": 31.019137566137566
+    },
+    {
+      "case": "fuse_stages_B8",
+      "variant": "FuseTile",
+      "steps": 189,
+      "implementation": "counterfactual",
+      "operator_mean_us": 105.17172486772486,
+      "native_call_mean_us": 73.8080634920635,
+      "python_route_outside_call_mean_us": 31.363661375661376
+    },
+    {
+      "case": "consume_rows_B8",
+      "variant": "FuseTile",
+      "steps": 378,
+      "implementation": "counterfactual",
+      "operator_mean_us": 104.71902645502645,
+      "native_call_mean_us": 73.54702116402116,
+      "python_route_outside_call_mean_us": 31.17200529100529
+    },
+    {
+      "case": "consume_rows_B8",
+      "variant": "FuseRow1",
+      "steps": 189,
+      "implementation": "counterfactual",
+      "operator_mean_us": 105.60820634920636,
+      "native_call_mean_us": 74.53006349206349,
+      "python_route_outside_call_mean_us": 31.078142857142858
+    },
+    {
+      "case": "profile_B8",
+      "variant": "BaseTimed",
+      "steps": 126,
+      "implementation": "counterfactual",
+      "operator_mean_us": 142.01719047619048,
+      "native_call_mean_us": 110.56861904761905,
+      "python_route_outside_call_mean_us": 31.448571428571427
+    },
+    {
+      "case": "profile_B8",
+      "variant": "FuseTimed",
+      "steps": 63,
+      "implementation": "counterfactual",
+      "operator_mean_us": 114.93387301587302,
+      "native_call_mean_us": 83.10025396825397,
+      "python_route_outside_call_mean_us": 31.83361904761905
+    }
+  ]
+}

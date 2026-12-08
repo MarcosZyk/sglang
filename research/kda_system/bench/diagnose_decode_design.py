@@ -193,6 +193,13 @@ def summarize(run,dest,source_commit):
         baseline_us=r["baseline_ms"]*1000,candidate_us=r["candidate_ms"]*1000,
         speedup=r["paired_ratio"],median_aa_pct=r["median_aa_pct"],max_aa_pct=r["max_aa_pct"],pairs=r["pairs"])
         for r in paired["rows"] if r["metric"]=="decode_operator_ms"]
+    direct=[{"case":r["case"],"round":r["round"],"A1_us":r["A1"]*1000,
+        "C_us":r["C"]*1000,"A2_us":r["A2"]*1000,"saved_us":((r["A1"]+r["A2"])/2-r["C"])*1000,
+        "speedup":r["ratio"],"aa_pct":r["aa_pct"]} for r in paired["pairs"] if r["metric"]=="decode_operator_ms"]
+    for row in rows:
+        row["paired_saved_us"]=statistics.median(r["saved_us"] for r in direct if r["case"]==row["case"])
+    with (dest/"counterfactual_pairs.csv").open("w",newline="") as f:
+        w=csv.DictWriter(f,fieldnames=list(direct[0]));w.writeheader();w.writerows(direct)
     write(dest/"counterfactuals.json",{"rows":rows,"no_cross_pair_multiplication":True,
         "scope":"Same model process, B8/P64; diagnostic comparisons, not replacement paper data"})
     with (dest/"counterfactuals.csv").open("w",newline="") as f:

@@ -1,0 +1,29 @@
+{
+  "scope": "Production fused worker, disassembly only; no standalone performance claim for a spill.",
+  "production_binary_sha256": "dd5ea4054343f77713bc559bcb230e4afa63de65ff62f0aec5fd6a9821d6b810",
+  "function_address": "0xd2c0",
+  "state_loop": "0xd570..0xd71b",
+  "state_live_in_registers": true,
+  "whole_state_not_spilled": true,
+  "q_stack_spills": {
+    "stores": [
+      "d534: vmovaps zmm6 -> rbp-0x1170",
+      "d53e: vmovaps zmm2 -> rbp-0x11b0",
+      "d548: vmovaps zmm3 -> rbp-0x11f0"
+    ],
+    "per_row_reads": [
+      "d6c8: FMA uses rbp-0x1170",
+      "d6d2: FMA uses rbp-0x11b0",
+      "d6dc: FMA uses rbp-0x11f0"
+    ],
+    "vector_bytes": 64,
+    "vectors_per_row": 3,
+    "rows_per_head": 128,
+    "logical_stack_read_bytes_per_head": 24576,
+    "logical_stack_read_bytes_B8": 6291456,
+    "scope": "Logical repeated reads of three constant cache lines; not DRAM bytes, not extra total bytes compared with Base."
+  },
+  "row_dependency_chain": "8 vector FMAs -> horizontal reduction -> scalar delta/beta -> 8 updates -> 8 readout FMAs -> horizontal reduction.",
+  "register_capacity_reason": "24 q/k/a vectors + 8 live state vectors already occupy 32 ZMM registers before reduction temporaries. Compiler retains 21 operand vectors and spills 3 q vectors.",
+  "new_parallelism_tradeoff": "Whole-head tasks B*32 cap B1 at 32 active workers within a P64 team; B>=2 can cover all 64 workers. No new head-internal barrier."
+}

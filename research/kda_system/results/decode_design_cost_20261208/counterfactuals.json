@@ -1,0 +1,66 @@
+{
+  "rows": [
+    {
+      "case": "consume_rows_B8",
+      "baseline": "FuseTile",
+      "candidate": "FuseRow1",
+      "baseline_us": 104.56492063492064,
+      "candidate_us": 105.33928571428572,
+      "speedup": 0.9902639618767776,
+      "median_aa_pct": 0.5650842856019044,
+      "max_aa_pct": 0.9419226150990055,
+      "pairs": 3,
+      "paired_saved_us": -1.0255873015873052
+    },
+    {
+      "case": "deduplicate_B8",
+      "baseline": "Base",
+      "candidate": "HeadStaged",
+      "baseline_us": 124.93362698412699,
+      "candidate_us": 121.22684126984127,
+      "speedup": 1.0293214286228054,
+      "median_aa_pct": 1.0895900050818368,
+      "max_aa_pct": 1.0979163094664226,
+      "pairs": 3,
+      "paired_saved_us": 3.5588809523809664
+    },
+    {
+      "case": "fuse_stages_B8",
+      "baseline": "HeadStaged",
+      "candidate": "FuseTile",
+      "baseline_us": 120.77660317460318,
+      "candidate_us": 105.45898412698412,
+      "speedup": 1.1431957929264505,
+      "median_aa_pct": 0.6132951227490523,
+      "max_aa_pct": 0.8845853847620294,
+      "pairs": 3,
+      "paired_saved_us": 15.12838095238095
+    },
+    {
+      "case": "profile_B8",
+      "baseline": "BaseTimed",
+      "candidate": "FuseTimed",
+      "baseline_us": 142.01719047619048,
+      "candidate_us": 114.93387301587302,
+      "speedup": 1.2356426069151705,
+      "median_aa_pct": 0.6608187271762158,
+      "max_aa_pct": 0.6608187271762158,
+      "pairs": 1,
+      "paired_saved_us": 27.083317460317474
+    },
+    {
+      "case": "reference_B8",
+      "baseline": "Base",
+      "candidate": "FuseRow1",
+      "baseline_us": 119.8409126984127,
+      "candidate_us": 101.53968253968254,
+      "speedup": 1.1802372205721432,
+      "median_aa_pct": 0.6355383178294174,
+      "max_aa_pct": 0.6355383178294174,
+      "pairs": 1,
+      "paired_saved_us": 18.301230158730156
+    }
+  ],
+  "no_cross_pair_multiplication": true,
+  "scope": "Same model process, B8/P64; diagnostic comparisons, not replacement paper data"
+}

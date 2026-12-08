@@ -1,0 +1,54 @@
+{
+  "source_git_ref": "9aac9e50c3^",
+  "source_report": "research/kda_system/decode_paper_20261203/evidence/REPORT_CN.md",
+  "old_B8": {
+    "base_us": 171.804,
+    "fuse_us": 122.381,
+    "paired_speedup": 1.3715,
+    "max_aa_kernel_pct": 22.2
+  },
+  "latest_B8": {
+    "base_us": 114.6766111111111,
+    "fuse_us": 94.59079365079364,
+    "paired_speedup": 1.2147633577492374
+  },
+  "old_runtime_record": {
+    "OMP_WAIT_POLICY": "unset(runtime default)",
+    "worker_order": "sorted by CPU ID",
+    "host_other_workloads_isolated": false
+  },
+  "latest_runtime_record": {
+    "openmp_runtime": "iomp",
+    "OMP_WAIT_POLICY": "ACTIVE",
+    "worker_order": "interleaved from 8/48/88",
+    "all_smt_siblings_reserved": true,
+    "host_other_workloads_isolated": true
+  },
+  "source_comparison": "The active Base tile32 and conv/operands/norm arithmetic is retained. Cleanup removes unused algebra/unroll/team/cold branches; this is not evidence of a new whole-state-I/O advantage or of CPU-native slowing down.",
+  "scope": "Historical processes and inputs/environments differ; no causal attribution of the old/new absolute delta from this comparison alone.",
+  "same_native_clean_runtime_references": {
+    "gomp_64_B8": {
+      "base_us": 145.13,
+      "fuse_us": 104.971,
+      "paired_speedup": 1.383,
+      "source": "results/decode_core_scaling_b8_20261208/REPORT_CN.md"
+    },
+    "iomp_64_B8": {
+      "base_us": 115.49743650793651,
+      "fuse_us": 97.17742857142856,
+      "paired_speedup": 1.1786659243382218,
+      "source": "results/decode_core_scaling_iomp_20261208/REPORT_CN.md"
+    },
+    "scope": "Same production native source/binary and service inputs, isolated ACTIVE settings; different processes and OpenMP runtime. This comparison alone is not a same-process runtime counterfactual."
+  },
+  "existing_64_micro_evidence": {
+    "gomp_bmm_empty_region_us": 19.1845625,
+    "iomp_bmm_empty_region_us": 7.6608125,
+    "gomp_bmm_base_kda_us": 93.5488984375,
+    "iomp_bmm_base_kda_us": 76.8098046875,
+    "gomp_bmm_fuse_kda_us": 51.424015625,
+    "iomp_bmm_fuse_kda_us": 44.35634375,
+    "source": "results/decode_overhead_20261208/summary.json and results/persistent_workers_20261208/summary.json",
+    "scope": "Existing captured-input microdiagnoses, no new sampling. Empty region includes shared clock/worker probes; hot-state absolute times do not substitute service times."
+  }
+}

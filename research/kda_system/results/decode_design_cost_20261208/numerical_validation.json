@@ -1,0 +1,100 @@
+{
+  "complete": true,
+  "model_loads": 0,
+  "performance_samples": 0,
+  "capture": "research/kda_system/runs/decode_core_scaling_b8_20261208/p32/load0/captures/l0_s1/decode.pt",
+  "capture_sha256": "e2dc4abd41ac742add45ad40c1e9a81a3e15a3305cfcdca397d17fa912087818",
+  "reference": "Production Base, fresh identical captured B8 state",
+  "checks": [
+    {
+      "variant": "Base",
+      "output_conv_recurrent_bitwise": [
+        true,
+        true,
+        true
+      ],
+      "finite": [
+        true,
+        true,
+        true
+      ],
+      "workspace_growth_zero": true
+    },
+    {
+      "variant": "HeadStaged",
+      "output_conv_recurrent_bitwise": [
+        true,
+        true,
+        true
+      ],
+      "finite": [
+        true,
+        true,
+        true
+      ],
+      "workspace_growth_zero": true
+    },
+    {
+      "variant": "FuseRow1",
+      "output_conv_recurrent_bitwise": [
+        true,
+        true,
+        true
+      ],
+      "finite": [
+        true,
+        true,
+        true
+      ],
+      "workspace_growth_zero": true
+    },
+    {
+      "variant": "FuseTile",
+      "output_conv_recurrent_bitwise": [
+        true,
+        true,
+        true
+      ],
+      "finite": [
+        true,
+        true,
+        true
+      ],
+      "workspace_growth_zero": true
+    },
+    {
+      "variant": "BaseTimed",
+      "output_conv_recurrent_bitwise": [
+        true,
+        true,
+        true
+      ],
+      "finite": [
+        true,
+        true,
+        true
+      ],
+      "workspace_growth_zero": true
+    },
+    {
+      "variant": "FuseTimed",
+      "output_conv_recurrent_bitwise": [
+        true,
+        true,
+        true
+      ],
+      "finite": [
+        true,
+        true,
+        true
+      ],
+      "workspace_growth_zero": true
+    }
+  ],
+  "manifest": {
+    "production_source_sha256": "e6c5848f5044ab2040aedb6db184858ba479e852a76c6bfbbc510f348f7b5018",
+    "diagnostic_source_sha256": "e7de2ec01e239597bdbf4dcd9f358dd6d969b506a851baccc745b5f54be484de",
+    "binary_sha256": "9331961357eec807a3b2a950cfe8056bd1c142428d43a58dfbf6f8e8bb0f9773",
+    "scope": "HeadStaged/FuseTile counterfactuals; clocks only in modes 4/5; production native unchanged"
+  }
+}

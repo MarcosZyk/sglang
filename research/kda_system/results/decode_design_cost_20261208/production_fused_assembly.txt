@@ -1,0 +1,378 @@
+
+research/kda_system/build/native/kda_decode_custom_20261202/kda_decode_custom_20261202.so:     file format elf64-x86-64
+
+
+Disassembly of section .text:
+
+000000000000d2c0 <kda_decode_custom::forward(at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, std::vector<at::Tensor, std::allocator<at::Tensor> > const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, double, double, long, long, long, bool, bool) [clone ._omp_fn.3]>:
+    d2c0:	endbr64
+    d2c4:	lea    0x8(%rsp),%r10
+    d2c9:	and    $0xffffffffffffffc0,%rsp
+    d2cd:	push   -0x8(%r10)
+    d2d1:	push   %rbp
+    d2d2:	mov    %rsp,%rbp
+    d2d5:	push   %r15
+    d2d7:	push   %r14
+    d2d9:	push   %r13
+    d2db:	push   %r12
+    d2dd:	push   %r10
+    d2df:	push   %rbx
+    d2e0:	sub    $0x1000,%rsp
+    d2e7:	orq    $0x0,(%rsp)
+    d2ec:	sub    $0x1c0,%rsp
+    d2f3:	mov    %rdi,-0x10d0(%rbp)
+    d2fa:	mov    %rdi,%r15
+    d2fd:	mov    %fs:0x28,%r13
+    d306:	mov    %r13,-0x38(%rbp)
+    d30a:	mov    0x18(%rdi),%r13
+    d30e:	mov    %r13,-0x10d8(%rbp)
+    d315:	call   acb0 <omp_get_num_threads@plt>
+    d31a:	mov    %eax,%ebx
+    d31c:	call   acf0 <omp_get_thread_num@plt>
+    d321:	mov    %eax,%r14d
+    d324:	mov    0x10(%r15),%eax
+    d328:	imul   %r13d,%eax
+    d32c:	cltd
+    d32d:	idiv   %ebx
+    d32f:	cmp    %edx,%r14d
+    d332:	lea    0x1(%rax),%ecx
+    d335:	cmovge %eax,%ecx
+    d338:	mov    $0x0,%eax
+    d33d:	cmovl  %eax,%edx
+    d340:	imul   %ecx,%r14d
+    d344:	add    %edx,%r14d
+    d347:	add    %r14d,%ecx
+    d34a:	cmp    %ecx,%r14d
+    d34d:	jge    d98b <kda_decode_custom::forward(at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, std::vector<at::Tensor, std::allocator<at::Tensor> > const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, double, double, long, long, long, bool, bool) [clone ._omp_fn.3]+0x6cb>
+    d353:	mov    0x20(%r15),%rax
+    d357:	mov    %ecx,-0x10e0(%rbp)
+    d35d:	mov    %rax,-0x10f0(%rbp)
+    d364:	movslq %r14d,%rax
+    d367:	mov    %rax,-0x10c8(%rbp)
+    d36e:	lea    -0xeb0(%rbp),%rax
+    d375:	mov    %rax,-0x10e8(%rbp)
+    d37c:	vstmxcsr -0x10b4(%rbp)
+    d384:	mov    -0x10b4(%rbp),%eax
+    d38a:	mov    %eax,-0x10dc(%rbp)
+    d390:	or     $0x8040,%eax
+    d395:	mov    %eax,-0x10b8(%rbp)
+    d39b:	vldmxcsr -0x10b8(%rbp)
+    d3a3:	mov    -0x10c8(%rbp),%rax
+    d3aa:	cqto
+    d3ac:	idivq  -0x10d8(%rbp)
+    d3b3:	movslq %eax,%rbx
+    d3b6:	mov    %eax,%esi
+    d3b8:	mov    -0x10f0(%rbp),%rax
+    d3bf:	mov    %rdx,%r12
+    d3c2:	lea    (%rax,%rbx,8),%r15
+    d3c6:	mov    -0x10d0(%rbp),%rax
+    d3cd:	cmpq   $0x0,(%r15)
+    d3d1:	mov    0x28(%rax),%rdi
+    d3d5:	js     daed <kda_decode_custom::forward(at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, std::vector<at::Tensor, std::allocator<at::Tensor> > const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, double, double, long, long, long, bool, bool) [clone ._omp_fn.3]+0x82d>
+    d3db:	mov    -0x10e8(%rbp),%rcx
+    d3e2:	mov    %esi,-0x1130(%rbp)
+    d3e8:	call   aa60 <kda_decode_custom::conv_head(kda_decode_custom::View const&, int, int, float*)@plt>
+    d3ed:	mov    -0x10d0(%rbp),%rax
+    d3f4:	mov    -0x10e8(%rbp),%rcx
+    d3fb:	mov    0x28(%rax),%r14
+    d3ff:	mov    -0x1130(%rbp),%esi
+    d405:	mov    %r12d,%edx
+    d408:	mov    %r14,%rdi
+    d40b:	lea    -0x8b0(%rbp),%r8
+    d412:	call   a870 <kda_decode_custom::operands(kda_decode_custom::View const&, int, int, float const*, kda_decode_custom::Operands&)@plt>
+    d417:	mov    -0x10d8(%rbp),%rax
+    d41e:	vmovss -0xb0(%rbp),%xmm5
+    d426:	imul   (%r15),%rax
+    d42a:	vmovaps -0x770(%rbp),%zmm6
+    d434:	vmovaps -0x730(%rbp),%zmm2
+    d43e:	add    %r12,%rax
+    d441:	vmovaps -0x6f0(%rbp),%zmm3
+    d44b:	shl    $0x10,%rax
+    d44f:	add    0x78(%r14),%rax
+    d453:	lea    -0x10b0(%rbp),%rsi
+    d45a:	vmovaps -0x8b0(%rbp),%zmm30
+    d464:	vmovaps -0x870(%rbp),%zmm29
+    d46e:	vmovaps -0x830(%rbp),%zmm28
+    d478:	vmovaps -0x7f0(%rbp),%zmm27
+    d482:	vmovaps -0x7b0(%rbp),%zmm26
+    d48c:	vmovaps -0x4b0(%rbp),%zmm25
+    d496:	vmovaps -0x6b0(%rbp),%zmm17
+    d4a0:	vmovaps -0x470(%rbp),%zmm24
+    d4aa:	vmovaps -0x670(%rbp),%zmm16
+    d4b4:	vmovaps -0x430(%rbp),%zmm23
+    d4be:	vmovaps -0x630(%rbp),%zmm15
+    d4c8:	vmovaps -0x3f0(%rbp),%zmm22
+    d4d2:	vmovaps -0x5f0(%rbp),%zmm14
+    d4dc:	vmovaps -0x3b0(%rbp),%zmm21
+    d4e6:	vmovaps -0x5b0(%rbp),%zmm13
+    d4f0:	vmovaps -0x370(%rbp),%zmm20
+    d4fa:	vmovaps -0x570(%rbp),%zmm12
+    d504:	vmovaps -0x330(%rbp),%zmm19
+    d50e:	vmovaps -0x530(%rbp),%zmm11
+    d518:	vmovaps -0x2f0(%rbp),%zmm18
+    d522:	vmovaps -0x4f0(%rbp),%zmm10
+    d52c:	vmovss %xmm5,-0x1130(%rbp)
+    d534:	vmovaps %zmm6,-0x1170(%rbp)
+    d53e:	vmovaps %zmm2,-0x11b0(%rbp)
+    d548:	vmovaps %zmm3,-0x11f0(%rbp)
+    d552:	add    $0x200,%rax
+    d558:	lea    -0x2b0(%rbp),%rdx
+    d55f:	mov    %rsi,%rcx
+    d562:	lea    -0xb0(%rbp),%rdi
+    d569:	vxorps %xmm9,%xmm9,%xmm9
+    d56e:	xchg   %ax,%ax
+    d570:	vmulps -0x200(%rax),%zmm25,%zmm7
+    d577:	vmulps -0x1c0(%rax),%zmm24,%zmm6
+    d57e:	vmulps -0x180(%rax),%zmm23,%zmm5
+    d585:	vmulps -0x140(%rax),%zmm22,%zmm4
+    d58c:	vmulps -0x100(%rax),%zmm21,%zmm3
+    d593:	vmovaps %zmm7,%zmm0
+    d599:	vfmadd132ps %zmm17,%zmm9,%zmm0
+    d59f:	vmulps -0xc0(%rax),%zmm20,%zmm2
+    d5a6:	vmulps -0x80(%rax),%zmm19,%zmm1
+    d5ad:	vmulps -0x40(%rax),%zmm18,%zmm8
+    d5b4:	add    $0x4,%rdx
+    d5b8:	vfmadd231ps %zmm16,%zmm6,%zmm0
+    d5be:	prefetcht0 (%rax)
+    d5c1:	add    $0x4,%rcx
+    d5c5:	add    $0x200,%rax
+    d5cb:	vfmadd231ps %zmm15,%zmm5,%zmm0
+    d5d1:	vfmadd231ps %zmm14,%zmm4,%zmm0
+    d5d7:	vfmadd231ps %zmm13,%zmm3,%zmm0
+    d5dd:	vfmadd231ps %zmm12,%zmm2,%zmm0
+    d5e3:	vfmadd231ps %zmm11,%zmm1,%zmm0
+    d5e9:	vfmadd231ps %zmm10,%zmm8,%zmm0
+    d5ef:	vextractf64x4 $0x1,%zmm0,%ymm31
+    d5f6:	vaddps %ymm0,%ymm31,%ymm0
+    d5fc:	vextractf32x4 $0x1,%ymm0,%xmm31
+    d603:	vaddps %xmm0,%xmm31,%xmm0
+    d609:	vpermilps $0x4e,%xmm0,%xmm31
+    d610:	vaddps %xmm0,%xmm31,%xmm31
+    d616:	vmovaps %xmm31,%xmm0
+    d61c:	vshufps $0x55,%xmm31,%xmm31,%xmm31
+    d623:	vaddss %xmm31,%xmm0,%xmm31
+    d629:	vmovss -0x4(%rdx),%xmm0
+    d62e:	vsubss %xmm31,%xmm0,%xmm0
+    d634:	vmulss -0x1130(%rbp),%xmm0,%xmm0
+    d63c:	vbroadcastss %xmm0,%zmm0
+    d642:	vfmadd231ps %zmm17,%zmm0,%zmm7
+    d648:	vfmadd231ps %zmm16,%zmm0,%zmm6
+    d64e:	vfmadd231ps %zmm15,%zmm0,%zmm5
+    d654:	vfmadd231ps %zmm14,%zmm0,%zmm4
+    d65a:	vfmadd231ps %zmm13,%zmm0,%zmm3
+    d660:	vmovups %zmm7,-0x400(%rax)
+    d667:	vfmadd132ps %zmm30,%zmm9,%zmm7
+    d66d:	vmovups %zmm6,-0x3c0(%rax)
+    d674:	vmovups %zmm5,-0x380(%rax)
+    d67b:	vmovups %zmm4,-0x340(%rax)
+    d682:	vfmadd231ps %zmm12,%zmm0,%zmm2
+    d688:	vfmadd132ps %zmm29,%zmm7,%zmm6
+    d68e:	vmovups %zmm3,-0x300(%rax)
+    d695:	vfmadd231ps %zmm11,%zmm0,%zmm1
+    d69b:	vfmadd132ps %zmm10,%zmm8,%zmm0
+    d6a1:	vmovups %zmm2,-0x2c0(%rax)
+    d6a8:	vfmadd132ps %zmm28,%zmm6,%zmm5
+    d6ae:	vmovups %zmm1,-0x280(%rax)
+    d6b5:	vmovups %zmm0,-0x240(%rax)
+    d6bc:	vfmadd132ps %zmm27,%zmm5,%zmm4
+    d6c2:	vfmadd132ps %zmm26,%zmm4,%zmm3
+    d6c8:	vfmadd132ps -0x1170(%rbp),%zmm3,%zmm2
+    d6d2:	vfmadd132ps -0x11b0(%rbp),%zmm2,%zmm1
+    d6dc:	vfmadd132ps -0x11f0(%rbp),%zmm1,%zmm0
+    d6e6:	vextractf64x4 $0x1,%zmm0,%ymm1
+    d6ed:	vaddps %ymm0,%ymm1,%ymm0
+    d6f1:	vextractf32x4 $0x1,%ymm0,%xmm1
+    d6f8:	vaddps %xmm0,%xmm1,%xmm1
+    d6fc:	vpermilps $0x4e,%xmm1,%xmm0
+    d702:	vaddps %xmm1,%xmm0,%xmm0
+    d706:	vmovaps %xmm0,%xmm1
+    d70a:	vshufps $0x55,%xmm0,%xmm0,%xmm0
+    d70f:	vaddss %xmm0,%xmm1,%xmm0
+    d713:	vmovss %xmm0,-0x4(%rcx)
+    d718:	cmp    %rdx,%rdi
+    d71b:	jne    d570 <kda_decode_custom::forward(at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, std::vector<at::Tensor, std::allocator<at::Tensor> > const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, double, double, long, long, long, bool, bool) [clone ._omp_fn.3]+0x2b0>
+    d721:	mov    -0x10d0(%rbp),%rax
+    d728:	vmovaps -0x10b0(%rbp),%zmm0
+    d732:	mov    0x28(%rax),%r14
+    d736:	vmovaps -0xef0(%rbp),%zmm1
+    d740:	cmpb   $0x0,0xe0(%r14)
+    d748:	vmovaps -0x1030(%rbp),%zmm6
+    d752:	vmovaps -0xff0(%rbp),%zmm5
+    d75c:	vmovaps -0xf30(%rbp),%zmm2
+    d766:	vmovaps -0x1070(%rbp),%zmm7
+    d770:	vmovaps -0xfb0(%rbp),%zmm4
+    d77a:	vmovaps -0xf70(%rbp),%zmm3
+    d784:	jne    d9b6 <kda_decode_custom::forward(at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, std::vector<at::Tensor, std::allocator<at::Tensor> > const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, double, double, long, long, long, bool, bool) [clone ._omp_fn.3]+0x6f6>
+    d78a:	vmulps %zmm0,%zmm0,%zmm0
+    d790:	vmulps %zmm7,%zmm7,%zmm7
+    d796:	vmulps %zmm6,%zmm6,%zmm6
+    d79c:	vmulps %zmm5,%zmm5,%zmm5
+    d7a2:	vmulps %zmm4,%zmm4,%zmm4
+    d7a8:	vaddps %zmm9,%zmm0,%zmm0
+    d7ae:	vmulps %zmm3,%zmm3,%zmm3
+    d7b4:	vmulps %zmm2,%zmm2,%zmm2
+    d7ba:	vaddps %zmm7,%zmm0,%zmm0
+    d7c0:	vaddps %zmm6,%zmm0,%zmm0
+    d7c6:	vaddps %zmm5,%zmm0,%zmm0
+    d7cc:	vaddps %zmm4,%zmm0,%zmm0
+    d7d2:	vaddps %zmm3,%zmm0,%zmm0
+    d7d8:	vaddps %zmm2,%zmm0,%zmm0
+    d7de:	vmovaps %zmm1,-0xef0(%rbp)
+    d7e8:	vmulps %zmm1,%zmm1,%zmm1
+    d7ee:	vaddps %zmm0,%zmm1,%zmm1
+    d7f4:	vextractf64x4 $0x1,%zmm1,%ymm0
+    d7fb:	vaddps %ymm1,%ymm0,%ymm0
+    d7ff:	vextractf32x4 $0x1,%ymm0,%xmm1
+    d806:	vaddps %xmm0,%xmm1,%xmm0
+    d80a:	vpermilps $0x4e,%xmm0,%xmm1
+    d810:	vaddps %xmm0,%xmm1,%xmm1
+    d814:	vmovaps %xmm1,%xmm0
+    d818:	vshufps $0x55,%xmm1,%xmm1,%xmm1
+    d81d:	vaddss %xmm1,%xmm0,%xmm0
+    d821:	vxorps %xmm1,%xmm1,%xmm1
+    d825:	vmulss 0xf91f(%rip),%xmm0,%xmm0        # 1d14c <typeinfo name for std::tuple<at::Tensor, std::optional<at::Tensor> > (at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, std::vector<at::Tensor, std::allocator<at::Tensor> > const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, double, double, long, long, long, bool, bool)+0x6c>
+    d82d:	vaddss 0xdc(%r14),%xmm0,%xmm0
+    d836:	vucomiss %xmm0,%xmm1
+    d83a:	ja     db36 <kda_decode_custom::forward(at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, std::vector<at::Tensor, std::allocator<at::Tensor> > const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, double, double, long, long, long, bool, bool) [clone ._omp_fn.3]+0x876>
+    d840:	vsqrtss %xmm0,%xmm0,%xmm0
+    d844:	vmovss 0xf574(%rip),%xmm4        # 1cdc0 <_fini+0x2198>
+    d84c:	mov    %r12d,%r13d
+    d84f:	shl    $0x7,%r13d
+    d853:	vdivss %xmm0,%xmm4,%xmm0
+    d857:	mov    %r12,-0x11b0(%rbp)
+    d85e:	movslq %r13d,%r13
+    d861:	mov    %r14,%r12
+    d864:	xor    %r15d,%r15d
+    d867:	mov    %rsi,%r14
+    d86a:	vbroadcastss %xmm0,%zmm5
+    d870:	vmovaps %zmm5,-0x1170(%rbp)
+    d87a:	nopw   0x0(%rax,%rax,1)
+    d880:	vmovaps -0x1170(%rbp),%zmm5
+    d88a:	mov    0x40(%r12),%rax
+    d88f:	vmulps (%r14,%r15,4),%zmm5,%zmm1
+    d896:	lea    0x0(,%r15,4),%rcx
+    d89e:	test   %rax,%rax
+    d8a1:	je     d8aa <kda_decode_custom::forward(at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, std::vector<at::Tensor, std::allocator<at::Tensor> > const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, double, double, long, long, long, bool, bool) [clone ._omp_fn.3]+0x5ea>
+    d8a3:	vmulps (%rax,%r15,4),%zmm1,%zmm1
+    d8aa:	mov    0x48(%r12),%rax
+    d8af:	test   %rax,%rax
+    d8b2:	je     d8bb <kda_decode_custom::forward(at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, std::vector<at::Tensor, std::allocator<at::Tensor> > const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, double, double, long, long, long, bool, bool) [clone ._omp_fn.3]+0x5fb>
+    d8b4:	vaddps (%rax,%rcx,1),%zmm1,%zmm1
+    d8bb:	mov    0xb0(%r12),%rcx
+    d8c3:	lea    0x0(%r13,%r15,1),%rax
+    d8c8:	imul   %rbx,%rcx
+    d8cc:	vxorps %xmm6,%xmm6,%xmm6
+    d8d0:	vmovaps %zmm1,-0x1130(%rbp)
+    d8da:	add    %rcx,%rax
+    d8dd:	mov    0x18(%r12),%rcx
+    d8e2:	vpmovzxwd (%rcx,%rax,2),%zmm0
+    d8e9:	vpslld $0x10,%zmm0,%zmm0
+    d8f0:	vsubps %zmm0,%zmm6,%zmm0
+    d8f6:	call   ad60 <Sleef_expf16_u10@plt>
+    d8fb:	vaddps 0xf4bb(%rip),%zmm0,%zmm0        # 1cdc0 <_fini+0x2198>
+    d905:	vbroadcastss 0xf4b1(%rip),%zmm7        # 1cdc0 <_fini+0x2198>
+    d90f:	mov    0x80(%r12),%rax
+    d917:	vdivps %zmm0,%zmm7,%zmm0
+    d91d:	vmulps -0x1130(%rbp),%zmm0,%zmm0
+    d927:	imul   %rbx,%rax
+    d92b:	mov    0x68(%r12),%rcx
+    d930:	add    -0x11b0(%rbp),%rax
+    d937:	vcvtneps2bf16 %zmm0,%ymm0
+    d93d:	shl    $0x7,%rax
+    d941:	add    %r15,%rax
+    d944:	add    $0x10,%r15
+    d948:	vmovdqu %ymm0,(%rcx,%rax,2)
+    d94d:	cmp    $0x80,%r15
+    d954:	jne    d880 <kda_decode_custom::forward(at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, std::vector<at::Tensor, std::allocator<at::Tensor> > const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, double, double, long, long, long, bool, bool) [clone ._omp_fn.3]+0x5c0>
+    d95a:	mov    -0x10dc(%rbp),%eax
+    d960:	mov    %eax,-0x10bc(%rbp)
+    d966:	vldmxcsr -0x10bc(%rbp)
+    d96e:	vzeroupper
+    d971:	incq   -0x10c8(%rbp)
+    d978:	mov    -0x10c8(%rbp),%rax
+    d97f:	cmp    %eax,-0x10e0(%rbp)
+    d985:	jg     d37c <kda_decode_custom::forward(at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, std::vector<at::Tensor, std::allocator<at::Tensor> > const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, double, double, long, long, long, bool, bool) [clone ._omp_fn.3]+0xbc>
+    d98b:	mov    -0x38(%rbp),%rax
+    d98f:	sub    %fs:0x28,%rax
+    d998:	jne    db51 <kda_decode_custom::forward(at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, std::vector<at::Tensor, std::allocator<at::Tensor> > const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, double, double, long, long, long, bool, bool) [clone ._omp_fn.3]+0x891>
+    d99e:	add    $0x11c0,%rsp
+    d9a5:	pop    %rbx
+    d9a6:	pop    %r10
+    d9a8:	pop    %r12
+    d9aa:	pop    %r13
+    d9ac:	pop    %r14
+    d9ae:	pop    %r15
+    d9b0:	pop    %rbp
+    d9b1:	lea    -0x8(%r10),%rsp
+    d9b5:	ret
+    d9b6:	vcvtneps2bf16 %zmm0,%ymm0
+    d9bc:	vcvtneps2bf16 %zmm7,%ymm7
+    d9c2:	vcvtneps2bf16 %zmm6,%ymm6
+    d9c8:	vcvtneps2bf16 %zmm5,%ymm5
+    d9ce:	vcvtneps2bf16 %zmm4,%ymm4
+    d9d4:	vcvtneps2bf16 %zmm3,%ymm3
+    d9da:	vpmovzxwd %ymm0,%zmm0
+    d9e0:	vpslld $0x10,%zmm0,%zmm0
+    d9e7:	vmovaps %zmm0,-0x10b0(%rbp)
+    d9f1:	vmulps %zmm0,%zmm0,%zmm0
+    d9f7:	vpmovzxwd %ymm7,%zmm7
+    d9fd:	vpslld $0x10,%zmm7,%zmm7
+    da04:	vmovaps %zmm7,-0x1070(%rbp)
+    da0e:	vmulps %zmm7,%zmm7,%zmm7
+    da14:	vpmovzxwd %ymm6,%zmm6
+    da1a:	vpslld $0x10,%zmm6,%zmm6
+    da21:	vaddps %zmm9,%zmm0,%zmm0
+    da27:	vmovaps %zmm6,-0x1030(%rbp)
+    da31:	vmulps %zmm6,%zmm6,%zmm6
+    da37:	vpmovzxwd %ymm5,%zmm5
+    da3d:	vpslld $0x10,%zmm5,%zmm5
+    da44:	vaddps %zmm7,%zmm0,%zmm0
+    da4a:	vmovaps %zmm5,-0xff0(%rbp)
+    da54:	vmulps %zmm5,%zmm5,%zmm5
+    da5a:	vcvtneps2bf16 %zmm2,%ymm2
+    da60:	vpmovzxwd %ymm4,%zmm4
+    da66:	vpslld $0x10,%zmm4,%zmm4
+    da6d:	vaddps %zmm6,%zmm0,%zmm0
+    da73:	vmovaps %zmm4,-0xfb0(%rbp)
+    da7d:	vmulps %zmm4,%zmm4,%zmm4
+    da83:	vpmovzxwd %ymm3,%zmm3
+    da89:	vpslld $0x10,%zmm3,%zmm3
+    da90:	vaddps %zmm5,%zmm0,%zmm0
+    da96:	vmovaps %zmm3,-0xf70(%rbp)
+    daa0:	vmulps %zmm3,%zmm3,%zmm3
+    daa6:	vcvtneps2bf16 %zmm1,%ymm1
+    daac:	vpmovzxwd %ymm2,%zmm2
+    dab2:	vpslld $0x10,%zmm2,%zmm2
+    dab9:	vaddps %zmm4,%zmm0,%zmm0
+    dabf:	vmovaps %zmm2,-0xf30(%rbp)
+    dac9:	vmulps %zmm2,%zmm2,%zmm2
+    dacf:	vaddps %zmm3,%zmm0,%zmm0
+    dad5:	vpmovzxwd %ymm1,%zmm1
+    dadb:	vpslld $0x10,%zmm1,%zmm1
+    dae2:	vaddps %zmm2,%zmm0,%zmm0
+    dae8:	jmp    d7de <kda_decode_custom::forward(at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, std::vector<at::Tensor, std::allocator<at::Tensor> > const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, double, double, long, long, long, bool, bool) [clone ._omp_fn.3]+0x51e>
+    daed:	mov    -0x10c8(%rbp),%eax
+    daf3:	shl    $0x7,%eax
+    daf6:	lea    0x80(%rax),%edx
+    dafc:	movslq %edx,%rdx
+    daff:	cltq
+    db01:	add    %rdx,%rdx
+    db04:	add    %rax,%rax
+    db07:	cmp    %rax,%rdx
+    db0a:	je     db1d <kda_decode_custom::forward(at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, std::vector<at::Tensor, std::allocator<at::Tensor> > const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, double, double, long, long, long, bool, bool) [clone ._omp_fn.3]+0x85d>
+    db0c:	sub    %rax,%rdx
+    db0f:	add    0x68(%rdi),%rax
+    db13:	mov    %rax,%rdi
+    db16:	xor    %esi,%esi
+    db18:	call   a8f0 <memset@plt>
+    db1d:	mov    -0x10dc(%rbp),%eax
+    db23:	mov    %eax,-0x10c0(%rbp)
+    db29:	vldmxcsr -0x10c0(%rbp)
+    db31:	jmp    d971 <kda_decode_custom::forward(at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, std::vector<at::Tensor, std::allocator<at::Tensor> > const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, double, double, long, long, long, bool, bool) [clone ._omp_fn.3]+0x6b1>
+    db36:	mov    %rsi,-0x1130(%rbp)
+    db3d:	vzeroupper
+    db40:	call   aaf0 <sqrtf@plt>
+    db45:	mov    -0x1130(%rbp),%rsi
+    db4c:	jmp    d844 <kda_decode_custom::forward(at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, std::vector<at::Tensor, std::allocator<at::Tensor> > const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, at::Tensor const&, double, double, long, long, long, bool, bool) [clone ._omp_fn.3]+0x584>
+    db51:	call   a8e0 <__stack_chk_fail@plt>
+    db56:	cs nopw 0x0(%rax,%rax,1)
