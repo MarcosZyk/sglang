@@ -1,0 +1,50 @@
+{
+  "complete": true,
+  "archives": [
+    {
+      "path": "raw/p48.tar.gz",
+      "sha256": "7bc9b97847a9b546daeba05f8cc27d47350e35121a17ed8d7641a7e66d3eece6",
+      "bytes": 733769,
+      "isolation_restored": true,
+      "scope": "Completed quantitative diagnostic"
+    },
+    {
+      "path": "raw/p64.tar.gz",
+      "sha256": "823477534778c355d01b9c40e04756d6fa09000d85497ab995f92dada47bce37",
+      "bytes": 763760,
+      "isolation_restored": true,
+      "scope": "Completed quantitative diagnostic"
+    },
+    {
+      "path": "raw/p80.tar.gz",
+      "sha256": "1346b218b9ec9bf68bf1a097d764ea12374de2415afdad73d4f06c9b03e6e4db",
+      "bytes": 818969,
+      "isolation_restored": true,
+      "scope": "Completed quantitative diagnostic"
+    },
+    {
+      "path": "raw/service48.tar.gz",
+      "sha256": "fd281069f16e9bf7f37a23661805aec61fd30751d23400ea8d505c032c7b06d2",
+      "bytes": 1025232,
+      "isolation_restored": true,
+      "scope": "Completed quantitative diagnostic"
+    },
+    {
+      "path": "raw/service80.tar.gz",
+      "sha256": "97ff75849bf3703b645813ead28bda0f0b19fccf263d0b814322d656dab23779",
+      "bytes": 1241369,
+      "isolation_restored": true,
+      "scope": "Completed quantitative diagnostic"
+    },
+    {
+      "path": "raw/failed_service_scope_p48.tar.gz",
+      "sha256": "62f9c66d0f7b99df7c93889d26dc01362d5af3c626699e6d29aed16d81107059",
+      "bytes": 600494,
+      "isolation_restored": true,
+      "scope": "No model or performance samples; scope assertion failed before model launch"
+    }
+  ],
+  "full_model_loads": 2,
+  "no_model_micro_processes": 3,
+  "paper_results_replaced": false
+}

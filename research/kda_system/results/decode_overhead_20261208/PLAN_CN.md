@@ -1,9 +1,13 @@
 # B8 decode 额外耗时的定量诊断
 
-目标是解释 P48/P80 相比正常 P64 多出的 latency。先做 P48/P64/P80 三个隔离微诊断进程，无完整模型加载。沿用原 CPU 顺序、physical+SMT reservation、ACTIVE、原生产 decode .so、真实 B8 fixture；每个进程一轮交错采样128次/路径，无 replicate block。计时同时保留 BMM、KDA 和完整 BMM→KDA，不能通过 timer 外探测隐藏运行时开销。
+目标是解释P48/P80相对正常P64多出的latency，并用可计时的机制移除对照核实因果。沿用原CPU顺序、physical+SMT reservation、ACTIVE、原生产decode .so和真实B8 fixture。全部构建、执行与分析在Docker。
 
-路径为连续稳态 KDA、BMM→KDA、固定外层 team 内 master 执行 BMM→KDA（诊断反事实）。用空 parallel region 和逐 worker 入口/工作/返回时钟区分线程运行时与有效计算。诊断 native arithmetic 必须与生产逐位一致；guarded BMM 单独记录数值误差。所有临时输出持久分配，主要 samples 使用原生产 .so，插桩数据分开保存。预计每档隔离设置/恢复约一分钟、采样几秒，预算600秒/档。
+实际范围：P48/P64/P80各一个无模型微诊断进程，每算法/路径128个交错生产native样本，初始化8次预先排除；每操作/路径另16次worker分段采样。无replicate block。路径为连续稳态KDA、BMM→KDA和固定外层team内master执行BMM→KDA；同时计BMM、KDA及完整组合。空parallel region区分线程运行时和state/计算成本。
 
-P48 已实测空 region 额外约121 μs、KDA 额外约129 μs；P64 的 BMM→KDA 增量很小。微诊断的 state 缓存较热，尚不能把原服务绝对时延逐项闭合。因此追加 P48/P64/P80 各一次真实模型加载、一组 A/C/A，直接对比 FuseRow1 与同算法的 guarded BMM 反事实，并读取同一层各 worker 的成本。只在目标 Layer1 插桩，时钟报告在 model timer 结束后转存，保留 BMM+KDA 总时间与数值检查。预算900秒/档，无 block 或扩负载。
+微诊断已测到P48/P80入口开销，但其state较热，不能代替服务绝对时延。因此只追加P48/P80两档真实服务，各一次模型加载、四个预热请求、一组A/C/A、每臂一次B8/L128/O64请求。A=FuseRow1，C=相同算法的guarded BMM反事实。P64已有正常服务结果及本次微诊断，不再新增P64模型加载。
 
-停止条件：空 region 定量核实机制后，用真实服务分段和反事实闭合额外成本，即结束诊断。若微诊断不能复现服务中的异常，再仅补必要的真实服务分段样本，不自动重跑完整论文矩阵。
+服务只在Layer1记录worker入口/工作/返回时钟，时钟报告在model timer结束后导出。输入、数学、CPU映射与kernel边界一致，BMM时间另外保留；不能用计时外probe隐藏运行时成本。守住数值、workspace、隔离与前后清理要求，预算微进程600秒/档、服务900秒/档。
+
+停止条件已满足：真实服务P48/P80的operator差值分别159/1380 μs，其中parallel入口解释155/1373 μs（97.3%/99.5%），worker工作时间基本不变；空region独立复现。没有扩大负载或重复论文矩阵。guarded BMM在P48使完整组合更慢，在P80更快，作为原因证据保存，不当作通用生产优化。
+
+首次服务scope配置失败发生在模型加载前，失败与恢复归档；没有以A/A门禁删样本或重测。详见REPORT_CN.md和execution_notes.json。

@@ -270,6 +270,7 @@ def summarize(runs,out):
             "diagnostic_math_bitwise":status["diagnostic_math_bitwise"],
             "production_binary_sha256":status["production_binary_sha256"],
             "isolation_restored":restored["complete"]}
+        if P==64:continue # Existing P64 service reference plus this micro control is sufficient.
         d=runs/("service"+str(P));status=read(d/"load0/status.json")
         assert status["complete"] and status["server_exited"]
         restored=read(d/"isolation/restored.json");assert restored["complete"] and not restored["errors"]
@@ -285,6 +286,7 @@ def summarize(runs,out):
                 domains=[range(8,40),range(48,80),range(88,120)]
                 assert [w[3] for w in workers]==[domains[i%3][i//3] for i in range(P)]
                 latest_entry=max(w[0] for w in workers);latest_done=max(w[1] for w in workers)
+                prefix=44 if P==48 else 64 # Fixed index groups matching the prior structural BMM check.
                 phase=(t1-t0)/1000;native=r["cost_native_us"];operator=r["operator_ms"]*1000
                 costs.append({"operator_us":operator,"native_us":native,"parallel_us":phase,
                    "latest_entry_us":(latest_entry-t0)/1000,
@@ -294,8 +296,8 @@ def summarize(runs,out):
                    "native_outside_parallel_us":native-phase,
                    "outside_native_us":operator-native,"bmm_us":r["gate_bmm_us"],
                    "bmm_plus_operator_us":r["gate_bmm_us"]+operator,
-                   "early_workers_entry_us":statistics.mean((w[0]-t0)/1000 for w in workers[:min(P,64)]),
-                   "late_workers_entry_us":statistics.mean((w[0]-t0)/1000 for w in workers[64:]) if P>64 else 0.})
+                   "early_workers_entry_us":statistics.mean((w[0]-t0)/1000 for w in workers[:prefix]),
+                   "late_workers_entry_us":statistics.mean((w[0]-t0)/1000 for w in workers[prefix:]) if P>prefix else 0.})
             groups[variant]={"steps":len(selected),
                 "mean":{k:statistics.mean(r[k] for r in costs) for k in costs[0]},
                 "median":{k:statistics.median(r[k] for r in costs) for k in costs[0]}}

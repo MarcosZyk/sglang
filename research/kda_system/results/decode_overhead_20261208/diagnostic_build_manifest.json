@@ -1,0 +1,6 @@
+{
+  "production_source_sha256": "e6c5848f5044ab2040aedb6db184858ba479e852a76c6bfbbc510f348f7b5018",
+  "diagnostic_source_sha256": "17d709c90012f1ee5d267fb027f478898311c7ab038a15369ec2e2503bb4fb62",
+  "binary_sha256": "1daba13e6681a38c0a7b112551546d955e1cfec59c475dfba6a3d91fc65c726c",
+  "scope": "Per-worker entry/work/return clocks and empty/guarded BMM controls; diagnostic only"
+}

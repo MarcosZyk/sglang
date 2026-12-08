@@ -1,0 +1,19 @@
+{
+  "scope_failure": {
+    "error": "AssertionError: ('missing experiment scope', 'question')",
+    "config_source_commit": "d76b7ddb57",
+    "model_started": false,
+    "performance_samples": 0,
+    "archived": "raw/failed_service_scope_p48.tar.gz",
+    "isolation_restored": true
+  },
+  "lock_rejection": {
+    "exit_code": 73,
+    "model_started": false,
+    "performance_samples": 0,
+    "resolution": "Waited for prior isolation restoration; removed own empty directory before launch"
+  },
+  "full_model_loads": 2,
+  "no_extra_P64_model_load": true,
+  "observer_scope": "Same diagnostic arithmetic for both service arms; worker clocks exported after model timer"
+}

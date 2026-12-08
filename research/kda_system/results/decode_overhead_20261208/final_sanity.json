@@ -1,0 +1,15 @@
+{
+  "complete": true,
+  "production_unchanged": {
+    "native/decode.cpp": "e6c5848f5044ab2040aedb6db184858ba479e852a76c6bfbbc510f348f7b5018",
+    "build/native/kda_decode_custom_20261202/kda_decode_custom_20261202.so": "dd5ea4054343f77713bc559bcb230e4afa63de65ff62f0aec5fd6a9821d6b810"
+  },
+  "all_isolation_restorations_passed": true,
+  "unused_service64_config_removed": true,
+  "remaining_experiment_processes": [],
+  "remaining_bench_processes": [
+    "docker-init",
+    "sleep"
+  ],
+  "isolation_helper_removed": true
+}
