@@ -4,9 +4,14 @@ import argparse
 import csv
 import json
 import statistics
+import hashlib
+import os
+import tarfile
 assert Path("/.dockerenv").exists()
 parser = argparse.ArgumentParser()
 parser.add_argument("folder", help="run_once output load0 directory")
+parser.add_argument("--decode-export", type=Path, help="Export one fixed-core decode batch sweep after isolation restoration")
+parser.add_argument("--capture", type=Path, help="Existing B8 fixture for untimed batch arithmetic/state validation")
 args = parser.parse_args()
 root = Path(args.folder)
 status = json.loads((root / "status.json").read_text())
@@ -55,3 +60,110 @@ if rows:
         writer.writeheader()
         writer.writerows(rows)
 print("PAIR_SUMMARY_COMPLETE", len(rows), flush=True)
+
+if args.decode_export:
+    assert args.capture, "Existing B8 fixture required for batch validation"
+    dest=args.decode_export;dest.mkdir(parents=True,exist_ok=True)
+    run=root.parent;package=Path(__file__).resolve().parent.parent
+    sha=lambda p:hashlib.sha256(Path(p).read_bytes()).hexdigest()
+    def write(name,value):
+        (dest/name).write_text(json.dumps(value,indent=2)+"\n")
+    restored=json.loads((run/"isolation/restored.json").read_text())
+    assert restored["complete"] and not restored["errors"] and not restored["affinity_mismatches"]
+    assert not (run/"isolation/session_error.json").exists()
+    jobs=status["config"]["jobs"];by_case={j["id"]:j for j in jobs}
+    assert status["config"]["cores"]==64 and [j["batch"] for j in jobs]==[1,2,4,8,16]
+    assert all(j["kind"]=="decode" and j["length"]==128 and j["contrast"]==["Base","FuseRow1"] for j in jobs)
+    assert status["sample_count"]==65 and len(status["pairs"])==15
+    assert status["openmp_runtime"]=="iomp" and status["server_exited"]
+    assert not status["config"].get("decode_cost_diagnostics") and not status["config"].get("decode_diagnostics")
+    assert os.environ.get("LD_PRELOAD")=="/opt/.venv/lib/libiomp5.so"
+    assert sha(os.environ["LD_PRELOAD"])==status["openmp_library_sha256"]
+    traces=[json.loads(x) for x in (root/"layer_trace.jsonl").read_text().splitlines()]
+    kernel_rows=[];distributions=[]
+    for job in jobs:
+        case=job["id"];B=job["batch"]
+        selected=[r for r in raw if r["case"]==case and r["phase"]=="main"]
+        assert len(selected)==9 and len({r["input_sha256"] for r in selected})==len({r["output_sha256"] for r in selected})==1
+        for sample in selected:
+            ts=[t for t in traces if t["control"]["sample"]==sample["sample"]]
+            assert [t["mode"] for t in ts]==["EXTEND"]+["DECODE"]*63
+            assert all(t["tokens"]==t["batch_size"]==B and t["operator_calls"]==1 for t in ts[1:])
+            assert all("cost_report" not in t and "task_audit" not in t and "native_dispatch_ms" not in t for t in ts)
+            assert abs(statistics.mean(t["operator_ms"] for t in ts[1:])-sample["metrics"]["decode_operator_ms"])<1e-12
+            assert sample["coverage"]=={"extend":1,"decode":63,"batch":B,"input_length":128,"cached_tokens":0}
+            assert sample["workers"]["threads"]==64 and all(n==1 for n in sample["workers"]["worker_affinity_counts"])
+        paired=next(r for r in rows if r["case"]==case and r["metric"]=="decode_operator_ms")
+        cvals=[r["metrics"]["decode_operator_ms"] for r in selected if r["variant"]=="FuseRow1"]
+        kernel_rows.append({"cores":64,"batch":B,"base_us":paired["baseline_ms"]*1000,
+            "fuse_us":paired["candidate_ms"]*1000,"paired_speedup":paired["paired_ratio"],
+            "median_aa_pct":paired["median_aa_pct"],"max_aa_pct":paired["max_aa_pct"],
+            "fuse_request_min_us":min(cvals)*1000,"fuse_request_max_us":max(cvals)*1000,
+            "whole_head_tasks":B*32,"base_value32_tasks":B*128,
+            "fuse_max_heads_per_worker":(B*32+63)//64,"pairs":paired["pairs"]})
+        for variant in ("Base","FuseRow1"):
+            vals=[t["operator_ms"]*1000 for t in traces if t["control"]["case"]==case and
+                t["control"]["phase"]=="main" and t["mode"]=="DECODE" and t["control"]["variant"]==variant]
+            assert len(vals)==(378 if variant=="Base" else 189)
+            distributions.append({"batch":B,"variant":variant,"steps":len(vals),
+                "mean_us":statistics.mean(vals),"median_us":statistics.median(vals),
+                "max_us":max(vals),"steps_over_1ms":sum(v>1000 for v in vals)})
+    write("kernel_batches.json",{"complete":True,"rows":kernel_rows,"model_loads":1,
+        "metric":"Full decode operator and dispatch per actual batch step",
+        "paired_formula":"median over 3 A/C/A pairs of (A1+A2)/(2*C)",
+        "aa_is_descriptive":True,"automatic_reruns":False})
+    write("kernel_step_distribution.json",{"rows":distributions,"all_samples_preserved":True})
+    for name,export_rows in (("kernel_batches.csv",kernel_rows),("kernel_pairs.csv",
+            [{**r,"batch":by_case[r["case"]]["batch"],"cores":64} for r in records if r["metric"]=="decode_operator_ms"])):
+        with (dest/name).open("w",newline="") as f:
+            writer=csv.DictWriter(f,fieldnames=list(export_rows[0]));writer.writeheader();writer.writerows(export_rows)
+    # No model load or performance sampling: independent mutable state per call.
+    import sys
+    sys.path.insert(0,str(package))
+    import torch
+    from runtime import decode
+    torch.set_num_threads(64);torch.set_num_interop_threads(1)
+    original=torch.load(args.capture,weights_only=False)["args"]
+    assert original[0].size(0)==original[12].numel()==8
+    active=original[12].long();assert active.unique().numel()==8 and (active>=0).all()
+    checks=[]
+    for B in (1,2,4,8,16):
+        selection=torch.arange(B)%8;prepared=list(original)
+        for i in range(4):prepared[i]=original[i].index_select(0,selection)
+        for i in (10,11):prepared[i]=original[i].index_select(0,active.index_select(0,selection))
+        prepared[12]=torch.arange(B,dtype=torch.int64)
+        def call(name):
+            values=list(prepared)
+            for i in (10,11):values[i]=prepared[i].clone()
+            output,_=decode.forward(values,name,False)
+            return output.clone(),values[10].clone(),values[11].clone()
+        call("Base");before=dict(decode.COUNTERS);reference=call("Base")
+        candidate=call("FuseRow1");assert before==decode.COUNTERS
+        equal=[torch.equal(x,y) for x,y in zip(reference,candidate)]
+        finite=[bool(torch.isfinite(x).all()) for x in candidate]
+        assert all(equal) and all(finite),(B,equal,finite)
+        checks.append({"batch":B,"output_conv_state_recurrent_state_bitwise":equal,
+            "finite":finite,"workspace_growth_zero":True,
+            "fixture_construction":"Real B8 prefix" if B<=8 else "Two real B8 copies with independent mutable state slots"})
+    write("numerical_validation.json",{"complete":True,"model_loads":0,"performance_samples":0,
+        "cores_setting":64,"runtime":"iomp","wait_policy":os.environ.get("OMP_WAIT_POLICY"),
+        "reference":"Base/P64 on identical constructed input and fresh state",
+        "capture_path":str(args.capture),"capture_sha256":sha(args.capture),"checks":checks,
+        "scope":"Batch task/arithmetic validation; no physical-core performance or full-service tensor parity claim"})
+    audits=[json.loads(x) for x in (run/"isolation/audits.jsonl").read_text().splitlines()]
+    overlap=max(len(a["outside_userspace_overlap"]) for a in audits);assert overlap==0
+    write("provenance.json",{"source_sha256":status["source_sha256"],"native_receipt":status["native_receipt"],
+        "analyzer_sha256":sha(Path(__file__)),"config":status["config"],"openmp_library_sha256":status["openmp_library_sha256"],
+        "input_sha256":status["input_sha256"],"output_sha256":status["output_sha256"],
+        "model_revision":status["model_revision"],"image_digest":status["image_digest"],
+        "outside_userspace_overlap_max":overlap,"restoration_complete":True})
+    archive=dest/"raw_p64.tar.gz"
+    with tarfile.open(archive,"w:gz") as tar:tar.add(run,arcname=run.name)
+    write("raw_manifest.json",{"archives":[{"path":archive.name,"bytes":archive.stat().st_size,"sha256":sha(archive)}],
+        "existing_fixture":{"path":str(args.capture),"sha256":sha(args.capture)}})
+    latex=["\\begin{tabular}{r r r r}","\\toprule","Batch & Base ($\\mu$s) & FuseRow1 ($\\mu$s) & Speedup \\\\","\\midrule"]
+    for r in kernel_rows:
+        latex.append(f'{r["batch"]} & {r["base_us"]:.2f} & {r["fuse_us"]:.2f} & {r["paired_speedup"]:.3f} \\\\')
+    latex+=["\\bottomrule","\\end{tabular}"]
+    (dest/"kernel_table.tex").write_text("\n".join(latex)+"\n")
+    print(json.dumps({"complete":True,"rows":kernel_rows,"numerical_checks":len(checks),"restoration_passed":True},indent=2),flush=True)
