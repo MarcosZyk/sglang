@@ -132,8 +132,10 @@ def snapshot_irq():
  snapshot["default_irq_affinity"]=default.read_text().strip() if default.exists() else None
 def set_group(name,cpus):
  path=CG/name/"cpuset.cpus"
- if path.exists():path.write_text(compact(cpus)+"\n")
-def constrain_groups():
+ if path.exists():
+  try:path.write_text(compact(cpus)+"\n")
+  except OSError as e:raise OSError(e.errno,str(e),str(path)) from e
+def constrain_groups_once():
  names=sorted(snapshot["groups"],key=lambda n:len(n.split("/")))
  targets={}
  for name in names:
@@ -154,6 +156,15 @@ def constrain_groups():
  for name in reversed(names):
   path=CG/name/"cpuset.cpus"
   if path.exists() and expand(path.read_text())!=targets[name]:set_group(name,targets[name])
+def constrain_groups():
+ # New cgroups may appear between inventory and descendant-first restriction.
+ # Retry only preparation, before any performance sample or readiness.
+ for attempt in range(3):
+  try:return constrain_groups_once()
+  except OSError as e:
+   if e.errno!=errno.EBUSY or attempt==2:raise
+   event("cpuset_busy_inventory_refresh",attempt=attempt,path=e.filename)
+   capture_groups();capture_threads();write("snapshot.json",snapshot)
 def constrain_threads():
  failures=[]
  for r in snapshot["threads"].values():
