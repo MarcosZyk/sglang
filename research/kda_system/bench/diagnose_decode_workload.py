@@ -16,9 +16,10 @@ def run(config,dest):
     assert os.environ.get("AMX_BENCH_WORKER_ORDER",placement["worker_order"])==placement["worker_order"]
     os.sched_setaffinity(0,cpus)
     from openmp_config import configure,pin
-    env=configure(dict(os.environ),cpus,cfg["openmp_runtime"],cfg.get("barrier_pattern"))
+    env=configure(dict(os.environ),cpus,cfg["openmp_runtime"],cfg.get("barrier_pattern"),cfg.get("hot_team_mode",0))
     if cfg.get("record_runtime_settings"):env["KMP_SETTINGS"]="TRUE"
-    env.update(OMP_NUM_THREADS=str(P),OMP_THREAD_LIMIT=str(P),MKL_NUM_THREADS=str(P),
+    limit=cfg.get("thread_limit",P);assert limit in (P,2*P)
+    env.update(OMP_NUM_THREADS=str(P),OMP_THREAD_LIMIT=str(limit),MKL_NUM_THREADS=str(P),
         OMP_WAIT_POLICY=cfg["wait_policy"],OPENBLAS_NUM_THREADS="1",NUMEXPR_NUM_THREADS="1")
     if os.environ.get("AMX_OPENMP_EXEC_READY")!="1":
         env["AMX_OPENMP_EXEC_READY"]="1"
@@ -85,7 +86,10 @@ def run(config,dest):
             validation.append({"batch":B,"variant":name,"output_conv_state_recurrent_state_bitwise":equal})
         before=dict(decode.COUNTERS)
         probe.empty_region();ids=[w["tid"] for w in stages()[0]["workers"]]
+        os_threads_before={int(p.name) for p in Path("/proc/self/task").iterdir()}
         bmm();probe.empty_region();after_ids=[w["tid"] for w in stages()[0]["workers"]]
+        os_threads_after={int(p.name) for p in Path("/proc/self/task").iterdir()}
+        assert os_threads_before==os_threads_after,"BMM introduced additional OS workers"
         assert ids==after_ids
         if worker_identity is None:worker_identity=ids
         else:assert ids==worker_identity
@@ -143,6 +147,8 @@ def run(config,dest):
         "workspace_growth_zero":True,"cpu_plan":placement,"static_head_jobs_by_group":static_group_jobs(32*cfg["batches"][0],cpus),
         "barrier_pattern":cfg.get("barrier_pattern","hyper"),"worker_cpu_order":cpus,"worker_tids":worker_identity,
         "worker_single_cpu_affinity":True,"empty_control_samples":len(empty_controls),
+        "hot_team_mode":cfg.get("hot_team_mode",0),"thread_limit":limit,"os_thread_count":len(os_threads_after),
+        "os_thread_ids_preserved_after_bmm":True,
         "new_workers_after_bmm":0,"capture_sha256":sha(PACKAGE/cfg["capture"]),
         "production_source_sha256":sha(PACKAGE/"native/decode.cpp"),
         "production_binary_sha256":sha(PACKAGE/"build/native/kda_decode_custom_20261202/kda_decode_custom_20261202.so"),

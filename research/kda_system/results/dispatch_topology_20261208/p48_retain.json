@@ -1,0 +1,21 @@
+{
+  "question": "Check whether retaining the existing hot team avoids oneDNN-to-KDA dispatch without extra OS workers",
+  "cores": 48,
+  "worker_order": "interleaved",
+  "barrier_pattern": "hyper",
+  "hot_team_mode": 1,
+  "thread_limit": 96,
+  "record_runtime_settings": true,
+  "openmp_runtime": "iomp",
+  "wait_policy": "ACTIVE",
+  "batches": [
+    8
+  ],
+  "conditions": [
+    "cold_all"
+  ],
+  "samples": 24,
+  "capture": "runs/decode_workload_diagnosis_20261208/service_p64/load0/captures/l0_s5/decode.pt",
+  "time_budget_seconds": 300,
+  "stop_when": "One isolated micro process; reject if worker IDs, CPU masks, active P or BMM cost changes adversely"
+}

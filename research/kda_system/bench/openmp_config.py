@@ -1,7 +1,7 @@
 """Docker OpenMP selection; no Torch import before loader configuration."""
 from pathlib import Path
 IOMP=Path("/opt/.venv/lib/libiomp5.so")
-def configure(env,cpus,runtime,barrier_pattern=None):
+def configure(env,cpus,runtime,barrier_pattern=None,hot_team_mode=0):
     if runtime not in ("gomp","iomp"):raise ValueError(runtime)
     for key in tuple(env):
         if key.startswith("KMP_"):env.pop(key)
@@ -10,7 +10,8 @@ def configure(env,cpus,runtime,barrier_pattern=None):
     if runtime=="iomp":
         if not IOMP.is_file():raise FileNotFoundError(IOMP)
         env.update(LD_PRELOAD=str(IOMP),KMP_AFFINITY="disabled",
-            KMP_HOT_TEAMS_MAX_LEVEL="1",KMP_HOT_TEAMS_MODE="0")
+            KMP_HOT_TEAMS_MAX_LEVEL="1",KMP_HOT_TEAMS_MODE=str(hot_team_mode))
+        assert hot_team_mode in (0,1)
         # Explicit bind_ordered supplies affinity. MODE=0 returns inactive
         # workers to the reusable pool; MODE=1 conflicts with strict thread_limit.
     if barrier_pattern is not None:
