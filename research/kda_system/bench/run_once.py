@@ -30,7 +30,7 @@ assert P in (32,48,64,80) and 119 not in cpus
 DEST=Path(args.dest)/("load"+str(args.load));DEST.mkdir(parents=True,exist_ok=False)
 CONTROL=DEST/"control.json";TRACE=DEST/"layer_trace.jsonl";MTRACE=DEST/"model_trace.jsonl"
 LOG=DEST/"server.log";STATUS=DEST/"status.json";RAW=DEST/"raw_samples.jsonl"
-BASE="http://127.0.0.1:30000";server=None
+BASE="http://127.0.0.1:30000";server=None;thread_sampler=None
 PLAN=json.loads((PACKAGE/"inputs/serving_plan.json").read_text())
 INPUTS=json.loads((PACKAGE/"inputs/prefill_ids.json").read_text())
 NATURAL=json.loads((PACKAGE/"inputs/natural_ids.json").read_text())
@@ -170,7 +170,8 @@ try:
  env={**os.environ,"LD_PRELOAD":"","PYTHONPATH":str(PACKAGE/"runtime/plugin"),"AMX_KDA_ENABLED":"1",
  "AMX_HEAD_ABLATION_CONTROL":str(CONTROL),"AMX_HEAD_ABLATION_TRACE":str(TRACE),"AMX_PAPER_MODEL_TRACE":str(MTRACE),
  "AMX_PAPER_CAPTURE_DIR":str(DEST/"captures"),"AMX_MOE_DEFAULT_VARIANT":"candidate",
- "AMX_KDA_SCRATCH_AUDIT":"1","AMX_MOE_WORKSPACE_MAX_TOKENS":str(max_tokens),
+ "AMX_KDA_SCRATCH_AUDIT":"1","AMX_DECODE_DIAGNOSTICS":"1" if CFG.get("decode_diagnostics") else "0",
+ "AMX_MOE_WORKSPACE_MAX_TOKENS":str(max_tokens),
  "AMX_COOP_MAX_PREFILL_TOKENS":str(max_tokens),"AMX_POOL_MAX_BYTES":str(8<<30),
  "SGLANG_CPU_OMP_THREADS_BIND":",".join(map(str,cpus)),"OMP_NUM_THREADS":str(P),"OMP_THREAD_LIMIT":str(P),
  "OMP_PROC_BIND":"true","OMP_PLACES":",".join("{"+str(x)+"}" for x in cpus),
@@ -204,6 +205,10 @@ try:
  status["server_info"]=info
  from service_affinity import isolate
  status["service_affinity"]=isolate(server.pid,cpus);write(STATUS,status)
+ if CFG.get("decode_diagnostics"):
+  sampler_env={**os.environ,"LD_PRELOAD":"","PYTHONPATH":"","AMX_KDA_ENABLED":"0","OMP_NUM_THREADS":"1","OPENBLAS_NUM_THREADS":"1"}
+  thread_sampler=subprocess.Popen([sys.executable,str(HERE/"diagnose_decode.py"),"--pid",
+   str(status["service_affinity"]["compute_scheduler_pid"]),"--out",str(DEST/"thread_samples.jsonl")],env=sampler_env)
  warm_jobs=list(CFG["jobs"])
  for j in warm_jobs:
   names=list(dict.fromkeys(j["contrast"]))
@@ -232,6 +237,10 @@ try:
 except BaseException as e:
  status["error"]=repr(e);write(STATUS,status);raise
 finally:
+ if thread_sampler is not None and thread_sampler.poll() is None:
+  thread_sampler.terminate()
+  try:thread_sampler.wait(timeout=5)
+  except subprocess.TimeoutExpired:thread_sampler.kill();thread_sampler.wait()
  if server is not None and server.poll() is None:
   os.killpg(server.pid,signal.SIGTERM)
   try:server.wait(timeout=45)

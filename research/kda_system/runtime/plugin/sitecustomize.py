@@ -16,6 +16,10 @@ if os.environ.get("AMX_KDA_ENABLED") == "1":
     allocator = pool.install_allocator()
     moe.install()
     serving.install()
+    if os.environ.get("AMX_DECODE_DIAGNOSTICS") == "1":
+        sys.path.insert(0,str(package / "bench"))
+        from diagnose_decode import install as install_decode_diagnostics
+        install_decode_diagnostics()
     import torch
     import sgl_kernel
     native_bind = torch.ops.sgl_kernel.init_cpu_threads_env

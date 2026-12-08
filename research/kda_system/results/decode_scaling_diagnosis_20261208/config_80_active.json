@@ -1,0 +1,24 @@
+{
+  "question": "Diagnose B8/P80 task coverage, live affinity, thread churn and ACTIVE wait policy",
+  "time_budget_seconds": 900,
+  "stop_when": "One A/C/A and clean shutdown; task audit and thread samples recorded",
+  "cores": 80,
+  "pairs": 1,
+  "samples_per_arm": 1,
+  "wait_policy": "ACTIVE",
+  "fixed_prefill": "S3",
+  "capture": false,
+  "decode_diagnostics": true,
+  "jobs": [
+    {
+      "id": "decode_B8_L128_O64",
+      "kind": "decode",
+      "length": 128,
+      "batch": 8,
+      "contrast": [
+        "Base",
+        "FuseRow1"
+      ]
+    }
+  ]
+}
