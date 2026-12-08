@@ -1,0 +1,288 @@
+{
+  "scope": "Diagnosis only; original paper samples preserved",
+  "model_loads": 2,
+  "pairs_per_load": 1,
+  "publication_accepted": false,
+  "runs": {
+    "active": {
+      "main": {
+        "Base": {
+          "steps": 126,
+          "operator_ms": 1.6968236031746033,
+          "native_dispatch_ms": 1.6631020158730159,
+          "outside_native_ms": 0.033721587301587475
+        },
+        "FuseRow1": {
+          "steps": 63,
+          "operator_ms": 1.3972433333333334,
+          "native_dispatch_ms": 1.3624102222222223,
+          "outside_native_ms": 0.03483311111111109
+        }
+      },
+      "paired_operator": {
+        "case": "decode_B8_L128_O64",
+        "metric": "decode_operator_ms",
+        "baseline": "Base",
+        "candidate": "FuseRow1",
+        "baseline_ms": 1.6968236031746031,
+        "candidate_ms": 1.3972433333333334,
+        "paired_ratio": 1.214408086762222,
+        "median_aa_pct": 10.773648432387962,
+        "max_aa_pct": 10.773648432387962,
+        "pairs": 1
+      },
+      "task_audit": {
+        "jobs": 256,
+        "workers": 80,
+        "distinct_cpus": 80,
+        "affinity_count": 1,
+        "heads_per_worker_histogram": {
+          "4": 16,
+          "3": 64
+        },
+        "new_worker_tids_in_audited_kda": 16,
+        "threads_before": 184,
+        "threads_after": 192,
+        "warmup_only": true
+      },
+      "sampler": {
+        "frames": 102,
+        "thread_identities": 458,
+        "cpu_ticks_delta": {
+          "compute_pinned": 323931,
+          "wide_compute": 0,
+          "support_or_other": 2
+        },
+        "clock_ticks_per_second": 100,
+        "scope": "Whole recorded request interval; pinned ticks include OpenMP spin, not useful-work utilization"
+      },
+      "isolation": {
+        "audits": 12,
+        "outside_userspace_overlap_max": 0,
+        "plan": {
+          "complete": true,
+          "reserved_logical": 168,
+          "housekeeping_logical": 72,
+          "outside_groups": 6184,
+          "outside_threads": 18215,
+          "irq_entries": 452,
+          "reserve": "8-34,48-74,88-113,116-119,128-154,168-194,208-233,236-239",
+          "housekeeping": "0-7,35-47,75-87,114-115,120-127,155-167,195-207,234-235",
+          "container_expansion_supported": true
+        },
+        "restored": {
+          "complete": true,
+          "errors": [],
+          "affinity_mismatches": [],
+          "restored_threads": 16185,
+          "exited_or_reused_threads": 542,
+          "terminal_threads_skipped": 1,
+          "new_thread_inherited_masks_released": 455,
+          "ended_unix": 1796690362.2143185,
+          "containers": {
+            "amx-a3b-bench-isolated": "8-29,48-68,88-108,116-119,128-149,168-188,208-228,236-239",
+            "amx-a3b-bench": "8-39,48-79,88-119",
+            "amx-explore": "8-39,48-79,88-119"
+          }
+        },
+        "server_exited": true,
+        "ipc_cleanup_after": {
+          "unix": 1796690332.1173804,
+          "removed": [
+            {
+              "name": "deepspeed_allreduce_buffer_1458538_0.0.0.0_25129_0",
+              "bytes": 270532628,
+              "mtime": 1796690224.4876983
+            }
+          ],
+          "retained_in_use": [],
+          "available_bytes": 8589373440
+        }
+      },
+      "provenance": {
+        "native": {
+          "source_sha256": "e6c5848f5044ab2040aedb6db184858ba479e852a76c6bfbbc510f348f7b5018",
+          "binary_sha256": "dd5ea4054343f77713bc559bcb230e4afa63de65ff62f0aec5fd6a9821d6b810",
+          "flags": [
+            "-O3",
+            "-march=native",
+            "-DCPU_CAPABILITY_AVX512",
+            "-fopenmp",
+            "-ffp-contract=off"
+          ]
+        },
+        "environment": {
+          "SGLANG_USE_CPU_ENGINE": "1",
+          "OMP_NUM_THREADS": "80",
+          "AMX_KDA_ENABLED": "1",
+          "AMX_HEAD_ABLATION_CONTROL": "/workspace/research/kda_system/runs/decode_scaling_diagnosis_20261208/80_active/load0/control.json",
+          "AMX_HEAD_ABLATION_TRACE": "/workspace/research/kda_system/runs/decode_scaling_diagnosis_20261208/80_active/load0/layer_trace.jsonl",
+          "AMX_PAPER_MODEL_TRACE": "/workspace/research/kda_system/runs/decode_scaling_diagnosis_20261208/80_active/load0/model_trace.jsonl",
+          "AMX_PAPER_CAPTURE_DIR": "/workspace/research/kda_system/runs/decode_scaling_diagnosis_20261208/80_active/load0/captures",
+          "AMX_MOE_DEFAULT_VARIANT": "candidate",
+          "AMX_KDA_SCRATCH_AUDIT": "1",
+          "AMX_DECODE_DIAGNOSTICS": "1",
+          "AMX_MOE_WORKSPACE_MAX_TOKENS": "8192",
+          "AMX_COOP_MAX_PREFILL_TOKENS": "8192",
+          "AMX_POOL_MAX_BYTES": "8589934592",
+          "SGLANG_CPU_OMP_THREADS_BIND": "8,48,88,9,49,89,10,50,90,11,51,91,12,52,92,13,53,93,14,54,94,15,55,95,16,56,96,17,57,97,18,58,98,19,59,99,20,60,100,21,61,101,22,62,102,23,63,103,24,64,104,25,65,105,26,66,106,27,67,107,28,68,108,29,69,109,30,70,110,31,71,111,32,72,112,33,73,113,34,74",
+          "OMP_THREAD_LIMIT": "80",
+          "OMP_PROC_BIND": "true",
+          "OMP_PLACES": "{8},{48},{88},{9},{49},{89},{10},{50},{90},{11},{51},{91},{12},{52},{92},{13},{53},{93},{14},{54},{94},{15},{55},{95},{16},{56},{96},{17},{57},{97},{18},{58},{98},{19},{59},{99},{20},{60},{100},{21},{61},{101},{22},{62},{102},{23},{63},{103},{24},{64},{104},{25},{65},{105},{26},{66},{106},{27},{67},{107},{28},{68},{108},{29},{69},{109},{30},{70},{110},{31},{71},{111},{32},{72},{112},{33},{73},{113},{34},{74}",
+          "OMP_WAIT_POLICY": "ACTIVE",
+          "MKL_NUM_THREADS": "80",
+          "SGLANG_ENABLE_HEALTH_ENDPOINT_GENERATION": "false",
+          "SGLANG_DIAG_BYPASS_HEALTH_GENERATE": "1"
+        },
+        "input_sha256": {
+          "decode_B8_L128_O64": "7038e06cbca3b5d8a65d8d08a7f94ab78910cc27996958a9dc96b3400b9ae077"
+        },
+        "output_sha256": {
+          "decode_B8_L128_O64": "1124539654748af48d0f5d48ff5cd88cca0abb159cfc8ed557391fcf34af0c8d"
+        },
+        "model_revision": "e1df551a447157d4658b573f9a695d57658590e9",
+        "image_digest": "sha256:803a155b27835721da96406a79bd12be027adb72eefacf7e2262a21239504503"
+      }
+    },
+    "passive": {
+      "main": {
+        "Base": {
+          "steps": 126,
+          "operator_ms": 1.1659280793650793,
+          "native_dispatch_ms": 1.128706126984127,
+          "outside_native_ms": 0.03722195238095227
+        },
+        "FuseRow1": {
+          "steps": 63,
+          "operator_ms": 0.9779473333333333,
+          "native_dispatch_ms": 0.9397330317460317,
+          "outside_native_ms": 0.03821430158730155
+        }
+      },
+      "paired_operator": {
+        "case": "decode_B8_L128_O64",
+        "metric": "decode_operator_ms",
+        "baseline": "Base",
+        "candidate": "FuseRow1",
+        "baseline_ms": 1.1659280793650795,
+        "candidate_ms": 0.9779473333333334,
+        "paired_ratio": 1.1922197030703214,
+        "median_aa_pct": 0.34820683554102383,
+        "max_aa_pct": 0.34820683554102383,
+        "pairs": 1
+      },
+      "task_audit": {
+        "jobs": 256,
+        "workers": 80,
+        "distinct_cpus": 80,
+        "affinity_count": 1,
+        "heads_per_worker_histogram": {
+          "4": 16,
+          "3": 64
+        },
+        "new_worker_tids_in_audited_kda": 16,
+        "threads_before": 176,
+        "threads_after": 192,
+        "warmup_only": true
+      },
+      "sampler": {
+        "frames": 150,
+        "thread_identities": 893,
+        "cpu_ticks_delta": {
+          "compute_pinned": 134854,
+          "wide_compute": 0,
+          "support_or_other": 8
+        },
+        "clock_ticks_per_second": 100,
+        "scope": "Whole recorded request interval; pinned ticks include OpenMP spin, not useful-work utilization"
+      },
+      "isolation": {
+        "audits": 13,
+        "outside_userspace_overlap_max": 0,
+        "plan": {
+          "complete": true,
+          "reserved_logical": 168,
+          "housekeeping_logical": 72,
+          "outside_groups": 6184,
+          "outside_threads": 18193,
+          "irq_entries": 452,
+          "reserve": "8-34,48-74,88-113,116-119,128-154,168-194,208-233,236-239",
+          "housekeeping": "0-7,35-47,75-87,114-115,120-127,155-167,195-207,234-235",
+          "container_expansion_supported": true
+        },
+        "restored": {
+          "complete": true,
+          "errors": [],
+          "affinity_mismatches": [],
+          "restored_threads": 16189,
+          "exited_or_reused_threads": 553,
+          "terminal_threads_skipped": 0,
+          "new_thread_inherited_masks_released": 472,
+          "ended_unix": 1796690614.6431887,
+          "containers": {
+            "amx-a3b-bench-isolated": "8-29,48-68,88-108,116-119,128-149,168-188,208-228,236-239",
+            "amx-a3b-bench": "8-39,48-79,88-119",
+            "amx-explore": "8-39,48-79,88-119"
+          }
+        },
+        "server_exited": true,
+        "ipc_cleanup_after": {
+          "unix": 1796690587.7998185,
+          "removed": [
+            {
+              "name": "deepspeed_allreduce_buffer_1458538_0.0.0.0_23757_0",
+              "bytes": 270532628,
+              "mtime": 1796690464.4377038
+            }
+          ],
+          "retained_in_use": [],
+          "available_bytes": 8589348864
+        }
+      },
+      "provenance": {
+        "native": {
+          "source_sha256": "e6c5848f5044ab2040aedb6db184858ba479e852a76c6bfbbc510f348f7b5018",
+          "binary_sha256": "dd5ea4054343f77713bc559bcb230e4afa63de65ff62f0aec5fd6a9821d6b810",
+          "flags": [
+            "-O3",
+            "-march=native",
+            "-DCPU_CAPABILITY_AVX512",
+            "-fopenmp",
+            "-ffp-contract=off"
+          ]
+        },
+        "environment": {
+          "SGLANG_USE_CPU_ENGINE": "1",
+          "OMP_NUM_THREADS": "80",
+          "AMX_KDA_ENABLED": "1",
+          "AMX_HEAD_ABLATION_CONTROL": "/workspace/research/kda_system/runs/decode_scaling_diagnosis_20261208/80_passive/load0/control.json",
+          "AMX_HEAD_ABLATION_TRACE": "/workspace/research/kda_system/runs/decode_scaling_diagnosis_20261208/80_passive/load0/layer_trace.jsonl",
+          "AMX_PAPER_MODEL_TRACE": "/workspace/research/kda_system/runs/decode_scaling_diagnosis_20261208/80_passive/load0/model_trace.jsonl",
+          "AMX_PAPER_CAPTURE_DIR": "/workspace/research/kda_system/runs/decode_scaling_diagnosis_20261208/80_passive/load0/captures",
+          "AMX_MOE_DEFAULT_VARIANT": "candidate",
+          "AMX_KDA_SCRATCH_AUDIT": "1",
+          "AMX_DECODE_DIAGNOSTICS": "1",
+          "AMX_MOE_WORKSPACE_MAX_TOKENS": "8192",
+          "AMX_COOP_MAX_PREFILL_TOKENS": "8192",
+          "AMX_POOL_MAX_BYTES": "8589934592",
+          "SGLANG_CPU_OMP_THREADS_BIND": "8,48,88,9,49,89,10,50,90,11,51,91,12,52,92,13,53,93,14,54,94,15,55,95,16,56,96,17,57,97,18,58,98,19,59,99,20,60,100,21,61,101,22,62,102,23,63,103,24,64,104,25,65,105,26,66,106,27,67,107,28,68,108,29,69,109,30,70,110,31,71,111,32,72,112,33,73,113,34,74",
+          "OMP_THREAD_LIMIT": "80",
+          "OMP_PROC_BIND": "true",
+          "OMP_PLACES": "{8},{48},{88},{9},{49},{89},{10},{50},{90},{11},{51},{91},{12},{52},{92},{13},{53},{93},{14},{54},{94},{15},{55},{95},{16},{56},{96},{17},{57},{97},{18},{58},{98},{19},{59},{99},{20},{60},{100},{21},{61},{101},{22},{62},{102},{23},{63},{103},{24},{64},{104},{25},{65},{105},{26},{66},{106},{27},{67},{107},{28},{68},{108},{29},{69},{109},{30},{70},{110},{31},{71},{111},{32},{72},{112},{33},{73},{113},{34},{74}",
+          "OMP_WAIT_POLICY": "PASSIVE",
+          "MKL_NUM_THREADS": "80",
+          "SGLANG_ENABLE_HEALTH_ENDPOINT_GENERATION": "false",
+          "SGLANG_DIAG_BYPASS_HEALTH_GENERATE": "1"
+        },
+        "input_sha256": {
+          "decode_B8_L128_O64": "7038e06cbca3b5d8a65d8d08a7f94ab78910cc27996958a9dc96b3400b9ae077"
+        },
+        "output_sha256": {
+          "decode_B8_L128_O64": "1124539654748af48d0f5d48ff5cd88cca0abb159cfc8ed557391fcf34af0c8d"
+        },
+        "model_revision": "e1df551a447157d4658b573f9a695d57658590e9",
+        "image_digest": "sha256:803a155b27835721da96406a79bd12be027adb72eefacf7e2262a21239504503"
+      }
+    }
+  }
+}

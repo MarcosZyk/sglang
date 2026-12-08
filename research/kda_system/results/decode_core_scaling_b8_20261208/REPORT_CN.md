@@ -1,5 +1,7 @@
 # B8 decode kernel 核数扩展结果
 
+2026-12-08 诊断补充：已确认前置 BMM 改变 OpenMP 线程组、KDA 重建 worker 的运行时问题；真实 P80 调用任务覆盖和绑定正确，但新建了 16 个 worker。本组原始数值及 SHA 保留，论文定稿状态待修复后的裁决，暂不用于解释 kernel 计算扩展性。详见 [异常诊断](../decode_scaling_diagnosis_20261208/REPORT_CN.md)。以下是当时扫描的原始报告。
+
 当前 FuseRow1 在 32→64 物理核下获得 1.227× 的绝对时延扩展收益（降低 18.5%），但 48 和 80 核明显退化。B8 的 256 个 whole-head 任务足以让 32/48/64/80 档的所有 worker 分到任务，这仍不足以保证单调扩展。本组不能支撑“增加核数必然更快”的论文叙述。
 
 代码基线为 1b490de0ee9547274c160a99165c626b50bcd1ca，实验分支 research/amx-kda-decode-scaling-20261208。native 与 runtime 均未修改；修复的实验入口/清理/计时范围检查不计入设计收益。Base 和 FuseRow1 均运行在同一台 AMX CPU 上，Base 不是 GPU 硬件计时。

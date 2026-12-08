@@ -1,0 +1,6 @@
+{
+  "original_source_sha256": "e6c5848f5044ab2040aedb6db184858ba479e852a76c6bfbbc510f348f7b5018",
+  "audit_source_sha256": "9318d1688d41ceef0875a12b44950646ccc56c16c84dcd4bbc4e49c907b7a1f6",
+  "binary_sha256": "cb1aca8f2a2603bc3e613b6da47f4cfef73f53406ccd06b00e3c48ec0f71a0bb",
+  "scope": "Same arithmetic with one untimed task audit; production binary unchanged"
+}

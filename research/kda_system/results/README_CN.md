@@ -1,6 +1,8 @@
 # 保留结果及使用范围
 
-新增结果：[B8 decode kernel 的 32/48/64/80 物理核扫描](decode_core_scaling_b8_20261208/REPORT_CN.md)。32→64 核有 1.227× 扩展收益，48/80 核退化；完整样本、数值核验和恢复记录保留，不宣称单调扩展。
+新增诊断：[B8 decode scaling 的线程组重建问题](decode_scaling_diagnosis_20261208/REPORT_CN.md)。已确认前置 BMM 改变 OpenMP 线程组，真实 P80 KDA 调用新建 16 个 worker；任务覆盖与绑核正确，等待策略对照不足以单独解决问题。
+
+[B8 decode 的 32/48/64/80 物理核原扫描](decode_core_scaling_b8_20261208/REPORT_CN.md)保留全部数值和原始证据。论文定稿待线程组复用修复后裁决，暂不以该曲线解释 kernel 计算扩展性。诊断插桩数据不替换主表。
 
 以下是整理前保留的记录，清理时未新增性能采样。旧文件的原始内容与哈希保留；其中旧三加载/门禁措辞只描述当时协议，不约束未来实验。原路径可按 evidence_manifest.json 和 Git 历史定位。源码快照/旧 runner 在历史提交中恢复，当前结果目录不含旧可执行实验脚本。
 

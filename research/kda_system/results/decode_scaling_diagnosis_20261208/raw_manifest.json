@@ -1,0 +1,39 @@
+{
+  "complete": true,
+  "archives": [
+    {
+      "path": "raw/80_active.tar.gz",
+      "bytes": 1036283,
+      "sha256": "6617c0a9c20f34d1ce62f17a89c75f3496819941cca7a80350a09ef73687b35c",
+      "scope": "Full completed diagnostic load and isolation records; no tensor captures"
+    },
+    {
+      "path": "raw/80_passive.tar.gz",
+      "bytes": 1128574,
+      "sha256": "fe6f0566fcdb936d3a45af9aee752cd71c23ffd5831d0532900482ce9db1a591",
+      "scope": "Full completed diagnostic load and isolation records; no tensor captures"
+    }
+  ],
+  "functional_records": [
+    {
+      "path": "bmm_rebuild_48.json",
+      "bytes": 73599,
+      "sha256": "96ec6c5720915130fae92c823a5bd57dab4e1900c8b3d958bda53c888a5724b9"
+    },
+    {
+      "path": "bmm_rebuild_64.json",
+      "bytes": 86287,
+      "sha256": "5b4ff899a546b0777338f390a3e4c750400c1c6d422d80fa0831e723fe759a57"
+    },
+    {
+      "path": "bmm_rebuild_80.json",
+      "bytes": 91196,
+      "sha256": "c29cc80839e91de4d5bd2719ee204c179b4ed224117b74e2b610f81558a542b4"
+    },
+    {
+      "path": "audit_validation.json",
+      "bytes": 165,
+      "sha256": "7af100a57da49176be2cec5153fe1df967a6530a584df10ea7d431d52a75880a"
+    }
+  ]
+}

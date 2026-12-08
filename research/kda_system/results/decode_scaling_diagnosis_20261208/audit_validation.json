@@ -1,0 +1,8 @@
+{
+  "complete": true,
+  "math_output_conv_state_state_bitwise": true,
+  "tasks_covered": 256,
+  "worker_count": 64,
+  "model_loads": 0,
+  "performance_samples": 0
+}

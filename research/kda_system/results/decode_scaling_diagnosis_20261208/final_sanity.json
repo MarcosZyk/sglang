@@ -1,0 +1,11 @@
+{
+  "complete": true,
+  "archive_and_functional_hashes_verified": true,
+  "production_native_unchanged": {
+    "native/decode.cpp": "e6c5848f5044ab2040aedb6db184858ba479e852a76c6bfbbc510f348f7b5018",
+    "build/native/kda_decode_custom_20261202/kda_decode_custom_20261202.so": "dd5ea4054343f77713bc559bcb230e4afa63de65ff62f0aec5fd6a9821d6b810"
+  },
+  "remaining_experiment_processes": [],
+  "own_scratch_scripts_removed": true,
+  "scope": "Docker artifact verification and process cleanup; no benchmark"
+}
