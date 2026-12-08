@@ -67,6 +67,7 @@ status={"complete":False,"main_executed":not args.warm_only,"load":args.load,"co
  "input_sha256":{},"output_sha256":{},"started_unix":time.time(),"host_before":host_check()}
 status["source_sha256"]["bench/openmp_config.py"]=sha(HERE/"openmp_config.py")
 status["source_sha256"]["bench/cpu_plan.py"]=sha(HERE/"cpu_plan.py")
+status["source_sha256"]["bench/isolation_watch.py"]=sha(HERE/"isolation_watch.py")
 status["cpu_plan"]=PLACEMENT
 status["source_sha256"]["bench/decode_cache.py"]=sha(HERE/"decode_cache.py")
 status["source_sha256"]["runtime/decode.py"]=sha(PACKAGE/"runtime/decode.py")
@@ -82,7 +83,7 @@ import fcntl
 lock=Path("/dev/shm/amx-kda-bench.lock").open("a")
 fcntl.flock(lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
 from isolation_watch import IsolationWatch
-watch=IsolationWatch(args.isolation_dir,DEST/"isolation_failure_observed.json")
+watch=IsolationWatch(args.isolation_dir,DEST/"isolation_failure_observed.json",cpu=PLACEMENT["sampler_cpu"])
 deadline_run=time.monotonic()+float(CFG["time_budget_seconds"])
 def interrupted(signum,frame):raise KeyboardInterrupt("Experiment stopped")
 for signum in (signal.SIGTERM,signal.SIGINT):signal.signal(signum,interrupted)

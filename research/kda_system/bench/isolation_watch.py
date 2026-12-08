@@ -10,8 +10,9 @@ def require_live(folder):
  if time.time()-heartbeat.stat().st_mtime>60:
   raise RuntimeError("ISOLATION_HEARTBEAT_STALE: "+str(folder))
 class IsolationWatch:
- def __init__(self,folder,output,interval=.2):
+ def __init__(self,folder,output,interval=.2,cpu=None):
   self.folder=Path(folder);self.output=Path(output);self.interval=interval
+  self.cpu=min(os.sched_getaffinity(0)) if cpu is None else cpu
   self.server=None;self.failure=None;self.stop=threading.Event();self.started=time.time();self.checks=0;self.lock=threading.RLock()
   require_live(self.folder)
   self.thread=threading.Thread(target=self.run,daemon=True);self.thread.start()
@@ -38,7 +39,13 @@ class IsolationWatch:
   except BaseException:
    self.terminate_server();raise
  def run(self):
-  os.sched_setaffinity(0,{119})
+  try:os.sched_setaffinity(0,{self.cpu})
+  except BaseException as e:
+   with self.lock:
+    self.failure={"unix":time.time(),"error":repr(e),"controller":str(self.folder),"monitor_cpu":self.cpu}
+    self.output.write_text(json.dumps(self.failure,indent=2)+"\n")
+    self.terminate_server()
+   return
   while not self.stop.wait(self.interval):
    try:self.check()
    except BaseException:return
