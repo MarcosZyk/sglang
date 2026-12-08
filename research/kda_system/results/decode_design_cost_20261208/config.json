@@ -1,0 +1,69 @@
+{
+  "question": "Explain current B8/P64 GPU-design versus CPU-native gains and costs using three minimal counterfactuals and a profile",
+  "time_budget_seconds": 1200,
+  "stop_when": "One model process, production reference plus prep dedup/fusion/row-consume controls, phase profile, numerical and cleanup checks; no batch/core expansion",
+  "cores": 64,
+  "openmp_runtime": "iomp",
+  "pairs": 3,
+  "samples_per_arm": 1,
+  "wait_policy": "ACTIVE",
+  "fixed_prefill": "S3",
+  "capture": false,
+  "decode_design_diagnostics": true,
+  "decode_cost_diagnostics": false,
+  "decode_diagnostics": false,
+  "jobs": [
+    {
+      "id": "reference_B8",
+      "kind": "decode",
+      "length": 128,
+      "batch": 8,
+      "contrast": [
+        "Base",
+        "FuseRow1"
+      ],
+      "pairs": 1
+    },
+    {
+      "id": "deduplicate_B8",
+      "kind": "decode",
+      "length": 128,
+      "batch": 8,
+      "contrast": [
+        "Base",
+        "HeadStaged"
+      ]
+    },
+    {
+      "id": "fuse_stages_B8",
+      "kind": "decode",
+      "length": 128,
+      "batch": 8,
+      "contrast": [
+        "HeadStaged",
+        "FuseTile"
+      ]
+    },
+    {
+      "id": "consume_rows_B8",
+      "kind": "decode",
+      "length": 128,
+      "batch": 8,
+      "contrast": [
+        "FuseTile",
+        "FuseRow1"
+      ]
+    },
+    {
+      "id": "profile_B8",
+      "kind": "decode",
+      "length": 128,
+      "batch": 8,
+      "contrast": [
+        "BaseTimed",
+        "FuseTimed"
+      ],
+      "pairs": 1
+    }
+  ]
+}

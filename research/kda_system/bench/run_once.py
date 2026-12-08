@@ -18,6 +18,7 @@ for job in CFG["jobs"]:
  assert job["kind"] in ("prefill","decode") and len(job["contrast"])==2
  allowed={"G","S1","S2","S3","S64","Shared"} if job["kind"]=="prefill" else {"Base","FuseRow1"}
  if job["kind"]=="decode" and CFG.get("decode_cost_diagnostics"):allowed.add("FuseRow1GuardedBmm")
+ if job["kind"]=="decode" and CFG.get("decode_design_diagnostics"):allowed.update(("HeadStaged","FuseTile","BaseTimed","FuseTimed"))
  assert all(name in allowed for name in job["contrast"]),("unsupported variant",job["contrast"])
  assert job.get("pairs",CFG.get("pairs",3))>0
  assert job.get("samples_per_arm",CFG.get("samples_per_arm",1))>0
@@ -176,6 +177,7 @@ try:
  "AMX_PAPER_CAPTURE_DIR":str(DEST/"captures"),"AMX_MOE_DEFAULT_VARIANT":"candidate",
  "AMX_KDA_SCRATCH_AUDIT":"1","AMX_DECODE_DIAGNOSTICS":"1" if CFG.get("decode_diagnostics") else "0",
  "AMX_DECODE_COST_DIAGNOSTICS":"1" if CFG.get("decode_cost_diagnostics") else "0",
+ "AMX_DECODE_DESIGN_DIAGNOSTICS":"1" if CFG.get("decode_design_diagnostics") else "0",
  "AMX_MOE_WORKSPACE_MAX_TOKENS":str(max_tokens),
  "AMX_COOP_MAX_PREFILL_TOKENS":str(max_tokens),"AMX_POOL_MAX_BYTES":str(8<<30),
  "SGLANG_CPU_OMP_THREADS_BIND":",".join(map(str,cpus)),"OMP_NUM_THREADS":str(P),"OMP_THREAD_LIMIT":str(P),
