@@ -1,0 +1,13 @@
+{
+  "question": "Explain B2/P64 high speedup, B16/P64 dilution, and B8/P48 stalled scaling with C++ stage critical paths",
+  "cores": 48,
+  "time_budget_seconds": 300,
+  "stop_when": "One isolated captured-input pass, 24 fixed samples per condition; no model load, no automatic reruns",
+  "wait_policy": "ACTIVE",
+  "openmp_runtime": "iomp",
+  "samples": 24,
+  "batches": [
+    8
+  ],
+  "capture": "runs/decode_core_scaling_b8_20261208/p32/load0/captures/l0_s1/decode.pt"
+}

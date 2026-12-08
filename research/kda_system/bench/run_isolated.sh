@@ -6,7 +6,7 @@ cd "$project"
 config=${1:?config path relative to project}; out=${2:?unique output path relative to project}
 cores=${3:?physical core count}; seconds=${4:?time budget seconds}
 runner=${5:-service}
-case "$runner" in service|decode_cost) ;; *) exit 2 ;; esac
+case "$runner" in service|decode_cost|decode_workload) ;; *) exit 2 ;; esac
 case "$config" in *..*|/*) exit 2;; esac
 case "$out" in *..*|/*) exit 2;; esac
 case "$cores" in
@@ -78,7 +78,7 @@ for ((n=0;n<180;n++)); do
 done
 test -f "$out/isolation/ready.json"
 sudo -n docker exec -e LD_PRELOAD= -u 1458538:495 -w /workspace "$bench" /bin/bash -c \
- 'printf "%s\n" "$$" > "$1/client.pid"; if [ "$3" = decode_cost ]; then exec taskset -c 119 /opt/.venv/bin/python research/kda_system/bench/diagnose_decode_cost.py --config "$2" --dest "$1"; else exec taskset -c 119 /opt/.venv/bin/python research/kda_system/bench/run_once.py --config "$2" --dest "$1" --isolation-dir "$1/isolation"; fi' \
+ 'printf "%s\n" "$$" > "$1/client.pid"; if [ "$3" = decode_cost ]; then exec taskset -c 119 /opt/.venv/bin/python research/kda_system/bench/diagnose_decode_cost.py --config "$2" --dest "$1"; elif [ "$3" = decode_workload ]; then exec taskset -c 119 /opt/.venv/bin/python research/kda_system/bench/diagnose_decode_workload.py --config "$2" --dest "$1"; else exec taskset -c 119 /opt/.venv/bin/python research/kda_system/bench/run_once.py --config "$2" --dest "$1" --isolation-dir "$1/isolation"; fi' \
  _ "/workspace/$out" "/workspace/$config" "$runner" &
 client_pid=$!
 wait "$client_pid"
