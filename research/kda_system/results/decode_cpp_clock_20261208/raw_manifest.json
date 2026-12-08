@@ -1,0 +1,13 @@
+{
+  "archives": [
+    {
+      "path": "raw_p64.tar.gz",
+      "bytes": 869015,
+      "sha256": "4c2a87fac2872480c043509e8efadf71b91808e84dc4377a4fc1c3137f24d449"
+    }
+  ],
+  "existing_fixture": {
+    "path": "runs/decode_core_scaling_b8_20261208/p32/load0/captures/l0_s1/decode.pt",
+    "sha256": "e2dc4abd41ac742add45ad40c1e9a81a3e15a3305cfcdca397d17fa912087818"
+  }
+}

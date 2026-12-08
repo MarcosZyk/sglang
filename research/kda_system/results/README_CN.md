@@ -1,5 +1,7 @@
 # 保留结果及使用范围
 
+新增C++主时钟验证：[B8/P64完整decode kernel](decode_cpp_clock_20261208/REPORT_CN.md)。同一批请求的C++ Base/Fuse为70.272/51.385 μs、配对收益1.368×，外层operator为114.230/96.369 μs、1.185×；共同边界外成本约44–45 μs。仅改变计时口径，生产计算不变；Docker内一次加载、数值/workspace/绑定/恢复检查通过，保留全部原始记录。此前矩阵保持原外层标签。
+
 新增机制诊断：[当前 decode 设计的收益与成本](decode_design_cost_20261208/REPORT_CN.md)。仅 B8/P64 一次加载；preparation 去重配对省3.559 μs，阶段融合省15.128 μs，寄存器消费无净收益（−1.026 μs）。另记录约53 μs的Python/torch.ops/C10公共成本及生产q常量spill指令；诊断数据不替换论文主表，生产native源码/.so未改。
 
 新增负载扫描：[固定 64 核的 B1/2/4/8/16 decode kernel 结果](decode_batch64_iomp_20261208/REPORT_CN.md)。一次模型加载、相同生产实现和 iomp 常驻 worker 配置；CPU-native FuseRow1 相对 GPU-design CPU Base 收益为 1.108/1.203/1.173/1.215/1.141×。五档数值、workspace、绑定与恢复检查通过，保留全部原始样本，未追加原因诊断。

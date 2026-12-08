@@ -1,0 +1,23 @@
+{
+  "complete": true,
+  "pairs": [
+    {
+      "round": 0,
+      "base_outer_minus_cpp_us": 44.163730158730175,
+      "fuse_outer_minus_cpp_us": 45.31485714285714
+    },
+    {
+      "round": 1,
+      "base_outer_minus_cpp_us": 45.12350000000001,
+      "fuse_outer_minus_cpp_us": 44.39203174603175
+    },
+    {
+      "round": 2,
+      "base_outer_minus_cpp_us": 43.957428571428565,
+      "fuse_outer_minus_cpp_us": 44.98380952380953
+    }
+  ],
+  "base_median_us": 44.163730158730175,
+  "fuse_median_us": 44.98380952380953,
+  "scope": "Paired outer minus C++ from the same requests; Python route and torch.ops/C10 bridge together, without further decomposition"
+}

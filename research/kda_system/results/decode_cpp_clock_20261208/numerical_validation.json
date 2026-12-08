@@ -1,0 +1,53 @@
+{
+  "complete": true,
+  "batch": 8,
+  "model_loads": 0,
+  "performance_samples": 0,
+  "reference": "Clock-disabled current Base, identical fresh captured state",
+  "checks": [
+    {
+      "variant": "FuseRow1",
+      "clock": false,
+      "bitwise": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "variant": "Base",
+      "clock": true,
+      "recorded_calls": 1,
+      "bitwise": [
+        true,
+        true,
+        true
+      ],
+      "finite": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "variant": "FuseRow1",
+      "clock": true,
+      "recorded_calls": 2,
+      "bitwise": [
+        true,
+        true,
+        true
+      ],
+      "finite": [
+        true,
+        true,
+        true
+      ]
+    }
+  ],
+  "clock_reset_clears_stale_entries": true,
+  "steady_workspace_growth_zero": true,
+  "timing_tensor_returned": false,
+  "python_syntax_passed": true,
+  "capture": "runs/decode_core_scaling_b8_20261208/p32/load0/captures/l0_s1/decode.pt"
+}

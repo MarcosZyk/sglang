@@ -1,0 +1,47 @@
+{
+  "complete": true,
+  "source_commit": "3d2485547aa93db8b3f9f2b5e6ca1cc98b86635b",
+  "successful_model_loads": 1,
+  "warmup_requests": 4,
+  "main_requests": 9,
+  "effective_decode_batch_steps": 567,
+  "all_restorations_passed": true,
+  "outside_userspace_overlap_max": 0,
+  "worker_bindings_and_workspace_checks_passed": true,
+  "production_source_sha256": "2d31376553591f80f3ca5d226401bbfa13ae4ac73d04e11a7d59cc8143143c8e",
+  "production_binary_sha256": "d233b341504687fc2a4d89a96e41994d91c634bff6aa6199abbd2833569aedc7",
+  "openmp_library_sha256": "31023e22f5705be758d3c4460674b6766f4b6c0b223a2ad5f9ca3e2bb2a82fe9",
+  "phase_and_worker_probes_disabled": true,
+  "cpp_records_per_model_step": 20,
+  "clock_storage": "Fixed thread local 32 entries",
+  "numerical_checks_passed": 3,
+  "remaining_sglang_processes": [],
+  "experiment_lock_free": true,
+  "port_30000_free": true,
+  "archive_hashes_verified": true,
+  "containers": {
+    "amx-a3b-bench-isolated": {
+      "cpuset": "8-29,48-68,88-108,116-119,128-149,168-188,208-228,236-239",
+      "paused": false,
+      "running": true,
+      "image": "sha256:803a155b27835721da96406a79bd12be027adb72eefacf7e2262a21239504503",
+      "cpu_quota": 0
+    },
+    "amx-a3b-bench": {
+      "cpuset": "8-39,48-79,88-119",
+      "paused": false,
+      "running": true,
+      "image": "sha256:803a155b27835721da96406a79bd12be027adb72eefacf7e2262a21239504503",
+      "cpu_quota": 0
+    },
+    "amx-explore": {
+      "cpuset": "8-39,48-79,88-119",
+      "paused": false,
+      "running": true,
+      "image": "sha256:55ab0436018653d05d075454b1aa6fba6272873a44360448e55f61d93c427256",
+      "cpu_quota": 0
+    }
+  },
+  "container_settings_restored": true,
+  "model_sampling_seconds": 174.4134919643402
+}
