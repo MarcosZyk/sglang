@@ -2,6 +2,25 @@
 from pathlib import Path
 import argparse,csv,hashlib,json,os,statistics,sys
 PACKAGE=Path(__file__).resolve().parent.parent
+
+def build_controls():
+    assert Path("/.dockerenv").exists()
+    import subprocess
+    folder=PACKAGE/"build/native/decode_workload_controls";folder.mkdir(parents=True,exist_ok=True)
+    source=folder/"controls.cpp";binary=folder/"controls.so"
+    source.write_text(r"""#include <immintrin.h>
+#include <cstdint>
+extern "C" void flush_state(void* pointer,int64_t bytes){
+ auto* p=static_cast<char*>(pointer);
+ for(int64_t i=0;i<bytes;i+=64)_mm_clflushopt(p+i);
+ _mm_sfence();
+}
+""")
+    subprocess.run(["c++","-shared","-fPIC","-O3","-march=native",str(source),"-o",str(binary)],check=True)
+    sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
+    (folder/"manifest.json").write_text(json.dumps({"source_sha256":sha(source),"binary_sha256":sha(binary),
+        "scope":"CLFLUSHOPT+SFENCE over owned contiguous FP32 recurrent state, outside all measured clocks"},indent=2)+"\n")
+
 def run(config,dest):
     assert Path("/.dockerenv").exists()
     cfg=json.loads(config.read_text());P=cfg["cores"];assert P in (32,48,64)
@@ -24,6 +43,13 @@ def run(config,dest):
     original=torch.load(PACKAGE/cfg["capture"],weights_only=False)["args"]
     assert original[0].shape==(8,12288)
     active=original[12].long();assert active.unique().numel()==8
+    conditions=cfg.get("conditions",["steady","bmm"])
+    assert conditions and all(c in ("steady","bmm","cold_state") for c in conditions)
+    control=None
+    if "cold_state" in conditions:
+        import ctypes
+        control=ctypes.CDLL(str(PACKAGE/"build/native/decode_workload_controls/controls.so"))
+        control.flush_state.argtypes=[ctypes.c_void_p,ctypes.c_int64]
     dest.mkdir(parents=True,exist_ok=True)
     sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
     records=[];validation=[];worker_identity=None
@@ -39,6 +65,9 @@ def run(config,dest):
         bw=torch.randn(2,4096,128,generator=gen,dtype=torch.bfloat16).transpose(1,2)
         bo=torch.empty(2,B,4096,dtype=torch.bfloat16)
         def bmm():torch.bmm(bx,bw,out=bo)
+        def flush():
+            assert values[11].is_contiguous()
+            control.flush_state(values[11].data_ptr(),values[11].numel()*values[11].element_size())
         def call(op,name,timed=False):
             decode.OP=op;op.reset_cpp_clocks(timed)
             out,timing=decode.forward(values,name,False);assert timing is None
@@ -66,6 +95,7 @@ def run(config,dest):
             snapshots=[values[i].clone() for i in (10,11)]
             reference=call(production,name).clone();ref_state=[values[i].clone() for i in (10,11)]
             for i,x in zip((10,11),snapshots):values[i].copy_(x)
+            if control is not None:flush()
             candidate=call(probe,name).clone()
             equal=[torch.equal(reference,candidate)]+[torch.equal(values[i],x) for i,x in zip((10,11),ref_state)]
             assert all(equal)
@@ -78,16 +108,18 @@ def run(config,dest):
         else:assert ids==worker_identity
         for index in range(int(cfg["samples"])+8):
             for name in ("Base","FuseRow1"):
-                for condition in ("steady","bmm"):
+                for condition in conditions:
                     for label,op in (("production",production),("probe",probe)):
                         call(production,name);call(production,name)
-                        if condition=="bmm":bmm()
+                        if condition!="steady":bmm()
+                        if condition=="cold_state":flush()
                         elapsed=call(op,name,True)
                         costs=stages() if label=="probe" else []
                         if index>=8:records.append({"cores":P,"batch":B,"variant":name,"condition":condition,
                             "implementation":label,"sample":index-8,"cpp_us":elapsed,"stages":costs})
                     call(production,name);call(production,name)
-                    if condition=="bmm":bmm()
+                    if condition!="steady":bmm()
+                    if condition=="cold_state":flush()
                     probe.empty_region();costs=stages()
                     if index>=8:records.append({"cores":P,"batch":B,"variant":name,"condition":condition,
                         "implementation":"empty","sample":index-8,"cpp_us":costs[0]["region_us"],"stages":costs})
@@ -98,7 +130,7 @@ def run(config,dest):
     summary=[]
     for B in cfg["batches"]:
         for name in ("Base","FuseRow1"):
-            for condition in ("steady","bmm"):
+            for condition in conditions:
                 for implementation in ("production","probe","empty"):
                     rows=[r for r in records if (r["batch"],r["variant"],r["condition"],r["implementation"])==(B,name,condition,implementation)]
                     assert len(rows)==cfg["samples"]
@@ -123,9 +155,14 @@ def run(config,dest):
         "production_binary_sha256":sha(PACKAGE/"build/native/kda_decode_custom_20261202/kda_decode_custom_20261202.so"),
         "probe_manifest":json.loads((BUILD/"manifest.json").read_text()),
         "source_sha256":sha(Path(__file__)),"openmp_sha256":sha(Path(env["LD_PRELOAD"])),
+        "flush_control_manifest":json.loads((PACKAGE/"build/native/decode_workload_controls/manifest.json").read_text()) if control is not None else None,
         "no_phase_or_head_timers":True,"critical_path_identity":"region=entry of last finisher+that worker work+join tail"}
     (dest/"status.json").write_text(json.dumps(status,indent=2)+"\n")
     print("WORKLOAD_DIAGNOSTIC_COMPLETE",P,len(records),flush=True)
 if __name__=="__main__":
-    parser=argparse.ArgumentParser();parser.add_argument("--config",type=Path,required=True)
-    parser.add_argument("--dest",type=Path,required=True);args=parser.parse_args();run(args.config,args.dest)
+    parser=argparse.ArgumentParser();parser.add_argument("--config",type=Path)
+    parser.add_argument("--dest",type=Path);parser.add_argument("--build-controls",action="store_true")
+    args=parser.parse_args()
+    if args.build_controls:build_controls()
+    elif args.config and args.dest:run(args.config,args.dest)
+    else:parser.error("--config and --dest required for diagnosis")

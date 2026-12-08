@@ -1,0 +1,18 @@
+{
+  "question": "Isolate recurrent-state cache residency as the cause of large-batch benefit dilution",
+  "cores": 64,
+  "time_budget_seconds": 300,
+  "stop_when": "24 fixed cold-state controls for B2/B8/B16, no model, no replay of the completed hot conditions",
+  "wait_policy": "ACTIVE",
+  "openmp_runtime": "iomp",
+  "samples": 24,
+  "batches": [
+    2,
+    8,
+    16
+  ],
+  "conditions": [
+    "cold_state"
+  ],
+  "capture": "runs/decode_core_scaling_b8_20261208/p32/load0/captures/l0_s1/decode.pt"
+}
