@@ -1,0 +1,28 @@
+{
+  "question": "Complete C++ decode kernel: fixed P64 batch sweep and fixed B8 core sweep",
+  "time_budget_seconds": 900,
+  "stop_when": "One model load per core configuration, three direct pairs per workload, verify timing and full cleanup; no automatic reruns",
+  "openmp_runtime": "iomp",
+  "pairs": 3,
+  "samples_per_arm": 1,
+  "wait_policy": "ACTIVE",
+  "fixed_prefill": "S3",
+  "decode_cpp_clock": true,
+  "decode_cost_diagnostics": false,
+  "decode_design_diagnostics": false,
+  "decode_diagnostics": false,
+  "capture": false,
+  "cores": 32,
+  "jobs": [
+    {
+      "id": "decode_B8_cpp",
+      "kind": "decode",
+      "length": 128,
+      "batch": 8,
+      "contrast": [
+        "Base",
+        "FuseRow1"
+      ]
+    }
+  ]
+}
