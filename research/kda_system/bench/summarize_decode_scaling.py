@@ -8,6 +8,7 @@ parser = argparse.ArgumentParser()
 parser.add_argument("--run-root", type=Path, required=True)
 parser.add_argument("--dest", type=Path, required=True)
 parser.add_argument("--source-commit", required=True)
+parser.add_argument("--capture", type=Path, help="Reuse an existing real B8 fixture instead of capturing another copy")
 args = parser.parse_args()
 args.dest.mkdir(parents=True, exist_ok=True)
 CORES = (32, 48, 64, 80)
@@ -92,9 +93,14 @@ for p in CORES:
         source_sha256=status["source_sha256"], worker_cpus=worker_cpus,
         environment=status["environment"], status_sha256=sha(load/"status.json"),
         restored_sha256=sha(run/"isolation/restored.json"),
-        cleanup_reconciled=reconciled is not None))
+        cleanup_reconciled=reconciled is not None,
+        openmp_runtime=status.get("openmp_runtime","gomp"),
+        openmp_library_sha256=status.get("openmp_library_sha256")))
     statuses[p] = status
 assert len(inputs) == len(outputs) == len(receipt_hashes) == 1
+runtimes={s.get("openmp_runtime","gomp") for s in statuses.values()}
+assert len(runtimes)==1
+assert all(not s["config"].get("decode_cost_diagnostics") and not s["config"].get("decode_diagnostics") for s in statuses.values())
 base32, fused32 = rows[0]["baseline_ms"], rows[0]["candidate_ms"]
 for row in rows:
     row["baseline_scaling_vs32"] = base32/row["baseline_ms"]
@@ -110,8 +116,11 @@ write("kernel_scaling.json", {"rows":rows, "pairs":pairs, "metric":"decode_opera
 import torch
 from runtime import decode
 captures = sorted((args.run_root/"p32/load0/captures").glob("*/decode.pt"))
-assert len(captures) == 1
-capture = captures[0]
+if args.capture:
+    capture=args.capture
+else:
+    assert len(captures) == 1
+    capture=captures[0]
 original = torch.load(capture, weights_only=False)["args"]
 assert original[0].shape[0] == 8 and original[11].shape[1:] == (32,128,128)
 active = original[12].long()
@@ -139,11 +148,15 @@ write("numerical_validation.json", {"complete":True,"model_loads":0,"performance
     "scope":"One captured actual B8 DECODE step, fresh identical mutable state per call, 32/48/64/80 OpenMP threads; functional check, no affinity or performance claim",
     "allowed_logical_cpus":sorted(__import__("os").sched_getaffinity(0)),
     "reference":"Base at P32", "checks":checks, "capture_path":str(capture),
+    "openmp_runtime":next(iter(runtimes)),
+    "preloaded_library":__import__("os").environ.get("LD_PRELOAD"),
     "capture_sha256":sha(capture), "capture_bytes":capture.stat().st_size})
 build = PACKAGE/"build/native/kda_decode_custom_20261202/kda_decode_custom_20261202.so"
 write("provenance.json", {"source_commit":args.source_commit, "baseline_commit":"1b490de0ee9547274c160a99165c626b50bcd1ca",
     "decode_cpp_sha256":sha(PACKAGE/"native/decode.cpp"),"decode_binary_sha256":sha(build),
     "decode_runtime_sha256":sha(PACKAGE/"runtime/decode.py"),
+    "openmp_runtime":next(iter(runtimes)),
+    "openmp_config_sha256":sha(PACKAGE/"bench/openmp_config.py"),
     "summarizer_sha256":sha(Path(__file__)),
     "input_sha256":next(iter(inputs)), "output_sha256":next(iter(outputs)),
     "input_file_sha256":sha(PACKAGE/"inputs/prompts_b16.json"),
@@ -163,7 +176,7 @@ for run in runs_to_archive:
                          excluded_from_performance=run.name.startswith("failed_")))
 write("raw_manifest.json",{"archives":archives,
     "capture_files":[dict(path=str(path),bytes=path.stat().st_size,sha256=sha(path))
-                     for path in sorted((args.run_root/"p32/load0/captures").rglob("*.pt"))]})
+                     for path in [capture]]})
 # Export a paper table without adding plotting dependencies.
 latex = ["\\begin{tabular}{r r r r r}","\\toprule",
     "Cores & Base ($\\mu$s) & FuseRow1 ($\\mu$s) & Base/Fuse & Fuse scale \\\\",
