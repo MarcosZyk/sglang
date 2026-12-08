@@ -1,0 +1,25 @@
+{
+  "question": "Validate retained worker configuration with serving-identical affinity, actual BMM teams, cold CPP and idle thread CPU evidence",
+  "cores": 64,
+  "worker_order": "interleaved",
+  "barrier_pattern": "hyper",
+  "hot_team_mode": 1,
+  "thread_limit": 128,
+  "trace_openmp": true,
+  "openmp_runtime": "iomp",
+  "wait_policy": "ACTIVE",
+  "batches": [
+    1,
+    2,
+    4,
+    8,
+    16
+  ],
+  "conditions": [
+    "cold_all"
+  ],
+  "samples": 8,
+  "capture": "runs/decode_workload_diagnosis_20261208/service_p64/load0/captures/l0_s5/decode.pt",
+  "time_budget_seconds": 300,
+  "stop_when": "One short validation per P; reject actual worker/affinity/numeric failure, inspect critical-path and BMM cost before paper"
+}

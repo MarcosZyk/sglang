@@ -16,11 +16,16 @@ def run(config,dest):
     assert os.environ.get("AMX_BENCH_WORKER_ORDER",placement["worker_order"])==placement["worker_order"]
     os.sched_setaffinity(0,cpus)
     from openmp_config import configure,pin
-    env=configure(dict(os.environ),cpus,cfg["openmp_runtime"],cfg.get("barrier_pattern"),cfg.get("hot_team_mode",0))
+    env=configure(dict(os.environ),cpus,cfg["openmp_runtime"],cfg.get("barrier_pattern"),cfg.get("hot_team_mode",0),cfg.get("hot_team_levels",1))
     if cfg.get("record_runtime_settings"):env["KMP_SETTINGS"]="TRUE"
+    if cfg.get("trace_openmp"):
+        from trace_openmp import BUILD as TRACE_BUILD
+        env.update(OMP_TOOL="enabled",OMP_TOOL_LIBRARIES=str(TRACE_BUILD/"trace.so"))
+    if "gomp_spincount" in cfg:env["GOMP_SPINCOUNT"]=str(cfg["gomp_spincount"])
     limit=cfg.get("thread_limit",P);assert limit in (P,2*P)
     env.update(OMP_NUM_THREADS=str(P),OMP_THREAD_LIMIT=str(limit),MKL_NUM_THREADS=str(P),
-        OMP_WAIT_POLICY=cfg["wait_policy"],OPENBLAS_NUM_THREADS="1",NUMEXPR_NUM_THREADS="1")
+        OMP_WAIT_POLICY=cfg["wait_policy"],OPENBLAS_NUM_THREADS="1",NUMEXPR_NUM_THREADS="1",
+        OMP_PROC_BIND="true",OMP_PLACES=",".join("{"+str(c)+"}" for c in cpus),OMP_MAX_ACTIVE_LEVELS="1")
     if os.environ.get("AMX_OPENMP_EXEC_READY")!="1":
         env["AMX_OPENMP_EXEC_READY"]="1"
         os.execve(sys.executable,[sys.executable,str(Path(__file__).resolve()),"--config",str(config),"--dest",str(dest)],env)
@@ -39,6 +44,8 @@ def run(config,dest):
     from decode_cache import build as build_cache_control,ColdDecodeCache
     build_cache_control();decode.BEFORE_KERNEL=ColdDecodeCache()
     dest.mkdir(parents=True,exist_ok=True)
+    if cfg.get("trace_openmp"):
+        (dest/"torch_parallel_info.txt").write_text(torch.__config__.parallel_info())
     sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
     records=[];validation=[];worker_identity=None;empty_controls=[]
     for B in cfg["batches"]:
@@ -116,6 +123,41 @@ def run(config,dest):
                     "sample":index-8,"stages":stages()})
         assert before==decode.COUNTERS
         assert all(os.sched_getaffinity(tid)=={cpu} for tid,cpu in zip(worker_identity,cpus))
+        if cfg.get("trace_openmp"):
+            from trace_openmp import Trace
+            trace=Trace();team_records=[]
+            if cfg.get("separate_team"):
+                probe.bind_isolated(torch.tensor(cpus,dtype=torch.int64))
+            for repeat in range(4):
+                for label,fn in (("bmm",bmm),("empty_after_bmm",probe.empty_region),
+                                 ("empty_steady",probe.empty_region)):
+                    trace.start();fn();regions=trace.stop()
+                    team_records.append({"batch":B,"repeat":repeat,"label":label,"regions":regions})
+            if cfg.get("separate_team"):
+                for repeat in range(24):
+                    for label,fn in (("bmm_for_isolated",bmm),("isolated_after_bmm",probe.isolated_empty),
+                                     ("isolated_steady",probe.isolated_empty)):
+                        trace.start();fn();regions=trace.stop()
+                        team_records.append({"batch":B,"repeat":repeat,"label":label,"regions":regions})
+            (dest/f"teams_b{B}.json").write_text(json.dumps(team_records,indent=2)+"\n")
+            def cpu_ticks():
+                result={}
+                for task in Path("/proc/self/task").iterdir():
+                    fields=(task/"stat").read_text().rsplit(")",1)[1].split()
+                    result[int(task.name)]={"state":fields[0],"ticks":int(fields[11])+int(fields[12])}
+                return result
+            tick_before=cpu_ticks();time.sleep(.5);tick_after=cpu_ticks()
+            (dest/"idle_thread_cpu.json").write_text(json.dumps([
+                {"tid":tid,"ompt_registered":tid in trace.threads(),"state_before":row["state"],
+                 "state_after":tick_after[tid]["state"],"cpu_ticks_over_500ms":tick_after[tid]["ticks"]-row["ticks"]}
+                for tid,row in tick_before.items()],indent=2)+"\n")
+            (dest/"ompt_thread_ids.json").write_text(json.dumps(trace.threads())+"\n")
+            (dest/"loaded_openmp_maps.txt").write_text("\n".join(x for x in Path("/proc/self/maps").read_text().splitlines() if "omp" in x or "mkl" in x))
+            (dest/"thread_inventory.json").write_text(json.dumps([
+                {"tid":int(p.name),"name":(p/"comm").read_text().strip(),
+                 "affinity":sorted(os.sched_getaffinity(int(p.name))),
+                 "wait_channel":(p/"wchan").read_text().strip()}
+                for p in Path("/proc/self/task").iterdir()],indent=2)+"\n")
         print("WORKLOAD_MICRO_COMPLETE",P,B,flush=True)
     with (dest/"samples.jsonl").open("w") as f:
         for r in records:f.write(json.dumps(r,separators=(",",":"))+"\n")

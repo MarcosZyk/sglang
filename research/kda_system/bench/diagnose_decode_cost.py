@@ -26,6 +26,26 @@ void empty_region(){
  {cost_entry(0);cost_done(0);}
  cost_stages[0].finish=cost_ns();
 }
+void bind_isolated(const at::Tensor& cpus){
+ const int64_t* ids=cpus.data_ptr<int64_t>();int n=cpus.numel();
+ #pragma omp parallel num_threads(1)
+ {
+  #pragma omp parallel num_threads(n)
+  {
+   cpu_set_t mask;CPU_ZERO(&mask);CPU_SET(ids[omp_get_thread_num()],&mask);
+   TORCH_CHECK(sched_setaffinity(0,sizeof(mask),&mask)==0,"isolated team affinity");
+  }
+ }
+}
+void isolated_empty(){
+ cost_n=1;cost_stages[0].start=cost_ns();
+ #pragma omp parallel num_threads(1)
+ {
+  #pragma omp parallel
+  {cost_entry(0);cost_done(0);}
+ }
+ cost_stages[0].finish=cost_ns();
+}
 at::Tensor cost_report(){
  auto result=at::zeros({3,129,4},at::TensorOptions().dtype(at::kLong));
  auto* ptr=result.data_ptr<int64_t>();
@@ -66,11 +86,13 @@ at::Tensor guarded_bmm(const at::Tensor& x,const at::Tensor& w,at::Tensor out){
     marker="TORCH_LIBRARY(kda_decode_cost,m){"
     source=source.replace(marker,marker+"""
  m.def("empty_region() -> ()");m.impl("empty_region",kda_decode_cost::empty_region);
+ m.def("isolated_empty() -> ()");m.impl("isolated_empty",kda_decode_cost::isolated_empty);
+ m.def("bind_isolated(Tensor cpus) -> ()");
  m.def("cost_report() -> Tensor");m.impl("cost_report",kda_decode_cost::cost_report);
  m.def("guarded_bmm(Tensor x, Tensor w, Tensor(a!) out) -> Tensor(a!)");
 """)
     marker="TORCH_LIBRARY_IMPL(kda_decode_cost,CPU,m){"
-    source=source.replace(marker,marker+'\n m.impl("guarded_bmm",kda_decode_cost::guarded_bmm);')
+    source=source.replace(marker,marker+'\n m.impl("guarded_bmm",kda_decode_cost::guarded_bmm);\n m.impl("bind_isolated",kda_decode_cost::bind_isolated);')
     path=BUILD/"cost.cpp";path.write_text(source)
     os.environ["MAX_JOBS"]="2"
     binary=load(name="decode_cost",sources=[str(path)],build_directory=str(BUILD),

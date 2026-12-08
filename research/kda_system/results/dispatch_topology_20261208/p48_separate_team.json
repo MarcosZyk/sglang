@@ -1,0 +1,23 @@
+{
+  "question": "Check a separately cached nested-level team against measured BMM/KDA team-size switch",
+  "cores": 48,
+  "worker_order": "interleaved",
+  "barrier_pattern": "hyper",
+  "hot_team_mode": 1,
+  "hot_team_levels": 2,
+  "thread_limit": 96,
+  "trace_openmp": true,
+  "separate_team": true,
+  "openmp_runtime": "iomp",
+  "wait_policy": "ACTIVE",
+  "batches": [
+    8
+  ],
+  "conditions": [
+    "cold_all"
+  ],
+  "samples": 8,
+  "capture": "runs/decode_workload_diagnosis_20261208/service_p64/load0/captures/l0_s5/decode.pt",
+  "time_budget_seconds": 300,
+  "stop_when": "One short empty-team control; check P48 team, actual BMM team, affinity and cost transfer before any production change"
+}

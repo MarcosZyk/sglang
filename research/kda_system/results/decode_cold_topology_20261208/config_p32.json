@@ -1,0 +1,30 @@
+{
+  "question": "Explicit cold-data decode C++ kernel: P64 batch sweep and B8 physical-core sweep after shared runtime/topology repair",
+  "time_budget_seconds": 600,
+  "stop_when": "One model process per P, three direct A/C/A pairs per workload, preserve all samples and verify full cleanup; investigate only observed anomalies",
+  "cores": 32,
+  "worker_order": "interleaved",
+  "barrier_pattern": "hyper",
+  "hot_team_mode": 1,
+  "thread_limit": 64,
+  "openmp_runtime": "iomp",
+  "pairs": 3,
+  "samples_per_arm": 1,
+  "wait_policy": "ACTIVE",
+  "fixed_prefill": "S3",
+  "decode_cpp_clock": true,
+  "decode_cache_policy": "cold_all",
+  "capture": false,
+  "jobs": [
+    {
+      "id": "decode_B8_cpp",
+      "kind": "decode",
+      "length": 128,
+      "batch": 8,
+      "contrast": [
+        "Base",
+        "FuseRow1"
+      ]
+    }
+  ]
+}

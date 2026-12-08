@@ -202,13 +202,16 @@ try:
  "AMX_BENCH_CPU_PLAN":json.dumps(PLACEMENT),
  "AMX_MOE_WORKSPACE_MAX_TOKENS":str(max_tokens),
  "AMX_COOP_MAX_PREFILL_TOKENS":str(max_tokens),"AMX_POOL_MAX_BYTES":str(8<<30),
- "SGLANG_CPU_OMP_THREADS_BIND":",".join(map(str,cpus)),"OMP_NUM_THREADS":str(P),"OMP_THREAD_LIMIT":str(P),
+ "SGLANG_CPU_OMP_THREADS_BIND":",".join(map(str,cpus)),"OMP_NUM_THREADS":str(P),
+ "OMP_THREAD_LIMIT":str(CFG.get("thread_limit",P)),"OMP_MAX_ACTIVE_LEVELS":"1","OMP_TOOL":"disabled",
  "OMP_PROC_BIND":"true","OMP_PLACES":",".join("{"+str(x)+"}" for x in cpus),
  "OMP_WAIT_POLICY":CFG.get("wait_policy","ACTIVE"),"MKL_NUM_THREADS":str(P),
  "OPENBLAS_NUM_THREADS":"1","NUMEXPR_NUM_THREADS":"1",
  "SGLANG_ENABLE_HEALTH_ENDPOINT_GENERATION":"false","SGLANG_DIAG_BYPASS_HEALTH_GENERATE":"1"}
  from openmp_config import configure
- configure(env,cpus,CFG.get("openmp_runtime","gomp"),CFG.get("barrier_pattern"))
+ assert CFG.get("thread_limit",P) in (P,2*P)
+ configure(env,cpus,CFG.get("openmp_runtime","gomp"),CFG.get("barrier_pattern"),CFG.get("hot_team_mode",0))
+ if "gomp_spincount" in CFG:env["GOMP_SPINCOUNT"]=str(CFG["gomp_spincount"])
  for k in ("AMX_HEAD_ABLATION","AMX_PAPER_PREFILL","AMX_DIAG_CONTROL","AMX_UNIFIED_TRACE",
  "MALLOC_MMAP_THRESHOLD_","MALLOC_TRIM_THRESHOLD_","AMX_MOE_VARIANT_CONTROL","AMX_POOL_SERVING",
  "AMX_MOE_WORKSPACE_SERVING","AMX_FUSED_GATE_E2E"):env.pop(k,None)

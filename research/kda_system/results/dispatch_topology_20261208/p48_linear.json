@@ -1,0 +1,21 @@
+{
+  "question": "Test linear barrier against measured 44-to-48 oneDNN/KDA team resize overhead",
+  "cores": 48,
+  "worker_order": "interleaved",
+  "barrier_pattern": "linear",
+  "hot_team_mode": 0,
+  "thread_limit": 48,
+  "trace_openmp": true,
+  "openmp_runtime": "iomp",
+  "wait_policy": "ACTIVE",
+  "batches": [
+    8
+  ],
+  "conditions": [
+    "cold_all"
+  ],
+  "samples": 24,
+  "capture": "runs/decode_workload_diagnosis_20261208/service_p64/load0/captures/l0_s5/decode.pt",
+  "time_budget_seconds": 300,
+  "stop_when": "One P48 diagnostic; accept only with lower dispatch and BMM+CPP cost, unchanged correctness and P active workers"
+}

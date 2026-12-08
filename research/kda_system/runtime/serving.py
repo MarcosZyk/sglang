@@ -37,7 +37,9 @@ def verify_workers():
  a=(ctypes.c_int*n)();b=(ctypes.c_int*n)();lib.probe(a,b,ctypes.c_int(n))
  assert list(a)==requested and all(c==1 for c in b),(list(a),list(b),requested)
  assert torch.get_num_threads()==n
- for k,v in {"OMP_NUM_THREADS":str(n),"OMP_THREAD_LIMIT":str(n),"OMP_PROC_BIND":"true"}.items():
+ assert int(os.environ["OMP_THREAD_LIMIT"]) in (n,2*n)
+ assert int(os.environ.get("OMP_MAX_ACTIVE_LEVELS","1"))==1
+ for k,v in {"OMP_NUM_THREADS":str(n),"OMP_PROC_BIND":"true"}.items():
   assert os.environ[k]==v,(k,os.environ.get(k),v)
  WORKERS={"worker_cpus":list(a),"worker_affinity_counts":list(b),"threads":n,
  "physical_group_counts":[sum(x//40==i for x in list(a)) for i in range(3)],
