@@ -197,6 +197,19 @@ def summarize(run,dest,source_commit):
         "scope":"Same model process, B8/P64; diagnostic comparisons, not replacement paper data"})
     with (dest/"counterfactuals.csv").open("w",newline="") as f:
         w=csv.DictWriter(f,fieldnames=list(rows[0]));w.writeheader();w.writerows(rows)
+    # Expose wrapper cost and diagnostic endpoint differences without resampling.
+    boundaries=[]
+    for job in jobs:
+        for name in job["contrast"]:
+            ts=[t for t in traces if t["mode"]=="DECODE" and t["control"]["phase"]=="main"
+                and t["control"]["case"]==job["id"] and t["control"]["variant"]==name]
+            boundaries.append({"case":job["id"],"variant":name,"steps":len(ts),
+                "implementation":ts[0]["design_implementation"],
+                "operator_mean_us":statistics.mean(t["operator_ms"]*1000 for t in ts),
+                "native_call_mean_us":statistics.mean(t["design_native_call_us"] for t in ts),
+                "python_route_outside_call_mean_us":statistics.mean(t["operator_ms"]*1000-t["design_native_call_us"] for t in ts)})
+    write(dest/"call_boundaries.json",{"scope":"Existing raw traces, no new sampling; timed variants have inner probes",
+        "rows":boundaries})
     profiles={}
     tids=None
     for variant in ("BaseTimed","FuseTimed"):
