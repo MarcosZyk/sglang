@@ -23,6 +23,7 @@ if has_decode:
  from decode_cache import build as build_cache_control
  build_cache_control()
 assert not (CFG["decode_cpp_clock"] and diagnostic),"Production C++ clocks cannot use a diagnostic replacement operator"
+assert not CFG.get("decode_layer_clock") or (has_decode and CFG["decode_cpp_clock"] and not diagnostic)
 for job in CFG["jobs"]:
  assert job["kind"] in ("prefill","decode") and len(job["contrast"])==2
  allowed={"G","S1","S2","S3","S64","Shared"} if job["kind"]=="prefill" else {"Base","FuseRow1"}
@@ -72,6 +73,7 @@ status["cpu_plan"]=PLACEMENT
 status["source_sha256"]["bench/decode_cache.py"]=sha(HERE/"decode_cache.py")
 status["source_sha256"]["runtime/decode.py"]=sha(PACKAGE/"runtime/decode.py")
 status["source_sha256"]["runtime/decode_projection.py"]=sha(PACKAGE/"runtime/decode_projection.py")
+if CFG.get("decode_layer_clock"):status["source_sha256"]["bench/layer_clock.py"]=sha(HERE/"layer_clock.py")
 if has_decode:status["decode_cache_control"]=json.loads((PACKAGE/"build/native/decode_workload_controls/manifest.json").read_text())
 status["openmp_runtime"]=CFG.get("openmp_runtime","gomp")
 if status["openmp_runtime"]=="iomp":status["openmp_library_sha256"]=sha("/opt/.venv/lib/libiomp5.so")
@@ -144,6 +146,11 @@ def generate(job,name,phase,arm,detail=False,capture=False):
   if CFG["decode_cpp_clock"]:
    assert all(0<x["decode_cpp_kernel_ms"]<=x["operator_ms"] for x in layers[1:])
    metric["decode_cpp_kernel_ms"]=statistics.mean(x["decode_cpp_kernel_ms"] for x in layers[1:])
+  if CFG.get("decode_layer_clock"):
+   assert all(x["cache_excluded_calls"]==1 and
+    0<x["decode_cpp_kernel_ms"]<=x["operator_cache_excluded_ms"]<=x["layer_cache_excluded_ms"] for x in layers[1:])
+   metric["layer1_cache_excluded_ms"]=statistics.mean(x["layer_cache_excluded_ms"] for x in layers[1:])
+   metric["decode_operator_cache_excluded_ms"]=statistics.mean(x["operator_cache_excluded_ms"] for x in layers[1:])
  else:
   l,m=layers[0],models[0]
   assert l["mode"]==m["mode"]=="EXTEND" and l["tokens"]==L and l["batch_size"]==B==1 and l["prefix_lens"]==[0],l
@@ -200,6 +207,7 @@ try:
  "AMX_DECODE_COST_DIAGNOSTICS":"1" if CFG.get("decode_cost_diagnostics") else "0",
  "AMX_DECODE_DESIGN_DIAGNOSTICS":"1" if CFG.get("decode_design_diagnostics") else "0",
  "AMX_DECODE_CPP_CLOCK":"1" if CFG["decode_cpp_clock"] else "0",
+ "AMX_DECODE_LAYER_CLOCK":"1" if CFG.get("decode_layer_clock") else "0",
  "AMX_DECODE_FIXED_PROJECTION":"1" if CFG.get("fixed_projection") else "0",
  "AMX_DECODE_CACHE_POLICY":CFG["decode_cache_policy"],
  "AMX_BENCH_CPU_PLAN":json.dumps(PLACEMENT),

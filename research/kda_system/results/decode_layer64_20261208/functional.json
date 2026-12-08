@@ -1,0 +1,40 @@
+{
+  "complete": true,
+  "model_loads": 0,
+  "performance_samples": 0,
+  "timer_return_mutation_and_exception_semantics": true,
+  "unmeasured_layer_has_no_clock_calls": true,
+  "functional_cores": 4,
+  "checks": [
+    {
+      "variant": "Base",
+      "output_conv_state_recurrent_state_bitwise": [
+        true,
+        true,
+        true
+      ],
+      "complete_hook_contains_native_flush": true,
+      "one_excluded_hook": true,
+      "workspace_growth_zero": true
+    },
+    {
+      "variant": "FuseRow1",
+      "output_conv_state_recurrent_state_bitwise": [
+        true,
+        true,
+        true
+      ],
+      "complete_hook_contains_native_flush": true,
+      "one_excluded_hook": true,
+      "workspace_growth_zero": true
+    }
+  ],
+  "fixture_sha256": "f1f62318018474a4987b631355ecc79c7549f7f82d8775e747968e0fca75da0f",
+  "source_sha256": {
+    "bench/layer_clock.py": "9a1792c7360dc08b6ff90cc94515842beba6cdfc42598d556e92ce880f2bbb2c",
+    "bench/run_once.py": "36f6c12197d8cab76df15715325ba670fdae8487833574df80ee3d3f10035f30",
+    "runtime/serving.py": "f1e61eb63eb4c6891d5fcde477d4c7ac0500286aafed51a9e99261ee6064da50",
+    "native/decode.cpp": "2d31376553591f80f3ca5d226401bbfa13ae4ac73d04e11a7d59cc8143143c8e"
+  },
+  "verifier_sha256": "616e1c3b71d8e84019832f9f41aecaa99834aa943a7d0a98590c526ed5423bd5"
+}

@@ -63,9 +63,14 @@ def install():
  cpp_clock=os.environ.get("AMX_DECODE_CPP_CLOCK")=="1"
  cache_policy=os.environ.get("AMX_DECODE_CACHE_POLICY","none")
  assert cache_policy in ("none","cold_all"),cache_policy
+ layer_clock=os.environ.get("AMX_DECODE_LAYER_CLOCK")=="1"
+ assert not layer_clock or (cache_policy=="cold_all" and cpp_clock)
  if cache_policy=="cold_all":
   from bench.decode_cache import ColdDecodeCache
   decode_route.BEFORE_KERNEL=ColdDecodeCache()
+  if layer_clock:
+   from bench.layer_clock import CacheExclusion
+   decode_route.BEFORE_KERNEL=CacheExclusion(decode_route.BEFORE_KERNEL,_LAYER)
  def operator(*args,**kwargs):
   assert not kwargs and len(args)==20
   c=control();r=_LAYER.get();m=_MODEL.get();values=list(args)
@@ -116,12 +121,21 @@ def install():
    "batch_size":int(forward_batch.batch_size),
    "prefix_lens":None if forward_batch.extend_prefix_lens_cpu is None else list(forward_batch.extend_prefix_lens_cpu),
    "operator_calls":0,"operator_ms":0.,"operator_phase_ms":{}}
+  if layer_clock:r.update(cache_excluded_ns=0,cache_excluded_calls=0)
   token=_LAYER.set(r);start=time.perf_counter_ns()
   try:
    return oldlayer(self,positions,hidden_states,forward_batch,zero_allocator)
   finally:
    r["layer_ms"]=(time.perf_counter_ns()-start)/1e6;_LAYER.reset(token)
    if sys.exc_info()[0] is None:assert r["operator_calls"]==1,r
+   if layer_clock and r["mode"]=="DECODE" and sys.exc_info()[0] is None:
+    assert r["cache_excluded_calls"]==1
+    excluded=r["cache_excluded_ns"]/1e6
+    assert r["decode_cache"]["preparation_ns"]<=r["cache_excluded_ns"]
+    assert 0<excluded<r["operator_ms"]<=r["layer_ms"]
+    r["layer_cache_excluded_ms"]=r["layer_ms"]-excluded
+    r["operator_cache_excluded_ms"]=r["operator_ms"]-excluded
+    r["layer_clock_scope"]="Complete layer wall time minus the full cache preparation hook; projections, kernel, norm, MLP and normal dispatch included"
    _MODEL.get()["layers"].append(r)
  model.KimiDecoderLayer.forward=layer
  oldmodel=model.KimiLinearForCausalLM.forward

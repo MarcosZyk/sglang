@@ -1,0 +1,72 @@
+{
+  "question": "P64 decode layer batch sweep: direct whole-layer speedup excluding full cold-cache hook, and same-request C++ KDA fraction",
+  "time_budget_seconds": 1200,
+  "stop_when": "One clean model process, three A/C/A pairs per B, preserve all samples, verify exact cache exclusion and restore isolation; no automatic repeats",
+  "cores": 64,
+  "worker_order": "interleaved",
+  "barrier_pattern": "hyper",
+  "hot_team_mode": 1,
+  "thread_limit": 128,
+  "openmp_runtime": "iomp",
+  "pairs": 3,
+  "samples_per_arm": 1,
+  "wait_policy": "ACTIVE",
+  "fixed_prefill": "S3",
+  "decode_cpp_clock": true,
+  "decode_layer_clock": true,
+  "decode_cache_policy": "cold_all",
+  "fixed_projection": true,
+  "capture": false,
+  "jobs": [
+    {
+      "id": "decode_B1_layer",
+      "kind": "decode",
+      "length": 128,
+      "batch": 1,
+      "contrast": [
+        "Base",
+        "FuseRow1"
+      ]
+    },
+    {
+      "id": "decode_B2_layer",
+      "kind": "decode",
+      "length": 128,
+      "batch": 2,
+      "contrast": [
+        "Base",
+        "FuseRow1"
+      ]
+    },
+    {
+      "id": "decode_B4_layer",
+      "kind": "decode",
+      "length": 128,
+      "batch": 4,
+      "contrast": [
+        "Base",
+        "FuseRow1"
+      ]
+    },
+    {
+      "id": "decode_B8_layer",
+      "kind": "decode",
+      "length": 128,
+      "batch": 8,
+      "contrast": [
+        "Base",
+        "FuseRow1"
+      ]
+    },
+    {
+      "id": "decode_B16_layer",
+      "kind": "decode",
+      "length": 128,
+      "batch": 16,
+      "contrast": [
+        "Base",
+        "FuseRow1"
+      ]
+    }
+  ]
+}
