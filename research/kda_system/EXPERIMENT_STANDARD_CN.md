@@ -36,6 +36,10 @@
 
 每步记录 cache policy、flush 范围字节数和调用次数。kernel 的 C++ 时钟排除冷缓存准备；包含显式 flush 的 operator/layer/model 时钟不能作为正常 serving 性能引用。历史热回放、仅清 recurrent state 和自然 serving 数据保留原值，明确缓存口径；不重标为逐调用冷缓存论文结果。
 
+### Decode layer的可引用计时边界
+
+需要layer效果时，保留逐调用cold_all，在执行过程中测量完整缓存准备hook的wall time，并从该层的完整wall time中排除这段区间。hook包括slot读取、范围/参数构造、flush/fence及元数据处理；不能只减旧preparation_ns的native flush时间。正常投影、kernel/bridge、norm、MLP与派发均计入新layer指标，原始含flush的时钟保留。组件比例和层收益在同一批实际请求内直接配对，不与历史kernel值拼接。代表层比例不能直接标作全model比例；微小收益接近A/A波动时应如实说明，不自动扩测。
+
 ## 硬性正确性与透明记录
 
 - 检查实际输入、batch、EXTEND/DECODE 步数、cache 状态与计时范围。

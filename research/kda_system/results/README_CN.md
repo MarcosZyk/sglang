@@ -1,5 +1,7 @@
 # 保留结果及使用范围
 
+新增[固定64核decode layer五batch结果](decode_layer64_20261208/REPORT_CN.md)：沿用公共固定team与逐调用cold_all，完整layer时钟排除完整显式缓存准备hook。B1/2/4/8/16的kernel收益1.392/1.568/1.315/1.242/1.155×，实测layer收益1.0070/1.0037/1.0035/1.0124/1.0021×；优化的C++ kernel仅占代表KDA decoder layer的2.26%–2.85%。同一模型进程、15组直接配对，数值/token/workspace/实际绑定/恢复验收通过，全部样本保留。多数层微小收益接近A/A波动；Amdahl估计与非kernel区间变化分别报告，不宣称全model精确占比或微小收益均显著。旧含flush的layer/model时钟不能重标为此新口径。
+
 当前decode论文主表为[逐调用冷缓存、修复派发后的完整C++ kernel](decode_cold_topology_20261208/REPORT_CN.md)：固定P64扫B1/2/4/8/16收益1.363/1.589/1.316/1.242/1.166×；固定B8的P32/48/64/80 Native为85.021/66.903/51.849/52.996 μs。实际P-worker、SMT预留、所有main持久增长为零、20个真实gate模块逐位核验和环境恢复通过，八点均值与直接收益已标publication_accepted。48核旧异常消除，80核平台与关键4-head粒度相容。4个孤立尾部尖峰全部保留，未定位其具体机制，对收益的敏感性最大0.094%；不宣称尾延迟已解决。
 
 公共派发修复证据见[固定P-worker AMX投影与物理拓扑](dispatch_topology_20261208/REPAIR_NOTES_CN.md)：oneDNN实际44→KDA48的team切换，修复为P→P；P48 BMM后空region中位数28.678→6.458 μs，完整projection+CPP也下降。Base/Native共用修复，不能算成Native独享收益。全部18次诊断及失败/排除记录已归档。

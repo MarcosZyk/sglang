@@ -1,0 +1,10 @@
+{
+  "archives": [
+    {
+      "path": "raw_p64.tar.gz",
+      "bytes": 1467834,
+      "sha256": "a58ec2d01ce3cdbd655a1087672e74aacccb5e1deef6a5f68546b111c7687c49",
+      "amx_absolute_path": "/home/zhouyukun.zyk/agent-benchmark/projects/amx-auto-research/research/kda_system/results/decode_layer64_20261208/raw_p64.tar.gz"
+    }
+  ]
+}

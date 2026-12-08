@@ -1,0 +1,13 @@
+{
+  "generator_sha256": "a35f3b02da012a9c8daed7c11391cc35184c5caaba4d1a4629d43c6f54e1d3f1",
+  "data_sha256": "bc4ad50d0128ad7ce7d0be77690ef3bf0336482358d2c79aaeec9f8a99047e10",
+  "pairs_sha256": "2e72bdc3a5bc3089a3d184d0dbadebde66406e216ea76c645671d9bdb5d252e3",
+  "matplotlib": "3.10.8",
+  "layer_metric": "Complete layer minus full explicit cache hook; cold_all preserved",
+  "error_bars": "Min-max of 3 paired ratios; not confidence intervals",
+  "files": [
+    "decode_layer_scaling.pdf",
+    "decode_layer_scaling.png",
+    "decode_layer_scaling.svg"
+  ]
+}

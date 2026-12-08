@@ -38,4 +38,6 @@ Decode kernel 后续性能采样强制 `decode_cache_policy: "cold_all"`，在�
 
 当前decode论文配置显式启用 fixed_projection=true，使用公共固定P-worker AMX gate projection和iomp，避免前置oneDNN按shape缩小team后再由KDA恢复P。每B的20个真实gate模块在warmup与原oneDNN逐位检查；weight pack与输出buffer持久复用，main增长为零。只适用已验证的A3B/TP1/B1/2/4/8/16普通DECODE路径；前置修复由Base/Native共用。结果和边界见[冷缓存kernel主表](results/decode_cold_topology_20261208/REPORT_CN.md)，原因证据见[派发修复报告](results/dispatch_topology_20261208/REPAIR_NOTES_CN.md)。
 
+Decode layer实验可额外启用 decode_layer_clock=true（同时启用decode_cpp_clock和cold_all）。layer1_cache_excluded_ms从完整layer执行时间中排除完整缓存准备hook，包括slot/range构造、ctypes准备和flush/fence；正常projection、KDA/bridge、norm、输出projection、MLP及派发均计入。完整KDA operator也提供相同排除口径。原始含准备成本的时钟继续保留，不能拿旧preparation_ns事后推算该新指标。功能检查入口为bench/verify_layer_clock.py；该选项不修改native数学实现。
+
 已有结果及使用限制见 [results/README_CN.md](results/README_CN.md)，清理来源和检查记录见 [CLEANUP_CN.md](CLEANUP_CN.md)。
