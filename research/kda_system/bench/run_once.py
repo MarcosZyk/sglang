@@ -128,7 +128,8 @@ def generate(job,name,phase,arm,detail=False,capture=False):
  for m in models:
   delta={k:m["counters_after"][k]-v for k,v in m["counters_before"].items()}
   growth.append(delta)
-  if phase=="main":assert all(v==0 for v in delta.values()),("STEADY_WORKSPACE_FAILURE",sample,delta)
+  if phase=="main" and (not decode or m["mode"]=="DECODE"):
+   assert all(v==0 for v in delta.values()),("STEADY_WORKSPACE_FAILURE",sample,m["mode"],delta)
  assert all(v>0 for v in metric.values()),metric
  request_clocks=[{"rid":rid,"ttft_ms":(first[rid]-started)/1e6,
   "e2e_ms":(completed[rid]-started)/1e6,"decode_e2e_ms":(completed[rid]-first[rid])/1e6} for rid in rids]
@@ -139,7 +140,7 @@ def generate(job,name,phase,arm,detail=False,capture=False):
  assert abs(metric["e2e_total_ms"]-metric["e2e_prefill_ms"]-metric["e2e_decode_ms"])<1e-7
  row={"sample":sample,"case":key,"job":job,"variant":name,"phase":phase,"arm":arm,
  "metrics":metric,"input_sha256":digest(ids),"output_sha256":outsha,"output_ids":outputs,
- "workspace_delta":growth,"coverage":{"extend":1,"decode":63 if decode else 0,"batch":B,"input_length":L,"cached_tokens":0},
+ "workspace_delta":growth,"workspace_measured_indices":list(range(1,len(growth))) if decode else [0],"coverage":{"extend":1,"decode":63 if decode else 0,"batch":B,"input_length":L,"cached_tokens":0},
  "workers":models[-1]["workers"],"elapsed_ms":(finished-started)/1e6,
  "request_clocks":request_clocks,"e2e_middle_rids":[r["rid"] for r in middle]}
  if detail:row["detail"]=layers

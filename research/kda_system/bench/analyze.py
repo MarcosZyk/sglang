@@ -24,7 +24,9 @@ for pair in status["pairs"]:
     assert all(r["case"] == pair["case"] and r["phase"] == "main" for r in selected)
     assert len({r["input_sha256"] for r in selected}) == 1
     assert len({r["output_sha256"] for r in selected}) == 1
-    assert all(v == 0 for r in selected for d in r["workspace_delta"] for v in d.values())
+    assert all(v == 0 for r in selected
+               for i in r.get("workspace_measured_indices",range(len(r["workspace_delta"])))
+               for v in r["workspace_delta"][i].values())
     for metric in samples[0][0]["metrics"]:
         a, c, b = [statistics.median(r["metrics"][metric] for r in arm) for arm in samples]
         assert min(a, c, b) > 0

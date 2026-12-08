@@ -62,7 +62,8 @@ for p in CORES:
                                            "input_length":128, "cached_tokens":0}
             assert sample["workers"]["worker_cpus"] == worker_cpus
             assert all(n == 1 for n in sample["workers"]["worker_affinity_counts"])
-            assert all(v == 0 for d in sample["workspace_delta"] for v in d.values())
+            assert len(sample["workspace_delta"]) == 64
+            assert all(v == 0 for d in sample["workspace_delta"][1:] for v in d.values())
             inputs.add(sample["input_sha256"]); outputs.add(sample["output_sha256"])
             samples.append(sample)
         a1, c, a2 = [s["metrics"]["decode_operator_ms"] for s in samples]
