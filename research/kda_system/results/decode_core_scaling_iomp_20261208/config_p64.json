@@ -1,0 +1,26 @@
+{
+  "question": "Measure production B8 decode kernel core scaling with retained OpenMP workers",
+  "time_budget_seconds": 900,
+  "stop_when": "One clean model process, original three A/C/A request pairs, complete kernel samples and restoration",
+  "cores": 64,
+  "openmp_runtime": "iomp",
+  "pairs": 3,
+  "samples_per_arm": 1,
+  "wait_policy": "ACTIVE",
+  "fixed_prefill": "S3",
+  "capture": false,
+  "decode_cost_diagnostics": false,
+  "decode_diagnostics": false,
+  "jobs": [
+    {
+      "id": "decode_B8_L128_O64",
+      "kind": "decode",
+      "length": 128,
+      "batch": 8,
+      "contrast": [
+        "Base",
+        "FuseRow1"
+      ]
+    }
+  ]
+}
