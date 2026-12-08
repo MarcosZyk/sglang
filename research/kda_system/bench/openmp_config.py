@@ -6,6 +6,7 @@ def configure(env,cpus,runtime):
     for key in tuple(env):
         if key.startswith("KMP_"):env.pop(key)
     env["LD_PRELOAD"]=""
+    env["OMP_DYNAMIC"]="FALSE"
     if runtime=="iomp":
         if not IOMP.is_file():raise FileNotFoundError(IOMP)
         env.update(LD_PRELOAD=str(IOMP),KMP_AFFINITY="disabled",

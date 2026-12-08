@@ -69,7 +69,11 @@ if args.kernel_export:
     assert restored["complete"] and not restored["errors"] and not restored["affinity_mismatches"]
     assert status["config"]["decode_cpp_clock"] and not any(status["config"].get(k)
         for k in ("decode_diagnostics","decode_cost_diagnostics","decode_design_diagnostics"))
+    assert status["config"].get("decode_cache_policy")=="cold_all","Paper export requires explicit per-call cold cache"
     traces=[json.loads(x) for x in (root/"layer_trace.jsonl").read_text().splitlines()]
+    model_traces=[json.loads(x) for x in (root/"model_trace.jsonl").read_text().splitlines()]
+    assert all(t.get("decode_cache_policy")=="cold_all" and t.get("cold_decode_calls")==20
+        for t in model_traces if t["mode"]=="DECODE")
     exported=[]
     for job in status["config"]["jobs"]:
         assert job["kind"]=="decode" and job["contrast"]==["Base","FuseRow1"]
@@ -79,6 +83,9 @@ if args.kernel_export:
             assert all(t["tokens"]==t["batch_size"]==job["batch"] and t["operator_calls"]==1
                 and t["decode_cpp_recorded_calls"]==20 and 0<t["decode_cpp_kernel_ms"]<=t["operator_ms"] for t in ts[1:])
             assert all("cost_report" not in t and "design_report" not in t and "decode_native_diagnostic_ms" not in t for t in ts)
+            assert all(t["decode_cache"]["policy"]=="cold_all" and t["decode_cache"]["flushed_bytes"]>0
+                and t["decode_cache"]["active_slots"]==job["batch"]
+                and t["decode_cache"]["outside_cpp_clock"] and t["decode_cache"]["no_team_prime"] for t in ts[1:])
             assert abs(statistics.mean(t["decode_cpp_kernel_ms"] for t in ts[1:])-sample["metrics"]["decode_cpp_kernel_ms"])<1e-12
         cpp=next(r for r in rows if r["case"]==job["id"] and r["metric"]=="decode_cpp_kernel_ms")
         outer=next(r for r in rows if r["case"]==job["id"] and r["metric"]=="decode_operator_ms")
@@ -91,6 +98,7 @@ if args.kernel_export:
             "outer_base_us":outer["baseline_ms"]*1000,"outer_fuse_us":outer["candidate_ms"]*1000,
             "outer_paired_speedup":outer["paired_ratio"],"pairs":cpp["pairs"]})
     (dest/"kernel_cpp.json").write_text(json.dumps({"complete":True,"rows":exported,
+        "cache_policy":"cold_all","outer_metrics_include_cache_preparation":True,
         "primary_metric":"decode_cpp_kernel_ms","scope":"C++ forward body, including checks, all stages and OpenMP fork/join; Python and torch.ops/C10 bridge excluded",
         "timer":"two steady_clock timestamps, fixed thread-local storage, read after model timer",
         "aa_is_descriptive":True,"automatic_reruns":False},indent=2)+"\n")

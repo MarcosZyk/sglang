@@ -34,4 +34,6 @@ python /workspace/research/kda_system/bench/analyze.py RUN_DIR/load0
 
 可选配置 `openmp_runtime: "iomp"` 会在服务启动、Torch 导入之前预加载容器已有的 `/opt/.venv/lib/libiomp5.so`。现有 `bind_ordered` 预创建并逐核绑定 worker；小 team 的空闲 worker 留在可复用池中。Base/FuseRow1 共用该设置，BMM 保持正常并行。默认仍为 `gomp`；当前 B8 线程生命周期和性能验证见 [常驻 worker 报告](results/persistent_workers_20261208/REPORT_CN.md)。
 
+Decode kernel 后续性能采样强制 `decode_cache_policy: "cold_all"`，在每次 C++ 调用前清 active state、投影输入、常量及 caller workspace，flush 不计入 C++ kernel 时钟。外层 operator/layer/model 时钟包含显式 cache 准备，不作为正常 serving 收益引用。独立数学核验与协议实现见 [decode 冷缓存审计](results/decode_cold_audit_20261208/REPORT_CN.md)；旧 decode 数据未经逐调用冷缓存控制，不能重标为该口径。
+
 已有结果及使用限制见 [results/README_CN.md](results/README_CN.md)，清理来源和检查记录见 [CLEANUP_CN.md](CLEANUP_CN.md)。

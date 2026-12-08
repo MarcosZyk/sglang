@@ -16,6 +16,12 @@ assert P in (32,48,64,80),"Supported physical core counts: 32,48,64,80"
 assert not any(k in CFG for k in ("loads","blocks","start_load","replicate_blocks")),"One process per configuration"
 diagnostic=any(CFG.get(k) for k in ("decode_diagnostics","decode_cost_diagnostics","decode_design_diagnostics"))
 CFG.setdefault("decode_cpp_clock",not diagnostic)
+has_decode=any(job["kind"]=="decode" for job in CFG["jobs"])
+CFG.setdefault("decode_cache_policy","cold_all" if has_decode else "none")
+assert not has_decode or CFG["decode_cache_policy"]=="cold_all","Decode performance requires per-call cold data"
+if has_decode:
+ from decode_cache import build as build_cache_control
+ build_cache_control()
 assert not (CFG["decode_cpp_clock"] and diagnostic),"Production C++ clocks cannot use a diagnostic replacement operator"
 for job in CFG["jobs"]:
  assert job["kind"] in ("prefill","decode") and len(job["contrast"])==2
@@ -58,6 +64,9 @@ status={"complete":False,"main_executed":not args.warm_only,"load":args.load,"co
  "native_receipt":json.loads((PACKAGE/"build/native/manifest.json").read_text()),"input_provenance":json.loads((PACKAGE/"inputs/provenance.json").read_text()),
  "input_sha256":{},"output_sha256":{},"started_unix":time.time(),"host_before":host_check()}
 status["source_sha256"]["bench/openmp_config.py"]=sha(HERE/"openmp_config.py")
+status["source_sha256"]["bench/decode_cache.py"]=sha(HERE/"decode_cache.py")
+status["source_sha256"]["runtime/decode.py"]=sha(PACKAGE/"runtime/decode.py")
+if has_decode:status["decode_cache_control"]=json.loads((PACKAGE/"build/native/decode_workload_controls/manifest.json").read_text())
 status["openmp_runtime"]=CFG.get("openmp_runtime","gomp")
 if status["openmp_runtime"]=="iomp":status["openmp_library_sha256"]=sha("/opt/.venv/lib/libiomp5.so")
 expected={};sample_count=0;captured_geometry=set()
@@ -185,6 +194,7 @@ try:
  "AMX_DECODE_COST_DIAGNOSTICS":"1" if CFG.get("decode_cost_diagnostics") else "0",
  "AMX_DECODE_DESIGN_DIAGNOSTICS":"1" if CFG.get("decode_design_diagnostics") else "0",
  "AMX_DECODE_CPP_CLOCK":"1" if CFG["decode_cpp_clock"] else "0",
+ "AMX_DECODE_CACHE_POLICY":CFG["decode_cache_policy"],
  "AMX_MOE_WORKSPACE_MAX_TOKENS":str(max_tokens),
  "AMX_COOP_MAX_PREFILL_TOKENS":str(max_tokens),"AMX_POOL_MAX_BYTES":str(8<<30),
  "SGLANG_CPU_OMP_THREADS_BIND":",".join(map(str,cpus)),"OMP_NUM_THREADS":str(P),"OMP_THREAD_LIMIT":str(P),

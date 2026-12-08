@@ -6,6 +6,8 @@ torch.ops.load_library(str(BUILD/"kda_decode_custom_20261202/kda_decode_custom_2
 OP=torch.ops.kda_decode_custom
 CONFIGS={"Base":(0,0,1),"FuseRow1":(2,0,1)}
 CACHE={}
+# Optional benchmark preparation; absent from normal serving and native C++.
+BEFORE_KERNEL=None
 COUNTERS={"packs":0,"workspace_allocations":0}
 def identity(t):
  if t is None:return None
@@ -27,5 +29,7 @@ def forward(args,name,profile=False):
  qkv,core,out,indices=buffers
  indices.copy_(idx)
  mode,style,unroll=CONFIGS[name]
+ if BEFORE_KERNEL is not None:
+  BEFORE_KERNEL(x,g,b,ng,item["packed"],cs,state,indices,qkv,core,out)
  return OP.forward(x,g,b,ng,item["packed"],cs,state,indices,qkv,core,out,lower,eps,
   mode,style,unroll,True,profile)

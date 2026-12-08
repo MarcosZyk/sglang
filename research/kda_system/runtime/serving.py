@@ -53,6 +53,11 @@ def install():
   torch.ops.load_library(str(BUILD/name/(name+".so")))
  graph=torch.ops.kda_paper_balanced_20261207
  cpp_clock=os.environ.get("AMX_DECODE_CPP_CLOCK")=="1"
+ cache_policy=os.environ.get("AMX_DECODE_CACHE_POLICY","none")
+ assert cache_policy in ("none","cold_all"),cache_policy
+ if cache_policy=="cold_all":
+  from bench.decode_cache import ColdDecodeCache
+  decode_route.BEFORE_KERNEL=ColdDecodeCache()
  def operator(*args,**kwargs):
   assert not kwargs and len(args)==20
   c=control();r=_LAYER.get();m=_MODEL.get();values=list(args)
@@ -85,6 +90,9 @@ def install():
   if r is not None:
    r["operator_calls"]+=1;r["operator_ms"]+=elapsed
    if decode and cpp_clock:r["decode_cpp_call_index"]=m["kda_calls"]-1
+   if decode and cache_policy=="cold_all":
+    r["decode_cache"]=dict(decode_route.BEFORE_KERNEL.last)
+    r["outer_clocks_include_cache_preparation"]=True
    if not decode:
     r["operator_phase_ms"]={k:float(v) for k,v in zip(PHASES,graph.clocks())}
    elif times is not None:r["decode_native_diagnostic_ms"]=times.tolist()
@@ -117,11 +125,17 @@ def install():
    "batch_size":int(forward_batch.batch_size),"kda_calls":0,"kda_operator_ms":0.,
    "counters_before":before,"workers":WORKERS,"layers":[]}
   if cpp_clock:decode_route.OP.reset_cpp_clocks(r["mode"]=="DECODE")
+  cache_before=decode_route.BEFORE_KERNEL.calls if cache_policy=="cold_all" else 0
   token=_MODEL.set(r);start=time.perf_counter_ns()
   try:return oldmodel(self,input_ids,positions,forward_batch,*args,**kwargs)
   finally:
    r["model_ms"]=(time.perf_counter_ns()-start)/1e6;_MODEL.reset(token)
    r["counters_after"]=counts(self)
+   r["decode_cache_policy"]=cache_policy
+   if cache_policy=="cold_all" and r["mode"]=="DECODE":
+    r["cold_decode_calls"]=decode_route.BEFORE_KERNEL.calls-cache_before
+    assert r["cold_decode_calls"]==r["kda_calls"]==20,r
+    r["outer_clocks_include_cache_preparation"]=True
    if r["counters_after"]["pool_misses"]>r["counters_before"]["pool_misses"]:
     from . import pool as pool_runtime
     r["pool_diagnostic"]=dict(pool_runtime.POOL.stats())

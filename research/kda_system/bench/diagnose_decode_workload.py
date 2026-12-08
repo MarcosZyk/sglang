@@ -5,25 +5,12 @@ PACKAGE=Path(__file__).resolve().parent.parent
 
 def build_controls():
     assert Path("/.dockerenv").exists()
-    import subprocess
-    folder=PACKAGE/"build/native/decode_workload_controls";folder.mkdir(parents=True,exist_ok=True)
-    source=folder/"controls.cpp";binary=folder/"controls.so"
-    source.write_text(r"""#include <immintrin.h>
-#include <cstdint>
-extern "C" void flush_state(void* pointer,int64_t bytes){
- auto* p=static_cast<char*>(pointer);
- for(int64_t i=0;i<bytes;i+=64)_mm_clflushopt(p+i);
- _mm_sfence();
-}
-""")
-    subprocess.run(["c++","-shared","-fPIC","-O3","-march=native",str(source),"-o",str(binary)],check=True)
-    sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
-    (folder/"manifest.json").write_text(json.dumps({"source_sha256":sha(source),"binary_sha256":sha(binary),
-        "scope":"CLFLUSHOPT+SFENCE over owned contiguous FP32 recurrent state, outside all measured clocks"},indent=2)+"\n")
+    from decode_cache import build
+    build()
 
 def run(config,dest):
     assert Path("/.dockerenv").exists()
-    cfg=json.loads(config.read_text());P=cfg["cores"];assert P in (32,48,64)
+    cfg=json.loads(config.read_text());P=cfg["cores"];assert P in (32,48,64,80)
     cpus=[(list(range(8,40)),list(range(48,80)),list(range(88,120)))[i%3][i//3] for i in range(P)]
     os.sched_setaffinity(0,cpus)
     from openmp_config import configure,pin
@@ -43,18 +30,15 @@ def run(config,dest):
     original=torch.load(PACKAGE/cfg["capture"],weights_only=False)["args"]
     assert original[0].shape==(8,12288)
     active=original[12].long();assert active.unique().numel()==8
-    conditions=cfg.get("conditions",["steady","bmm"])
-    assert conditions and all(c in ("steady","bmm","cold_state") for c in conditions)
-    control=None
-    if "cold_state" in conditions:
-        import ctypes
-        control=ctypes.CDLL(str(PACKAGE/"build/native/decode_workload_controls/controls.so"))
-        control.flush_state.argtypes=[ctypes.c_void_p,ctypes.c_int64]
+    conditions=cfg.get("conditions",["cold_all"])
+    assert conditions==["cold_all"],"New decode performance runs require all-data cold cache"
+    from decode_cache import build as build_cache_control,ColdDecodeCache
+    build_cache_control();decode.BEFORE_KERNEL=ColdDecodeCache()
     dest.mkdir(parents=True,exist_ok=True)
     sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
     records=[];validation=[];worker_identity=None
     for B in cfg["batches"]:
-        assert B in (2,8,16)
+        assert B in (1,2,4,8,16)
         selection=torch.arange(B)%8;values=list(original)
         for i in range(4):values[i]=original[i].index_select(0,selection)
         for i in (10,11):values[i]=original[i].index_select(0,active.index_select(0,selection)).clone()
@@ -65,9 +49,6 @@ def run(config,dest):
         bw=torch.randn(2,4096,128,generator=gen,dtype=torch.bfloat16).transpose(1,2)
         bo=torch.empty(2,B,4096,dtype=torch.bfloat16)
         def bmm():torch.bmm(bx,bw,out=bo)
-        def flush():
-            assert values[11].is_contiguous()
-            control.flush_state(values[11].data_ptr(),values[11].numel()*values[11].element_size())
         def call(op,name,timed=False):
             decode.OP=op;op.reset_cpp_clocks(timed)
             out,timing=decode.forward(values,name,False);assert timing is None
@@ -95,7 +76,6 @@ def run(config,dest):
             snapshots=[values[i].clone() for i in (10,11)]
             reference=call(production,name).clone();ref_state=[values[i].clone() for i in (10,11)]
             for i,x in zip((10,11),snapshots):values[i].copy_(x)
-            if control is not None:flush()
             candidate=call(probe,name).clone()
             equal=[torch.equal(reference,candidate)]+[torch.equal(values[i],x) for i,x in zip((10,11),ref_state)]
             assert all(equal)
@@ -110,16 +90,13 @@ def run(config,dest):
             for name in ("Base","FuseRow1"):
                 for condition in conditions:
                     for label,op in (("production",production),("probe",probe)):
-                        call(production,name);call(production,name)
-                        if condition!="steady":bmm()
-                        if condition=="cold_state":flush()
+                        bmm()
                         elapsed=call(op,name,True)
                         costs=stages() if label=="probe" else []
                         if index>=8:records.append({"cores":P,"batch":B,"variant":name,"condition":condition,
-                            "implementation":label,"sample":index-8,"cpp_us":elapsed,"stages":costs})
-                    call(production,name);call(production,name)
-                    if condition!="steady":bmm()
-                    if condition=="cold_state":flush()
+                            "implementation":label,"sample":index-8,"cpp_us":elapsed,"stages":costs,
+                            "decode_cache":dict(decode.BEFORE_KERNEL.last)})
+                    bmm()
                     probe.empty_region();costs=stages()
                     if index>=8:records.append({"cores":P,"batch":B,"variant":name,"condition":condition,
                         "implementation":"empty","sample":index-8,"cpp_us":costs[0]["region_us"],"stages":costs})
@@ -147,7 +124,7 @@ def run(config,dest):
                         **{k:statistics.mean(r[k] for r in means) for k in means[0]}})
     with (dest/"summary.csv").open("w",newline="") as f:
         w=csv.DictWriter(f,fieldnames=list(summary[0]));w.writeheader();w.writerows(summary)
-    status={"complete":True,"config":cfg,"model_loads":0,"scope":"Hot captured-input C++ diagnostic; not a paper service result",
+    status={"complete":True,"config":cfg,"model_loads":0,"scope":"All-data cold captured-input C++ diagnostic; not a paper service result","cache_policy":"cold_all",
         "sample_count":len(records),"summary":summary,"numeric_checks":validation,
         "workspace_growth_zero":True,"worker_cpu_order":cpus,"worker_tids":worker_identity,
         "new_workers_after_bmm":0,"capture_sha256":sha(PACKAGE/cfg["capture"]),
@@ -155,7 +132,7 @@ def run(config,dest):
         "production_binary_sha256":sha(PACKAGE/"build/native/kda_decode_custom_20261202/kda_decode_custom_20261202.so"),
         "probe_manifest":json.loads((BUILD/"manifest.json").read_text()),
         "source_sha256":sha(Path(__file__)),"openmp_sha256":sha(Path(env["LD_PRELOAD"])),
-        "flush_control_manifest":json.loads((PACKAGE/"build/native/decode_workload_controls/manifest.json").read_text()) if control is not None else None,
+        "flush_control_manifest":decode.BEFORE_KERNEL.manifest,
         "no_phase_or_head_timers":True,"critical_path_identity":"region=entry of last finisher+that worker work+join tail"}
     (dest/"status.json").write_text(json.dumps(status,indent=2)+"\n")
     print("WORKLOAD_DIAGNOSTIC_COMPLETE",P,len(records),flush=True)

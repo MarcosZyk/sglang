@@ -22,6 +22,14 @@
 
 运行结束及异常退出均停止本组进程，释放实验锁/IPC，恢复宿主机 affinity 和原容器状态。记录清理及恢复结果；禁止杀掉不属于本组的服务来“清理环境”。环境准备或恢复不通过时，不把受影响运行列为有效性能数据。
 
+## Decode kernel 的冷缓存口径（2026-12-08）
+
+所有后续 decode kernel 性能采样，必须在每次完整 kernel 被计时前将其数据移出 CPU 缓存。不能用一次进程重启、工作集超过 L3 或自然 serving 访存代替逐次冷缓存条件。持久 workspace、packed constants 和 worker 可先完成初始化；每次计时前再清数据缓存，保留稳定的线程资源。
+
+统一清当前 active slots 的 recurrent/conv state、kernel 读入的投影/gate、packed constants、indices 及 caller workspace。Base/Native 使用相同数据范围和准备方法。cache-line flush 与完成 fence 在 C++ kernel 计时区间外；flush 后不再读这些数据，也不插入空 parallel region 来提前恢复 team。保留正常前置 BMM 和 kernel 内真实的 OpenMP 派发/同步。
+
+每步记录 cache policy、flush 范围字节数和调用次数。kernel 的 C++ 时钟排除冷缓存准备；包含显式 flush 的 operator/layer/model 时钟不能作为正常 serving 性能引用。历史热回放、仅清 recurrent state 和自然 serving 数据保留原值，明确缓存口径；不重标为逐调用冷缓存论文结果。
+
 ## 硬性正确性与透明记录
 
 - 检查实际输入、batch、EXTEND/DECODE 步数、cache 状态与计时范围。
