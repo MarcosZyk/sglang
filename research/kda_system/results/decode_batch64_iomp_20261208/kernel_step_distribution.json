@@ -1,0 +1,95 @@
+{
+  "rows": [
+    {
+      "batch": 1,
+      "variant": "Base",
+      "steps": 378,
+      "mean_us": 69.13023544973545,
+      "median_us": 68.327,
+      "max_us": 84.011,
+      "steps_over_1ms": 0
+    },
+    {
+      "batch": 1,
+      "variant": "FuseRow1",
+      "steps": 189,
+      "mean_us": 62.177301587301585,
+      "median_us": 61.467,
+      "max_us": 80.981,
+      "steps_over_1ms": 0
+    },
+    {
+      "batch": 2,
+      "variant": "Base",
+      "steps": 378,
+      "mean_us": 75.84440476190476,
+      "median_us": 75.0695,
+      "max_us": 95.71000000000001,
+      "steps_over_1ms": 0
+    },
+    {
+      "batch": 2,
+      "variant": "FuseRow1",
+      "steps": 189,
+      "mean_us": 63.378941798941796,
+      "median_us": 62.428999999999995,
+      "max_us": 75.77499999999999,
+      "steps_over_1ms": 0
+    },
+    {
+      "batch": 4,
+      "variant": "Base",
+      "steps": 378,
+      "mean_us": 93.5841746031746,
+      "median_us": 92.98499999999999,
+      "max_us": 110.81,
+      "steps_over_1ms": 0
+    },
+    {
+      "batch": 4,
+      "variant": "FuseRow1",
+      "steps": 189,
+      "mean_us": 79.74456084656084,
+      "median_us": 78.91,
+      "max_us": 97.417,
+      "steps_over_1ms": 0
+    },
+    {
+      "batch": 8,
+      "variant": "Base",
+      "steps": 378,
+      "mean_us": 114.41542063492064,
+      "median_us": 113.3375,
+      "max_us": 135.44400000000002,
+      "steps_over_1ms": 0
+    },
+    {
+      "batch": 8,
+      "variant": "FuseRow1",
+      "steps": 189,
+      "mean_us": 95.03361375661376,
+      "median_us": 94.13000000000001,
+      "max_us": 115.1,
+      "steps_over_1ms": 0
+    },
+    {
+      "batch": 16,
+      "variant": "Base",
+      "steps": 378,
+      "mean_us": 159.58767195767194,
+      "median_us": 158.4865,
+      "max_us": 276.317,
+      "steps_over_1ms": 0
+    },
+    {
+      "batch": 16,
+      "variant": "FuseRow1",
+      "steps": 189,
+      "mean_us": 139.76248148148147,
+      "median_us": 136.316,
+      "max_us": 170.578,
+      "steps_over_1ms": 0
+    }
+  ],
+  "all_samples_preserved": true
+}

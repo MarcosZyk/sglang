@@ -1,5 +1,7 @@
 # 保留结果及使用范围
 
+新增负载扫描：[固定 64 核的 B1/2/4/8/16 decode kernel 结果](decode_batch64_iomp_20261208/REPORT_CN.md)。一次模型加载、相同生产实现和 iomp 常驻 worker 配置；CPU-native FuseRow1 相对 GPU-design CPU Base 收益为 1.108/1.203/1.173/1.215/1.141×。五档数值、workspace、绑定与恢复检查通过，保留全部原始样本，未追加原因诊断。
+
 新增完整扫描：[最新 iomp B8 decode 的 32/48/64/80 核结果](decode_core_scaling_iomp_20261208/REPORT_CN.md)。使用相同生产 native、常驻 worker 配置、关闭 cost/task 插桩；四档各一次加载并全部通过验收。FuseRow1 为 129.350/132.971/97.177/142.012 μs，64 核最优；保留全部原始样本，不宣称单调扩展。
 
 新增修复验证：[预创建并固定 OpenMP worker](persistent_workers_20261208/REPORT_CN.md)。通过共享 Intel runtime 保留并逐核绑定 worker，BMM 继续正常并行；记录剩余 team 调度成本。Base/FuseRow1 共享工程修复，数据用于运行时验证，未覆盖论文主表。

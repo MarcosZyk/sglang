@@ -1,0 +1,13 @@
+{
+  "archives": [
+    {
+      "path": "raw_p64.tar.gz",
+      "bytes": 1214812,
+      "sha256": "12e4f084aea1c3a2eaa103c4ce08193b4e456f51bd6562abdbf75163d9d91119"
+    }
+  ],
+  "existing_fixture": {
+    "path": "research/kda_system/runs/decode_core_scaling_b8_20261208/p32/load0/captures/l0_s1/decode.pt",
+    "sha256": "e2dc4abd41ac742add45ad40c1e9a81a3e15a3305cfcdca397d17fa912087818"
+  }
+}

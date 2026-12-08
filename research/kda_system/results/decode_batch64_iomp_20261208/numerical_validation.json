@@ -1,0 +1,89 @@
+{
+  "complete": true,
+  "model_loads": 0,
+  "performance_samples": 0,
+  "cores_setting": 64,
+  "runtime": "iomp",
+  "wait_policy": "PASSIVE",
+  "reference": "Base/P64 on identical constructed input and fresh state",
+  "capture_path": "research/kda_system/runs/decode_core_scaling_b8_20261208/p32/load0/captures/l0_s1/decode.pt",
+  "capture_sha256": "e2dc4abd41ac742add45ad40c1e9a81a3e15a3305cfcdca397d17fa912087818",
+  "checks": [
+    {
+      "batch": 1,
+      "output_conv_state_recurrent_state_bitwise": [
+        true,
+        true,
+        true
+      ],
+      "finite": [
+        true,
+        true,
+        true
+      ],
+      "workspace_growth_zero": true,
+      "fixture_construction": "Real B8 prefix"
+    },
+    {
+      "batch": 2,
+      "output_conv_state_recurrent_state_bitwise": [
+        true,
+        true,
+        true
+      ],
+      "finite": [
+        true,
+        true,
+        true
+      ],
+      "workspace_growth_zero": true,
+      "fixture_construction": "Real B8 prefix"
+    },
+    {
+      "batch": 4,
+      "output_conv_state_recurrent_state_bitwise": [
+        true,
+        true,
+        true
+      ],
+      "finite": [
+        true,
+        true,
+        true
+      ],
+      "workspace_growth_zero": true,
+      "fixture_construction": "Real B8 prefix"
+    },
+    {
+      "batch": 8,
+      "output_conv_state_recurrent_state_bitwise": [
+        true,
+        true,
+        true
+      ],
+      "finite": [
+        true,
+        true,
+        true
+      ],
+      "workspace_growth_zero": true,
+      "fixture_construction": "Real B8 prefix"
+    },
+    {
+      "batch": 16,
+      "output_conv_state_recurrent_state_bitwise": [
+        true,
+        true,
+        true
+      ],
+      "finite": [
+        true,
+        true,
+        true
+      ],
+      "workspace_growth_zero": true,
+      "fixture_construction": "Two real B8 copies with independent mutable state slots"
+    }
+  ],
+  "scope": "Batch task/arithmetic validation; no physical-core performance or full-service tensor parity claim"
+}
