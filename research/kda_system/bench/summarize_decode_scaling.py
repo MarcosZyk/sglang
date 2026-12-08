@@ -100,6 +100,11 @@ for p in CORES:
 assert len(inputs) == len(outputs) == len(receipt_hashes) == 1
 runtimes={s.get("openmp_runtime","gomp") for s in statuses.values()}
 assert len(runtimes)==1
+if runtimes=={"iomp"}:
+    import os
+    assert os.environ.get("LD_PRELOAD")=="/opt/.venv/lib/libiomp5.so"
+    library_sha=sha(os.environ["LD_PRELOAD"])
+    assert all(s["openmp_library_sha256"]==library_sha for s in statuses.values())
 assert all(not s["config"].get("decode_cost_diagnostics") and not s["config"].get("decode_diagnostics") for s in statuses.values())
 base32, fused32 = rows[0]["baseline_ms"], rows[0]["candidate_ms"]
 for row in rows:
