@@ -1,0 +1,16 @@
+{
+  "generator_sha256": "c9bda49659b08c59a47695c4465787459ddac34c9c3e804ea5ce033570fc3a15",
+  "data_sha256": "d6a93ab6b5f2b70839b76cdb09dbdc25046a84b7d28aee2a99c1031deb19eb8c",
+  "metric": "Complete cold-data C++ KDA body, projection/flush/bridge excluded",
+  "common_projection": "fixed P-worker AMX",
+  "software": {
+    "matplotlib": "3.10.8",
+    "python": "3.12.15"
+  },
+  "error_bars": "Range of the three per-pair arm means; not confidence intervals.",
+  "files": [
+    "cpp_kernel_scaling.pdf",
+    "cpp_kernel_scaling.png",
+    "cpp_kernel_scaling.svg"
+  ]
+}

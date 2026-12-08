@@ -1,0 +1,762 @@
+[
+  {
+    "tid": 48486,
+    "name": "python",
+    "affinity": [
+      88
+    ],
+    "wait_channel": "0"
+  },
+  {
+    "tid": 48492,
+    "name": "python",
+    "affinity": [
+      88
+    ],
+    "wait_channel": "0"
+  },
+  {
+    "tid": 48493,
+    "name": "python",
+    "affinity": [
+      88
+    ],
+    "wait_channel": "0"
+  },
+  {
+    "tid": 48494,
+    "name": "python",
+    "affinity": [
+      88
+    ],
+    "wait_channel": "0"
+  },
+  {
+    "tid": 48495,
+    "name": "python",
+    "affinity": [
+      88
+    ],
+    "wait_channel": "0"
+  },
+  {
+    "tid": 48496,
+    "name": "python",
+    "affinity": [
+      88
+    ],
+    "wait_channel": "0"
+  },
+  {
+    "tid": 48497,
+    "name": "python",
+    "affinity": [
+      88
+    ],
+    "wait_channel": "0"
+  },
+  {
+    "tid": 48498,
+    "name": "python",
+    "affinity": [
+      88
+    ],
+    "wait_channel": "0"
+  },
+  {
+    "tid": 48499,
+    "name": "python",
+    "affinity": [
+      88
+    ],
+    "wait_channel": "0"
+  },
+  {
+    "tid": 48500,
+    "name": "python",
+    "affinity": [
+      88
+    ],
+    "wait_channel": "0"
+  },
+  {
+    "tid": 48501,
+    "name": "python",
+    "affinity": [
+      88
+    ],
+    "wait_channel": "0"
+  },
+  {
+    "tid": 48502,
+    "name": "python",
+    "affinity": [
+      88
+    ],
+    "wait_channel": "0"
+  },
+  {
+    "tid": 48503,
+    "name": "python",
+    "affinity": [
+      88
+    ],
+    "wait_channel": "0"
+  },
+  {
+    "tid": 48504,
+    "name": "python",
+    "affinity": [
+      88
+    ],
+    "wait_channel": "0"
+  },
+  {
+    "tid": 48505,
+    "name": "python",
+    "affinity": [
+      88
+    ],
+    "wait_channel": "0"
+  },
+  {
+    "tid": 48506,
+    "name": "python",
+    "affinity": [
+      88
+    ],
+    "wait_channel": "0"
+  },
+  {
+    "tid": 48507,
+    "name": "python",
+    "affinity": [
+      88
+    ],
+    "wait_channel": "0"
+  },
+  {
+    "tid": 48508,
+    "name": "python",
+    "affinity": [
+      88
+    ],
+    "wait_channel": "0"
+  },
+  {
+    "tid": 48509,
+    "name": "python",
+    "affinity": [
+      88
+    ],
+    "wait_channel": "0"
+  },
+  {
+    "tid": 48510,
+    "name": "python",
+    "affinity": [
+      88
+    ],
+    "wait_channel": "0"
+  },
+  {
+    "tid": 48511,
+    "name": "python",
+    "affinity": [
+      88
+    ],
+    "wait_channel": "0"
+  },
+  {
+    "tid": 48512,
+    "name": "python",
+    "affinity": [
+      88
+    ],
+    "wait_channel": "0"
+  },
+  {
+    "tid": 48513,
+    "name": "python",
+    "affinity": [
+      88
+    ],
+    "wait_channel": "0"
+  },
+  {
+    "tid": 48514,
+    "name": "python",
+    "affinity": [
+      88
+    ],
+    "wait_channel": "0"
+  },
+  {
+    "tid": 48515,
+    "name": "python",
+    "affinity": [
+      88
+    ],
+    "wait_channel": "0"
+  },
+  {
+    "tid": 48516,
+    "name": "python",
+    "affinity": [
+      88
+    ],
+    "wait_channel": "0"
+  },
+  {
+    "tid": 48517,
+    "name": "python",
+    "affinity": [
+      88
+    ],
+    "wait_channel": "0"
+  },
+  {
+    "tid": 48518,
+    "name": "python",
+    "affinity": [
+      88
+    ],
+    "wait_channel": "0"
+  },
+  {
+    "tid": 48519,
+    "name": "python",
+    "affinity": [
+      88
+    ],
+    "wait_channel": "0"
+  },
+  {
+    "tid": 48520,
+    "name": "python",
+    "affinity": [
+      88
+    ],
+    "wait_channel": "0"
+  },
+  {
+    "tid": 48521,
+    "name": "python",
+    "affinity": [
+      88
+    ],
+    "wait_channel": "0"
+  },
+  {
+    "tid": 48522,
+    "name": "python",
+    "affinity": [
+      88
+    ],
+    "wait_channel": "0"
+  },
+  {
+    "tid": 48523,
+    "name": "python",
+    "affinity": [
+      88
+    ],
+    "wait_channel": "0"
+  },
+  {
+    "tid": 48524,
+    "name": "python",
+    "affinity": [
+      88
+    ],
+    "wait_channel": "0"
+  },
+  {
+    "tid": 48525,
+    "name": "python",
+    "affinity": [
+      88
+    ],
+    "wait_channel": "0"
+  },
+  {
+    "tid": 48526,
+    "name": "python",
+    "affinity": [
+      88
+    ],
+    "wait_channel": "0"
+  },
+  {
+    "tid": 48527,
+    "name": "python",
+    "affinity": [
+      88
+    ],
+    "wait_channel": "0"
+  },
+  {
+    "tid": 48528,
+    "name": "python",
+    "affinity": [
+      88
+    ],
+    "wait_channel": "0"
+  },
+  {
+    "tid": 48529,
+    "name": "python",
+    "affinity": [
+      88
+    ],
+    "wait_channel": "0"
+  },
+  {
+    "tid": 48530,
+    "name": "python",
+    "affinity": [
+      88
+    ],
+    "wait_channel": "0"
+  },
+  {
+    "tid": 48531,
+    "name": "python",
+    "affinity": [
+      88
+    ],
+    "wait_channel": "0"
+  },
+  {
+    "tid": 48532,
+    "name": "python",
+    "affinity": [
+      88
+    ],
+    "wait_channel": "0"
+  },
+  {
+    "tid": 48533,
+    "name": "python",
+    "affinity": [
+      88
+    ],
+    "wait_channel": "0"
+  },
+  {
+    "tid": 48534,
+    "name": "python",
+    "affinity": [
+      88
+    ],
+    "wait_channel": "0"
+  },
+  {
+    "tid": 48535,
+    "name": "python",
+    "affinity": [
+      88
+    ],
+    "wait_channel": "0"
+  },
+  {
+    "tid": 48536,
+    "name": "python",
+    "affinity": [
+      88
+    ],
+    "wait_channel": "0"
+  },
+  {
+    "tid": 48537,
+    "name": "python",
+    "affinity": [
+      88
+    ],
+    "wait_channel": "0"
+  },
+  {
+    "tid": 48538,
+    "name": "python",
+    "affinity": [
+      88
+    ],
+    "wait_channel": "0"
+  },
+  {
+    "tid": 48539,
+    "name": "python",
+    "affinity": [
+      48
+    ],
+    "wait_channel": "0"
+  },
+  {
+    "tid": 48540,
+    "name": "python",
+    "affinity": [
+      89
+    ],
+    "wait_channel": "0"
+  },
+  {
+    "tid": 48541,
+    "name": "python",
+    "affinity": [
+      49
+    ],
+    "wait_channel": "0"
+  },
+  {
+    "tid": 48542,
+    "name": "python",
+    "affinity": [
+      90
+    ],
+    "wait_channel": "0"
+  },
+  {
+    "tid": 48543,
+    "name": "python",
+    "affinity": [
+      50
+    ],
+    "wait_channel": "0"
+  },
+  {
+    "tid": 48544,
+    "name": "python",
+    "affinity": [
+      91
+    ],
+    "wait_channel": "0"
+  },
+  {
+    "tid": 48545,
+    "name": "python",
+    "affinity": [
+      51
+    ],
+    "wait_channel": "0"
+  },
+  {
+    "tid": 48546,
+    "name": "python",
+    "affinity": [
+      92
+    ],
+    "wait_channel": "0"
+  },
+  {
+    "tid": 48547,
+    "name": "python",
+    "affinity": [
+      52
+    ],
+    "wait_channel": "0"
+  },
+  {
+    "tid": 48548,
+    "name": "python",
+    "affinity": [
+      93
+    ],
+    "wait_channel": "0"
+  },
+  {
+    "tid": 48549,
+    "name": "python",
+    "affinity": [
+      53
+    ],
+    "wait_channel": "0"
+  },
+  {
+    "tid": 48550,
+    "name": "python",
+    "affinity": [
+      94
+    ],
+    "wait_channel": "0"
+  },
+  {
+    "tid": 48551,
+    "name": "python",
+    "affinity": [
+      54
+    ],
+    "wait_channel": "0"
+  },
+  {
+    "tid": 48552,
+    "name": "python",
+    "affinity": [
+      95
+    ],
+    "wait_channel": "0"
+  },
+  {
+    "tid": 48553,
+    "name": "python",
+    "affinity": [
+      55
+    ],
+    "wait_channel": "0"
+  },
+  {
+    "tid": 48554,
+    "name": "python",
+    "affinity": [
+      96
+    ],
+    "wait_channel": "0"
+  },
+  {
+    "tid": 48555,
+    "name": "python",
+    "affinity": [
+      56
+    ],
+    "wait_channel": "0"
+  },
+  {
+    "tid": 48556,
+    "name": "python",
+    "affinity": [
+      97
+    ],
+    "wait_channel": "0"
+  },
+  {
+    "tid": 48557,
+    "name": "python",
+    "affinity": [
+      57
+    ],
+    "wait_channel": "0"
+  },
+  {
+    "tid": 48558,
+    "name": "python",
+    "affinity": [
+      98
+    ],
+    "wait_channel": "0"
+  },
+  {
+    "tid": 48559,
+    "name": "python",
+    "affinity": [
+      58
+    ],
+    "wait_channel": "0"
+  },
+  {
+    "tid": 48560,
+    "name": "python",
+    "affinity": [
+      99
+    ],
+    "wait_channel": "0"
+  },
+  {
+    "tid": 48561,
+    "name": "python",
+    "affinity": [
+      59
+    ],
+    "wait_channel": "0"
+  },
+  {
+    "tid": 48562,
+    "name": "python",
+    "affinity": [
+      100
+    ],
+    "wait_channel": "0"
+  },
+  {
+    "tid": 48563,
+    "name": "python",
+    "affinity": [
+      60
+    ],
+    "wait_channel": "0"
+  },
+  {
+    "tid": 48564,
+    "name": "python",
+    "affinity": [
+      101
+    ],
+    "wait_channel": "0"
+  },
+  {
+    "tid": 48565,
+    "name": "python",
+    "affinity": [
+      61
+    ],
+    "wait_channel": "0"
+  },
+  {
+    "tid": 48566,
+    "name": "python",
+    "affinity": [
+      102
+    ],
+    "wait_channel": "0"
+  },
+  {
+    "tid": 48567,
+    "name": "python",
+    "affinity": [
+      62
+    ],
+    "wait_channel": "0"
+  },
+  {
+    "tid": 48568,
+    "name": "python",
+    "affinity": [
+      103
+    ],
+    "wait_channel": "0"
+  },
+  {
+    "tid": 48569,
+    "name": "python",
+    "affinity": [
+      63
+    ],
+    "wait_channel": "0"
+  },
+  {
+    "tid": 48570,
+    "name": "python",
+    "affinity": [
+      104
+    ],
+    "wait_channel": "0"
+  },
+  {
+    "tid": 48571,
+    "name": "python",
+    "affinity": [
+      64
+    ],
+    "wait_channel": "0"
+  },
+  {
+    "tid": 48572,
+    "name": "python",
+    "affinity": [
+      105
+    ],
+    "wait_channel": "0"
+  },
+  {
+    "tid": 48573,
+    "name": "python",
+    "affinity": [
+      65
+    ],
+    "wait_channel": "0"
+  },
+  {
+    "tid": 48574,
+    "name": "python",
+    "affinity": [
+      106
+    ],
+    "wait_channel": "0"
+  },
+  {
+    "tid": 48575,
+    "name": "python",
+    "affinity": [
+      66
+    ],
+    "wait_channel": "0"
+  },
+  {
+    "tid": 48576,
+    "name": "python",
+    "affinity": [
+      107
+    ],
+    "wait_channel": "0"
+  },
+  {
+    "tid": 48577,
+    "name": "python",
+    "affinity": [
+      67
+    ],
+    "wait_channel": "0"
+  },
+  {
+    "tid": 48578,
+    "name": "python",
+    "affinity": [
+      108
+    ],
+    "wait_channel": "0"
+  },
+  {
+    "tid": 48579,
+    "name": "python",
+    "affinity": [
+      68
+    ],
+    "wait_channel": "0"
+  },
+  {
+    "tid": 48580,
+    "name": "python",
+    "affinity": [
+      109
+    ],
+    "wait_channel": "0"
+  },
+  {
+    "tid": 48581,
+    "name": "python",
+    "affinity": [
+      69
+    ],
+    "wait_channel": "0"
+  },
+  {
+    "tid": 48582,
+    "name": "python",
+    "affinity": [
+      110
+    ],
+    "wait_channel": "0"
+  },
+  {
+    "tid": 48583,
+    "name": "python",
+    "affinity": [
+      70
+    ],
+    "wait_channel": "0"
+  },
+  {
+    "tid": 48584,
+    "name": "python",
+    "affinity": [
+      111
+    ],
+    "wait_channel": "0"
+  },
+  {
+    "tid": 48585,
+    "name": "python",
+    "affinity": [
+      71
+    ],
+    "wait_channel": "0"
+  }
+]

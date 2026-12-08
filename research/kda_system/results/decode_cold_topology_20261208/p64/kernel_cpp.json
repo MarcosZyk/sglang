@@ -1,0 +1,82 @@
+{
+  "complete": true,
+  "rows": [
+    {
+      "cores": 64,
+      "batch": 1,
+      "cpp_base_us": 27.321587301587297,
+      "cpp_fuse_us": 19.982492063492064,
+      "cpp_paired_speedup": 1.3629431160770102,
+      "cpp_paired_saved_us": 7.252507936507936,
+      "cpp_aa_median_pct": 4.358202711966815,
+      "cpp_aa_max_pct": 6.784030400146917,
+      "outer_base_us": 303.1032857142857,
+      "outer_fuse_us": 292.67803174603176,
+      "outer_paired_speedup": 1.0354210911291881,
+      "pairs": 3
+    },
+    {
+      "cores": 64,
+      "batch": 2,
+      "cpp_base_us": 33.43493650793651,
+      "cpp_fuse_us": 21.036682539682538,
+      "cpp_paired_speedup": 1.588533609304909,
+      "cpp_paired_saved_us": 12.31361904761905,
+      "cpp_aa_median_pct": 0.25104431682287737,
+      "cpp_aa_max_pct": 0.3969699604347423,
+      "outer_base_us": 467.333373015873,
+      "outer_fuse_us": 452.154,
+      "outer_paired_speedup": 1.0335712456726536,
+      "pairs": 3
+    },
+    {
+      "cores": 64,
+      "batch": 4,
+      "cpp_base_us": 48.198428571428565,
+      "cpp_fuse_us": 36.69522222222222,
+      "cpp_paired_speedup": 1.315718410694125,
+      "cpp_paired_saved_us": 11.678579365079363,
+      "cpp_aa_median_pct": 0.7688454573207779,
+      "cpp_aa_max_pct": 0.8348631510065506,
+      "outer_base_us": 787.3865873015873,
+      "outer_fuse_us": 768.8511746031746,
+      "outer_paired_speedup": 1.0241079331224008,
+      "pairs": 3
+    },
+    {
+      "cores": 64,
+      "batch": 8,
+      "cpp_base_us": 64.21940476190477,
+      "cpp_fuse_us": 51.84914285714286,
+      "cpp_paired_speedup": 1.2424493171449562,
+      "cpp_paired_saved_us": 12.53165873015874,
+      "cpp_aa_median_pct": 1.005126658404089,
+      "cpp_aa_max_pct": 1.8536403907981707,
+      "outer_base_us": 1367.8356984126983,
+      "outer_fuse_us": 1340.043253968254,
+      "outer_paired_speedup": 1.0207399607155536,
+      "pairs": 3
+    },
+    {
+      "cores": 64,
+      "batch": 16,
+      "cpp_base_us": 108.36353968253967,
+      "cpp_fuse_us": 92.93988888888889,
+      "cpp_paired_speedup": 1.1659529721634379,
+      "cpp_paired_saved_us": 15.423650793650781,
+      "cpp_aa_median_pct": 0.6167950533353207,
+      "cpp_aa_max_pct": 0.6709360807806922,
+      "outer_base_us": 2498.3858492063496,
+      "outer_fuse_us": 2466.953492063492,
+      "outer_paired_speedup": 1.0133125821768159,
+      "pairs": 3
+    }
+  ],
+  "cache_policy": "cold_all",
+  "outer_metrics_include_cache_preparation": true,
+  "primary_metric": "decode_cpp_kernel_ms",
+  "scope": "C++ forward body, including checks, all stages and OpenMP fork/join; Python and torch.ops/C10 bridge excluded",
+  "timer": "two steady_clock timestamps, fixed thread-local storage, read after model timer",
+  "aa_is_descriptive": true,
+  "automatic_reruns": false
+}

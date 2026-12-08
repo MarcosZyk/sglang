@@ -1,0 +1,578 @@
+[
+  {
+    "batch": 8,
+    "variant": "Base",
+    "projection": "onednn",
+    "sample": 0,
+    "projection_us": 200.694,
+    "cpp_us": 180.288,
+    "projection_plus_cpp_us": 380.98199999999997
+  },
+  {
+    "batch": 8,
+    "variant": "Base",
+    "projection": "fixed",
+    "sample": 0,
+    "projection_us": 29.927,
+    "cpp_us": 118.53699999999999,
+    "projection_plus_cpp_us": 148.464
+  },
+  {
+    "batch": 8,
+    "variant": "FuseRow1",
+    "projection": "onednn",
+    "sample": 0,
+    "projection_us": 124.489,
+    "cpp_us": 140.945,
+    "projection_plus_cpp_us": 265.43399999999997
+  },
+  {
+    "batch": 8,
+    "variant": "FuseRow1",
+    "projection": "fixed",
+    "sample": 0,
+    "projection_us": 28.677,
+    "cpp_us": 104.43799999999999,
+    "projection_plus_cpp_us": 133.11499999999998
+  },
+  {
+    "batch": 8,
+    "variant": "Base",
+    "projection": "onednn",
+    "sample": 1,
+    "projection_us": 76.557,
+    "cpp_us": 155.95899999999997,
+    "projection_plus_cpp_us": 232.51599999999996
+  },
+  {
+    "batch": 8,
+    "variant": "Base",
+    "projection": "fixed",
+    "sample": 1,
+    "projection_us": 27.273,
+    "cpp_us": 121.993,
+    "projection_plus_cpp_us": 149.266
+  },
+  {
+    "batch": 8,
+    "variant": "FuseRow1",
+    "projection": "onednn",
+    "sample": 1,
+    "projection_us": 66.913,
+    "cpp_us": 146.783,
+    "projection_plus_cpp_us": 213.69599999999997
+  },
+  {
+    "batch": 8,
+    "variant": "FuseRow1",
+    "projection": "fixed",
+    "sample": 1,
+    "projection_us": 28.039,
+    "cpp_us": 105.655,
+    "projection_plus_cpp_us": 133.69400000000002
+  },
+  {
+    "batch": 8,
+    "variant": "Base",
+    "projection": "onednn",
+    "sample": 2,
+    "projection_us": 66.477,
+    "cpp_us": 153.495,
+    "projection_plus_cpp_us": 219.972
+  },
+  {
+    "batch": 8,
+    "variant": "Base",
+    "projection": "fixed",
+    "sample": 2,
+    "projection_us": 26.607,
+    "cpp_us": 121.291,
+    "projection_plus_cpp_us": 147.898
+  },
+  {
+    "batch": 8,
+    "variant": "FuseRow1",
+    "projection": "onednn",
+    "sample": 2,
+    "projection_us": 62.381,
+    "cpp_us": 139.868,
+    "projection_plus_cpp_us": 202.249
+  },
+  {
+    "batch": 8,
+    "variant": "FuseRow1",
+    "projection": "fixed",
+    "sample": 2,
+    "projection_us": 24.566,
+    "cpp_us": 109.719,
+    "projection_plus_cpp_us": 134.285
+  },
+  {
+    "batch": 8,
+    "variant": "Base",
+    "projection": "onednn",
+    "sample": 3,
+    "projection_us": 72.782,
+    "cpp_us": 152.508,
+    "projection_plus_cpp_us": 225.29000000000002
+  },
+  {
+    "batch": 8,
+    "variant": "Base",
+    "projection": "fixed",
+    "sample": 3,
+    "projection_us": 25.948,
+    "cpp_us": 121.098,
+    "projection_plus_cpp_us": 147.046
+  },
+  {
+    "batch": 8,
+    "variant": "FuseRow1",
+    "projection": "onednn",
+    "sample": 3,
+    "projection_us": 61.617,
+    "cpp_us": 140.813,
+    "projection_plus_cpp_us": 202.42999999999998
+  },
+  {
+    "batch": 8,
+    "variant": "FuseRow1",
+    "projection": "fixed",
+    "sample": 3,
+    "projection_us": 27.127,
+    "cpp_us": 105.366,
+    "projection_plus_cpp_us": 132.493
+  },
+  {
+    "batch": 8,
+    "variant": "Base",
+    "projection": "onednn",
+    "sample": 4,
+    "projection_us": 62.077,
+    "cpp_us": 152.949,
+    "projection_plus_cpp_us": 215.026
+  },
+  {
+    "batch": 8,
+    "variant": "Base",
+    "projection": "fixed",
+    "sample": 4,
+    "projection_us": 26.091,
+    "cpp_us": 103.66,
+    "projection_plus_cpp_us": 129.751
+  },
+  {
+    "batch": 8,
+    "variant": "FuseRow1",
+    "projection": "onednn",
+    "sample": 4,
+    "projection_us": 52.812,
+    "cpp_us": 117.3,
+    "projection_plus_cpp_us": 170.112
+  },
+  {
+    "batch": 8,
+    "variant": "FuseRow1",
+    "projection": "fixed",
+    "sample": 4,
+    "projection_us": 24.521,
+    "cpp_us": 98.487,
+    "projection_plus_cpp_us": 123.008
+  },
+  {
+    "batch": 8,
+    "variant": "Base",
+    "projection": "onednn",
+    "sample": 5,
+    "projection_us": 53.852,
+    "cpp_us": 132.296,
+    "projection_plus_cpp_us": 186.148
+  },
+  {
+    "batch": 8,
+    "variant": "Base",
+    "projection": "fixed",
+    "sample": 5,
+    "projection_us": 23.391,
+    "cpp_us": 102.491,
+    "projection_plus_cpp_us": 125.882
+  },
+  {
+    "batch": 8,
+    "variant": "FuseRow1",
+    "projection": "onednn",
+    "sample": 5,
+    "projection_us": 56.271,
+    "cpp_us": 117.704,
+    "projection_plus_cpp_us": 173.975
+  },
+  {
+    "batch": 8,
+    "variant": "FuseRow1",
+    "projection": "fixed",
+    "sample": 5,
+    "projection_us": 23.18,
+    "cpp_us": 62.915,
+    "projection_plus_cpp_us": 86.095
+  },
+  {
+    "batch": 8,
+    "variant": "Base",
+    "projection": "onednn",
+    "sample": 6,
+    "projection_us": 37.824,
+    "cpp_us": 92.737,
+    "projection_plus_cpp_us": 130.56099999999998
+  },
+  {
+    "batch": 8,
+    "variant": "Base",
+    "projection": "fixed",
+    "sample": 6,
+    "projection_us": 17.051,
+    "cpp_us": 80.417,
+    "projection_plus_cpp_us": 97.468
+  },
+  {
+    "batch": 8,
+    "variant": "FuseRow1",
+    "projection": "onednn",
+    "sample": 6,
+    "projection_us": 40.649,
+    "cpp_us": 102.002,
+    "projection_plus_cpp_us": 142.651
+  },
+  {
+    "batch": 8,
+    "variant": "FuseRow1",
+    "projection": "fixed",
+    "sample": 6,
+    "projection_us": 18.933,
+    "cpp_us": 83.461,
+    "projection_plus_cpp_us": 102.394
+  },
+  {
+    "batch": 8,
+    "variant": "Base",
+    "projection": "onednn",
+    "sample": 7,
+    "projection_us": 47.592,
+    "cpp_us": 149.232,
+    "projection_plus_cpp_us": 196.824
+  },
+  {
+    "batch": 8,
+    "variant": "Base",
+    "projection": "fixed",
+    "sample": 7,
+    "projection_us": 24.022,
+    "cpp_us": 123.85499999999999,
+    "projection_plus_cpp_us": 147.87699999999998
+  },
+  {
+    "batch": 8,
+    "variant": "FuseRow1",
+    "projection": "onednn",
+    "sample": 7,
+    "projection_us": 59.88,
+    "cpp_us": 128.192,
+    "projection_plus_cpp_us": 188.072
+  },
+  {
+    "batch": 8,
+    "variant": "FuseRow1",
+    "projection": "fixed",
+    "sample": 7,
+    "projection_us": 25.352,
+    "cpp_us": 85.91299999999998,
+    "projection_plus_cpp_us": 111.26499999999999
+  },
+  {
+    "batch": 8,
+    "variant": "Base",
+    "projection": "onednn",
+    "sample": 8,
+    "projection_us": 50.439,
+    "cpp_us": 123.334,
+    "projection_plus_cpp_us": 173.773
+  },
+  {
+    "batch": 8,
+    "variant": "Base",
+    "projection": "fixed",
+    "sample": 8,
+    "projection_us": 21.741,
+    "cpp_us": 101.08099999999999,
+    "projection_plus_cpp_us": 122.82199999999999
+  },
+  {
+    "batch": 8,
+    "variant": "FuseRow1",
+    "projection": "onednn",
+    "sample": 8,
+    "projection_us": 50.148,
+    "cpp_us": 109.88499999999999,
+    "projection_plus_cpp_us": 160.033
+  },
+  {
+    "batch": 8,
+    "variant": "FuseRow1",
+    "projection": "fixed",
+    "sample": 8,
+    "projection_us": 22.434,
+    "cpp_us": 61.873999999999995,
+    "projection_plus_cpp_us": 84.30799999999999
+  },
+  {
+    "batch": 8,
+    "variant": "Base",
+    "projection": "onednn",
+    "sample": 9,
+    "projection_us": 35.864,
+    "cpp_us": 91.97699999999999,
+    "projection_plus_cpp_us": 127.84099999999998
+  },
+  {
+    "batch": 8,
+    "variant": "Base",
+    "projection": "fixed",
+    "sample": 9,
+    "projection_us": 16.054,
+    "cpp_us": 82.339,
+    "projection_plus_cpp_us": 98.393
+  },
+  {
+    "batch": 8,
+    "variant": "FuseRow1",
+    "projection": "onednn",
+    "sample": 9,
+    "projection_us": 38.057,
+    "cpp_us": 89.839,
+    "projection_plus_cpp_us": 127.896
+  },
+  {
+    "batch": 8,
+    "variant": "FuseRow1",
+    "projection": "fixed",
+    "sample": 9,
+    "projection_us": 18.555,
+    "cpp_us": 75.20599999999999,
+    "projection_plus_cpp_us": 93.761
+  },
+  {
+    "batch": 8,
+    "variant": "Base",
+    "projection": "onednn",
+    "sample": 10,
+    "projection_us": 44.356,
+    "cpp_us": 117.657,
+    "projection_plus_cpp_us": 162.013
+  },
+  {
+    "batch": 8,
+    "variant": "Base",
+    "projection": "fixed",
+    "sample": 10,
+    "projection_us": 18.599,
+    "cpp_us": 102.003,
+    "projection_plus_cpp_us": 120.602
+  },
+  {
+    "batch": 8,
+    "variant": "FuseRow1",
+    "projection": "onednn",
+    "sample": 10,
+    "projection_us": 47.461,
+    "cpp_us": 102.113,
+    "projection_plus_cpp_us": 149.574
+  },
+  {
+    "batch": 8,
+    "variant": "FuseRow1",
+    "projection": "fixed",
+    "sample": 10,
+    "projection_us": 21.373,
+    "cpp_us": 73.694,
+    "projection_plus_cpp_us": 95.06700000000001
+  },
+  {
+    "batch": 8,
+    "variant": "Base",
+    "projection": "onednn",
+    "sample": 11,
+    "projection_us": 48.87,
+    "cpp_us": 105.84599999999999,
+    "projection_plus_cpp_us": 154.71599999999998
+  },
+  {
+    "batch": 8,
+    "variant": "Base",
+    "projection": "fixed",
+    "sample": 11,
+    "projection_us": 18.588,
+    "cpp_us": 88.55099999999999,
+    "projection_plus_cpp_us": 107.13899999999998
+  },
+  {
+    "batch": 8,
+    "variant": "FuseRow1",
+    "projection": "onednn",
+    "sample": 11,
+    "projection_us": 44.094,
+    "cpp_us": 93.115,
+    "projection_plus_cpp_us": 137.209
+  },
+  {
+    "batch": 8,
+    "variant": "FuseRow1",
+    "projection": "fixed",
+    "sample": 11,
+    "projection_us": 19.775,
+    "cpp_us": 70.50399999999999,
+    "projection_plus_cpp_us": 90.279
+  },
+  {
+    "batch": 8,
+    "variant": "Base",
+    "projection": "onednn",
+    "sample": 12,
+    "projection_us": 41.815,
+    "cpp_us": 112.353,
+    "projection_plus_cpp_us": 154.168
+  },
+  {
+    "batch": 8,
+    "variant": "Base",
+    "projection": "fixed",
+    "sample": 12,
+    "projection_us": 19.888,
+    "cpp_us": 118.255,
+    "projection_plus_cpp_us": 138.143
+  },
+  {
+    "batch": 8,
+    "variant": "FuseRow1",
+    "projection": "onednn",
+    "sample": 12,
+    "projection_us": 56.634,
+    "cpp_us": 124.55499999999999,
+    "projection_plus_cpp_us": 181.189
+  },
+  {
+    "batch": 8,
+    "variant": "FuseRow1",
+    "projection": "fixed",
+    "sample": 12,
+    "projection_us": 25.472,
+    "cpp_us": 99.494,
+    "projection_plus_cpp_us": 124.96600000000001
+  },
+  {
+    "batch": 8,
+    "variant": "Base",
+    "projection": "onednn",
+    "sample": 13,
+    "projection_us": 58.407,
+    "cpp_us": 121.655,
+    "projection_plus_cpp_us": 180.062
+  },
+  {
+    "batch": 8,
+    "variant": "Base",
+    "projection": "fixed",
+    "sample": 13,
+    "projection_us": 20.214,
+    "cpp_us": 95.16199999999999,
+    "projection_plus_cpp_us": 115.37599999999999
+  },
+  {
+    "batch": 8,
+    "variant": "FuseRow1",
+    "projection": "onednn",
+    "sample": 13,
+    "projection_us": 48.866,
+    "cpp_us": 102.942,
+    "projection_plus_cpp_us": 151.808
+  },
+  {
+    "batch": 8,
+    "variant": "FuseRow1",
+    "projection": "fixed",
+    "sample": 13,
+    "projection_us": 21.085,
+    "cpp_us": 88.584,
+    "projection_plus_cpp_us": 109.66900000000001
+  },
+  {
+    "batch": 8,
+    "variant": "Base",
+    "projection": "onednn",
+    "sample": 14,
+    "projection_us": 51.129,
+    "cpp_us": 153.34599999999998,
+    "projection_plus_cpp_us": 204.47499999999997
+  },
+  {
+    "batch": 8,
+    "variant": "Base",
+    "projection": "fixed",
+    "sample": 14,
+    "projection_us": 26.86,
+    "cpp_us": 122.52499999999999,
+    "projection_plus_cpp_us": 149.385
+  },
+  {
+    "batch": 8,
+    "variant": "FuseRow1",
+    "projection": "onednn",
+    "sample": 14,
+    "projection_us": 59.124,
+    "cpp_us": 138.874,
+    "projection_plus_cpp_us": 197.998
+  },
+  {
+    "batch": 8,
+    "variant": "FuseRow1",
+    "projection": "fixed",
+    "sample": 14,
+    "projection_us": 33.839,
+    "cpp_us": 105.31199999999998,
+    "projection_plus_cpp_us": 139.15099999999998
+  },
+  {
+    "batch": 8,
+    "variant": "Base",
+    "projection": "onednn",
+    "sample": 15,
+    "projection_us": 62.134,
+    "cpp_us": 140.546,
+    "projection_plus_cpp_us": 202.68
+  },
+  {
+    "batch": 8,
+    "variant": "Base",
+    "projection": "fixed",
+    "sample": 15,
+    "projection_us": 24.708,
+    "cpp_us": 98.423,
+    "projection_plus_cpp_us": 123.131
+  },
+  {
+    "batch": 8,
+    "variant": "FuseRow1",
+    "projection": "onednn",
+    "sample": 15,
+    "projection_us": 49.765,
+    "cpp_us": 109.77099999999999,
+    "projection_plus_cpp_us": 159.536
+  },
+  {
+    "batch": 8,
+    "variant": "FuseRow1",
+    "projection": "fixed",
+    "sample": 15,
+    "projection_us": 22.538,
+    "cpp_us": 84.44,
+    "projection_plus_cpp_us": 106.978
+  }
+]

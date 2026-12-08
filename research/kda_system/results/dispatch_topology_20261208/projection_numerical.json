@@ -1,0 +1,139 @@
+{
+  "complete": true,
+  "model_loads": 0,
+  "performance_samples": 0,
+  "checks": [
+    {
+      "seed": 42,
+      "batch": 1,
+      "input_strides": [
+        128,
+        256,
+        1
+      ],
+      "bitwise_equal": true,
+      "mismatches": 0,
+      "max_abs_error": 0.0,
+      "caller_buffer_reused": true
+    },
+    {
+      "seed": 42,
+      "batch": 2,
+      "input_strides": [
+        128,
+        12576,
+        1
+      ],
+      "bitwise_equal": true,
+      "mismatches": 0,
+      "max_abs_error": 0.0,
+      "caller_buffer_reused": true
+    },
+    {
+      "seed": 42,
+      "batch": 4,
+      "input_strides": [
+        128,
+        12576,
+        1
+      ],
+      "bitwise_equal": true,
+      "mismatches": 0,
+      "max_abs_error": 0.0,
+      "caller_buffer_reused": true
+    },
+    {
+      "seed": 42,
+      "batch": 8,
+      "input_strides": [
+        128,
+        12576,
+        1
+      ],
+      "bitwise_equal": true,
+      "mismatches": 0,
+      "max_abs_error": 0.0,
+      "caller_buffer_reused": true
+    },
+    {
+      "seed": 42,
+      "batch": 16,
+      "input_strides": [
+        128,
+        12576,
+        1
+      ],
+      "bitwise_equal": true,
+      "mismatches": 0,
+      "max_abs_error": 0.0,
+      "caller_buffer_reused": true
+    },
+    {
+      "seed": 73,
+      "batch": 1,
+      "input_strides": [
+        128,
+        256,
+        1
+      ],
+      "bitwise_equal": true,
+      "mismatches": 0,
+      "max_abs_error": 0.0,
+      "caller_buffer_reused": true
+    },
+    {
+      "seed": 73,
+      "batch": 2,
+      "input_strides": [
+        128,
+        12576,
+        1
+      ],
+      "bitwise_equal": true,
+      "mismatches": 0,
+      "max_abs_error": 0.0,
+      "caller_buffer_reused": true
+    },
+    {
+      "seed": 73,
+      "batch": 4,
+      "input_strides": [
+        128,
+        12576,
+        1
+      ],
+      "bitwise_equal": true,
+      "mismatches": 0,
+      "max_abs_error": 0.0,
+      "caller_buffer_reused": true
+    },
+    {
+      "seed": 73,
+      "batch": 8,
+      "input_strides": [
+        128,
+        12576,
+        1
+      ],
+      "bitwise_equal": true,
+      "mismatches": 0,
+      "max_abs_error": 0.0,
+      "caller_buffer_reused": true
+    },
+    {
+      "seed": 73,
+      "batch": 16,
+      "input_strides": [
+        128,
+        12576,
+        1
+      ],
+      "bitwise_equal": true,
+      "mismatches": 0,
+      "max_abs_error": 0.0,
+      "caller_buffer_reused": true
+    }
+  ],
+  "source_sha256": "3a2eef13f541a2cc5d5a39c2a3d565d95c8aafe862c674bc9c5a37e7647250ff",
+  "binary_sha256": "9d25b815a9726007b045d6eab8c065ee2f76ef5111fc9ea2487c8f42bb02197d"
+}

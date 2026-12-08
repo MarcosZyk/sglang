@@ -1,0 +1,819 @@
+{
+  "runs": [
+    {
+      "run": "fixed_p32",
+      "complete": true,
+      "restoration_complete": true,
+      "latency_valid": true,
+      "scope": "Captured-input diagnostic, not paper serving latency",
+      "files": [
+        {
+          "path": "evidence/fixed_p32/empty_controls.jsonl",
+          "bytes": 40932,
+          "sha256": "0c691cbe5076afc520a5034b207896f4e96884b8c8dd7f2b5d7780e4cdf5296d"
+        },
+        {
+          "path": "evidence/fixed_p32/idle_thread_cpu.json",
+          "bytes": 8570,
+          "sha256": "df8c25a889bd05b2a7f3d429ae3c538a011d3234380227cebf5c7a57188957eb"
+        },
+        {
+          "path": "evidence/fixed_p32/loaded_openmp_maps.txt",
+          "bytes": 1215,
+          "sha256": "ea782595c12f6e865c7a0278337d3baf81fe17a68e3b1cbbb325f880a9a52419"
+        },
+        {
+          "path": "evidence/fixed_p32/ompt_thread_ids.json",
+          "bytes": 225,
+          "sha256": "9f9be57c311d3328f505b9094f11733c05ddf32aa1afc9da10044528ab86f3da"
+        },
+        {
+          "path": "evidence/fixed_p32/restored.json",
+          "bytes": 440,
+          "sha256": "80382a679f1e09f4bfbac718b705e1cbdad640f732cd9160439ad8933c4bc1e4"
+        },
+        {
+          "path": "evidence/fixed_p32/status.json",
+          "bytes": 7218,
+          "sha256": "a0db8c04e9d289dd63082259003ab1900dc48c6340e837f28e20a32b313343ab"
+        },
+        {
+          "path": "evidence/fixed_p32/summary.csv",
+          "bytes": 764,
+          "sha256": "edd5bed21106100fb1c5727d39c05617067f003a169df26a5ffdae499966721e"
+        },
+        {
+          "path": "evidence/fixed_p32/teams_b8.json",
+          "bytes": 15368,
+          "sha256": "62013f81a1ee3563e08a516e18ee03d8e9dad44a8e1507dc8c4ea1e42dcd6072"
+        },
+        {
+          "path": "evidence/fixed_p32/thread_inventory.json",
+          "bytes": 6764,
+          "sha256": "1884347caf0680cf3d651e26c936661aabc3fb9b7fd49600351e9a38fa64934d"
+        }
+      ]
+    },
+    {
+      "run": "fixed_p64",
+      "complete": true,
+      "restoration_complete": true,
+      "latency_valid": true,
+      "scope": "Captured-input diagnostic, not paper serving latency",
+      "files": [
+        {
+          "path": "evidence/fixed_p64/empty_controls.jsonl",
+          "bytes": 388176,
+          "sha256": "87eb0cc90025cd8c615efee4cdf1c6a9d1d66ecb6b680a6f26ab8cf827d9a92f"
+        },
+        {
+          "path": "evidence/fixed_p64/idle_thread_cpu.json",
+          "bytes": 17274,
+          "sha256": "92ba29e9206915967388899fd62c3c3bb6d0d5aac99b07dd0c42a0258b0123b9"
+        },
+        {
+          "path": "evidence/fixed_p64/loaded_openmp_maps.txt",
+          "bytes": 1215,
+          "sha256": "50b07ea255b5409ac481d1dd1eea4686085ea2ddb266431444b8b9f230630536"
+        },
+        {
+          "path": "evidence/fixed_p64/ompt_thread_ids.json",
+          "bytes": 449,
+          "sha256": "3b0645f89aacd438a33801a5cf2009bee0ffad52c028bb89de9f0bffa19fcc0f"
+        },
+        {
+          "path": "evidence/fixed_p64/restored.json",
+          "bytes": 441,
+          "sha256": "aaad90ad7981346f75d11c3aa1d0c1c4a87d649d8e6b266119274d2d79efb249"
+        },
+        {
+          "path": "evidence/fixed_p64/status.json",
+          "bytes": 19249,
+          "sha256": "5265f45b6f91efc86b65748ffe9af6efd535c53e6c15d84444aac5323de6728b"
+        },
+        {
+          "path": "evidence/fixed_p64/summary.csv",
+          "bytes": 2921,
+          "sha256": "7cd1a3803ca13fcf61703c5cf4f03fd8c5ff949d80ddf9358398be9893cc7701"
+        },
+        {
+          "path": "evidence/fixed_p64/teams_b1.json",
+          "bytes": 27270,
+          "sha256": "8c4c59eb28a32ba48f4689bd79b4748dbc576ede3b3572555d4b62c80db5768c"
+        },
+        {
+          "path": "evidence/fixed_p64/teams_b16.json",
+          "bytes": 27282,
+          "sha256": "5d295f9f5d8f79176010a2828ded3f23a91dae9826577a58cd46660562857e21"
+        },
+        {
+          "path": "evidence/fixed_p64/teams_b2.json",
+          "bytes": 27268,
+          "sha256": "4b4516aea76f8c87bea713543d62e74fc9578a7ba2326ab9397d482a2b079480"
+        },
+        {
+          "path": "evidence/fixed_p64/teams_b4.json",
+          "bytes": 27268,
+          "sha256": "4ec73465aa9f84f323a55b8ff7f8bcbdcbb326b0773bba7adb5eb43b57ea3926"
+        },
+        {
+          "path": "evidence/fixed_p64/teams_b8.json",
+          "bytes": 27271,
+          "sha256": "c436f86512107d27c21977c23928cc37a4895d1f8ef9aad9f6310c71ad9dd8f6"
+        },
+        {
+          "path": "evidence/fixed_p64/thread_inventory.json",
+          "bytes": 13612,
+          "sha256": "65a217ea3464d865befd0dd183da5640005651270d58195aed17692ff3d4009f"
+        }
+      ]
+    },
+    {
+      "run": "fixed_p80",
+      "complete": true,
+      "restoration_complete": true,
+      "latency_valid": true,
+      "scope": "Captured-input diagnostic, not paper serving latency",
+      "files": [
+        {
+          "path": "evidence/fixed_p80/empty_controls.jsonl",
+          "bytes": 95931,
+          "sha256": "efc2b6a29cc5ee256297e8c561c58317bdb0ff38b11c6a46e93afa510055d894"
+        },
+        {
+          "path": "evidence/fixed_p80/idle_thread_cpu.json",
+          "bytes": 21626,
+          "sha256": "07ac746b82146fc6e3d209229deea2870e27462cdb0e36571a58801bceeceff7"
+        },
+        {
+          "path": "evidence/fixed_p80/loaded_openmp_maps.txt",
+          "bytes": 1215,
+          "sha256": "4703c802fcd93ed1889c30e2ceda3257dbff9736e8de6b8aecd7928665bbcf0e"
+        },
+        {
+          "path": "evidence/fixed_p80/ompt_thread_ids.json",
+          "bytes": 561,
+          "sha256": "525e87787e04890fb4d2efed476b53b253505cf9885fa9470808c770909c874e"
+        },
+        {
+          "path": "evidence/fixed_p80/projection_comparison_b8.json",
+          "bytes": 12333,
+          "sha256": "91ba293d02c7382a8974f2713813649752caabaa8ada8fa23431d7b2062db196"
+        },
+        {
+          "path": "evidence/fixed_p80/restored.json",
+          "bytes": 441,
+          "sha256": "452377d06ec265bc4fad909ce68df972ebfe76320f6f3c7bfc0f369a35c9d992"
+        },
+        {
+          "path": "evidence/fixed_p80/status.json",
+          "bytes": 8630,
+          "sha256": "2cbb9d6ec538f7897d0be2463a058868796514cba03ba2e46f2bd393eebd4006"
+        },
+        {
+          "path": "evidence/fixed_p80/summary.csv",
+          "bytes": 735,
+          "sha256": "f1cf7fc5097a430f91308f64cd0e806843874f56cb895abab23d954be8fbbbfd"
+        },
+        {
+          "path": "evidence/fixed_p80/teams_b8.json",
+          "bytes": 33225,
+          "sha256": "7a640d2285259720c4a02b90b5aa592ae93851adc86e3e3908da75d12d7261d9"
+        },
+        {
+          "path": "evidence/fixed_p80/thread_inventory.json",
+          "bytes": 17036,
+          "sha256": "00cc7ace7a846c25124af92917bbd86e6f818ddc71de466dac6e522630403db3"
+        }
+      ]
+    },
+    {
+      "run": "p48_clustered_dist",
+      "complete": true,
+      "restoration_complete": true,
+      "latency_valid": true,
+      "scope": "Captured-input diagnostic, not paper serving latency",
+      "files": [
+        {
+          "path": "evidence/p48_clustered_dist/empty_controls.jsonl",
+          "bytes": 180109,
+          "sha256": "cfeef746d7af08b5abab1b00dfa1610aa028257e06f5e7dc1719933853b84a7b"
+        },
+        {
+          "path": "evidence/p48_clustered_dist/restored.json",
+          "bytes": 441,
+          "sha256": "59041e4020bed69abccf1e4edd2cee96caab47fb60794a83edd53a73330c1044"
+        },
+        {
+          "path": "evidence/p48_clustered_dist/status.json",
+          "bytes": 7572,
+          "sha256": "fb23d956025df139ce47791dec984bc30ed232b81c7220243a73f0b45c1bc4fa"
+        },
+        {
+          "path": "evidence/p48_clustered_dist/summary.csv",
+          "bytes": 918,
+          "sha256": "16be88c22801ef3b6bbe8d6f6d669611213fdb2fec01a739cd8319794d9f32f5"
+        }
+      ]
+    },
+    {
+      "run": "p48_clustered_hyper",
+      "complete": false,
+      "restoration_complete": true,
+      "latency_valid": false,
+      "scope": "Captured-input diagnostic, not paper serving latency",
+      "files": [
+        {
+          "path": "evidence/p48_clustered_hyper/restored.json",
+          "bytes": 438,
+          "sha256": "74ad40edf1bf04bd0f372b29d72957ae4e19792f192049460e80a1ef3ba30cef"
+        },
+        {
+          "path": "evidence/p48_clustered_hyper/session_error.json",
+          "bytes": 1271,
+          "sha256": "9c80cd56849b492c495c1f6f7948e3558f3556e785963419919ecdfc949aef19"
+        }
+      ]
+    },
+    {
+      "run": "p48_clustered_hyper_retry",
+      "complete": true,
+      "restoration_complete": true,
+      "latency_valid": true,
+      "scope": "Captured-input diagnostic, not paper serving latency",
+      "files": [
+        {
+          "path": "evidence/p48_clustered_hyper_retry/empty_controls.jsonl",
+          "bytes": 180081,
+          "sha256": "acc8917b524f302103b7018e937c80195c326674416fa73ea6aa3399b92ac219"
+        },
+        {
+          "path": "evidence/p48_clustered_hyper_retry/restored.json",
+          "bytes": 441,
+          "sha256": "214d53927de7c0662f7e9e339ede386bae68f1a059138531c2b6269ebc5eb994"
+        },
+        {
+          "path": "evidence/p48_clustered_hyper_retry/status.json",
+          "bytes": 7577,
+          "sha256": "4a3c3a9201677b4d5befc42634022fdee34920acb775f3020864c7d61a7258db"
+        },
+        {
+          "path": "evidence/p48_clustered_hyper_retry/summary.csv",
+          "bytes": 921,
+          "sha256": "e6e837b16d0833b4124d56306428180d4bd78e481aa3aa311974681f857f33a4"
+        }
+      ]
+    },
+    {
+      "run": "p48_fixed_projection",
+      "complete": true,
+      "restoration_complete": true,
+      "latency_valid": true,
+      "scope": "Captured-input diagnostic, not paper serving latency",
+      "files": [
+        {
+          "path": "evidence/p48_fixed_projection/empty_controls.jsonl",
+          "bytes": 118442,
+          "sha256": "14da54147ccbdfe002d194d5574800f3cfdef9ee3aa7dc7266ea1c3a03465b3c"
+        },
+        {
+          "path": "evidence/p48_fixed_projection/idle_thread_cpu.json",
+          "bytes": 12922,
+          "sha256": "19ac8f66f877baed44bc7cf20953567d83d64eec889965a7098efa51a146c767"
+        },
+        {
+          "path": "evidence/p48_fixed_projection/loaded_openmp_maps.txt",
+          "bytes": 1215,
+          "sha256": "b66676e5633798f51b205b338eb4f7ad128d28b7c7c6db4db2047693a9c45c0f"
+        },
+        {
+          "path": "evidence/p48_fixed_projection/ompt_thread_ids.json",
+          "bytes": 337,
+          "sha256": "4607859428726801c82022c3ebd85036a8359c1804ff85e06c1c851c2a0eedf6"
+        },
+        {
+          "path": "evidence/p48_fixed_projection/projection_comparison_b8.json",
+          "bytes": 12253,
+          "sha256": "2e9ef03c20b85182e881615db745f7a8b1fafe876bb93331f76577d858383c1a"
+        },
+        {
+          "path": "evidence/p48_fixed_projection/restored.json",
+          "bytes": 442,
+          "sha256": "75e4e629ce7b83d25f6e79ad207b3fcd12c84d59d4d6e8287d43b969de65fc73"
+        },
+        {
+          "path": "evidence/p48_fixed_projection/status.json",
+          "bytes": 7732,
+          "sha256": "b1c055cf5493b783ef37ccaee147b207b99f3b5a205708e931dbe8deba3186a1"
+        },
+        {
+          "path": "evidence/p48_fixed_projection/summary.csv",
+          "bytes": 794,
+          "sha256": "f5c5cc52e031ec245b239830333c9c938fabebb53dcabe3ee29e1d9e415ba785"
+        },
+        {
+          "path": "evidence/p48_fixed_projection/teams_b8.json",
+          "bytes": 21221,
+          "sha256": "c0fe1e1bc7af2b5a81f7e9c2971e90dfe46cb0ed3e4440b0a897fe788576941d"
+        },
+        {
+          "path": "evidence/p48_fixed_projection/thread_inventory.json",
+          "bytes": 10180,
+          "sha256": "32a72e4f934c232c3fcaa82a4026ed7b50adfa8e665c3fc9de823d2ac0bbf2fc"
+        }
+      ]
+    },
+    {
+      "run": "p48_idle_pool",
+      "complete": true,
+      "restoration_complete": true,
+      "latency_valid": true,
+      "scope": "Captured-input diagnostic, not paper serving latency",
+      "files": [
+        {
+          "path": "evidence/p48_idle_pool/empty_controls.jsonl",
+          "bytes": 180054,
+          "sha256": "98d81778a4abcbd3f55a3a7d6b9af0055cbfed29872f52d5e6c098bd652fb58e"
+        },
+        {
+          "path": "evidence/p48_idle_pool/loaded_openmp_maps.txt",
+          "bytes": 1215,
+          "sha256": "0388f0566a3d80af1d4903b4b1475861eec8cf5f7eca237f6dcdcbf0c631f31b"
+        },
+        {
+          "path": "evidence/p48_idle_pool/ompt_thread_ids.json",
+          "bytes": 337,
+          "sha256": "bd1530cfd8c8385bd3bd9b45ccb464ed6ac9ef428619ce56cda3df3e846219ff"
+        },
+        {
+          "path": "evidence/p48_idle_pool/restored.json",
+          "bytes": 441,
+          "sha256": "04220149a90b144c3e249a3d3e8778413a0f040f169dbe876464e187f7cf8bc3"
+        },
+        {
+          "path": "evidence/p48_idle_pool/status.json",
+          "bytes": 7761,
+          "sha256": "69604145cff7a33ddd84d6b7f9bfeb9e86e1396f9edb644566c54d71c21aba39"
+        },
+        {
+          "path": "evidence/p48_idle_pool/summary.csv",
+          "bytes": 915,
+          "sha256": "eeeab2873ba7d4cf5d4e01888ad60c601302a9ef68b94af495b34ece82407f7f"
+        },
+        {
+          "path": "evidence/p48_idle_pool/teams_b8.json",
+          "bytes": 20719,
+          "sha256": "6adbdab4174e292bdc7b438b8766e6e02e00a924b36720e8f2bdd40db1071e15"
+        },
+        {
+          "path": "evidence/p48_idle_pool/thread_inventory.json",
+          "bytes": 32834,
+          "sha256": "24c5843c8f02725e00f54c1df2fe274184e4af69f842de244f81f6a6dca8018d"
+        }
+      ]
+    },
+    {
+      "run": "p48_interleaved_dist",
+      "complete": true,
+      "restoration_complete": true,
+      "latency_valid": true,
+      "scope": "Captured-input diagnostic, not paper serving latency",
+      "files": [
+        {
+          "path": "evidence/p48_interleaved_dist/empty_controls.jsonl",
+          "bytes": 180107,
+          "sha256": "1a18319c4cbb62e07ebfe996f0d662203b146f6f7af666355146cc29c3c918de"
+        },
+        {
+          "path": "evidence/p48_interleaved_dist/restored.json",
+          "bytes": 441,
+          "sha256": "894fc82e713a7bba38efdee7138298249fff104c00a64f430be984054afe558b"
+        },
+        {
+          "path": "evidence/p48_interleaved_dist/status.json",
+          "bytes": 7615,
+          "sha256": "211353af566c91d2d62cfb433964e8bc46821a70bda5a59c64edfede2a8115cf"
+        },
+        {
+          "path": "evidence/p48_interleaved_dist/summary.csv",
+          "bytes": 957,
+          "sha256": "e5ad110af066af591616ea28738a97926603de551415d799e2991d5a19a150ba"
+        }
+      ]
+    },
+    {
+      "run": "p48_interleaved_hyper",
+      "complete": true,
+      "restoration_complete": true,
+      "latency_valid": true,
+      "scope": "Captured-input diagnostic, not paper serving latency",
+      "files": [
+        {
+          "path": "evidence/p48_interleaved_hyper/empty_controls.jsonl",
+          "bytes": 180137,
+          "sha256": "b6a479d22da7a86dcd64c09d5cb2231f00a35036375ff4176396b8ab0908ca82"
+        },
+        {
+          "path": "evidence/p48_interleaved_hyper/restored.json",
+          "bytes": 442,
+          "sha256": "bc89a58080145b0079ed26ec64d15093bd23f985b5ea9ccae72906333ca7cb92"
+        },
+        {
+          "path": "evidence/p48_interleaved_hyper/status.json",
+          "bytes": 7594,
+          "sha256": "cd0b4a5d117d72f81ce32eb45a7bf27afdc51feba23612f46299406f70701fe1"
+        },
+        {
+          "path": "evidence/p48_interleaved_hyper/summary.csv",
+          "bytes": 934,
+          "sha256": "ee6a0a0d33447b2f294c80342b29355ecf9f4eb78546b454424ef91c0753bd9b"
+        }
+      ]
+    },
+    {
+      "run": "p48_linear",
+      "complete": true,
+      "restoration_complete": true,
+      "latency_valid": true,
+      "scope": "Captured-input diagnostic, not paper serving latency",
+      "files": [
+        {
+          "path": "evidence/p48_linear/empty_controls.jsonl",
+          "bytes": 180908,
+          "sha256": "f95053f735a2283118276caf8c3296f3d8a23332695f01cb69cbb777a8e5c94a"
+        },
+        {
+          "path": "evidence/p48_linear/restored.json",
+          "bytes": 441,
+          "sha256": "e204785c6628d2fc12cfaa3259b046ae08f5da15ce35193fe5354c74e7bbdad6"
+        },
+        {
+          "path": "evidence/p48_linear/status.json",
+          "bytes": 7675,
+          "sha256": "e8828b45075564d74072cf790fc1fbf14d6e97a881df799f2ecdd9324f67a8b7"
+        },
+        {
+          "path": "evidence/p48_linear/summary.csv",
+          "bytes": 858,
+          "sha256": "a8ed8d0d7f5e2073590003097cb602ac10670a7aa69a8d0e6213ec5fcd87e5fd"
+        },
+        {
+          "path": "evidence/p48_linear/teams_b8.json",
+          "bytes": 20726,
+          "sha256": "45682c8cc33ac00f15d075ffbb77324971bf82708b952d8b9d083ae9c2a01647"
+        },
+        {
+          "path": "evidence/p48_linear/thread_inventory.json",
+          "bytes": 30459,
+          "sha256": "672bcf36ac19773274baa18eb68470a4985ca0dbed57f8c6383ef1147f69061e"
+        }
+      ]
+    },
+    {
+      "run": "p48_retain",
+      "complete": true,
+      "restoration_complete": true,
+      "latency_valid": true,
+      "scope": "Captured-input diagnostic, not paper serving latency",
+      "files": [
+        {
+          "path": "evidence/p48_retain/empty_controls.jsonl",
+          "bytes": 180166,
+          "sha256": "24bb92211a14be504ecfd117a8dbde9a9f3a15dd65381b24340b170c590778e0"
+        },
+        {
+          "path": "evidence/p48_retain/restored.json",
+          "bytes": 441,
+          "sha256": "c8ff20e202e2c21e2509d08b277cabf86efd9525946a9767f178243160ae872e"
+        },
+        {
+          "path": "evidence/p48_retain/status.json",
+          "bytes": 7758,
+          "sha256": "b1e8a94b6b186fd6ff74c2c575973ea0280e30ea9fd52ee72d932fd9d80daac1"
+        },
+        {
+          "path": "evidence/p48_retain/summary.csv",
+          "bytes": 922,
+          "sha256": "f30f78a8b8f10d8891e4a414106342c0c30283e75a0e0fab4bb8169c18077fac"
+        }
+      ]
+    },
+    {
+      "run": "p48_separate_team",
+      "complete": true,
+      "restoration_complete": true,
+      "latency_valid": true,
+      "scope": "Captured-input diagnostic, not paper serving latency",
+      "files": [
+        {
+          "path": "evidence/p48_separate_team/empty_controls.jsonl",
+          "bytes": 60034,
+          "sha256": "c4da1c8249723d461e8ff6d4b5404f1e6c0c0fe4de93609b3ab788d21d3824e6"
+        },
+        {
+          "path": "evidence/p48_separate_team/restored.json",
+          "bytes": 441,
+          "sha256": "6d9d440ac4f6adb18db4bac28254705834ee29788b6d56455426f79228162bbb"
+        },
+        {
+          "path": "evidence/p48_separate_team/status.json",
+          "bytes": 7668,
+          "sha256": "939e455956ac33a2d8f624527ba1e0f4cce1c5bb3bfa7ea384ff585db5d464f4"
+        },
+        {
+          "path": "evidence/p48_separate_team/summary.csv",
+          "bytes": 788,
+          "sha256": "08a5a3c278d476e576e6fa2cb5082af8cb4acf6b25a10ece1dc40200936d85d7"
+        },
+        {
+          "path": "evidence/p48_separate_team/teams_b8.json",
+          "bytes": 155444,
+          "sha256": "c57bf0bb82e28348fa1ca65281f631a1b8f40a0563c926278a0e2682f71499ec"
+        },
+        {
+          "path": "evidence/p48_separate_team/thread_inventory.json",
+          "bytes": 32834,
+          "sha256": "282d76e341e32ef15b3e26e3e6000969a04ef8679b8c78f70b22bf46223546bb"
+        }
+      ]
+    },
+    {
+      "run": "p48_team_trace",
+      "complete": true,
+      "restoration_complete": true,
+      "latency_valid": true,
+      "scope": "Captured-input diagnostic, not paper serving latency",
+      "files": [
+        {
+          "path": "evidence/p48_team_trace/empty_controls.jsonl",
+          "bytes": 60016,
+          "sha256": "4053edf649ae9f6bb8b7eafa4debb5cb7413bf087083fb5ccd7fb05dd392dea4"
+        },
+        {
+          "path": "evidence/p48_team_trace/restored.json",
+          "bytes": 442,
+          "sha256": "af943816dce604f035acc0413312a2cee26e7f53e27455320d88f7f25c22d602"
+        },
+        {
+          "path": "evidence/p48_team_trace/status.json",
+          "bytes": 7492,
+          "sha256": "a2de4f18effa20699fb0acf2208be6ff05a6718221cb34d1dc3c5205633cec81"
+        },
+        {
+          "path": "evidence/p48_team_trace/summary.csv",
+          "bytes": 705,
+          "sha256": "c43873f721ec6c91092ead13ad6a0bd40e951cab07f49abcd97364f2d6111869"
+        },
+        {
+          "path": "evidence/p48_team_trace/teams_b8.json",
+          "bytes": 20723,
+          "sha256": "71eccd23fa77ffdf4f20f7162fd5fe8ca511ae3091741ca749104913b473bbf7"
+        },
+        {
+          "path": "evidence/p48_team_trace/thread_inventory.json",
+          "bytes": 30459,
+          "sha256": "f46f5aa2a57cc6ee51b96f431551678b52a8df0eb08c590a1657a98ccfe58710"
+        }
+      ]
+    },
+    {
+      "run": "validate_p32",
+      "complete": true,
+      "restoration_complete": true,
+      "latency_valid": true,
+      "scope": "Captured-input diagnostic, not paper serving latency",
+      "files": [
+        {
+          "path": "evidence/validate_p32/empty_controls.jsonl",
+          "bytes": 40912,
+          "sha256": "7c2ffbbef9808b39e998bc063eff98b1ae5328fa6a17ff33ac63dd3c67f53ae0"
+        },
+        {
+          "path": "evidence/validate_p32/idle_thread_cpu.json",
+          "bytes": 8570,
+          "sha256": "d739eb0e51efe500d6d98053146dbefa4d9f8a3ec513e4de202e56c5e68a370e"
+        },
+        {
+          "path": "evidence/validate_p32/loaded_openmp_maps.txt",
+          "bytes": 1215,
+          "sha256": "fc2959617e7cf469df2ed0bb4ad2377a284d0254a651a0df491de4ccc60aa6d4"
+        },
+        {
+          "path": "evidence/validate_p32/ompt_thread_ids.json",
+          "bytes": 225,
+          "sha256": "71d0a59e9295c641a3b9d3d8f477efa69be70e9361c8b5e292ea5f775f6472c7"
+        },
+        {
+          "path": "evidence/validate_p32/restored.json",
+          "bytes": 441,
+          "sha256": "e924bcd9af753177193ecb0318ac8e6745b759e8846c8562efdcf3384d8a0b51"
+        },
+        {
+          "path": "evidence/validate_p32/status.json",
+          "bytes": 7188,
+          "sha256": "982254934c6cbd153c118c016bdd4a1b2592bf480542968244a2a965bd66b163"
+        },
+        {
+          "path": "evidence/validate_p32/summary.csv",
+          "bytes": 780,
+          "sha256": "7766ed171fba15b79672380775a40f7ef6fc65dc29e1fe2bf85f4ba74d7addfa"
+        },
+        {
+          "path": "evidence/validate_p32/teams_b8.json",
+          "bytes": 15367,
+          "sha256": "c54f175d71c97d95a041ab8fa52b563ae61809c69355ecaa18c49ba256cfedaf"
+        },
+        {
+          "path": "evidence/validate_p32/thread_inventory.json",
+          "bytes": 6764,
+          "sha256": "25496ce07a754f1c105a8750cd341d29e018704a0820a941d976527867e24f9b"
+        }
+      ]
+    },
+    {
+      "run": "validate_p48",
+      "complete": true,
+      "restoration_complete": true,
+      "latency_valid": true,
+      "scope": "Captured-input diagnostic, not paper serving latency",
+      "files": [
+        {
+          "path": "evidence/validate_p48/empty_controls.jsonl",
+          "bytes": 60036,
+          "sha256": "c5b9b5dfb9ac191623c3e30158f1e31ddc496bbc3102cf7ccebb911b63518acf"
+        },
+        {
+          "path": "evidence/validate_p48/idle_thread_cpu.json",
+          "bytes": 12922,
+          "sha256": "2fce55cef9bfde36f17bdac82f23034ec17e36e44b4ca36262ffb0def31c38f5"
+        },
+        {
+          "path": "evidence/validate_p48/loaded_openmp_maps.txt",
+          "bytes": 1215,
+          "sha256": "70bf290de63c8b0e517d48ee78b8e951013294f368ca65a25486756b3d416414"
+        },
+        {
+          "path": "evidence/validate_p48/ompt_thread_ids.json",
+          "bytes": 337,
+          "sha256": "bce522b2f4122267b7d50c36091f7b581a6ca2d534db2d0bd1605ecf83cd4c09"
+        },
+        {
+          "path": "evidence/validate_p48/restored.json",
+          "bytes": 441,
+          "sha256": "f1a74979ef4254f5f373201d65ada3b5b29e14fd9a8ea8a6d725fc82cc3336cb"
+        },
+        {
+          "path": "evidence/validate_p48/status.json",
+          "bytes": 7613,
+          "sha256": "d13c55748a927ab5844b260dd82369565ece160081dad7e2c1dc716ec63ed0ca"
+        },
+        {
+          "path": "evidence/validate_p48/summary.csv",
+          "bytes": 740,
+          "sha256": "39a87aa9e9dec01294707b7574dd73f0cb4e02e64da35f902b7a5c097965e51e"
+        },
+        {
+          "path": "evidence/validate_p48/teams_b8.json",
+          "bytes": 20724,
+          "sha256": "46d342271ce72b3e1926d6449ce38ae39a657cc2a8e65d2ba0e2cebf49095d1a"
+        },
+        {
+          "path": "evidence/validate_p48/thread_inventory.json",
+          "bytes": 10180,
+          "sha256": "0ee423b5d5c0f2c814e70adad8aa00b42eb221cc3e83de4691db22e981373559"
+        }
+      ]
+    },
+    {
+      "run": "validate_p64",
+      "complete": true,
+      "restoration_complete": true,
+      "latency_valid": true,
+      "scope": "Captured-input diagnostic, not paper serving latency",
+      "files": [
+        {
+          "path": "evidence/validate_p64/empty_controls.jsonl",
+          "bytes": 388094,
+          "sha256": "55190ae0008ecf2c62e762f87b491e6b031f2531cc10116e95083d26ff0af268"
+        },
+        {
+          "path": "evidence/validate_p64/idle_thread_cpu.json",
+          "bytes": 17274,
+          "sha256": "131a2f83b7cb2a0f532bac4e133fa6b2c66e370e32fc5400efc4be02504530d4"
+        },
+        {
+          "path": "evidence/validate_p64/loaded_openmp_maps.txt",
+          "bytes": 1215,
+          "sha256": "dabb0faa7e462a42e9389c2a0d692aaf2a312d07db52e10d54be9c62d460b213"
+        },
+        {
+          "path": "evidence/validate_p64/ompt_thread_ids.json",
+          "bytes": 449,
+          "sha256": "5f454b9a6a8988f94b463e77b33e5bcc49581c57392fea6e7b112a6cfa85c560"
+        },
+        {
+          "path": "evidence/validate_p64/restored.json",
+          "bytes": 442,
+          "sha256": "f7ced44315cd3b1195a4fa831c2f608007f9a89d1926debc9a68d6f7b5401799"
+        },
+        {
+          "path": "evidence/validate_p64/status.json",
+          "bytes": 19228,
+          "sha256": "6ccd508d4bbb8fb3f1e99c653a494fd9acecd53ef98be4afd71e3b732654a304"
+        },
+        {
+          "path": "evidence/validate_p64/summary.csv",
+          "bytes": 2946,
+          "sha256": "409c2fb3b833871807c26f6c1fe46e97766e0607e9b9efe183867cf52b4461b7"
+        },
+        {
+          "path": "evidence/validate_p64/teams_b1.json",
+          "bytes": 27272,
+          "sha256": "3526884b3516e6ef6799e4b59540ad935d63c19a2a0da8cc47a3fc4def175894"
+        },
+        {
+          "path": "evidence/validate_p64/teams_b16.json",
+          "bytes": 27283,
+          "sha256": "944c3926331d4c7f08697f72159dec8f635e5b8bdda65a6f63bd6bfd8be6ad9a"
+        },
+        {
+          "path": "evidence/validate_p64/teams_b2.json",
+          "bytes": 27272,
+          "sha256": "96a68ce0afac32a649901c31e2849f80c4bff49bc2bcaa6b5402323ed469e5ff"
+        },
+        {
+          "path": "evidence/validate_p64/teams_b4.json",
+          "bytes": 27268,
+          "sha256": "0d973c4b15a189be3e3f8b7a3a0cf20a4491c97eaf2caff32bf14ea0a63a7257"
+        },
+        {
+          "path": "evidence/validate_p64/teams_b8.json",
+          "bytes": 27270,
+          "sha256": "5e3edf3d880ecf60ce722a3812a5433785f045c1edc7fa2825e00755a7c11dad"
+        },
+        {
+          "path": "evidence/validate_p64/thread_inventory.json",
+          "bytes": 13612,
+          "sha256": "d63f4055f56385b1d2d3b4cb4965d531fcc20b3d8ac2992fdf51964d76ca0d51"
+        }
+      ]
+    },
+    {
+      "run": "validate_p80",
+      "complete": true,
+      "restoration_complete": true,
+      "latency_valid": false,
+      "scope": "Captured-input diagnostic, not paper serving latency",
+      "files": [
+        {
+          "path": "evidence/validate_p80/empty_controls.jsonl",
+          "bytes": 97271,
+          "sha256": "52696441c3fff642aa706df085068224e905dff96075b6c5ebb3dc64a3f913b4"
+        },
+        {
+          "path": "evidence/validate_p80/idle_thread_cpu.json",
+          "bytes": 21626,
+          "sha256": "268e7e3a696f8720d95d95da68c44b1172121e1a74bdd4962795a34af7c7e9cc"
+        },
+        {
+          "path": "evidence/validate_p80/loaded_openmp_maps.txt",
+          "bytes": 1215,
+          "sha256": "be8071b16f6bc9e2782e309957f776a1c2bcb39b3963da41671929b6f9355f53"
+        },
+        {
+          "path": "evidence/validate_p80/ompt_thread_ids.json",
+          "bytes": 561,
+          "sha256": "493f479083b712915901ddfb69bd8cb827abb9444d37d16e9ef501165cf35df8"
+        },
+        {
+          "path": "evidence/validate_p80/restored.json",
+          "bytes": 441,
+          "sha256": "ef14b147d3c13578e4af11e1db6769a0891a44b60e9bfca00d762ae0155a126d"
+        },
+        {
+          "path": "evidence/validate_p80/status.json",
+          "bytes": 8584,
+          "sha256": "a6724782c064fe4db4a73eec1198eaab3a0aff5cef4eb19884eb122b003ced1e"
+        },
+        {
+          "path": "evidence/validate_p80/summary.csv",
+          "bytes": 734,
+          "sha256": "f0ac4fe7476a4119a2e5703775e3b46cdd18a503eae46cb61f2650020922828d"
+        },
+        {
+          "path": "evidence/validate_p80/teams_b8.json",
+          "bytes": 31245,
+          "sha256": "22ce01e9d9ada50ed7e1c4a661333ee564be82115baffb8543eda2e204f52c5e"
+        },
+        {
+          "path": "evidence/validate_p80/thread_inventory.json",
+          "bytes": 17036,
+          "sha256": "7969f9d1a38aab312b8cff62b877f3f213e7c57df83f42f729774d8130c96db5"
+        }
+      ]
+    }
+  ],
+  "all_raw_samples_preserved": true,
+  "code_commit": "09cf4442a6",
+  "historical_source": "Earlier config/source hashes are preserved in status and Git history on the research branch."
+}

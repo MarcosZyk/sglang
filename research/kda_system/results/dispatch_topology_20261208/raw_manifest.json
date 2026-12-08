@@ -1,0 +1,18 @@
+{
+  "archives": [
+    {
+      "path": "raw_dispatch.tar.gz",
+      "bytes": 17050369,
+      "sha256": "375264f0b862f0f94ced182b306eca26b191302637d93ddde34677465f12b326",
+      "amx_absolute_path": "/home/zhouyukun.zyk/agent-benchmark/projects/amx-auto-research/research/kda_system/results/dispatch_topology_20261208/raw_dispatch.tar.gz"
+    }
+  ],
+  "includes": [
+    "All diagnostic raw data, status, isolation and restoration",
+    "Failed paper P48 startup with zero samples",
+    "Final canonical source",
+    "Numerical validation and configurations"
+  ],
+  "code_commit": "09cf4442a6",
+  "local_git_policy": "Compact evidence is committed. Raw archive stays on AMX; no huge binary is added to Git."
+}

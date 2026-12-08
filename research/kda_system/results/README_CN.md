@@ -1,5 +1,11 @@
 # 保留结果及使用范围
 
+当前decode论文主表为[逐调用冷缓存、修复派发后的完整C++ kernel](decode_cold_topology_20261208/REPORT_CN.md)：固定P64扫B1/2/4/8/16收益1.363/1.589/1.316/1.242/1.166×；固定B8的P32/48/64/80 Native为85.021/66.903/51.849/52.996 μs。实际P-worker、SMT预留、所有main持久增长为零、20个真实gate模块逐位核验和环境恢复通过，八点均值与直接收益已标publication_accepted。48核旧异常消除，80核平台与关键4-head粒度相容。4个孤立尾部尖峰全部保留，未定位其具体机制，对收益的敏感性最大0.094%；不宣称尾延迟已解决。
+
+公共派发修复证据见[固定P-worker AMX投影与物理拓扑](dispatch_topology_20261208/REPAIR_NOTES_CN.md)：oneDNN实际44→KDA48的team切换，修复为P→P；P48 BMM后空region中位数28.678→6.458 μs，完整projection+CPP也下降。Base/Native共用修复，不能算成Native独享收益。全部18次诊断及失败/排除记录已归档。
+
+以下decode旧扫描和分项诊断保留历史数值与原缓存口径；它们不是当前cold_all+fixed-team主表，不与新八点混拼。
+
 新增[decode 冷缓存协议与 baseline 审计](decode_cold_audit_20261208/REPORT_CN.md)：原 Triton decode 的 BV32/四个 value tile、数学流程和 BF16 边界与 Base 对应；独立参考20项检查通过，Base/Native及冷缓存前后均逐位一致。每次调用的 cold_all 已在 service/kernel 导出及唯一微 runner 中强制，生产 native/.so不变。此次零模型、零性能样本。此前所有 decode 表使用自然 serving 或热/仅冷 state 的诊断条件，保留原值；它们没有逐调用 cold_all 保证，待同协议重测前不作为冷缓存论文结果。实际 BF16 BMM走oneDNN AMX，简单关闭MKL dynamic或重跑不能据此消除已有team派发。
 
 新增负载差异诊断：[B2/P64、B8/P48、B16/P64 的定量核实](decode_workload_diagnosis_20261208/REPORT_CN.md)。B2 是整 head 任务数达到全部 worker 的拐点；P48 的 BMM 后关键入口多约25.9 μs、工作少约9.5 μs，空 region 支持已有 team 派发成本，未新建 worker；B16 的真实 Native 工作占比约93%，固定融合节省被稀释，冷 state 对照支持缓存驻留影响。四个短微进程加一次 P64 模型加载，数值/绑定/workspace/恢复通过，生产代码及论文主表不变；诊断探针和热回放不替换主表。

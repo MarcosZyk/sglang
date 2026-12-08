@@ -1,0 +1,7 @@
+cores,batch,variant,condition,implementation,samples,cpp_us,bmm_us,bmm_plus_cpp_us,regions_us,critical_work_us,critical_entry_us,tail_us,cpp_outside_regions_us
+48,8,Base,cold_all,production,8,131.668375,40.561,172.229375,0,0,0,0,0
+48,8,Base,cold_all,probe,8,142.14737499999998,47.595,189.74237499999998,139.6555,93.66325,38.704499999999996,7.28775,2.491874999999995
+48,8,Base,cold_all,empty,8,37.01325,0,0,37.01325,1.1815,33.1685,2.66325,0.0
+48,8,FuseRow1,cold_all,production,8,125.17462499999999,42.19975,167.374375,0,0,0,0,0
+48,8,FuseRow1,cold_all,probe,8,123.66149999999999,52.641625,176.303125,121.266875,91.77475,28.17375,1.318375,2.3946249999999853
+48,8,FuseRow1,cold_all,empty,8,37.26625,0,0,37.26625,2.957,31.74325,2.566,0.0

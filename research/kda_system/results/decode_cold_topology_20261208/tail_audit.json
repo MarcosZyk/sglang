@@ -1,0 +1,152 @@
+{
+  "all_samples_preserved": true,
+  "primary_numbers_unmodified": true,
+  "diagnostic_threshold": "2x each P/B/variant median; not a deletion criterion or rerun gate",
+  "sensitivity_method": "Cap only for sensitivity, recompute request means then the same three paired ratios. Published table uses uncapped samples.",
+  "events": [
+    {
+      "cores": 64,
+      "batch": 1,
+      "variant": "Base",
+      "sample": "l0_s21",
+      "decode_step": 25,
+      "cpp_us": 126.34399999999998,
+      "arm_mean_us": 28.95307936507936,
+      "arm_sensitivity_pct": 3.9926668435629806,
+      "neighbor_cpp_us": [
+        27.304,
+        25.447999999999997,
+        126.34399999999998,
+        25.075999999999997,
+        27.004
+      ],
+      "workspace_growth_zero": true,
+      "cache_policy": "cold_all",
+      "team_workers": 64,
+      "cause": "Not localized by nonintrusive production traces; retained, no causal attribution."
+    },
+    {
+      "cores": 64,
+      "batch": 1,
+      "variant": "Base",
+      "sample": "l0_s27",
+      "decode_step": 50,
+      "cpp_us": 86.71,
+      "arm_mean_us": 27.916952380952377,
+      "arm_sensitivity_pct": 1.8873438679803085,
+      "neighbor_cpp_us": [
+        25.644999999999996,
+        27.814999999999998,
+        86.71,
+        27.557,
+        26.384999999999998
+      ],
+      "workspace_growth_zero": true,
+      "cache_policy": "cold_all",
+      "team_workers": 64,
+      "cause": "Not localized by nonintrusive production traces; retained, no causal attribution."
+    },
+    {
+      "cores": 64,
+      "batch": 1,
+      "variant": "FuseRow1",
+      "sample": "l0_s22",
+      "decode_step": 60,
+      "cpp_us": 87.896,
+      "arm_mean_us": 21.008825396825397,
+      "arm_sensitivity_pct": 3.674797288516696,
+      "neighbor_cpp_us": [
+        18.25,
+        19.063,
+        87.896,
+        18.38,
+        19.119999999999997
+      ],
+      "workspace_growth_zero": true,
+      "cache_policy": "cold_all",
+      "team_workers": 64,
+      "cause": "Not localized by nonintrusive production traces; retained, no causal attribution."
+    },
+    {
+      "cores": 64,
+      "batch": 8,
+      "variant": "Base",
+      "sample": "l0_s54",
+      "decode_step": 7,
+      "cpp_us": 160.416,
+      "arm_mean_us": 65.37438095238095,
+      "arm_sensitivity_pct": 0.8080200340602326,
+      "neighbor_cpp_us": [
+        68.507,
+        64.664,
+        160.416,
+        62.032,
+        62.476
+      ],
+      "workspace_growth_zero": true,
+      "cache_policy": "cold_all",
+      "team_workers": 64,
+      "cause": "Not localized by nonintrusive production traces; retained, no causal attribution."
+    }
+  ],
+  "rows": [
+    {
+      "cores": 32,
+      "batch": 8,
+      "published_paired_speedup": 1.1958830221875716,
+      "sensitivity_only_capped_paired_speedup": 1.1958830221875718,
+      "relative_speedup_change_pct": 1.85674184519198e-14
+    },
+    {
+      "cores": 48,
+      "batch": 8,
+      "published_paired_speedup": 1.1486176677211137,
+      "sensitivity_only_capped_paired_speedup": 1.148617667721114,
+      "relative_speedup_change_pct": 1.9331463476926434e-14
+    },
+    {
+      "cores": 64,
+      "batch": 1,
+      "published_paired_speedup": 1.3629431160770102,
+      "sensitivity_only_capped_paired_speedup": 1.361667201855748,
+      "relative_speedup_change_pct": -0.09361463484511788
+    },
+    {
+      "cores": 64,
+      "batch": 2,
+      "published_paired_speedup": 1.588533609304909,
+      "sensitivity_only_capped_paired_speedup": 1.5885336093049094,
+      "relative_speedup_change_pct": 2.7955921564944524e-14
+    },
+    {
+      "cores": 64,
+      "batch": 4,
+      "published_paired_speedup": 1.315718410694125,
+      "sensitivity_only_capped_paired_speedup": 1.315718410694125,
+      "relative_speedup_change_pct": 0.0
+    },
+    {
+      "cores": 64,
+      "batch": 8,
+      "published_paired_speedup": 1.2424493171449562,
+      "sensitivity_only_capped_paired_speedup": 1.242449317144956,
+      "relative_speedup_change_pct": -1.7871522150720087e-14
+    },
+    {
+      "cores": 64,
+      "batch": 16,
+      "published_paired_speedup": 1.1659529721634379,
+      "sensitivity_only_capped_paired_speedup": 1.1659529721634379,
+      "relative_speedup_change_pct": 0.0
+    },
+    {
+      "cores": 80,
+      "batch": 8,
+      "published_paired_speedup": 1.1287793795247907,
+      "sensitivity_only_capped_paired_speedup": 1.1287793795247905,
+      "relative_speedup_change_pct": -1.9671213786569235e-14
+    }
+  ],
+  "max_relative_speedup_change_pct": 0.09361463484511788,
+  "causal_limit": "No per-worker or hardware-counter tracing in paper run; isolated tail cause is not claimed."
+}

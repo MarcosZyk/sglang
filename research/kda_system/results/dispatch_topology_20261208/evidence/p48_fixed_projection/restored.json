@@ -1,0 +1,15 @@
+{
+  "complete": true,
+  "errors": [],
+  "affinity_mismatches": [],
+  "restored_threads": 16171,
+  "exited_or_reused_threads": 126,
+  "terminal_threads_skipped": 0,
+  "new_thread_inherited_masks_released": 121,
+  "ended_unix": 1796711824.8931303,
+  "containers": {
+    "amx-a3b-bench-isolated": "8-29,48-68,88-108,116-119,128-149,168-188,208-228,236-239",
+    "amx-a3b-bench": "8-39,48-79,88-119",
+    "amx-explore": "8-39,48-79,88-119"
+  }
+}

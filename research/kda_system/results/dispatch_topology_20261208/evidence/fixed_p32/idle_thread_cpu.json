@@ -1,0 +1,443 @@
+[
+  {
+    "tid": 49335,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 1
+  },
+  {
+    "tid": 49341,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49342,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49343,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49344,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49345,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49346,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49347,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49348,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49349,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49350,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49351,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49352,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49353,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49354,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49355,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49356,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49357,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49358,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49359,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49360,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49361,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49362,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49363,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49364,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49365,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49366,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49367,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49368,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49369,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49370,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49371,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49372,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 50
+  },
+  {
+    "tid": 49373,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 50
+  },
+  {
+    "tid": 49374,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 50
+  },
+  {
+    "tid": 49375,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 50
+  },
+  {
+    "tid": 49376,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 50
+  },
+  {
+    "tid": 49377,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 50
+  },
+  {
+    "tid": 49378,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 50
+  },
+  {
+    "tid": 49379,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 50
+  },
+  {
+    "tid": 49380,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 50
+  },
+  {
+    "tid": 49381,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 50
+  },
+  {
+    "tid": 49382,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 50
+  },
+  {
+    "tid": 49383,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 50
+  },
+  {
+    "tid": 49384,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 50
+  },
+  {
+    "tid": 49385,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 50
+  },
+  {
+    "tid": 49386,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 50
+  },
+  {
+    "tid": 49387,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 50
+  },
+  {
+    "tid": 49388,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 50
+  },
+  {
+    "tid": 49389,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 50
+  },
+  {
+    "tid": 49390,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 50
+  },
+  {
+    "tid": 49391,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 50
+  },
+  {
+    "tid": 49392,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 50
+  },
+  {
+    "tid": 49393,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 50
+  },
+  {
+    "tid": 49394,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 50
+  },
+  {
+    "tid": 49395,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 50
+  },
+  {
+    "tid": 49396,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 50
+  },
+  {
+    "tid": 49397,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 50
+  },
+  {
+    "tid": 49398,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 49
+  },
+  {
+    "tid": 49399,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 50
+  },
+  {
+    "tid": 49400,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 50
+  },
+  {
+    "tid": 49401,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 50
+  },
+  {
+    "tid": 49402,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 50
+  }
+]

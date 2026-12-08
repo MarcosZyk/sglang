@@ -1,0 +1,1115 @@
+[
+  {
+    "tid": 49599,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49605,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49606,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49607,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49608,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49609,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49610,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49611,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49612,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49613,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49614,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49615,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49616,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49617,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49618,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49619,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49620,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49621,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49622,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49623,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49624,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49625,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49626,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49627,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49628,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49629,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49630,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49631,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49632,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49633,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49634,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49635,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49636,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49637,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49638,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49639,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49640,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49641,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49642,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49643,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49644,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49645,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49646,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49647,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49648,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49649,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49650,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49651,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49652,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49653,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49654,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49655,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49656,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49657,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49658,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49659,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49660,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49661,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49662,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49663,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49664,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49665,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49666,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49667,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49668,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49669,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49670,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49671,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49672,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49673,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49674,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49675,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49676,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49677,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49678,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49679,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49680,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49681,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49682,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49683,
+    "ompt_registered": false,
+    "state_before": "S",
+    "state_after": "S",
+    "cpu_ticks_over_500ms": 0
+  },
+  {
+    "tid": 49684,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 50
+  },
+  {
+    "tid": 49685,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 50
+  },
+  {
+    "tid": 49686,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 50
+  },
+  {
+    "tid": 49687,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 50
+  },
+  {
+    "tid": 49688,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 50
+  },
+  {
+    "tid": 49689,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 50
+  },
+  {
+    "tid": 49690,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 50
+  },
+  {
+    "tid": 49691,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 50
+  },
+  {
+    "tid": 49692,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 49
+  },
+  {
+    "tid": 49693,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 50
+  },
+  {
+    "tid": 49694,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 50
+  },
+  {
+    "tid": 49695,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 50
+  },
+  {
+    "tid": 49696,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 51
+  },
+  {
+    "tid": 49697,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 50
+  },
+  {
+    "tid": 49698,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 50
+  },
+  {
+    "tid": 49699,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 51
+  },
+  {
+    "tid": 49700,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 50
+  },
+  {
+    "tid": 49701,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 50
+  },
+  {
+    "tid": 49702,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 49
+  },
+  {
+    "tid": 49703,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 50
+  },
+  {
+    "tid": 49704,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 49
+  },
+  {
+    "tid": 49705,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 50
+  },
+  {
+    "tid": 49706,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 50
+  },
+  {
+    "tid": 49707,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 50
+  },
+  {
+    "tid": 49708,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 50
+  },
+  {
+    "tid": 49709,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 50
+  },
+  {
+    "tid": 49710,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 51
+  },
+  {
+    "tid": 49711,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 50
+  },
+  {
+    "tid": 49712,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 50
+  },
+  {
+    "tid": 49713,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 50
+  },
+  {
+    "tid": 49714,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 50
+  },
+  {
+    "tid": 49715,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 50
+  },
+  {
+    "tid": 49716,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 50
+  },
+  {
+    "tid": 49717,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 50
+  },
+  {
+    "tid": 49718,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 50
+  },
+  {
+    "tid": 49719,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 50
+  },
+  {
+    "tid": 49720,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 51
+  },
+  {
+    "tid": 49721,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 50
+  },
+  {
+    "tid": 49722,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 50
+  },
+  {
+    "tid": 49723,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 50
+  },
+  {
+    "tid": 49724,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 50
+  },
+  {
+    "tid": 49725,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 50
+  },
+  {
+    "tid": 49726,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 50
+  },
+  {
+    "tid": 49727,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 50
+  },
+  {
+    "tid": 49728,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 50
+  },
+  {
+    "tid": 49729,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 50
+  },
+  {
+    "tid": 49730,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 51
+  },
+  {
+    "tid": 49731,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 50
+  },
+  {
+    "tid": 49732,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 51
+  },
+  {
+    "tid": 49733,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 50
+  },
+  {
+    "tid": 49734,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 50
+  },
+  {
+    "tid": 49735,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 50
+  },
+  {
+    "tid": 49736,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 51
+  },
+  {
+    "tid": 49737,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 50
+  },
+  {
+    "tid": 49738,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 50
+  },
+  {
+    "tid": 49739,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 50
+  },
+  {
+    "tid": 49740,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 50
+  },
+  {
+    "tid": 49741,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 50
+  },
+  {
+    "tid": 49742,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 50
+  },
+  {
+    "tid": 49743,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 49
+  },
+  {
+    "tid": 49744,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 51
+  },
+  {
+    "tid": 49745,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 50
+  },
+  {
+    "tid": 49746,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 50
+  },
+  {
+    "tid": 49747,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 50
+  },
+  {
+    "tid": 49748,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 50
+  },
+  {
+    "tid": 49749,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 51
+  },
+  {
+    "tid": 49750,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 50
+  },
+  {
+    "tid": 49751,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 50
+  },
+  {
+    "tid": 49752,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 50
+  },
+  {
+    "tid": 49753,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 50
+  },
+  {
+    "tid": 49754,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 50
+  },
+  {
+    "tid": 49755,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 50
+  },
+  {
+    "tid": 49756,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 50
+  },
+  {
+    "tid": 49757,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 50
+  },
+  {
+    "tid": 49758,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 50
+  },
+  {
+    "tid": 49759,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 50
+  },
+  {
+    "tid": 49760,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 50
+  },
+  {
+    "tid": 49761,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 50
+  },
+  {
+    "tid": 49762,
+    "ompt_registered": true,
+    "state_before": "R",
+    "state_after": "R",
+    "cpu_ticks_over_500ms": 50
+  }
+]

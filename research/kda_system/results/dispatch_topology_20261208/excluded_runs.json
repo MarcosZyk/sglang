@@ -1,0 +1,17 @@
+{
+  "excluded_runs": [
+    {
+      "run": "validate_p80",
+      "scope": "diagnostic",
+      "reason": "Native projection build overlapped this diagnostic process; do not use its latency. Keep raw data. Clean original oneDNN/fixed projection comparison rerun in fixed_p80."
+    },
+    {
+      "run": "../decode_cold_topology_20261208/p48",
+      "scope": "failed service startup",
+      "reason": "Isolation monitor had legacy hardcoded CPU119 outside P48 allocation; stopped before warmup/main samples; full restoration passed. Repaired monitor CPU selection and failure propagation; replace with p48_retry.",
+      "warmup_samples": 0,
+      "main_samples": 0,
+      "raw_sample_bytes": 0
+    }
+  ]
+}

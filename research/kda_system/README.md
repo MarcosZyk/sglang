@@ -24,7 +24,7 @@ python /workspace/research/kda_system/native/build.py
 `bench/run_isolated.sh` 在 AMX 宿主机编排一次 Docker 运行，自动启动隔离控制器、运行后停止并验收恢复。它不发起实验队列或重复配置。也可以在已经准备好的隔离容器中直接运行：
 
 ```sh
-taskset -c 119 /opt/.venv/bin/python /workspace/research/kda_system/bench/run_once.py --config CONFIG.json --dest RUN_DIR --isolation-dir ISOLATION_DIR
+taskset -c CLIENT_CPU_FROM_CPU_PLAN /opt/.venv/bin/python /workspace/research/kda_system/bench/run_once.py --config CONFIG.json --dest RUN_DIR --isolation-dir ISOLATION_DIR
 python /workspace/research/kda_system/bench/analyze.py RUN_DIR/load0
 ```
 
@@ -35,5 +35,7 @@ python /workspace/research/kda_system/bench/analyze.py RUN_DIR/load0
 可选配置 `openmp_runtime: "iomp"` 会在服务启动、Torch 导入之前预加载容器已有的 `/opt/.venv/lib/libiomp5.so`。现有 `bind_ordered` 预创建并逐核绑定 worker；小 team 的空闲 worker 留在可复用池中。Base/FuseRow1 共用该设置，BMM 保持正常并行。默认仍为 `gomp`；当前 B8 线程生命周期和性能验证见 [常驻 worker 报告](results/persistent_workers_20261208/REPORT_CN.md)。
 
 Decode kernel 后续性能采样强制 `decode_cache_policy: "cold_all"`，在每次 C++ 调用前清 active state、投影输入、常量及 caller workspace，flush 不计入 C++ kernel 时钟。外层 operator/layer/model 时钟包含显式 cache 准备，不作为正常 serving 收益引用。独立数学核验与协议实现见 [decode 冷缓存审计](results/decode_cold_audit_20261208/REPORT_CN.md)；旧 decode 数据未经逐调用冷缓存控制，不能重标为该口径。
+
+当前decode论文配置显式启用 fixed_projection=true，使用公共固定P-worker AMX gate projection和iomp，避免前置oneDNN按shape缩小team后再由KDA恢复P。每B的20个真实gate模块在warmup与原oneDNN逐位检查；weight pack与输出buffer持久复用，main增长为零。只适用已验证的A3B/TP1/B1/2/4/8/16普通DECODE路径；前置修复由Base/Native共用。结果和边界见[冷缓存kernel主表](results/decode_cold_topology_20261208/REPORT_CN.md)，原因证据见[派发修复报告](results/dispatch_topology_20261208/REPAIR_NOTES_CN.md)。
 
 已有结果及使用限制见 [results/README_CN.md](results/README_CN.md)，清理来源和检查记录见 [CLEANUP_CN.md](CLEANUP_CN.md)。

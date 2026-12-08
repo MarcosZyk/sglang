@@ -1,0 +1,10 @@
+7fd700400000-7fd700437000 r-xp 00000000 08:03 6122426                    /opt/.venv/lib/python3.12/site-packages/torch/lib/libgomp.so.1
+7fd700437000-7fd700636000 ---p 00037000 08:03 6122426                    /opt/.venv/lib/python3.12/site-packages/torch/lib/libgomp.so.1
+7fd700636000-7fd700637000 r--p 00036000 08:03 6122426                    /opt/.venv/lib/python3.12/site-packages/torch/lib/libgomp.so.1
+7fd700637000-7fd700638000 rw-p 00037000 08:03 6122426                    /opt/.venv/lib/python3.12/site-packages/torch/lib/libgomp.so.1
+7fd700638000-7fd700800000 ---p 00238000 08:03 6122426                    /opt/.venv/lib/python3.12/site-packages/torch/lib/libgomp.so.1
+7fd700800000-7fd700805000 rw-p 00200000 08:03 6122426                    /opt/.venv/lib/python3.12/site-packages/torch/lib/libgomp.so.1
+7fd701600000-7fd701839000 r-xp 00000000 08:03 4756025                    /opt/.venv/lib/libiomp5.so
+7fd701839000-7fd701a38000 ---p 00239000 08:03 4756025                    /opt/.venv/lib/libiomp5.so
+7fd701a38000-7fd701a3e000 r--p 00238000 08:03 4756025                    /opt/.venv/lib/libiomp5.so
+7fd701a3e000-7fd701a47000 rw-p 0023e000 08:03 4756025                    /opt/.venv/lib/libiomp5.so
