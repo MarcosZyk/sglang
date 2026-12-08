@@ -318,7 +318,12 @@ try:
    capture_groups();capture_threads();write("snapshot.json",snapshot)
    constrain_groups();constrain_threads()
  (CG/bench_group/"cpuset.cpu_exclusive").write_text("1\n")
+ # Docker setup can create root containerd threads after the first inventory.
+ # Capture and relocate them before readiness; the final exclusion audit stays strict.
+ refreshed=capture_groups()|capture_threads()
  write("snapshot.json",snapshot)
+ if refreshed:
+  constrain_groups();constrain_threads();event("post_setup_inventory_refreshed")
  initial=audit();assert not initial["outside_userspace_overlap"],initial["outside_userspace_overlap"]
  write("ready.json",{"complete":True,"audit":initial,"immovable_kernel_affinity":failures,"irq_write_failures":irq_failures,
  "scope":"Separate root cgroup with exclusive parent and leaf, plus effective userspace exclusion. Kernel-bound work and managed IRQ exceptions recorded."})
