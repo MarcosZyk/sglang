@@ -1,5 +1,7 @@
 # 最新 B8 decode 核数扫描
 
+已完成：四档各一次成功加载，全部采样、数值、绑定和恢复验收通过。结果见 [REPORT_CN.md](REPORT_CN.md)。
+
 固定原 B8/H32/D128、L128/O64、BF16/FP32 state、TP1、S3 prefill、输入与计时口径。只报告完整 KDA decode operator，包含 dispatch，排除投影/layer/model。四档 P=32/48/64/80 均使用最新 iomp 常驻 worker 配置与相同生产 native；关闭逐 worker cost/task 插桩。
 
 沿用原扫描每档一次模型加载、Base/FuseRow1 各两次预热、三组 A/C/A，每臂一次 B8 请求，取每请求 63 个 DECODE 的均值（首步 EXTEND 排除）。三组请求配对来自同一次加载，不是三个 block 或三个加载；不再发起重复核数扫描或 A/A 自动重测。预计四档约 15–20 分钟，单档预算 900 秒。

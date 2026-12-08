@@ -1,0 +1,39 @@
+{
+  "archives": [
+    {
+      "path": "raw/p32.tar.gz",
+      "bytes": 793811,
+      "sha256": "b5051e86fc4748a8e45b816a7fdb0709805de778fb5f3136dda6dcdd6af6920b",
+      "captures_excluded": true,
+      "excluded_from_performance": false
+    },
+    {
+      "path": "raw/p48.tar.gz",
+      "bytes": 838280,
+      "sha256": "55a6524f495eae1f6a07338cb78a4f7572e13b1377d88c80f7f33d8a8a9163a7",
+      "captures_excluded": true,
+      "excluded_from_performance": false
+    },
+    {
+      "path": "raw/p64.tar.gz",
+      "bytes": 861507,
+      "sha256": "8e700dd06740fd6110e7c3578aa089508809192d91a4286244d42d358da55861",
+      "captures_excluded": true,
+      "excluded_from_performance": false
+    },
+    {
+      "path": "raw/p80.tar.gz",
+      "bytes": 898709,
+      "sha256": "65cff09070e3164f8249dba3e2f762d0b8fc3ad1f087ee8d76bdd2b3b3726301",
+      "captures_excluded": true,
+      "excluded_from_performance": false
+    }
+  ],
+  "capture_files": [
+    {
+      "path": "research/kda_system/runs/decode_core_scaling_b8_20261208/p32/load0/captures/l0_s1/decode.pt",
+      "bytes": 72184809,
+      "sha256": "e2dc4abd41ac742add45ad40c1e9a81a3e15a3305cfcdca397d17fa912087818"
+    }
+  ]
+}

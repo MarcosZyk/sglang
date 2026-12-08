@@ -1,0 +1,85 @@
+{
+  "scope": "All measured DECODE operator samples; descriptive, no filtering or new experiments",
+  "rows": [
+    {
+      "cores": 32,
+      "variant": "Base",
+      "steps": 378,
+      "mean_us": 148.43429365079365,
+      "median_us": 147.9715,
+      "min_us": 136.867,
+      "max_us": 172.18800000000002,
+      "steps_over_1ms": 0
+    },
+    {
+      "cores": 32,
+      "variant": "FuseRow1",
+      "steps": 189,
+      "mean_us": 129.23791005291005,
+      "median_us": 127.827,
+      "min_us": 120.066,
+      "max_us": 161.45499999999998,
+      "steps_over_1ms": 0
+    },
+    {
+      "cores": 48,
+      "variant": "Base",
+      "steps": 378,
+      "mean_us": 150.49900264550266,
+      "median_us": 149.284,
+      "min_us": 139.99,
+      "max_us": 187.845,
+      "steps_over_1ms": 0
+    },
+    {
+      "cores": 48,
+      "variant": "FuseRow1",
+      "steps": 189,
+      "mean_us": 132.48489947089948,
+      "median_us": 130.772,
+      "min_us": 122.643,
+      "max_us": 200.255,
+      "steps_over_1ms": 0
+    },
+    {
+      "cores": 64,
+      "variant": "Base",
+      "steps": 378,
+      "mean_us": 115.18790211640211,
+      "median_us": 114.114,
+      "min_us": 104.631,
+      "max_us": 140.839,
+      "steps_over_1ms": 0
+    },
+    {
+      "cores": 64,
+      "variant": "FuseRow1",
+      "steps": 189,
+      "mean_us": 97.2782275132275,
+      "median_us": 96.065,
+      "min_us": 89.36800000000001,
+      "max_us": 112.342,
+      "steps_over_1ms": 0
+    },
+    {
+      "cores": 80,
+      "variant": "Base",
+      "steps": 378,
+      "mean_us": 157.10868518518518,
+      "median_us": 154.87099999999998,
+      "min_us": 145.00199999999998,
+      "max_us": 312.191,
+      "steps_over_1ms": 0
+    },
+    {
+      "cores": 80,
+      "variant": "FuseRow1",
+      "steps": 189,
+      "mean_us": 141.68386243386243,
+      "median_us": 139.683,
+      "min_us": 131.766,
+      "max_us": 178.695,
+      "steps_over_1ms": 0
+    }
+  ]
+}

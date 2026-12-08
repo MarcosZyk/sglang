@@ -1,5 +1,7 @@
 # 保留结果及使用范围
 
+新增完整扫描：[最新 iomp B8 decode 的 32/48/64/80 核结果](decode_core_scaling_iomp_20261208/REPORT_CN.md)。使用相同生产 native、常驻 worker 配置、关闭 cost/task 插桩；四档各一次加载并全部通过验收。FuseRow1 为 129.350/132.971/97.177/142.012 μs，64 核最优；保留全部原始样本，不宣称单调扩展。
+
 新增修复验证：[预创建并固定 OpenMP worker](persistent_workers_20261208/REPORT_CN.md)。通过共享 Intel runtime 保留并逐核绑定 worker，BMM 继续正常并行；记录剩余 team 调度成本。Base/FuseRow1 共享工程修复，数据用于运行时验证，未覆盖论文主表。
 
 新增定量诊断：[P48/P80 decode 的线程组启动开销](decode_overhead_20261208/REPORT_CN.md)。真实服务反事实把P48/P80的入口增量量到155/1373 μs，解释97.3%/99.5%的operator差值；计算工作时间基本不变。固定team的诊断对照在P48使BMM+KDA更慢，在P80更快，未作为生产优化或新论文主表。
