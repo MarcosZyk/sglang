@@ -1,0 +1,23 @@
+{
+  "question": "Remove measured oneDNN-to-KDA resize with a shared fixed-team AMX projection; compare projection+CPP in the same process",
+  "cores": 48,
+  "worker_order": "interleaved",
+  "barrier_pattern": "hyper",
+  "hot_team_mode": 1,
+  "thread_limit": 96,
+  "fixed_projection": true,
+  "projection_comparison": true,
+  "trace_openmp": true,
+  "openmp_runtime": "iomp",
+  "wait_policy": "ACTIVE",
+  "batches": [
+    8
+  ],
+  "conditions": [
+    "cold_all"
+  ],
+  "samples": 16,
+  "capture": "runs/decode_workload_diagnosis_20261208/service_p64/load0/captures/l0_s5/decode.pt",
+  "time_budget_seconds": 300,
+  "stop_when": "One P48 comparison; require bitwise projection, unchanged KDA parity, P workers, lower dispatch and no projection+CPP regression"
+}

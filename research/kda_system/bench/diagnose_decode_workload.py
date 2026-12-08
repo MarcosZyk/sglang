@@ -59,7 +59,15 @@ def run(config,dest):
         bx=storage[:,12320:].view(B,2,128).transpose(0,1)
         bw=torch.randn(2,4096,128,generator=gen,dtype=torch.bfloat16).transpose(1,2)
         bo=torch.empty(2,B,4096,dtype=torch.bfloat16)
-        def bmm():torch.bmm(bx,bw,out=bo)
+        torch_bmm=lambda:torch.bmm(bx,bw,out=bo)
+        fixed_bmm=None
+        if cfg.get("fixed_projection"):
+            torch.ops.load_library(str(PACKAGE/"build/native/kda_gate_projection/kda_gate_projection.so"))
+            gate=torch.ops.kda_gate_projection;gp=gate.pack(bw.transpose(1,2).contiguous())
+            torch_bmm();expected_bmm=bo.clone();gate.forward(bx,gp,bo)
+            assert torch.equal(expected_bmm,bo)
+            fixed_bmm=lambda:gate.forward(bx,gp,bo)
+        bmm=fixed_bmm if fixed_bmm is not None else torch_bmm
         def call(op,name,timed=False):
             decode.OP=op;op.reset_cpp_clocks(timed)
             out,timing=decode.forward(values,name,False);assert timing is None
@@ -123,6 +131,17 @@ def run(config,dest):
                     "sample":index-8,"stages":stages()})
         assert before==decode.COUNTERS
         assert all(os.sched_getaffinity(tid)=={cpu} for tid,cpu in zip(worker_identity,cpus))
+        if cfg.get("projection_comparison"):
+            controls=[]
+            for index in range(16):
+                for name in ("Base","FuseRow1"):
+                    for label,fn in (("onednn",torch_bmm),("fixed",fixed_bmm)):
+                        start=time.perf_counter_ns();fn();projection_us=(time.perf_counter_ns()-start)/1000
+                        elapsed=call(production,name,True)
+                        controls.append({"batch":B,"variant":name,"projection":label,
+                            "sample":index,"projection_us":projection_us,"cpp_us":elapsed,
+                            "projection_plus_cpp_us":projection_us+elapsed})
+            (dest/f"projection_comparison_b{B}.json").write_text(json.dumps(controls,indent=2)+"\n")
         if cfg.get("trace_openmp"):
             from trace_openmp import Trace
             trace=Trace();team_records=[]

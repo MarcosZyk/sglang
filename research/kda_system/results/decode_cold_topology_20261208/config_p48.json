@@ -26,5 +26,6 @@
         "FuseRow1"
       ]
     }
-  ]
+  ],
+  "fixed_projection": true
 }

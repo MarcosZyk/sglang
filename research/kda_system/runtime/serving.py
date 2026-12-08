@@ -19,11 +19,13 @@ def append(path,r):
 def counts(owner=None):
  from . import pool as pool_runtime,decode as decode_route
  s=pool_runtime.POOL.stats()
+ from . import decode_projection
  r={"head_growth":int(torch.ops.kda_head_reuse.scratch_growth_count()),
  "cw64_growth":int(torch.ops.kda_cw64.growth()),"team_growth":int(torch.ops.kda_budget_team.growth()),
  "graph_growth":int(torch.ops.kda_paper_balanced_20261207.growth()),"gpu_growth":int(torch.ops.kda_paper_gpu_v7.growth()),
  "gpu_initialized_bytes":int(torch.ops.kda_paper_gpu_v7.initialized_bytes()),"pool_misses":int(s["misses"]),
- **{"decode_"+k:int(v) for k,v in decode_route.COUNTERS.items()}}
+ **{"decode_"+k:int(v) for k,v in decode_route.COUNTERS.items()},
+ **{"gate_projection_"+k:int(v) for k,v in decode_projection.COUNTERS.items()}}
  arena=getattr(owner,"_amx_moe_workspace",None)
  if arena:
   assert arena.ids.data_ptr()==arena.ids_ptr and arena.data.data_ptr()==arena.data_ptr
@@ -57,6 +59,7 @@ def install():
               "kda_short_conv_20261127","kda_short_conv_fused_v2_20261128","kda_cache_vecnorm"):
   torch.ops.load_library(str(BUILD/name/(name+".so")))
  graph=torch.ops.kda_paper_balanced_20261207
+ warm_worker_batches=set()
  cpp_clock=os.environ.get("AMX_DECODE_CPP_CLOCK")=="1"
  cache_policy=os.environ.get("AMX_DECODE_CACHE_POLICY","none")
  assert cache_policy in ("none","cold_all"),cache_policy
@@ -136,6 +139,14 @@ def install():
   finally:
    r["model_ms"]=(time.perf_counter_ns()-start)/1e6;_MODEL.reset(token)
    r["counters_after"]=counts(self)
+   if r["mode"]=="DECODE" and c.get("phase")=="warmup" and r["batch_size"] not in warm_worker_batches:
+    verify_workers();warm_worker_batches.add(r["batch_size"])
+    r["workers"]=WORKERS
+   if os.environ.get("AMX_DECODE_FIXED_PROJECTION")=="1" and r["mode"]=="DECODE":
+    from . import decode_projection
+    r["gate_projection_verified_modules_for_batch"]=sum(v["batch"]==r["batch_size"] for v in decode_projection.VALIDATION)
+    assert r["gate_projection_verified_modules_for_batch"]==20,r
+    r["gate_projection"]="fixed_team_amx"
    r["decode_cache_policy"]=cache_policy
    if cache_policy=="cold_all" and r["mode"]=="DECODE":
     r["cold_decode_calls"]=decode_route.BEFORE_KERNEL.calls-cache_before
@@ -153,4 +164,7 @@ def install():
     append(TRACE,item)
    append(MTRACE,r)
  model.KimiLinearForCausalLM.forward=whole
+ if os.environ.get("AMX_DECODE_FIXED_PROJECTION")=="1":
+  from . import decode_projection
+  decode_projection.install()
  print("PAPER_CLEAN_INSTRUMENTATION_READY",flush=True)

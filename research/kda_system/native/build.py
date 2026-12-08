@@ -19,6 +19,7 @@ recipes = {
     "kda_state_io_cw_20261202": ("prefill_c64.cpp", common + ["-std=c++20", "-DAMX_KDA_SCRATCH_AUDIT"]),
     "kda_cache_vecnorm": ("reference.cpp", common + ["-std=c++20"]),
     "kda_decode_custom_20261202": ("decode.cpp", common + ["-ffp-contract=off"]),
+    "kda_gate_projection": ("decode_projection.cpp", common),
     "kda_short_conv_20261127": ("short_conv.cpp", ["-O3", "-march=native", "-fopenmp"]),
     "kda_short_conv_fused_v2_20261128": ("short_conv_fused.cpp", ["-O3", "-march=native", "-fopenmp"]),
     "kda_paper_gpu_v7_audit": ("gpu_baseline.cpp", common),

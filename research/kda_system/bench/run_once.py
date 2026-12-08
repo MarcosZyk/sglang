@@ -70,6 +70,7 @@ status["source_sha256"]["bench/cpu_plan.py"]=sha(HERE/"cpu_plan.py")
 status["cpu_plan"]=PLACEMENT
 status["source_sha256"]["bench/decode_cache.py"]=sha(HERE/"decode_cache.py")
 status["source_sha256"]["runtime/decode.py"]=sha(PACKAGE/"runtime/decode.py")
+status["source_sha256"]["runtime/decode_projection.py"]=sha(PACKAGE/"runtime/decode_projection.py")
 if has_decode:status["decode_cache_control"]=json.loads((PACKAGE/"build/native/decode_workload_controls/manifest.json").read_text())
 status["openmp_runtime"]=CFG.get("openmp_runtime","gomp")
 if status["openmp_runtime"]=="iomp":status["openmp_library_sha256"]=sha("/opt/.venv/lib/libiomp5.so")
@@ -198,6 +199,7 @@ try:
  "AMX_DECODE_COST_DIAGNOSTICS":"1" if CFG.get("decode_cost_diagnostics") else "0",
  "AMX_DECODE_DESIGN_DIAGNOSTICS":"1" if CFG.get("decode_design_diagnostics") else "0",
  "AMX_DECODE_CPP_CLOCK":"1" if CFG["decode_cpp_clock"] else "0",
+ "AMX_DECODE_FIXED_PROJECTION":"1" if CFG.get("fixed_projection") else "0",
  "AMX_DECODE_CACHE_POLICY":CFG["decode_cache_policy"],
  "AMX_BENCH_CPU_PLAN":json.dumps(PLACEMENT),
  "AMX_MOE_WORKSPACE_MAX_TOKENS":str(max_tokens),

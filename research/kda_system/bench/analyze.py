@@ -74,6 +74,9 @@ if args.kernel_export:
     model_traces=[json.loads(x) for x in (root/"model_trace.jsonl").read_text().splitlines()]
     assert all(t.get("decode_cache_policy")=="cold_all" and t.get("cold_decode_calls")==20
         for t in model_traces if t["mode"]=="DECODE")
+    if status["config"].get("fixed_projection"):
+        assert all(t.get("gate_projection")=="fixed_team_amx" and t.get("gate_projection_verified_modules_for_batch")==20
+            for t in model_traces if t["mode"]=="DECODE")
     exported=[]
     for job in status["config"]["jobs"]:
         assert job["kind"]=="decode" and job["contrast"]==["Base","FuseRow1"]

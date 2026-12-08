@@ -1,0 +1,23 @@
+{
+  "question": "Validate shared full-team AMX projection across physical core counts and P64 batches; projection bitwise and all active workers",
+  "cores": 32,
+  "worker_order": "interleaved",
+  "barrier_pattern": "hyper",
+  "hot_team_mode": 1,
+  "thread_limit": 64,
+  "fixed_projection": true,
+  "projection_comparison": false,
+  "trace_openmp": true,
+  "openmp_runtime": "iomp",
+  "wait_policy": "ACTIVE",
+  "batches": [
+    8
+  ],
+  "conditions": [
+    "cold_all"
+  ],
+  "samples": 8,
+  "capture": "runs/decode_workload_diagnosis_20261208/service_p64/load0/captures/l0_s5/decode.pt",
+  "time_budget_seconds": 300,
+  "stop_when": "One short process per P; all projection/decode checks and actual P-worker masks must pass before paper"
+}
