@@ -63,7 +63,7 @@ def thread_snapshot(pid):
     return rows
 def sample(pid,out):
     assert Path("/.dockerenv").exists()
-    os.sched_setaffinity(0,{118})
+    os.sched_setaffinity(0,{int(os.environ.get("AMX_BENCH_SAMPLER_CPU",118))})
     stopped=False
     def stop(*_):
         nonlocal stopped

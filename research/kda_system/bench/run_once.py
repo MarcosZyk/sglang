@@ -35,9 +35,11 @@ for job in CFG["jobs"]:
   assert CFG.get("sampling_reason"),"Extra sampling needs a concrete reason"
  if job["kind"]=="decode":assert job.get("length",128)==128 and job.get("batch",1) in (1,2,4,8,16)
 print("EXPERIMENT_SCOPE",CFG["question"],"budget_seconds",CFG["time_budget_seconds"],"stop_when",CFG["stop_when"],flush=True)
-DOMAINS=[list(range(8,40)),list(range(48,80)),list(range(88,120))]
-cpus=[DOMAINS[i%3][i//3] for i in range(P)]
-assert P in (32,48,64,80) and 119 not in cpus
+from cpu_plan import plan as cpu_plan
+PLACEMENT=cpu_plan(P,CFG.get("worker_order","clustered"));cpus=PLACEMENT["worker_cpus"]
+assert os.environ.get("AMX_BENCH_WORKER_ORDER",PLACEMENT["worker_order"])==PLACEMENT["worker_order"]
+CLIENT_CPU=PLACEMENT["client_cpu"]
+os.sched_setaffinity(0,{CLIENT_CPU})
 DEST=Path(args.dest)/("load"+str(args.load));DEST.mkdir(parents=True,exist_ok=False)
 CONTROL=DEST/"control.json";TRACE=DEST/"layer_trace.jsonl";MTRACE=DEST/"model_trace.jsonl"
 LOG=DEST/"server.log";STATUS=DEST/"status.json";RAW=DEST/"raw_samples.jsonl"
@@ -64,6 +66,8 @@ status={"complete":False,"main_executed":not args.warm_only,"load":args.load,"co
  "native_receipt":json.loads((PACKAGE/"build/native/manifest.json").read_text()),"input_provenance":json.loads((PACKAGE/"inputs/provenance.json").read_text()),
  "input_sha256":{},"output_sha256":{},"started_unix":time.time(),"host_before":host_check()}
 status["source_sha256"]["bench/openmp_config.py"]=sha(HERE/"openmp_config.py")
+status["source_sha256"]["bench/cpu_plan.py"]=sha(HERE/"cpu_plan.py")
+status["cpu_plan"]=PLACEMENT
 status["source_sha256"]["bench/decode_cache.py"]=sha(HERE/"decode_cache.py")
 status["source_sha256"]["runtime/decode.py"]=sha(PACKAGE/"runtime/decode.py")
 if has_decode:status["decode_cache_control"]=json.loads((PACKAGE/"build/native/decode_workload_controls/manifest.json").read_text())
@@ -195,6 +199,7 @@ try:
  "AMX_DECODE_DESIGN_DIAGNOSTICS":"1" if CFG.get("decode_design_diagnostics") else "0",
  "AMX_DECODE_CPP_CLOCK":"1" if CFG["decode_cpp_clock"] else "0",
  "AMX_DECODE_CACHE_POLICY":CFG["decode_cache_policy"],
+ "AMX_BENCH_CPU_PLAN":json.dumps(PLACEMENT),
  "AMX_MOE_WORKSPACE_MAX_TOKENS":str(max_tokens),
  "AMX_COOP_MAX_PREFILL_TOKENS":str(max_tokens),"AMX_POOL_MAX_BYTES":str(8<<30),
  "SGLANG_CPU_OMP_THREADS_BIND":",".join(map(str,cpus)),"OMP_NUM_THREADS":str(P),"OMP_THREAD_LIMIT":str(P),
@@ -203,18 +208,18 @@ try:
  "OPENBLAS_NUM_THREADS":"1","NUMEXPR_NUM_THREADS":"1",
  "SGLANG_ENABLE_HEALTH_ENDPOINT_GENERATION":"false","SGLANG_DIAG_BYPASS_HEALTH_GENERATE":"1"}
  from openmp_config import configure
- configure(env,cpus,CFG.get("openmp_runtime","gomp"))
+ configure(env,cpus,CFG.get("openmp_runtime","gomp"),CFG.get("barrier_pattern"))
  for k in ("AMX_HEAD_ABLATION","AMX_PAPER_PREFILL","AMX_DIAG_CONTROL","AMX_UNIFIED_TRACE",
  "MALLOC_MMAP_THRESHOLD_","MALLOC_TRIM_THRESHOLD_","AMX_MOE_VARIANT_CONTROL","AMX_POOL_SERVING",
  "AMX_MOE_WORKSPACE_SERVING","AMX_FUSED_GATE_E2E"):env.pop(k,None)
- status.update(command=cmd,environment={k:v for k,v in env.items() if k.startswith(("AMX_","OMP_","MKL_","SGLANG_"))},client_cpus=sorted(os.sched_getaffinity(0)))
- assert status["client_cpus"]==[119]
+ status.update(command=cmd,environment={k:v for k,v in env.items() if k.startswith(("AMX_","OMP_","MKL_","KMP_","SGLANG_"))},client_cpus=sorted(os.sched_getaffinity(0)))
+ assert status["client_cpus"]==[CLIENT_CPU]
  write(STATUS,status)
- # Spawn while the launch thread has the full mask; immediately restore client CPU119.
+ # Spawn on the compute mask, then return the client to its separate support core.
  os.sched_setaffinity(0,cpus)
  try:
   with LOG.open("w") as f:server=subprocess.Popen(cmd,cwd=ROOT,env=env,stdout=f,stderr=subprocess.STDOUT,start_new_session=True)
- finally:os.sched_setaffinity(0,{119})
+ finally:os.sched_setaffinity(0,{CLIENT_CPU})
  watch.register_server(server)
  status["server_pid"]=server.pid;write(STATUS,status)
  deadline=time.monotonic()+900
@@ -230,9 +235,10 @@ try:
   except Exception:time.sleep(3)
  status["server_info"]=info
  from service_affinity import isolate
- status["service_affinity"]=isolate(server.pid,cpus);write(STATUS,status)
+ status["service_affinity"]=isolate(server.pid,cpus,PLACEMENT["support_cpus"][:-1]);write(STATUS,status)
  if CFG.get("decode_diagnostics"):
-  sampler_env={**os.environ,"LD_PRELOAD":"","PYTHONPATH":"","AMX_KDA_ENABLED":"0","OMP_NUM_THREADS":"1","OPENBLAS_NUM_THREADS":"1"}
+  sampler_env={**os.environ,"LD_PRELOAD":"","PYTHONPATH":"","AMX_KDA_ENABLED":"0","OMP_NUM_THREADS":"1","OPENBLAS_NUM_THREADS":"1",
+  "AMX_BENCH_SAMPLER_CPU":str(PLACEMENT["sampler_cpu"])}
   thread_sampler=subprocess.Popen([sys.executable,str(HERE/"diagnose_decode.py"),"--pid",
    str(status["service_affinity"]["compute_scheduler_pid"]),"--out",str(DEST/"thread_samples.jsonl")],env=sampler_env)
  warm_jobs=list(CFG["jobs"])

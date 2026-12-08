@@ -1,0 +1,19 @@
+{
+  "question": "Separate physical worker ordering from Intel fork/join barrier cost after oneDNN BMM",
+  "cores": 48,
+  "worker_order": "clustered",
+  "barrier_pattern": "hyper",
+  "record_runtime_settings": true,
+  "openmp_runtime": "iomp",
+  "wait_policy": "ACTIVE",
+  "batches": [
+    8
+  ],
+  "conditions": [
+    "cold_all"
+  ],
+  "samples": 24,
+  "capture": "runs/decode_workload_diagnosis_20261208/service_p64/load0/captures/l0_s5/decode.pt",
+  "time_budget_seconds": 300,
+  "stop_when": "One isolated captured-input process, 24 fixed samples per implementation, no model loading or repeats"
+}

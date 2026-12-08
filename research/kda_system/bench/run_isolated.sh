@@ -9,13 +9,15 @@ runner=${5:-service}
 case "$runner" in service|decode_cost|decode_workload) ;; *) exit 2 ;; esac
 case "$config" in *..*|/*) exit 2;; esac
 case "$out" in *..*|/*) exit 2;; esac
-case "$cores" in
- 32) housekeeping=0-7,19-47,59-87,98-115,120-127,139-167,179-207,218-235 ;;
- 48) housekeeping=0-7,24-47,64-87,104-115,120-127,144-167,184-207,224-235 ;;
- 64) housekeeping=0-7,30-47,69-87,109-115,120-127,150-167,189-207,229-235 ;;
- 80) housekeeping=0-7,35-47,75-87,114-115,120-127,155-167,195-207,234-235 ;;
- *) exit 2 ;;
-esac
+case "$cores" in 32|48|64|80) ;; *) exit 2 ;; esac
+worker_order=${6:-clustered}
+case "$worker_order" in clustered|interleaved) ;; *) exit 2 ;; esac
+# Read the same allocation function used by the privileged helper, in Docker.
+housekeeping=$(sudo -n docker exec -e LD_PRELOAD= -u 1458538:495 amx-a3b-bench-isolated \
+ /opt/.venv/bin/python /workspace/research/kda_system/bench/cpu_plan.py --cores "$cores" --order "$worker_order" --field housekeeping)
+client_cpu=$(sudo -n docker exec -e LD_PRELOAD= -u 1458538:495 amx-a3b-bench-isolated \
+ /opt/.venv/bin/python /workspace/research/kda_system/bench/cpu_plan.py --cores "$cores" --order "$worker_order" --field client_cpu)
+
 test -f "$config"
 test ! -e "$out"
 mkdir -p "$out"
@@ -67,7 +69,7 @@ sudo -n docker run -d --name "$helper" --privileged --user=0:0 --userns=host --p
  -v "$project:/workspace" -v /proc:/hostproc:ro -v /sys/fs/cgroup:/hostcgroup:rw -v /proc/irq:/hostirq:rw -v /var/run/docker.sock:/docker.sock \
  sha256:803a155b27835721da96406a79bd12be027adb72eefacf7e2262a21239504503 \
  /workspace/research/kda_system/bench/isolation_control.py \
- --out "/workspace/$out/isolation" --wrapper-pid "$$" --max-seconds "$seconds" --cores "$cores" --bench-name "$bench" >/dev/null
+ --out "/workspace/$out/isolation" --wrapper-pid "$$" --max-seconds "$seconds" --cores "$cores" --worker-order "$worker_order" --bench-name "$bench" >/dev/null
 started=true
 for ((n=0;n<180;n++)); do
  [ -f "$out/isolation/ready.json" ] && break
@@ -77,13 +79,13 @@ for ((n=0;n<180;n++)); do
  sleep 1
 done
 test -f "$out/isolation/ready.json"
-sudo -n docker exec -e LD_PRELOAD= -u 1458538:495 -w /workspace "$bench" /bin/bash -c \
- 'printf "%s\n" "$$" > "$1/client.pid"; if [ "$3" = decode_cost ]; then exec taskset -c 119 /opt/.venv/bin/python research/kda_system/bench/diagnose_decode_cost.py --config "$2" --dest "$1"; elif [ "$3" = decode_workload ]; then exec taskset -c 119 /opt/.venv/bin/python research/kda_system/bench/diagnose_decode_workload.py --config "$2" --dest "$1"; else exec taskset -c 119 /opt/.venv/bin/python research/kda_system/bench/run_once.py --config "$2" --dest "$1" --isolation-dir "$1/isolation"; fi' \
- _ "/workspace/$out" "/workspace/$config" "$runner" &
+sudo -n docker exec -e LD_PRELOAD= -u 1458538:495 -e AMX_BENCH_WORKER_ORDER="$worker_order" -w /workspace "$bench" /bin/bash -c \
+ 'printf "%s\n" "$$" > "$1/client.pid"; if [ "$3" = decode_cost ]; then exec taskset -c "$4" /opt/.venv/bin/python research/kda_system/bench/diagnose_decode_cost.py --config "$2" --dest "$1"; elif [ "$3" = decode_workload ]; then exec taskset -c "$4" /opt/.venv/bin/python research/kda_system/bench/diagnose_decode_workload.py --config "$2" --dest "$1"; else exec taskset -c "$4" /opt/.venv/bin/python research/kda_system/bench/run_once.py --config "$2" --dest "$1" --isolation-dir "$1/isolation"; fi' \
+ _ "/workspace/$out" "/workspace/$config" "$runner" "$client_cpu" &
 client_pid=$!
 wait "$client_pid"
 client_pid=
 if [ "$runner" = service ]; then
- sudo -n docker exec -e LD_PRELOAD= -u 1458538:495 -w /workspace "$bench" taskset -c 119 \
+ sudo -n docker exec -e LD_PRELOAD= -u 1458538:495 -w /workspace "$bench" taskset -c "$client_cpu" \
   /opt/.venv/bin/python research/kda_system/bench/analyze.py "/workspace/$out/load0"
 fi

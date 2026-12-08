@@ -1,6 +1,6 @@
 """Captured-input C++ critical-path diagnosis; Docker only, production unchanged."""
 from pathlib import Path
-import argparse,csv,hashlib,json,os,statistics,sys
+import argparse,csv,hashlib,json,os,statistics,sys,time
 PACKAGE=Path(__file__).resolve().parent.parent
 
 def build_controls():
@@ -11,10 +11,13 @@ def build_controls():
 def run(config,dest):
     assert Path("/.dockerenv").exists()
     cfg=json.loads(config.read_text());P=cfg["cores"];assert P in (32,48,64,80)
-    cpus=[(list(range(8,40)),list(range(48,80)),list(range(88,120)))[i%3][i//3] for i in range(P)]
+    from cpu_plan import plan,static_group_jobs
+    placement=plan(P,cfg.get("worker_order","clustered"));cpus=placement["worker_cpus"]
+    assert os.environ.get("AMX_BENCH_WORKER_ORDER",placement["worker_order"])==placement["worker_order"]
     os.sched_setaffinity(0,cpus)
     from openmp_config import configure,pin
-    env=configure(dict(os.environ),cpus,cfg["openmp_runtime"])
+    env=configure(dict(os.environ),cpus,cfg["openmp_runtime"],cfg.get("barrier_pattern"))
+    if cfg.get("record_runtime_settings"):env["KMP_SETTINGS"]="TRUE"
     env.update(OMP_NUM_THREADS=str(P),OMP_THREAD_LIMIT=str(P),MKL_NUM_THREADS=str(P),
         OMP_WAIT_POLICY=cfg["wait_policy"],OPENBLAS_NUM_THREADS="1",NUMEXPR_NUM_THREADS="1")
     if os.environ.get("AMX_OPENMP_EXEC_READY")!="1":
@@ -36,7 +39,7 @@ def run(config,dest):
     build_cache_control();decode.BEFORE_KERNEL=ColdDecodeCache()
     dest.mkdir(parents=True,exist_ok=True)
     sha=lambda p:hashlib.sha256(p.read_bytes()).hexdigest()
-    records=[];validation=[];worker_identity=None
+    records=[];validation=[];worker_identity=None;empty_controls=[]
     for B in cfg["batches"]:
         assert B in (1,2,4,8,16)
         selection=torch.arange(B)%8;values=list(original)
@@ -90,20 +93,30 @@ def run(config,dest):
             for name in ("Base","FuseRow1"):
                 for condition in conditions:
                     for label,op in (("production",production),("probe",probe)):
-                        bmm()
+                        bmm_start=time.perf_counter_ns();bmm();bmm_us=(time.perf_counter_ns()-bmm_start)/1000
                         elapsed=call(op,name,True)
                         costs=stages() if label=="probe" else []
                         if index>=8:records.append({"cores":P,"batch":B,"variant":name,"condition":condition,
                             "implementation":label,"sample":index-8,"cpp_us":elapsed,"stages":costs,
-                            "decode_cache":dict(decode.BEFORE_KERNEL.last)})
+                            "decode_cache":dict(decode.BEFORE_KERNEL.last),"bmm_us":bmm_us,
+                            "bmm_plus_cpp_us":bmm_us+elapsed})
                     bmm()
                     probe.empty_region();costs=stages()
                     if index>=8:records.append({"cores":P,"batch":B,"variant":name,"condition":condition,
                         "implementation":"empty","sample":index-8,"cpp_us":costs[0]["region_us"],"stages":costs})
+        for index in range(int(cfg["samples"])+8):
+            for condition in ("steady","bmm"):
+                if condition=="bmm":bmm()
+                probe.empty_region()
+                if index>=8:empty_controls.append({"cores":P,"batch":B,"condition":condition,
+                    "sample":index-8,"stages":stages()})
         assert before==decode.COUNTERS
+        assert all(os.sched_getaffinity(tid)=={cpu} for tid,cpu in zip(worker_identity,cpus))
         print("WORKLOAD_MICRO_COMPLETE",P,B,flush=True)
     with (dest/"samples.jsonl").open("w") as f:
         for r in records:f.write(json.dumps(r,separators=(",",":"))+"\n")
+    with (dest/"empty_controls.jsonl").open("w") as f:
+        for r in empty_controls:f.write(json.dumps(r,separators=(",",":"))+"\n")
     summary=[]
     for B in cfg["batches"]:
         for name in ("Base","FuseRow1"):
@@ -114,7 +127,8 @@ def run(config,dest):
                     means=[]
                     for r in rows:
                         ss=r["stages"];region=sum(z["region_us"] for z in ss)
-                        means.append({"cpp_us":r["cpp_us"],"regions_us":region,
+                        means.append({"cpp_us":r["cpp_us"],"bmm_us":r.get("bmm_us",0),
+                            "bmm_plus_cpp_us":r.get("bmm_plus_cpp_us",0),"regions_us":region,
                             "critical_work_us":sum(z["critical_work_us"] for z in ss),
                             "critical_entry_us":sum(z["critical_entry_us"] for z in ss),
                             "tail_us":sum(z["tail_us"] for z in ss),
@@ -126,7 +140,9 @@ def run(config,dest):
         w=csv.DictWriter(f,fieldnames=list(summary[0]));w.writeheader();w.writerows(summary)
     status={"complete":True,"config":cfg,"model_loads":0,"scope":"All-data cold captured-input C++ diagnostic; not a paper service result","cache_policy":"cold_all",
         "sample_count":len(records),"summary":summary,"numeric_checks":validation,
-        "workspace_growth_zero":True,"worker_cpu_order":cpus,"worker_tids":worker_identity,
+        "workspace_growth_zero":True,"cpu_plan":placement,"static_head_jobs_by_group":static_group_jobs(32*cfg["batches"][0],cpus),
+        "barrier_pattern":cfg.get("barrier_pattern","hyper"),"worker_cpu_order":cpus,"worker_tids":worker_identity,
+        "worker_single_cpu_affinity":True,"empty_control_samples":len(empty_controls),
         "new_workers_after_bmm":0,"capture_sha256":sha(PACKAGE/cfg["capture"]),
         "production_source_sha256":sha(PACKAGE/"native/decode.cpp"),
         "production_binary_sha256":sha(PACKAGE/"build/native/kda_decode_custom_20261202/kda_decode_custom_20261202.so"),

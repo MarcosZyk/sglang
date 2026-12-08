@@ -40,9 +40,12 @@ def verify_workers():
  for k,v in {"OMP_NUM_THREADS":str(n),"OMP_THREAD_LIMIT":str(n),"OMP_PROC_BIND":"true"}.items():
   assert os.environ[k]==v,(k,os.environ.get(k),v)
  WORKERS={"worker_cpus":list(a),"worker_affinity_counts":list(b),"threads":n,
- "prefix32_domain_counts":[sum(x//40==i for x in list(a)[:32]) for i in range(3)],
+ "physical_group_counts":[sum(x//40==i for x in list(a)) for i in range(3)],
+ "prefix32_group_counts":[sum(x//40==i for x in list(a)[:32]) for i in range(3)],
  "environment":{k:os.environ[k] for k in ("OMP_NUM_THREADS","OMP_THREAD_LIMIT","OMP_PROC_BIND","OMP_PLACES","OMP_WAIT_POLICY")}}
- assert WORKERS["prefix32_domain_counts"]==[11,11,10]
+ placement=json.loads(os.environ["AMX_BENCH_CPU_PLAN"])
+ assert list(a)==placement["worker_cpus"] and WORKERS["physical_group_counts"]==placement["physical_group_counts"]
+ WORKERS["cpu_plan"]=placement
 def install():
  assert Path("/.dockerenv").exists()
  from . import adapter as base,decode as decode_route

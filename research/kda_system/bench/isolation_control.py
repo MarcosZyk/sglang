@@ -6,7 +6,8 @@ import argparse,datetime,errno,http.client,json,os,signal,socket,time,traceback
 assert Path("/.dockerenv").exists()
 p=argparse.ArgumentParser();p.add_argument("--out",required=True);p.add_argument("--plan",action="store_true")
 p.add_argument("--wrapper-pid",type=int);p.add_argument("--max-seconds",type=int,default=7200)
-p.add_argument("--bench-name",default="amx-a3b-bench-isolated");p.add_argument("--cores",type=int,choices=(32,48,64,80),default=64);a=p.parse_args()
+p.add_argument("--bench-name",default="amx-a3b-bench-isolated");p.add_argument("--cores",type=int,choices=(32,48,64,80),default=64)
+p.add_argument("--worker-order",choices=("clustered","interleaved"),default="clustered");a=p.parse_args()
 OUT=Path(a.out);OUT.mkdir(parents=True,exist_ok=True);os.chown(OUT,1458538,495)
 PROC=Path("/hostproc");CG=Path("/hostcgroup/cpuset");IRQ=Path("/hostirq")
 # This host's runtime retains a private cgroup namespace despite the Docker
@@ -15,14 +16,14 @@ assert os.geteuid()==0,"Isolation helper needs --user=0:0"
 fd=os.open(PROC/"1/ns/cgroup",os.O_RDONLY)
 try:os.setns(fd,0)
 finally:os.close(fd)
-# Protect exactly the fixed P64 worker set plus CPUs116-119 for serving.
-# The unused 28 physical cores in the old container allocation stay available
-# to the host during this fixed-P64 Stage0.
-DOMAINS=[range(8,40),range(48,80),range(88,120)]
-WORKER_CPUS=[DOMAINS[i%3][i//3] for i in range(a.cores)]
-RES=set(WORKER_CPUS)|set(range(116,120))
+from cpu_plan import plan as cpu_plan
+PLACEMENT=cpu_plan(a.cores,a.worker_order)
+WORKER_CPUS=PLACEMENT["worker_cpus"]
+RES=set(WORKER_CPUS+PLACEMENT["support_cpus"])
 RES|={c+120 for c in tuple(RES)}
-HK=set(range(240))-RES
+HK=set()
+for item in PLACEMENT["housekeeping"].split(","):
+ bounds=list(map(int,item.split("-")));HK.update(range(bounds[0],bounds[-1]+1))
 def expand(s):
  result=set()
  for part in s.strip().split(","):
@@ -75,7 +76,7 @@ def ancestor(path,target):return not path or target.startswith(path+"/")
 def protected_group(path):return exempt(path) or ancestor(path,bench_group)
 bench_parent=bench_group.rsplit("/",1)[0]
 assert bench_parent=="amxexperiment.slice","Experiment must use a separate root cgroup branch"
-snapshot={"started_unix":time.time(),"allocated_compute_cores":a.cores,"worker_cpu_order":WORKER_CPUS,"reserve":compact(RES),"housekeeping":compact(HK),"bench_group":bench_group,
+snapshot={"started_unix":time.time(),"allocated_compute_cores":a.cores,"cpu_plan":PLACEMENT,"worker_cpu_order":WORKER_CPUS,"reserve":compact(RES),"housekeeping":compact(HK),"bench_group":bench_group,
  "helper_group":helper_group,"irq_changed":[],"containers":{n:{"id":v["Id"],"cpuset":v["HostConfig"]["CpusetCpus"],"paused":v["State"]["Paused"],"image":v["Image"],"init":v["HostConfig"].get("Init",False)}
  for n,v in {a.bench_name:BENCH,**OTHERS}.items()},"groups":{},"threads":{},"irqs":{},"irqbalance_stopped":[],
  "exempt_thread_provenance":{},"nonrunnable_userspace":{},

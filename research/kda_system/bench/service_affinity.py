@@ -39,19 +39,20 @@ def snapshot(root_pid):
     return records
 
 
-def isolate(root_pid, compute_cpus):
-    assert set(RESERVED).isdisjoint(compute_cpus)
+def isolate(root_pid, compute_cpus, support_cpus=RESERVED):
+    support_cpus=tuple(support_cpus)
+    assert set(support_cpus).isdisjoint(compute_cpus)
     before = snapshot(root_pid)
     schedulers = {r["pid"] for r in before if r["process"].startswith("sglang::schedul")}
     assert len(schedulers) == 1, ("expected one TP1 compute scheduler", schedulers)
     scheduler = next(iter(schedulers))
     support_pids = sorted({r["pid"] for r in before} - schedulers)
-    placement = {pid: RESERVED[i % len(RESERVED)] for i, pid in enumerate(support_pids)}
+    placement = {pid: support_cpus[i % len(support_cpus)] for i, pid in enumerate(support_pids)}
     changed = []
     for row in before:
         cpu = placement.get(row["pid"])
         if row["pid"] == scheduler and row["thread"].startswith(AUXILIARY_NAMES):
-            cpu = RESERVED[0]
+            cpu = support_cpus[0]
         if cpu is None:
             continue
         try:
@@ -63,6 +64,6 @@ def isolate(root_pid, compute_cpus):
     after = snapshot(root_pid)
     assert all(set(r["cpus"]).isdisjoint(compute_cpus)
                for r in after if r["pid"] != scheduler)
-    return {"compute_scheduler_pid": scheduler, "reserved_support_cpus": list(RESERVED),
+    return {"compute_scheduler_pid": scheduler, "reserved_support_cpus": list(support_cpus),
             "before": before, "changed": changed, "after": after,
             "scope": "P counts compute workers; serving support processes use three separate reserved cores."}
