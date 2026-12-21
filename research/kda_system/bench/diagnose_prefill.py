@@ -66,6 +66,7 @@ if FLOW:
     GOP=torch.ops.kda_paper_gpu_v7
 PREFIX=None
 SAFE_GATE=False
+FLOW_OUTER=None
 def counters():
     result={"native":OP.growth()}
     if FLOW:result.update(G=GOP.growth(),G_initialized_bytes=GOP.initialized_bytes())
@@ -91,6 +92,13 @@ def operands(outer):
     else:gate.mul_(factor).sigmoid_().mul_(a[15])
     beta=raw_beta.float().reshape(T,H).sigmoid_()
     return [q,k,v,gate,beta,state,idx,cu],conv
+def refresh_flow_inputs():
+    global PREFIX
+    values,_=operands(FLOW_OUTER)
+    PREFIX=values[3].clone()
+    chunks=PREFIX.view(-1,64,values[0].shape[1],128)
+    for i in range(1,64):chunks[:,i].add_(chunks[:,i-1])
+    return values
 def error(value,reference):
     x=value.float();r=reference.float();d=x-r
     return {"bitwise":torch.equal(value,reference),"finite":bool(torch.isfinite(x).all()),
@@ -173,8 +181,9 @@ def functional(capture,dest):
     return values,full
 @torch.inference_mode()
 def functional_flow(capture,dest):
-    global PREFIX,SAFE_GATE
+    global PREFIX,SAFE_GATE,FLOW_OUTER
     outer=torch.load(capture,weights_only=False)["args"]
+    FLOW_OUTER=outer
     values,_=operands(outer)
     assert values[0].shape[0]%64==0 and values[6].numel()==1
     PREFIX=values[3].clone()
@@ -233,7 +242,8 @@ with torch.inference_mode():
                 require_live(args.isolation_dir)
             arm=[]
             for role,name in (("A1",base),("C",candidate),("A2",base)):
-                _,_,ms=replay(values,name,output,state)
+                current=refresh_flow_inputs() if FLOW and CFG.get("fresh_inputs_before_arm") else values
+                _,_,ms=replay(current,name,output,state)
                 assert counters()==baseline_growth,(module,name,"workspace growth")
                 # No phase clocks or reductions run inside the main kernel timer.
                 assert torch.equal(output,validated[name][0]) and torch.equal(state,validated[name][1])
@@ -267,7 +277,7 @@ with torch.inference_mode():
         "batch":1,"length":4096,"heads":32,"active_head_owners":32,"workers_created":64,
         "cpu_plan":placement,"capture":str(capture),"capture_sha256":sha(capture),
         "timer":"C++ run_out body: validation, common output zeroing, prepare, consume, dispatch/end synchronization; excludes upstream conv/gate, state reset, Python/C10",
-        "cache_policy":"normal prefill; persistent workers/workspace; identical state reset before every arm",
+        "cache_policy":("fresh common upstream conv/gate/prefix before every arm, outside kernel timer" if FLOW and CFG.get("fresh_inputs_before_arm") else "normal prefill; persistent workers/workspace; identical state reset before every arm"),
         "workspace_growth_main":({k:v-baseline_growth[k] for k,v in counters().items()} if FLOW else counters()["native"]-baseline_growth["native"]),
         "samples":len(samples),"pairs":len(paired),"sampling":"3 A/C/A per direct edge, one process; no dropped samples",
         "source_commit":CFG["source_commit"],
@@ -285,7 +295,7 @@ with torch.inference_mode():
             G_workspace="unchanged canonical large-array cache; ordinary library scratch construction remains timed",
             prefix_policy="upstream chunk64 FP32 sum excluded, same as existing prefill recurrence boundary",
             G_binding_audit="N audit after G warm call checks common team binding; not a G work-count measurement",
-            model_loads=0)
+            model_loads=0,fresh_inputs_before_arm=bool(CFG.get("fresh_inputs_before_arm")))
     if args.isolation_dir:require_live(args.isolation_dir)
     write(DEST/"provenance.json",provenance)
     print("PREFILL_MODULE_ABLATION_COMPLETE",summary,flush=True)
