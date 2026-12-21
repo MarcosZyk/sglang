@@ -15,6 +15,8 @@ p.add_argument("--child",action="store_true")
 args=p.parse_args()
 DEST=Path(args.dest);DEST.mkdir(parents=True,exist_ok=True)
 CFG=json.loads(Path(args.config).read_text()) if args.config else {"cores":64,"worker_order":"interleaved"}
+FLOW=CFG.get("study")=="flow"
+if args.capture is None:args.capture=CFG.get("capture_path")
 def write(path,value):path.write_text(json.dumps(value,indent=2)+"\n")
 def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 if not args.child:
@@ -48,7 +50,7 @@ import torch
 torch.set_num_threads(len(worker_cpus));torch.set_num_interop_threads(1)
 BUILD=PACKAGE/"build/native"
 for name in ("kda_head_reuse_20261202","kda_state_io_cw_20261202",
-             "kda_short_conv_fused_v2_20261128"):
+             "kda_short_conv_fused_v2_20261128")+(("kda_paper_gpu_v7_audit",) if FLOW else ()):
     torch.ops.load_library(str(BUILD/name/(name+".so")))
 from openmp_config import pin
 pin(worker_cpus,BUILD)
@@ -58,6 +60,16 @@ VARIANTS={"N":(64,1,0),"R":(64,1,1),"RP":(64,1,3),"A":(32,8,3),
 EDGES=[("register","N","R"),("operand_gemm","R","RP"),("chunk_window","RP","A"),
        ("total","N","A"),("register_at_A","A_no_R","A"),
        ("operand_gemm_at_A","A_no_P","A")]
+if FLOW:
+    VARIANTS={"G":(64,None,None),"N":(64,1,0),"A":(32,8,3)}
+    EDGES=[("G_to_N","G","N"),("N_to_A","N","A"),("G_to_A","G","A")]
+    GOP=torch.ops.kda_paper_gpu_v7
+PREFIX=None
+SAFE_GATE=False
+def counters():
+    result={"native":OP.growth()}
+    if FLOW:result.update(G=GOP.growth(),G_initialized_bytes=GOP.initialized_bytes())
+    return result
 def operands(outer):
     a=list(outer)
     mixed,raw_gate,raw_beta,_,weight,bias,alog,dtbias=a[:8]
@@ -86,6 +98,7 @@ def error(value,reference):
         "max_abs":float(d.abs().max()) if d.numel() else 0.}
 def replay(values,name,output,state):
     state.copy_(values[5])
+    if name=="G":return GOP.run_out(*values[:3],PREFIX,values[4],state,*values[6:],output,64,SAFE_GATE)
     return OP.run_out(*values[:5],state,*values[6:],output,*VARIANTS[name])
 @torch.inference_mode()
 def functional(capture,dest):
@@ -158,11 +171,46 @@ def functional(capture,dest):
     write(dest,receipt)
     print("PREFILL_ABLATION_FUNCTIONAL_COMPLETE",len(checks),flush=True)
     return values,full
+@torch.inference_mode()
+def functional_flow(capture,dest):
+    global PREFIX,SAFE_GATE
+    outer=torch.load(capture,weights_only=False)["args"]
+    values,_=operands(outer)
+    assert values[0].shape[0]%64==0 and values[6].numel()==1
+    PREFIX=values[3].clone()
+    chunks=PREFIX.view(-1,64,values[0].shape[1],128)
+    for i in range(1,64):chunks[:,i].add_(chunks[:,i-1])
+    SAFE_GATE=not __import__("math").isnan(outer[15])
+    output=torch.empty(values[0].shape,dtype=torch.bfloat16)
+    state=torch.empty_like(values[5]);full={};checks=[]
+    legacy_state=values[5].clone()
+    legacy,_,_=GOP.core_prefill_prefix(*values[:3],PREFIX,values[4],legacy_state,
+        *values[6:],64,True,SAFE_GATE,False)
+    for name in VARIANTS:
+        o,_,_=replay(values,name,output,state);full[name]=(o.clone(),state.clone())
+    legacy_errors=[error(x,y) for x,y in zip(full["G"],(legacy,legacy_state))]
+    assert all(e["finite"] and e["bitwise"] for e in legacy_errors),legacy_errors
+    checks.append({"comparison":"G_run_out_vs_canonical_G","errors":legacy_errors})
+    for name in ("N","A"):
+        errors=[error(x,y) for x,y in zip(full[name],full["G"])]
+        assert all(e["finite"] and e["nrms"]<=0.02 for e in errors),(name,errors)
+        checks.append({"comparison":name+"/G","errors":errors,"nrms_limit":0.02})
+    state.copy_(values[5])
+    old_a,_=torch.ops.kda_head_reuse.prefill(*values[:5],state,*values[6:],32,1,8,0,2,0,True)
+    assert torch.equal(old_a,full["A"][0]) and torch.equal(state,full["A"][1])
+    checks.append({"comparison":"A_vs_production_private_pv1","bitwise":True})
+    receipt={"complete":True,"capture":str(capture),"capture_sha256":sha(capture),
+        "shape":list(values[0].shape),"safe_gate":SAFE_GATE,"checks":checks,
+        "prefix":"FP32 chunk64 sequential sum of activated gates, outside all kernel timers",
+        "performance_samples":0,"G_math":"unchanged canonical V7 core_prefill_prefix",
+        "cross_algorithm_contract":"finite and NRMS <= 0.02, declared before sampling"}
+    write(dest,receipt);print("PREFILL_FLOW_FUNCTIONAL_COMPLETE",checks,flush=True)
+    return values,full
 capture=Path(args.capture) if args.capture else (
     PACKAGE/"inputs/fixtures/prefill.pt" if args.functional_only else
     next((DEST/"load0/captures").glob("*/prefill.pt")))
 with torch.inference_mode():
-    values,validated=functional(capture,DEST/"functional.json")
+    values,validated=(functional_flow if FLOW else functional)(capture,DEST/"functional.json")
     if args.functional_only:sys.exit(0)
     assert list(values[0].shape)==[4096,32,128] and values[6].numel()==1
     output=torch.empty(values[0].shape,dtype=torch.bfloat16);state=torch.empty_like(values[5])
@@ -170,13 +218,13 @@ with torch.inference_mode():
     for name in VARIANTS:
         for _ in range(2):replay(values,name,output,state)
         state.copy_(values[5])
-        audit=OP.audit_out(*values[:5],state,*values[6:],output,*VARIANTS[name]).tolist()
+        audit=OP.audit_out(*values[:5],state,*values[6:],output,*(VARIANTS["N"] if name=="G" else VARIANTS[name])).tolist()
         assert [r[0] for r in audit]==placement["worker_cpus"] and all(r[1]==1 for r in audit)
         assert sum(r[2] for r in audit)==32 and sum(r[3] for r in audit)==32*((4096+VARIANTS[name][0]-1)//VARIANTS[name][0])
         assert [sum(r[2] for r in audit if r[0]//40==g) for g in range(3)]==[0,16,16]
-        audits[name]=audit
+        audits["binding_after_G_via_N_audit" if name=="G" else name]=audit
         replay(values,name,output,state)
-    baseline_growth=OP.growth();samples=[];paired=[]
+    baseline_growth=counters();samples=[];paired=[]
     before={"loadavg":Path("/proc/loadavg").read_text().strip(),"unix":time.time()}
     for module,base,candidate in EDGES:
         for rep in range(3):
@@ -186,7 +234,7 @@ with torch.inference_mode():
             arm=[]
             for role,name in (("A1",base),("C",candidate),("A2",base)):
                 _,_,ms=replay(values,name,output,state)
-                assert OP.growth()==baseline_growth,(module,name,"workspace growth")
+                assert counters()==baseline_growth,(module,name,"workspace growth")
                 # No phase clocks or reductions run inside the main kernel timer.
                 assert torch.equal(output,validated[name][0]) and torch.equal(state,validated[name][1])
                 row={"module":module,"round":rep,"role":role,"variant":name,"cpp_ms":ms,
@@ -220,7 +268,7 @@ with torch.inference_mode():
         "cpu_plan":placement,"capture":str(capture),"capture_sha256":sha(capture),
         "timer":"C++ run_out body: validation, common output zeroing, prepare, consume, dispatch/end synchronization; excludes upstream conv/gate, state reset, Python/C10",
         "cache_policy":"normal prefill; persistent workers/workspace; identical state reset before every arm",
-        "workspace_growth_main":OP.growth()-baseline_growth,
+        "workspace_growth_main":({k:v-baseline_growth[k] for k,v in counters().items()} if FLOW else counters()["native"]-baseline_growth["native"]),
         "samples":len(samples),"pairs":len(paired),"sampling":"3 A/C/A per direct edge, one process; no dropped samples",
         "source_commit":CFG["source_commit"],
         "sources":{str(p.relative_to(PACKAGE)):sha(p) for p in (
@@ -230,6 +278,14 @@ with torch.inference_mode():
         "torch_version":torch.__version__,"openmp_runtime":CFG.get("openmp_runtime","iomp"),
         "openmp_library_sha256":sha("/opt/.venv/lib/libiomp5.so"),
         "before":before,"after":{"loadavg":Path("/proc/loadavg").read_text().strip(),"unix":time.time()}}
+    if FLOW:
+        provenance.update(study="flow",G_source_sha256=sha(PACKAGE/"native/gpu_baseline.cpp"),
+            G_binary_sha256=sha(BUILD/"kda_paper_gpu_v7_audit/kda_paper_gpu_v7_audit.so"),
+            G_math="canonical V7; run_out only adds persistent output and C++ body clock",
+            G_workspace="unchanged canonical large-array cache; ordinary library scratch construction remains timed",
+            prefix_policy="upstream chunk64 FP32 sum excluded, same as existing prefill recurrence boundary",
+            G_binding_audit="N audit after G warm call checks common team binding; not a G work-count measurement",
+            model_loads=0)
     if args.isolation_dir:require_live(args.isolation_dir)
     write(DEST/"provenance.json",provenance)
     print("PREFILL_MODULE_ABLATION_COMPLETE",summary,flush=True)

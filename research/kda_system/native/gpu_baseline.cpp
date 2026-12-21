@@ -518,6 +518,27 @@ Result core_prefill_prefix(
  if(profiling)stats=at::tensor(times,at::TensorOptions().dtype(at::kDouble));
  return {output,states,stats};
 }
+// Opt-in C++ body clock with caller-owned output, matching N/A run_out.
+// Reuse the canonical GPU-flow math, workspace and safe/large-grid policy.
+// The chunk prefix is prepared by the upstream gate stage, as in serving.
+std::tuple<at::Tensor,at::Tensor,double> run_out(
+ const at::Tensor&q,const at::Tensor&k,const at::Tensor&v,const at::Tensor&prefix,
+ const at::Tensor&beta,const at::Tensor&states,const at::Tensor&idx,const at::Tensor&cu,
+ const at::Tensor&output,int64_t chunk,bool safe_gate) {
+ const auto started=std::chrono::steady_clock::now();
+ auto s=check(q,k,v,prefix,beta,states,idx,cu,chunk);
+ TORCH_CHECK(output.device().is_cpu()&&output.scalar_type()==at::kBFloat16&&
+   output.sizes()==q.sizes()&&output.is_contiguous(),"caller BF16 output");
+ TORCH_CHECK(!output.is_alias_of(q)&&!output.is_alias_of(k)&&!output.is_alias_of(v),"output alias");
+ output.zero_();
+ if(!cached)cached=std::make_unique<Work>();
+ auto& w=*cached;w.size(s,chunk,false);
+ auto out=output;
+ prefill(s,w,q,k,v,prefix,beta,states,idx,out,chunk,false,true,safe_gate);
+ const double ms=std::chrono::duration<double,std::milli>(
+   std::chrono::steady_clock::now()-started).count();
+ return {output,states,ms};
+}
 at::Tensor dense_bf_test(const at::Tensor&a,const at::Tensor&b,const at::Tensor&initial,bool add){
  TORCH_CHECK(a.device().is_cpu()&&b.device().is_cpu()&&initial.device().is_cpu()&&a.dim()==2&&b.dim()==2&&a.size(1)==b.size(0)&&a.scalar_type()==at::kBFloat16&&b.scalar_type()==at::kBFloat16&&a.stride(1)==1&&b.stride(1)==1,"BF16 row-strided matrices");
  TORCH_CHECK(initial.scalar_type()==at::kFloat&&initial.dim()==2&&initial.size(0)==a.size(0)&&initial.size(1)==b.size(1),"FP32 initial matrix");
@@ -533,6 +554,7 @@ TORCH_LIBRARY(kda_paper_gpu_v7,m){
  m.def("initialized_bytes() -> int", [](){return kda_paper_gpu_v7::workspace_initialized_bytes.load(std::memory_order_relaxed);});
  m.def("forward(Tensor q, Tensor k, Tensor v, Tensor g, Tensor beta, Tensor(a!) states, Tensor idx, Tensor cu, int chunk=64, bool reuse=True, bool profiling=False, bool force_prefill=False) -> (Tensor, Tensor(a!), Tensor?)");
  m.def("core(Tensor q, Tensor k, Tensor v, Tensor g, Tensor beta, Tensor(a!) states, Tensor idx, Tensor cu, int chunk=64, bool reuse=True, bool force_prefill=False) -> (Tensor, Tensor(a!))");
+ m.def("run_out(Tensor q, Tensor k, Tensor v, Tensor prefix, Tensor beta, Tensor(a!) states, Tensor idx, Tensor cu, Tensor(b!) output, int chunk=64, bool safe_gate=False) -> (Tensor(b!), Tensor(a!), float)");
  m.def("core_prefill_prefix(Tensor q, Tensor k, Tensor v, Tensor prefix, Tensor beta, Tensor(a!) states, Tensor idx, Tensor cu, int chunk=64, bool reuse=True, bool safe_gate=False, bool profiling=False) -> (Tensor, Tensor(a!), Tensor?)");
  m.def("dense_test(Tensor a, Tensor b) -> Tensor");
  m.def("dense_bf_test(Tensor a, Tensor b, Tensor initial, bool add=False) -> Tensor");
@@ -540,5 +562,6 @@ TORCH_LIBRARY(kda_paper_gpu_v7,m){
  m.def("primitive_vector_widths() -> int[]", [](){return std::vector<int64_t>{at::vec::Vectorized<float>::size(),at::vec::Vectorized<kda_paper_gpu_v7::BF>::size()};});
 }
 TORCH_LIBRARY_IMPL(kda_paper_gpu_v7,CPU,m){
+ m.impl("run_out",kda_paper_gpu_v7::run_out);
  m.impl("forward",kda_paper_gpu_v7::run);m.impl("core",kda_paper_gpu_v7::core);m.impl("core_prefill_prefix",kda_paper_gpu_v7::core_prefill_prefix);m.impl("dense_test",kda_paper_gpu_v7::dense_test);m.impl("dense_bf_test",kda_paper_gpu_v7::dense_bf_test);
 }
