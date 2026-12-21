@@ -16,6 +16,7 @@ args=p.parse_args()
 DEST=Path(args.dest);DEST.mkdir(parents=True,exist_ok=True)
 CFG=json.loads(Path(args.config).read_text()) if args.config else {"cores":64,"worker_order":"interleaved"}
 FLOW=CFG.get("study")=="flow"
+SPLIT=CFG.get("study")=="operand_split"
 if args.capture is None:args.capture=CFG.get("capture_path")
 def write(path,value):path.write_text(json.dumps(value,indent=2)+"\n")
 def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
@@ -49,9 +50,11 @@ os.sched_setaffinity(0,set(worker_cpus))
 import torch
 torch.set_num_threads(len(worker_cpus));torch.set_num_interop_threads(1)
 BUILD=PACKAGE/"build/native"
+PRIVATE_BUILD=BUILD/CFG.get("prefill_binary_directory","kda_head_reuse_20261202")
 for name in ("kda_head_reuse_20261202","kda_state_io_cw_20261202",
              "kda_short_conv_fused_v2_20261128")+(("kda_paper_gpu_v7_audit",) if FLOW else ()):
-    torch.ops.load_library(str(BUILD/name/(name+".so")))
+    directory=PRIVATE_BUILD if name=="kda_head_reuse_20261202" else BUILD/name
+    torch.ops.load_library(str(directory/(name+".so")))
 from openmp_config import pin
 pin(worker_cpus,BUILD)
 OP=torch.ops.kda_prefill_ablation
@@ -64,6 +67,14 @@ if FLOW:
     VARIANTS={"G":(64,None,None),"N":(64,1,0),"A":(32,8,3)}
     EDGES=[("G_to_N","G","N"),("N_to_A","N","A"),("G_to_A","G","A")]
     GOP=torch.ops.kda_paper_gpu_v7
+if SPLIT:
+    # Register policy fixed on; factor operand preparation and incoming GEMM merging.
+    VARIANTS={"N":(64,1,0),"R":(64,1,1),"R_pack":(64,1,7),"R_merge":(64,1,5),
+        "RP":(64,1,3),"A_off":(32,8,1),"A_pack":(32,8,7),"A_merge":(32,8,5),"A":(32,8,3)}
+    EDGES=[("c64_merge_only","R","R_merge"),("c64_pack_after_merge","R_merge","RP"),
+        ("c64_pack_only","R","R_pack"),("c64_combined","R","RP"),
+        ("a_merge_only","A_off","A_merge"),("a_pack_after_merge","A_merge","A"),
+        ("a_pack_only","A_off","A_pack"),("a_combined","A_off","A")]
 PREFIX=None
 SAFE_GATE=False
 FLOW_INPUTS=None
@@ -103,7 +114,7 @@ def init_flow_buffers(values):
     packed=torch.empty_like(source)
     q,k,v=[x.view(T,H,D) for x in packed.split(H*D,dim=1)]
     gate=torch.empty_like(values[3]);beta=torch.empty_like(values[4])
-    prefix=torch.empty_like(PREFIX)
+    prefix=torch.empty_like(PREFIX) if PREFIX is not None else None
     FLOW_SOURCES=(source,values[3],values[4],PREFIX)
     FLOW_INPUTS=[q,k,v,gate,beta,*values[5:]]
     PREFIX=prefix
@@ -112,7 +123,7 @@ def refresh_flow_inputs(packed):
     packed.copy_(FLOW_SOURCES[0])
     FLOW_INPUTS[3].copy_(FLOW_SOURCES[1])
     FLOW_INPUTS[4].copy_(FLOW_SOURCES[2])
-    PREFIX.copy_(FLOW_SOURCES[3])
+    if PREFIX is not None:PREFIX.copy_(FLOW_SOURCES[3])
     return FLOW_INPUTS
 def error(value,reference):
     x=value.float();r=reference.float();d=x-r
@@ -148,7 +159,7 @@ def functional(capture,dest):
             else:
                 ref,_=torch.ops.kda_cw64.prefill(*local[:5],s,*local[6:],64,1,1,0,1,0,True,0)
             refs[C]=(ref.clone(),s.clone())
-            for flags in range(4):
+            for flags in range(8 if SPLIT else 4):
                 state.copy_(local[5])
                 o,_,_=OP.run_out(*local[:5],state,*local[6:],out,C,1,flags)
                 errors=[error(o,refs[C][0]),error(state,refs[C][1])]
@@ -237,7 +248,7 @@ with torch.inference_mode():
     if args.functional_only:sys.exit(0)
     assert list(values[0].shape)==[4096,32,128] and values[6].numel()==1
     output=torch.empty(values[0].shape,dtype=torch.bfloat16);state=torch.empty_like(values[5])
-    packed=init_flow_buffers(values) if FLOW and CFG.get("fresh_inputs_before_arm") else None
+    packed=init_flow_buffers(values) if CFG.get("fresh_inputs_before_arm") else None
     audits={}
     for name in VARIANTS:
         for _ in range(2):
@@ -295,14 +306,14 @@ with torch.inference_mode():
         "batch":1,"length":4096,"heads":32,"active_head_owners":32,"workers_created":64,
         "cpu_plan":placement,"capture":str(capture),"capture_sha256":sha(capture),
         "timer":"C++ run_out body: validation, common output zeroing, prepare, consume, dispatch/end synchronization; excludes upstream conv/gate, state reset, Python/C10",
-        "cache_policy":("overwrite fixed QKV/activated-gate/beta/prefix buffers before every arm, outside kernel timer" if FLOW and CFG.get("fresh_inputs_before_arm") else "normal prefill; persistent workers/workspace; identical state reset before every arm"),
+        "cache_policy":("overwrite fixed QKV/activated-gate/beta/prefix buffers before every arm, outside kernel timer" if CFG.get("fresh_inputs_before_arm") else "normal prefill; persistent workers/workspace; identical state reset before every arm"),
         "workspace_growth_main":({k:v-baseline_growth[k] for k,v in counters().items()} if FLOW else counters()["native"]-baseline_growth["native"]),
         "samples":len(samples),"pairs":len(paired),"sampling":"3 A/C/A per direct edge, one process; no dropped samples",
         "source_commit":CFG["source_commit"],
         "sources":{str(p.relative_to(PACKAGE)):sha(p) for p in (
             PACKAGE/"native/prefill_private.cpp",PACKAGE/"native/prefill_core.inc",
             PACKAGE/"native/prefill_ablation.inc",Path(__file__))},
-        "binary_sha256":sha(BUILD/"kda_head_reuse_20261202/kda_head_reuse_20261202.so"),
+        "binary_sha256":sha(PRIVATE_BUILD/"kda_head_reuse_20261202.so"),
         "torch_version":torch.__version__,"openmp_runtime":CFG.get("openmp_runtime","iomp"),
         "openmp_library_sha256":sha("/opt/.venv/lib/libiomp5.so"),
         "before":before,"after":{"loadavg":Path("/proc/loadavg").read_text().strip(),"unix":time.time()}}
@@ -316,6 +327,12 @@ with torch.inference_mode():
             model_loads=0,fresh_inputs_before_arm=bool(CFG.get("fresh_inputs_before_arm")),
             input_refresh="persistent buffers, no per-arm tensor/storage creation",
             working_input_storage_ptrs=[x.untyped_storage().data_ptr() for x in FLOW_INPUTS[:5]] if packed is not None else None)
+    if SPLIT:
+        provenance.update(study="operand_split",prefill_binary_directory=str(PRIVATE_BUILD),
+            variants=VARIANTS,edges=EDGES,model_loads=0,
+            input_refresh="persistent QKV/gate/beta buffers, no per-arm tensor/storage creation",
+            flag_policy="bit0=register, bit1=operand, bit2=invert incoming merge (legacy merge=operand)",
+            working_input_storage_ptrs=[x.untyped_storage().data_ptr() for x in FLOW_INPUTS[:5]])
     if args.isolation_dir:require_live(args.isolation_dir)
     write(DEST/"provenance.json",provenance)
     print("PREFILL_MODULE_ABLATION_COMPLETE",summary,flush=True)

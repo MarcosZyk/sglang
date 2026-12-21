@@ -182,14 +182,15 @@ template<int C> inline void delta_reference(BF* packed,BF* transposed,
     for(int i=t;i<t+16;++i)for(int j=v;j<v+16;++j)
       transposed[j*C+i]=z.delta_plain[i*RV+j];
 }
-template<int C,bool Reg,bool Producer>
+template<int C,bool Reg,bool Producer,bool MergeIncoming=Producer>
 inline void consume(const Prepared<C>& p,kda_cache_vecnorm_prefill::RowWork& z,
     ReferenceWork<C>* ref,BF* op,float* state,const BF* vp,const float* bet,
     int64_t start,int m,int h,int v0,int RV,int64_t H,int64_t vs,int64_t vh) {
   if constexpr(Producer)
     kda_cache_vecnorm_prefill::pack_state_rows(z.state_b.data(),state,RV);
   else state_reference<C>(z.state_b.data(),state,RV,*ref);
-  if constexpr(Producer) {
+  // Merging the two incoming products is independent of operand generation/packing.
+  if constexpr(MergeIncoming) {
     at::native::cpublas::brgemm(2*m,RV,D,D,RV,RV,false,
       p.rb,z.state_b.data(),z.inter.data());
   } else {

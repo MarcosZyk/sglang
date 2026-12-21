@@ -25,7 +25,7 @@ inline int64_t ns() {
   return std::chrono::duration_cast<std::chrono::nanoseconds>(
     std::chrono::steady_clock::now().time_since_epoch()).count();
 }
-template<int C,bool Reg,bool Producer,bool Profile>
+template<int C,bool Reg,bool Producer,bool MergeIncoming,bool Profile>
 Result execute(const at::Tensor& q,const at::Tensor& k,const at::Tensor& v,
     const at::Tensor& g,const at::Tensor& beta,const at::Tensor& states,
     const at::Tensor& indices,const at::Tensor& cu,const at::Tensor& output,
@@ -88,7 +88,7 @@ Result execute(const at::Tensor& q,const at::Tensor& k,const at::Tensor& v,
         for(int c=0;c<wc;++c) {
           const int64_t start=int64_t(cp[n])+(first+c)*C;
           const int m=int(std::min<int64_t>(C,int64_t(cp[n+1])-start));
-          kda_prefill_core::consume<C,Reg,Producer>(ws.prepared[c],ws.row,
+          kda_prefill_core::consume<C,Reg,Producer,MergeIncoming>(ws.prepared[c],ws.row,
             ws.reference.get(),op,state,vp,bp,start,m,h,0,D,H,vs,vh);
         }
         if constexpr(Profile)consume_ns+=ns()-t;
@@ -107,7 +107,7 @@ Result execute(const at::Tensor& q,const at::Tensor& k,const at::Tensor& v,
         r[8]=(12*C*D+4*C*C)+(2*D*D+16*C*D);
         r[9]=ws.reference?(3*C*D+D*D)*4+(2*C*D+D*D)*2+2*D*4:0;
       }
-      r[10]=C;r[11]=(Reg?1:0)|(Producer?2:0);
+      r[10]=C;r[11]=(Reg?1:0)|(Producer?2:0)|((MergeIncoming!=Producer)?4:0);
     }
   }
   TORCH_CHECK(actual==P,"OpenMP team budget");
@@ -118,19 +118,24 @@ template<int C,bool Profile> Result dispatch(const at::Tensor& q,const at::Tenso
     const at::Tensor& state,const at::Tensor& idx,const at::Tensor& cu,
     const at::Tensor& output,int W,int flags,at::Tensor* audit) {
   switch(flags) {
-    case 0:return execute<C,false,false,Profile>(q,k,v,g,beta,state,idx,cu,output,W,audit);
-    case 1:return execute<C,true,false,Profile>(q,k,v,g,beta,state,idx,cu,output,W,audit);
-    case 2:return execute<C,false,true,Profile>(q,k,v,g,beta,state,idx,cu,output,W,audit);
-    case 3:return execute<C,true,true,Profile>(q,k,v,g,beta,state,idx,cu,output,W,audit);
+    case 0:return execute<C,false,false,false,Profile>(q,k,v,g,beta,state,idx,cu,output,W,audit);
+    case 1:return execute<C,true,false,false,Profile>(q,k,v,g,beta,state,idx,cu,output,W,audit);
+    case 2:return execute<C,false,true,true,Profile>(q,k,v,g,beta,state,idx,cu,output,W,audit);
+    case 3:return execute<C,true,true,true,Profile>(q,k,v,g,beta,state,idx,cu,output,W,audit);
+    // Mask 4 flips the legacy MergeIncoming=Producer policy; flags0..3 retain semantics.
+    case 4:return execute<C,false,false,true,Profile>(q,k,v,g,beta,state,idx,cu,output,W,audit);
+    case 5:return execute<C,true,false,true,Profile>(q,k,v,g,beta,state,idx,cu,output,W,audit);
+    case 6:return execute<C,false,true,false,Profile>(q,k,v,g,beta,state,idx,cu,output,W,audit);
+    case 7:return execute<C,true,true,false,Profile>(q,k,v,g,beta,state,idx,cu,output,W,audit);
   }
-  TORCH_CHECK(false,"flags0..3");
+  TORCH_CHECK(false,"flags0..7");
 }
 template<bool Profile> Result run(const at::Tensor& q,const at::Tensor& k,
     const at::Tensor& v,const at::Tensor& g,const at::Tensor& beta,
     const at::Tensor& state,const at::Tensor& idx,const at::Tensor& cu,
     const at::Tensor& output,int64_t C,int64_t W,int64_t flags,at::Tensor* audit) {
   TORCH_CHECK(C==32||C==64,"C32/64");
-  TORCH_CHECK(W>=1&&W<=16&&flags>=0&&flags<=3,"window1..16 and flags0..3");
+  TORCH_CHECK(W>=1&&W<=16&&flags>=0&&flags<=7,"window1..16 and flags0..7");
   if(C==32)return dispatch<32,Profile>(q,k,v,g,beta,state,idx,cu,output,W,flags,audit);
   return dispatch<64,Profile>(q,k,v,g,beta,state,idx,cu,output,W,flags,audit);
 }
