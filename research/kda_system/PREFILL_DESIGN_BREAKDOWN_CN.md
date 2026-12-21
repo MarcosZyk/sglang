@@ -2,6 +2,7 @@
 
 - **对应代码分支**：`research/amx-kda-decode-layer-20261208`（基于 `research/amx-kda-clean-20261207`）
 - **对应核心源码**：`native/prefill_private.cpp`、`native/cache_helpers.inc`、`native/prefill_shared.cpp`、`native/prefill_c64.cpp`
+- **代码层评审与实施方案**：[PREFILL_ABLATION_IMPLEMENTATION_CN.md](PREFILL_ABLATION_IMPLEMENTATION_CN.md)。包含同几何对照链、四项微消融、调度公平性，以及现有二进制的 spill 和工作集核查；以下内容仍为最初讨论稿。
 - **文档目的**：记录论文 **Section 4（AMX-Native KDA Prefill Design）** 的**三段式**重组思路，重点细化 **§4.2（单核 AMX 微架构与缓存协同设计）** 的 hardware-centric 拆解方案，供 coding 同学结合真实底层实现评审**哪些子设计最硬核、如何做公平干净的代码与消融拆解、以及哪些实证收益站得住脚**。
 
 ---
