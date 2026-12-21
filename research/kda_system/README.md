@@ -40,4 +40,4 @@ Decode kernel 后续性能采样强制 `decode_cache_policy: "cold_all"`，在�
 
 Decode layer实验可额外启用 decode_layer_clock=true（同时启用decode_cpp_clock和cold_all）。layer1_cache_excluded_ms从完整layer执行时间中排除完整缓存准备hook，包括slot/range构造、ctypes准备和flush/fence；正常projection、KDA/bridge、norm、输出projection、MLP及派发均计入。完整KDA operator也提供相同排除口径。原始含准备成本的时钟继续保留，不能拿旧preparation_ns事后推算该新指标。功能检查入口为bench/verify_layer_clock.py；该选项不修改native数学实现。
 
-已有结果及使用限制见 [results/README_CN.md](results/README_CN.md)，清理来源和检查记录见 [CLEANUP_CN.md](CLEANUP_CN.md)。
+已有结果及使用限制见 [results/README_CN.md](results/README_CN.md)，清理来源和检查记录见 [CLEANUP_CN.md](CLEANUP_CN.md)，Prefill §4.2 设计拆解与消融评审稿见 [PREFILL_DESIGN_BREAKDOWN_CN.md](PREFILL_DESIGN_BREAKDOWN_CN.md)。
