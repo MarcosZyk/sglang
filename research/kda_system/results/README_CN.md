@@ -1,5 +1,7 @@
 # 保留结果及使用范围
 
+新增 [Prefill G→N、N→A 直接收益](prefill_flow_ablation_20261221/REPORT_CN.md)：P64/B1/L4096 的同一真实层输入，G→N **1.314×**、N→A **1.706×**、直接G→A **2.187×**。G为CPU/AMX上的canonical GPU flow；N/A保持每head单worker，第二步为寄存器、operand/GEMM、C/W优化包。固定输入buffer逐次覆盖，最终27个C++主样本全量保留，数值/零增长/绑定/恢复通过；前两轮入口诊断单独标记。该单点支持G→N有效，不替代多长度论文矩阵或layer/model实验，也不把局部比值相乘。
+
 新增 [Prefill N→A 三模块内部消融](prefill_module_ablation_20261221/REPORT_CN.md)：P64/B1/L4096 的真实首层输入，完整 C++ recurrence 直接收益1.752×；寄存器、operand/GEMM、C/W逐步增量降延迟20.73%/19.51%/11.93%。完整 A 上前两模块净作用为10.95%/27.74%，反映 C 改变后的交互。一次 warm-only 模型捕获、一个回放进程、六条边各3 A/C/A，54个主样本全部保留；同C逐位、跨C数值、零增长、64-worker/32-owner均衡绑定和隔离恢复通过。此为单负载内部设计分析，未替代正式 G→N→A→V 或 layer/model 论文主表。
 
 新增[固定64核decode layer五batch结果](decode_layer64_20261208/REPORT_CN.md)：沿用公共固定team与逐调用cold_all，完整layer时钟排除完整显式缓存准备hook。B1/2/4/8/16的kernel收益1.392/1.568/1.315/1.242/1.155×，实测layer收益1.0070/1.0037/1.0035/1.0124/1.0021×；优化的C++ kernel仅占代表KDA decoder layer的2.26%–2.85%。同一模型进程、15组直接配对，数值/token/workspace/实际绑定/恢复验收通过，全部样本保留。多数层微小收益接近A/A波动；Amdahl估计与非kernel区间变化分别报告，不宣称全model精确占比或微小收益均显著。旧含flush的layer/model时钟不能重标为此新口径。

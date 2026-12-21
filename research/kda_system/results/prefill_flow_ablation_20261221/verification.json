@@ -1,0 +1,29 @@
+{
+  "verified": true,
+  "environment": "amx-a3b-bench-isolated Docker; taskset CPU8 after restoration",
+  "source_commit": "583f12ae7bfb03667e6003a45995bb5aeece292c",
+  "samples": 27,
+  "pairs": 9,
+  "all_pair_speedups_positive": true,
+  "checks": [
+    "recompute baseline/candidate from all A1/C/A2 raw samples",
+    "exact per-version output/state checked after every main call",
+    "G canonical bitwise; N/A versus G finite and NRMS<=0.02; A production pv1 bitwise",
+    "native/G/G_initialized_bytes main growth zero",
+    "all audited worker CPUs and one-CPU masks; N/A 32 owners balanced 0/16/16",
+    "actual source files and both binary SHA256 match provenance",
+    "restoration complete, no errors or affinity mismatches; wrapper exit0"
+  ],
+  "max_aa_pct": 5.07981203335687,
+  "workspace_growth": {
+    "native": 0,
+    "G": 0,
+    "G_initialized_bytes": 0
+  },
+  "restoration": {
+    "complete": true,
+    "errors": [],
+    "affinity_mismatches": []
+  },
+  "note": "Verification read existing results in Docker; no additional performance run."
+}
