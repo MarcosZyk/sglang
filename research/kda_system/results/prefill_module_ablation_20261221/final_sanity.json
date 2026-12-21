@@ -1,0 +1,53 @@
+{
+  "complete": true,
+  "source_commit": "fc4cd52a85ae309b15f8dc5d8d76702b61639586",
+  "direct_cpp_samples": 54,
+  "direct_cpp_pairs": 18,
+  "service_model_loads": 1,
+  "service_requests_for_capture": 2,
+  "serving_main_performance_requests": 0,
+  "capture_valid": true,
+  "sources_and_binary_match": true,
+  "same_C_bitwise_checks": true,
+  "real_capture_cross_C_errors": {
+    "comparison": "A/N_cross_C",
+    "nrms_limit": 0.02,
+    "errors": [
+      {
+        "bitwise": false,
+        "finite": true,
+        "nrms": 0.0020350380800664425,
+        "max_abs": 0.0009765625
+      },
+      {
+        "bitwise": false,
+        "finite": true,
+        "nrms": 0.0003727962903212756,
+        "max_abs": 0.0014500617980957031
+      }
+    ]
+  },
+  "worker_budget": 64,
+  "active_owners": 32,
+  "active_groups": [
+    0,
+    16,
+    16
+  ],
+  "single_CPU_affinity_all_workers": true,
+  "workspace_growth_main": 0,
+  "max_aa_pct": 6.831153326232069,
+  "all_samples_retained": true,
+  "restore_complete": true,
+  "restore_errors": [],
+  "restore_affinity_mismatches": [],
+  "notes": "One workload, 3 A/C/A per edge; no automatic reruns or significance claims.",
+  "captured_serving_coverage": {
+    "extend": 1,
+    "decode": 0,
+    "batch": 1,
+    "input_length": 4096,
+    "cached_tokens": 0
+  },
+  "captured_input_sha256": "b54951b3d0f0e738b922d0c40d9b41db05e8de302f109731b98371727de099c3"
+}

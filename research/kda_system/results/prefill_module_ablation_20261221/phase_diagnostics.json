@@ -1,0 +1,68 @@
+[
+  {
+    "variant": "N",
+    "active_workers": 32,
+    "prep_worker_median_ms": 4.3059005,
+    "consume_worker_median_ms": 3.434233,
+    "worker_body_median_ms": 7.7621765,
+    "allocated_prepared_slots": 8,
+    "prepared_capacity_bytes": 593920,
+    "common_scratch_bytes": 278528,
+    "reference_capacity_bytes": 230400
+  },
+  {
+    "variant": "R",
+    "active_workers": 32,
+    "prep_worker_median_ms": 3.0108615,
+    "consume_worker_median_ms": 2.8231859999999998,
+    "worker_body_median_ms": 5.823178499999999,
+    "allocated_prepared_slots": 8,
+    "prepared_capacity_bytes": 593920,
+    "common_scratch_bytes": 278528,
+    "reference_capacity_bytes": 230400
+  },
+  {
+    "variant": "RP",
+    "active_workers": 32,
+    "prep_worker_median_ms": 2.4725795,
+    "consume_worker_median_ms": 2.039945,
+    "worker_body_median_ms": 4.507555999999999,
+    "allocated_prepared_slots": 8,
+    "prepared_capacity_bytes": 593920,
+    "common_scratch_bytes": 278528,
+    "reference_capacity_bytes": 230400
+  },
+  {
+    "variant": "A",
+    "active_workers": 32,
+    "prep_worker_median_ms": 1.4738444999999998,
+    "consume_worker_median_ms": 2.271172,
+    "worker_body_median_ms": 3.8094434999999995,
+    "allocated_prepared_slots": 8,
+    "prepared_capacity_bytes": 249856,
+    "common_scratch_bytes": 151552,
+    "reference_capacity_bytes": 164864
+  },
+  {
+    "variant": "A_no_R",
+    "active_workers": 32,
+    "prep_worker_median_ms": 1.9310714999999998,
+    "consume_worker_median_ms": 2.572489,
+    "worker_body_median_ms": 4.594918,
+    "allocated_prepared_slots": 8,
+    "prepared_capacity_bytes": 249856,
+    "common_scratch_bytes": 151552,
+    "reference_capacity_bytes": 164864
+  },
+  {
+    "variant": "A_no_P",
+    "active_workers": 32,
+    "prep_worker_median_ms": 2.1026179999999997,
+    "consume_worker_median_ms": 3.6330944999999994,
+    "worker_body_median_ms": 5.697829499999999,
+    "allocated_prepared_slots": 8,
+    "prepared_capacity_bytes": 249856,
+    "common_scratch_bytes": 151552,
+    "reference_capacity_bytes": 164864
+  }
+]

@@ -1,0 +1,2354 @@
+{
+  "complete": true,
+  "capture": "/workspace/research/kda_system/inputs/fixtures/prefill.pt",
+  "capture_sha256": "0bc916a423c54be1d49e393a526356ac8d11716235c74a4b9b1c474081cc6099",
+  "shape": [
+    256,
+    32,
+    128
+  ],
+  "checks": [
+    {
+      "lengths": [
+        1
+      ],
+      "slots": [
+        0
+      ],
+      "C": 32,
+      "flags": 0,
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "lengths": [
+        1
+      ],
+      "slots": [
+        0
+      ],
+      "C": 32,
+      "flags": 1,
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "lengths": [
+        1
+      ],
+      "slots": [
+        0
+      ],
+      "C": 32,
+      "flags": 2,
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "lengths": [
+        1
+      ],
+      "slots": [
+        0
+      ],
+      "C": 32,
+      "flags": 3,
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "lengths": [
+        1
+      ],
+      "slots": [
+        0
+      ],
+      "C": 64,
+      "flags": 0,
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "lengths": [
+        1
+      ],
+      "slots": [
+        0
+      ],
+      "C": 64,
+      "flags": 1,
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "lengths": [
+        1
+      ],
+      "slots": [
+        0
+      ],
+      "C": 64,
+      "flags": 2,
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "lengths": [
+        1
+      ],
+      "slots": [
+        0
+      ],
+      "C": 64,
+      "flags": 3,
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "lengths": [
+        31
+      ],
+      "slots": [
+        0
+      ],
+      "C": 32,
+      "flags": 0,
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "lengths": [
+        31
+      ],
+      "slots": [
+        0
+      ],
+      "C": 32,
+      "flags": 1,
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "lengths": [
+        31
+      ],
+      "slots": [
+        0
+      ],
+      "C": 32,
+      "flags": 2,
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "lengths": [
+        31
+      ],
+      "slots": [
+        0
+      ],
+      "C": 32,
+      "flags": 3,
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "lengths": [
+        31
+      ],
+      "slots": [
+        0
+      ],
+      "C": 64,
+      "flags": 0,
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "lengths": [
+        31
+      ],
+      "slots": [
+        0
+      ],
+      "C": 64,
+      "flags": 1,
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "lengths": [
+        31
+      ],
+      "slots": [
+        0
+      ],
+      "C": 64,
+      "flags": 2,
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "lengths": [
+        31
+      ],
+      "slots": [
+        0
+      ],
+      "C": 64,
+      "flags": 3,
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "lengths": [
+        32
+      ],
+      "slots": [
+        0
+      ],
+      "C": 32,
+      "flags": 0,
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "lengths": [
+        32
+      ],
+      "slots": [
+        0
+      ],
+      "C": 32,
+      "flags": 1,
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "lengths": [
+        32
+      ],
+      "slots": [
+        0
+      ],
+      "C": 32,
+      "flags": 2,
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "lengths": [
+        32
+      ],
+      "slots": [
+        0
+      ],
+      "C": 32,
+      "flags": 3,
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "lengths": [
+        32
+      ],
+      "slots": [
+        0
+      ],
+      "C": 64,
+      "flags": 0,
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "lengths": [
+        32
+      ],
+      "slots": [
+        0
+      ],
+      "C": 64,
+      "flags": 1,
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "lengths": [
+        32
+      ],
+      "slots": [
+        0
+      ],
+      "C": 64,
+      "flags": 2,
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "lengths": [
+        32
+      ],
+      "slots": [
+        0
+      ],
+      "C": 64,
+      "flags": 3,
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "lengths": [
+        33
+      ],
+      "slots": [
+        0
+      ],
+      "C": 32,
+      "flags": 0,
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "lengths": [
+        33
+      ],
+      "slots": [
+        0
+      ],
+      "C": 32,
+      "flags": 1,
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "lengths": [
+        33
+      ],
+      "slots": [
+        0
+      ],
+      "C": 32,
+      "flags": 2,
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "lengths": [
+        33
+      ],
+      "slots": [
+        0
+      ],
+      "C": 32,
+      "flags": 3,
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "lengths": [
+        33
+      ],
+      "slots": [
+        0
+      ],
+      "C": 64,
+      "flags": 0,
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "lengths": [
+        33
+      ],
+      "slots": [
+        0
+      ],
+      "C": 64,
+      "flags": 1,
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "lengths": [
+        33
+      ],
+      "slots": [
+        0
+      ],
+      "C": 64,
+      "flags": 2,
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "lengths": [
+        33
+      ],
+      "slots": [
+        0
+      ],
+      "C": 64,
+      "flags": 3,
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "lengths": [
+        63
+      ],
+      "slots": [
+        0
+      ],
+      "C": 32,
+      "flags": 0,
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "lengths": [
+        63
+      ],
+      "slots": [
+        0
+      ],
+      "C": 32,
+      "flags": 1,
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "lengths": [
+        63
+      ],
+      "slots": [
+        0
+      ],
+      "C": 32,
+      "flags": 2,
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "lengths": [
+        63
+      ],
+      "slots": [
+        0
+      ],
+      "C": 32,
+      "flags": 3,
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "lengths": [
+        63
+      ],
+      "slots": [
+        0
+      ],
+      "C": 64,
+      "flags": 0,
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "lengths": [
+        63
+      ],
+      "slots": [
+        0
+      ],
+      "C": 64,
+      "flags": 1,
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "lengths": [
+        63
+      ],
+      "slots": [
+        0
+      ],
+      "C": 64,
+      "flags": 2,
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "lengths": [
+        63
+      ],
+      "slots": [
+        0
+      ],
+      "C": 64,
+      "flags": 3,
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "lengths": [
+        64
+      ],
+      "slots": [
+        0
+      ],
+      "C": 32,
+      "flags": 0,
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "lengths": [
+        64
+      ],
+      "slots": [
+        0
+      ],
+      "C": 32,
+      "flags": 1,
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "lengths": [
+        64
+      ],
+      "slots": [
+        0
+      ],
+      "C": 32,
+      "flags": 2,
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "lengths": [
+        64
+      ],
+      "slots": [
+        0
+      ],
+      "C": 32,
+      "flags": 3,
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "lengths": [
+        64
+      ],
+      "slots": [
+        0
+      ],
+      "C": 64,
+      "flags": 0,
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "lengths": [
+        64
+      ],
+      "slots": [
+        0
+      ],
+      "C": 64,
+      "flags": 1,
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "lengths": [
+        64
+      ],
+      "slots": [
+        0
+      ],
+      "C": 64,
+      "flags": 2,
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "lengths": [
+        64
+      ],
+      "slots": [
+        0
+      ],
+      "C": 64,
+      "flags": 3,
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "lengths": [
+        65
+      ],
+      "slots": [
+        0
+      ],
+      "C": 32,
+      "flags": 0,
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "lengths": [
+        65
+      ],
+      "slots": [
+        0
+      ],
+      "C": 32,
+      "flags": 1,
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "lengths": [
+        65
+      ],
+      "slots": [
+        0
+      ],
+      "C": 32,
+      "flags": 2,
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "lengths": [
+        65
+      ],
+      "slots": [
+        0
+      ],
+      "C": 32,
+      "flags": 3,
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "lengths": [
+        65
+      ],
+      "slots": [
+        0
+      ],
+      "C": 64,
+      "flags": 0,
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "lengths": [
+        65
+      ],
+      "slots": [
+        0
+      ],
+      "C": 64,
+      "flags": 1,
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "lengths": [
+        65
+      ],
+      "slots": [
+        0
+      ],
+      "C": 64,
+      "flags": 2,
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "lengths": [
+        65
+      ],
+      "slots": [
+        0
+      ],
+      "C": 64,
+      "flags": 3,
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "lengths": [
+        129
+      ],
+      "slots": [
+        0
+      ],
+      "C": 32,
+      "flags": 0,
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "lengths": [
+        129
+      ],
+      "slots": [
+        0
+      ],
+      "C": 32,
+      "flags": 1,
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "lengths": [
+        129
+      ],
+      "slots": [
+        0
+      ],
+      "C": 32,
+      "flags": 2,
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "lengths": [
+        129
+      ],
+      "slots": [
+        0
+      ],
+      "C": 32,
+      "flags": 3,
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "lengths": [
+        129
+      ],
+      "slots": [
+        0
+      ],
+      "C": 64,
+      "flags": 0,
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "lengths": [
+        129
+      ],
+      "slots": [
+        0
+      ],
+      "C": 64,
+      "flags": 1,
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "lengths": [
+        129
+      ],
+      "slots": [
+        0
+      ],
+      "C": 64,
+      "flags": 2,
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "lengths": [
+        129
+      ],
+      "slots": [
+        0
+      ],
+      "C": 64,
+      "flags": 3,
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "lengths": [
+        33,
+        65
+      ],
+      "slots": [
+        1,
+        0
+      ],
+      "C": 32,
+      "flags": 0,
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "lengths": [
+        33,
+        65
+      ],
+      "slots": [
+        1,
+        0
+      ],
+      "C": 32,
+      "flags": 1,
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "lengths": [
+        33,
+        65
+      ],
+      "slots": [
+        1,
+        0
+      ],
+      "C": 32,
+      "flags": 2,
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "lengths": [
+        33,
+        65
+      ],
+      "slots": [
+        1,
+        0
+      ],
+      "C": 32,
+      "flags": 3,
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "lengths": [
+        33,
+        65
+      ],
+      "slots": [
+        1,
+        0
+      ],
+      "C": 64,
+      "flags": 0,
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "lengths": [
+        33,
+        65
+      ],
+      "slots": [
+        1,
+        0
+      ],
+      "C": 64,
+      "flags": 1,
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "lengths": [
+        33,
+        65
+      ],
+      "slots": [
+        1,
+        0
+      ],
+      "C": 64,
+      "flags": 2,
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "lengths": [
+        33,
+        65
+      ],
+      "slots": [
+        1,
+        0
+      ],
+      "C": 64,
+      "flags": 3,
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "lengths": [
+        31,
+        0,
+        33
+      ],
+      "slots": [
+        1,
+        -1,
+        0
+      ],
+      "C": 32,
+      "flags": 0,
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "lengths": [
+        31,
+        0,
+        33
+      ],
+      "slots": [
+        1,
+        -1,
+        0
+      ],
+      "C": 32,
+      "flags": 1,
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "lengths": [
+        31,
+        0,
+        33
+      ],
+      "slots": [
+        1,
+        -1,
+        0
+      ],
+      "C": 32,
+      "flags": 2,
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "lengths": [
+        31,
+        0,
+        33
+      ],
+      "slots": [
+        1,
+        -1,
+        0
+      ],
+      "C": 32,
+      "flags": 3,
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "lengths": [
+        31,
+        0,
+        33
+      ],
+      "slots": [
+        1,
+        -1,
+        0
+      ],
+      "C": 64,
+      "flags": 0,
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "lengths": [
+        31,
+        0,
+        33
+      ],
+      "slots": [
+        1,
+        -1,
+        0
+      ],
+      "C": 64,
+      "flags": 1,
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "lengths": [
+        31,
+        0,
+        33
+      ],
+      "slots": [
+        1,
+        -1,
+        0
+      ],
+      "C": 64,
+      "flags": 2,
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "lengths": [
+        31,
+        0,
+        33
+      ],
+      "slots": [
+        1,
+        -1,
+        0
+      ],
+      "C": 64,
+      "flags": 3,
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "lengths": [
+        31,
+        33
+      ],
+      "slots": [
+        -1,
+        0
+      ],
+      "C": 32,
+      "flags": 0,
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "lengths": [
+        31,
+        33
+      ],
+      "slots": [
+        -1,
+        0
+      ],
+      "C": 32,
+      "flags": 1,
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "lengths": [
+        31,
+        33
+      ],
+      "slots": [
+        -1,
+        0
+      ],
+      "C": 32,
+      "flags": 2,
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "lengths": [
+        31,
+        33
+      ],
+      "slots": [
+        -1,
+        0
+      ],
+      "C": 32,
+      "flags": 3,
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "lengths": [
+        31,
+        33
+      ],
+      "slots": [
+        -1,
+        0
+      ],
+      "C": 64,
+      "flags": 0,
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "lengths": [
+        31,
+        33
+      ],
+      "slots": [
+        -1,
+        0
+      ],
+      "C": 64,
+      "flags": 1,
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "lengths": [
+        31,
+        33
+      ],
+      "slots": [
+        -1,
+        0
+      ],
+      "C": 64,
+      "flags": 2,
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "lengths": [
+        31,
+        33
+      ],
+      "slots": [
+        -1,
+        0
+      ],
+      "C": 64,
+      "flags": 3,
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "variant": "N",
+      "reference": "same_C_all_optimized",
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "variant": "R",
+      "reference": "same_C_all_optimized",
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "variant": "RP",
+      "reference": "same_C_all_optimized",
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "variant": "A",
+      "reference": "same_C_all_optimized",
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "variant": "A_no_R",
+      "reference": "same_C_all_optimized",
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "variant": "A_no_P",
+      "reference": "same_C_all_optimized",
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "production_private_pv": 2,
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "production_private_pv": 4,
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "frozen_S2_state_conv_bitwise": true
+    },
+    {
+      "comparison": "A/N_cross_C",
+      "nrms_limit": 0.02,
+      "errors": [
+        {
+          "bitwise": false,
+          "finite": true,
+          "nrms": 0.0019283988513052464,
+          "max_abs": 0.00048828125
+        },
+        {
+          "bitwise": false,
+          "finite": true,
+          "nrms": 0.0007659235852770507,
+          "max_abs": 0.0018153190612792969
+        }
+      ]
+    }
+  ],
+  "performance_samples": 0,
+  "same_C_contract": "bitwise output and complete canonical state",
+  "cross_C_contract": "finite and NRMS <= 0.02, declared before sampling"
+}

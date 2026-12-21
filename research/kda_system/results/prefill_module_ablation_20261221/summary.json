@@ -1,0 +1,80 @@
+[
+  {
+    "module": "register",
+    "baseline": "N",
+    "candidate": "R",
+    "baseline_ms": 8.3078185,
+    "candidate_ms": 6.532972,
+    "paired_speedup": 1.2615383600007921,
+    "latency_reduction_pct": 20.731700936991547,
+    "saved_ms": 1.6643480000000004,
+    "aa_median_pct": 2.857350420817288,
+    "aa_max_pct": 4.380839700283956,
+    "pairs": 3
+  },
+  {
+    "module": "operand_gemm",
+    "baseline": "R",
+    "candidate": "RP",
+    "baseline_ms": 6.3627605,
+    "candidate_ms": 5.121554,
+    "paired_speedup": 1.2423495876446877,
+    "latency_reduction_pct": 19.507358480646886,
+    "saved_ms": 1.2412065000000005,
+    "aa_median_pct": 3.225653964558567,
+    "aa_max_pct": 4.374603585697345,
+    "pairs": 3
+  },
+  {
+    "module": "chunk_window",
+    "baseline": "RP",
+    "candidate": "A",
+    "baseline_ms": 5.1122025,
+    "candidate_ms": 4.502115,
+    "paired_speedup": 1.1355113096844485,
+    "latency_reduction_pct": 11.933946278536512,
+    "saved_ms": 0.6100875000000006,
+    "aa_median_pct": 0.2557735048410649,
+    "aa_max_pct": 3.702822892879019,
+    "pairs": 3
+  },
+  {
+    "module": "total",
+    "baseline": "N",
+    "candidate": "A",
+    "baseline_ms": 8.268898,
+    "candidate_ms": 4.719376,
+    "paired_speedup": 1.7521168052725615,
+    "latency_reduction_pct": 42.926179522349905,
+    "saved_ms": 3.5495220000000005,
+    "aa_median_pct": 0.4147465772864206,
+    "aa_max_pct": 2.888555516633265,
+    "pairs": 3
+  },
+  {
+    "module": "register_at_A",
+    "baseline": "A_no_R",
+    "candidate": "A",
+    "baseline_ms": 5.2275135,
+    "candidate_ms": 4.66388,
+    "paired_speedup": 1.1229196761115952,
+    "latency_reduction_pct": 10.946435326277026,
+    "saved_ms": 0.5751435000000003,
+    "aa_median_pct": 2.4223043052818714,
+    "aa_max_pct": 3.167354826483514,
+    "pairs": 3
+  },
+  {
+    "module": "operand_gemm_at_A",
+    "baseline": "A_no_P",
+    "candidate": "A",
+    "baseline_ms": 6.5047375,
+    "candidate_ms": 4.6664829999999995,
+    "paired_speedup": 1.383798140912546,
+    "latency_reduction_pct": 27.735124767507646,
+    "saved_ms": 1.7974015000000003,
+    "aa_median_pct": 1.835184839053098,
+    "aa_max_pct": 6.831153326232069,
+    "pairs": 3
+  }
+]

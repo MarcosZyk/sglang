@@ -1,0 +1,9 @@
+{
+  "capture_sha256": "e9a54063e86eae08e5ac2650ca08d59c5776f5ffb16c5414ab314fcf1111e8ec",
+  "canonical_capture": "/workspace/research/kda_system/inputs/fixtures/prefill_module_l4096.pt",
+  "original_capture_symlink": "/workspace/research/kda_system/build/runs/prefill_module_ablation_20261221_run0/load0/captures/l0_s1/prefill.pt",
+  "bytes": 239891004,
+  "scope": "one real layer1 projected input, B1/L4096, model revision e1df551a447157d4658b573f9a695d57658590e9",
+  "git_policy": "large .pt artifact retained on AMX, ignored by Git",
+  "replay_command": "python research/kda_system/bench/diagnose_prefill.py --config research/kda_system/results/prefill_module_ablation_20261221/config.json --capture /workspace/research/kda_system/inputs/fixtures/prefill_module_l4096.pt --dest /workspace/research/kda_system/build/runs/NEW_RUN --isolation-dir ACTIVE_ISOLATION_DIR"
+}
