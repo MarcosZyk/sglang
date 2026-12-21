@@ -11,9 +11,9 @@
 | 主对照节点 | 数据流 | C | W | pv | 核内策略 | 对应直接增量 |
 |---|---|---:|---:|---:|---|---|
 | G | 当前 GPU-flow V7 | 64 | 全调用中间量 | GPU 原任务划分 | 当前基线 | 起点 |
-| N64 / Naive | head-owned、chunk-serial direct residual solve | 64 | 1 | 1 | 合格通用实现 | G→N64：§4.1 数据流改造 |
-| A32 / Arch-aware | 同 N64 | 32 | W* | 1 | 完整单核优化包 | N64→A32：§4.2 微架构协同 |
-| V32 / Multi-core | 同 A32 | 同 A32 | 同 A32 | 2 | 延续 A32 的策略，适配 value 分片宽度 | A32→V32：§4.3 head 内多核 |
+| N64 / Naive | head-owned、chunk-serial direct residual solve | 64 | 1 | 1 | 合格通用实现 | G→N64：直接残差算法与串行数据流 |
+| A32 / Arch-aware | 同 N64 | 32 | W* | 1 | 完整单核优化包 | N64→A32：§3.4 微架构协同 |
+| V32 / Multi-core | 同 A32 | 同 A32 | 同 A32 | 2 | 延续 A32 的策略，适配 value 分片宽度 | A32→V32：value 分片并行 |
 
 第二步的完整优化包包括：
 
@@ -37,11 +37,11 @@ G→N64 是整个算法/表示/dataflow 包的收益，包含直接残差三角�
 
 | 模块 | 输入→输出 | 现行实现位置 | 拆解原则 |
 |---|---|---|---|
-| 输入准备 | Q/K/g→归一化 FV32 q/k/alpha | private.cpp 的 norm_row_vecnorm、prepare | 各 serial 节点共用相同公式/舍入和实现，不把公共质量变化藏入 ablation |
-| 系数构造 | q/k/alpha/beta→a、coeff | cache_helpers.inc 的 kc_coeff_regs | 可替换联合寄存器版本；a 为 FV32，coeff 在规定边界转 BF16 |
+| 输入准备 | Q/K/g→归一化 FP32 q/k/alpha | private.cpp 的 norm_row_vecnorm、prepare | 各 serial 节点共用相同公式/舍入和实现，不把公共质量变化藏入 ablation |
+| 系数构造 | q/k/alpha/beta→a、coeff | cache_helpers.inc 的 kc_coeff_regs | 可替换联合寄存器版本；a 为 FP32，coeff 在规定边界转 BF16 |
 | 输入/尾键 producer | q/k/alpha→rb、wb、tail | kc_incoming_bf16、paired_weight | 不依赖 incoming state，可提前准备 W 个 chunk |
 | 入态预测 | S→state_b；rb×state_b→X/Y | pack_state_rows、consume 第一个 BRGEMM | 合并/拆开 GEMM 与 state packing 是独立开关 |
-| 直接三角求解 | a、X、V、beta→FV32 delta | kc_solve_128、solve64/32 | 同 chunk 行间有依赖；value 列独立 |
+| 直接三角求解 | a、X、V、beta→FP32 delta | kc_solve_128、solve64/32 | 同 chunk 行间有依赖；value 列独立 |
 | 局部读出 | coeff、delta_b、Y→输出 | pack_b、consume 第二个 BRGEMM | 保留 BF16 边界及 add=true 语义 |
 | 状态推进 | delta_t、wb、tail、S→新 S | blocked_delta、decay、第三个 BRGEMM | 下一 chunk 的入态预测必须等此模块结束 |
 
@@ -58,21 +58,100 @@ S_next = S * tail + BF16(delta^T) * BF16(W)
 
 其中 delta solve 的 FMA/归约顺序、padding 和实际 m 均属于数值契约；不能因某个“朴素”路径改用另一套数学或精度而宣称硬件收益。
 
-## 3. N64：合格通用参考的具体约束
+## 3. N 的具体实现与 N→A 的增量设计
 
-N64 保留 native 的直接残差求解和即时 output/state update，不构造完整逆、U/Z 或跨 chunk snapshots。它使用四次 BF16 CPUBlas BRGEMM：Kbar×S^T、Qbar×S^T、局部读出、state update。
+### 3.1 N 的定义
 
-所有 serial 节点共同保留：持久 caller/worker scratch、完整预热、相同状态布局、相同输出初始化策略、相同 FTZ、公共 norm/gate/conv/MoE/pool、相同 P-worker 入口和绑定。通用参考同样使用优化库和正常编译器向量化，不用 scalar-only、关闭优化、volatile 或人为 barrier 构造慢基线。
+N 是以 request/head 为 owner 的常规 chunked CPU 实现：C64、W1、pv1，BF16 Q/K/V 与矩阵 operands、FP32 系数求解和 recurrent state。直接三角求解、即时 readout 与 state update 已属于 N 的算法；不再构造 GPU 的完整逆、U/Z 变换或全序列 state snapshots。
 
-N64 的微内核替代：
+P64/B1/H32 时保持公共64-worker入口，32个head owner在两个物理组各16个；每个owner独占完整128×128 FP32 state并沿chunk顺序推进。其余worker的正常region入口/结束开销保留。N和A保持相同owner映射，pv1阶段不裁团队。
 
-- 系数：两个规范的 KK/QK 扫描；与 native 保持同一 j/d 顺序、乘积和归约边界。两个扫描包含重复 decay 计算，这是所比较的真实设计成本。
-- solve：普通 i→j→value 的行更新循环，以正常 SIMD/FMA 实现；不强制写内存，也不阻止编译器保留临时结果。
-- producer：数学结果写入持久 FV32 scratch，再在规定位置转 BF16；B operand 使用 CPUBlas 的正常 pack。转置采用正常分块实现，不能插入嵌套线程组。
-- state_b：每 chunk 只 pack 一次，供两次 incoming GEMM 共用。不能为“4→3”对照故意 pack 两次。
-- readout/state update：通用库也可直接 add=true；这是合格参考的公共能力，不强加额外加法 pass 再把省掉它列为独享贡献。
+N 使用正常向量化、BF16 CPUBlas pack/BRGEMM、持久workspace和add=true；公共norm/gate/conv、FTZ、pool、MoE、输出初始化与线程环境一致。这些是合格CPU实现的质量底线，不作为N→A增量。
 
-阶段性 scratch 的扩容均在计时前完成。通用参考确实需要的中间缓冲和 pass 保留，但不能额外复制与数学/布局无关的数据。
+### 3.2 每个 chunk 的执行顺序
+
+```text
+for each assigned (request, head):
+    S = caller state[slot, head]             # canonical FP32 [V,K]
+    for chunk in temporal_order(C=64):
+        q, k, alpha = normalize_and_exp(...) # common with A
+        Kbar, Qbar, a, coeff, Wtail, tail = prepare_reference(...)
+        Kbar_b, Qbar_b, coeff_b, Wtail_b = convert_and_pack_reference(...)
+        state_b = transpose_convert_pack(S) # once; shared by X/Y
+
+        X = BRGEMM(Kbar_b, state_b)
+        Y = BRGEMM(Qbar_b, state_b)
+        delta = solve_row_loop(a, X, V, beta)
+
+        delta_b, delta_t = convert_and_pack_delta_reference(delta)
+        Y += BRGEMM(coeff_b, delta_b)         # add=true
+        store_BF16_output(Y)
+        S *= tail                           # along the K dimension
+        S += BRGEMM(delta_t, Wtail_b)        # add=true
+```
+
+四次BRGEMM的(M,N,K)依次为(m,128,128)、(m,128,128)、(m,128,64)、(128,128,64)。m是有效chunk长度；系数/operand的padding与leading dimension显式处理，不读未初始化尾部。
+
+state始终是caller的canonical [V,K]，更新就地完成；transpose/packed副本只服务当前chunk。每个chunk消费完成后才进入下一chunk，W1只保留一份当前准备结果。输入/输出仍随L增长，中间recurrence workspace按C而不是全序列长度保留。
+
+### 3.3 N 的三类普通 helper
+
+**系数：一次生成 weighted key，做两个普通 dot。**
+
+N自然复用每对(i,j)的decay和weighted key。两个普通dot共用同一weighted key，不额外重复decay计算。
+
+```text
+for i in 0..m-1:
+    decay[:] = 1
+    for j in i..0:
+        if j < i: decay[:] *= alpha[j+1, :]
+        weighted_key[:] = k[j, :] * decay[:]
+        coeff[i,j] = dot_reference(q[i, :], weighted_key[:])
+        if j < i:
+            a[i,j] = beta[i] * dot_reference(k[i, :], weighted_key[:])
+```
+
+weighted_key是持久的D128 FP32 scratch，每次覆盖；两个dot共用它，不保留C×C×D矩阵。dot_reference采用正常向量FMA与归约，保持现行coeff的lane/累加顺序，避免把不同浮点公式当作优化。编译器可正常inline、向量化和提升load；不以volatile、禁止优化或人为函数屏障保证N更慢。
+
+**求解：普通行更新循环。**
+
+```text
+for i in 0..m-1:
+    delta[i, :] = beta[i] * (FP32(V[i, :]) - X[i, :])
+    for j in 0..i-1:
+        delta[i, :] = fma(-a[i,j], delta[j, :], delta[i, :])
+```
+
+内层value轴正常SIMD；没有固定RV128的八寄存器特化。FMA和j顺序与A一致。编译器是否已保留delta行由生成代码决定，不强制每个j写内存；若形成等价代码，如实记录。
+
+**operand：普通数学结果、转换和通用布局处理。**
+
+Kbar/Qbar/Wtail先按数学定义生成FP32 chunk结果，再在与A相同的边界转BF16。需要VNNI的B operand由CPUBlas正常pack；state和delta用正常分块convert/transpose，不引入嵌套线程组。只分配真正需要的中间量，全部跨调用复用，禁止逐chunk构造Tensor或vector。
+
+state只pack一次用于两个incoming GEMM，delta_b只pack一次用于局部readout。delta_t是普通BF16转置后的A operand，不做VNNI B packing。readout和state update都保留正常add=true，N不额外增加全矩阵加法pass。
+
+### 3.4 N→A：三个协同设计模块、一次完整增量
+
+A的初始配置为C32/W8/pv1，仍由一个worker独占完整head。优化包覆盖下表六个具体改变，论文按三类硬件边界组织，主ablation只测一次N→A。
+
+| 论文模块 | N 的具体方式 | A 的具体改变 | 所改善的计算/访问 |
+|---|---|---|---|
+| ZMM循环组织：系数 | weighted key写FP32 scratch，两个普通dot | kc_coeff_regs在一次扫描中联算KK/QK，提升当前q/k行与decay的寄存器复用 | 减少weighted key中间写读和重复dot遍历；不是靠N重复decay来制造收益 |
+| ZMM循环组织：solve | 常规i→j→value行更新 | kc_solve_128保持当前delta行的八个向量，在内层j上更新，收尾写回 | 控制活跃行访问，暴露独立value FMA链；先前delta行仍需加载 |
+| Vector→AMX operand桥接 | FP32数学结果→BF16→通用pack/transpose | kc_incoming_bf16、paired_weight、pack_state_rows、pack_b、blocked_delta直接生成消费布局 | 消除部分中间materialization与独立转换/布局pass，保留真实memory store/load |
+| Vector→AMX GEMM组织 | 两次incoming＋readout＋update，共四次BRGEMM | 堆叠Kbar/Qbar，合并成一次incoming，共三次BRGEMM | 减少调用与阶段切换；N/A都只pack一次state |
+| 缓存与chunk粒度 | C64 | C32 | 每块coeff/solve的二次工作减少，scratch缩小；每token的固定state pack/update次数同时增加 |
+| 缓存与阶段排序 | W1，每块prepare后立即consume | W8，准备一窗再连续消费 | 增强连续消费的时间局部性；每chunk state访问次数保留，未合并成八chunk大GEMM |
+
+这三类设计在同一个mixed vector/matrix循环中协同：寄存器循环减少中间访问，producer决定AMX实际输入布局，C/W决定这些数据何时被生产和消费。主证据是完整N64→A32的直接净收益，不要求六项分别显著，不把六个局部比值相乘。
+
+C32会将按全序列计的块内coeff/solve工作由近似O(L*C)降低，但使固定state维护更频繁；其收益同时来自工作量和缓存形状，不能单独包装成已证实的L1冲突消除。W8可能改善消费、也可能扩大footprint及增加准备结果等待；完整配置的净收益必须实测。
+
+A32是完整head、RV128：现行native数组payload在C32/W8下为456KiB，不把双worker的376.5KiB提前计入单核贡献。A的实际capacity还包括已缓存配置/stack等，不能仅凭此账本声称已驻留L1/L2。
+
+N与A的BF16边界、归一化、直接三角算法和state布局一致；C变化带来的舍入差异按跨C数值合同验收。同C的helper替代先核对输出/state，不能在采样后临时更改阈值。
+
+第三步A→V沿用完整优化包及C/W，仅将RV128切为两个RV64 state/value分片，按预算分配任务；不能顺带更换producer、W或公共环境再宣称纯多核收益。
 
 ## 4. 可选诊断开关：不拆分主表的第二次增量
 
@@ -80,9 +159,9 @@ N64 的微内核替代：
 
 | 开关 | native | 唯一替代 | 可以回答什么 |
 |---|---|---|---|
-| coeff | 当前 kc_coeff_regs | 同精度的分离 KK/QK 扫描 | 联合扫描和寄存器组织的组合收益；不能单独归为 24-ZMM |
+| coeff | 当前 kc_coeff_regs | 同精度、共享weighted key的两个普通dot | 联合扫描和寄存器组织的组合收益；不能单独归为 24-ZMM |
 | solve | 当前活跃行驻留版本 | 正常编译的行更新参考 | 特化前代循环的净收益；若编译器生成等价循环，如实报告 |
-| producer | 直接 BF16/packed producer | 持久 FV32 materialize→转换→通用 pack/transpose | 消除中间 pass 的模块组收益 |
+| producer | 直接 BF16/packed producer | 持久 FP32 materialize→转换→通用 pack/transpose | 消除中间 pass 的模块组收益 |
 | incoming | 1 次 2m×RV×D BRGEMM | 2 次 m×RV×D BRGEMM | 4→3 调用组织的净收益；state_b 始终只 pack 一次 |
 
 producer 包含 rb、wb、state_b、delta_b、delta_t 的生成；若它显示明显收益，再按实际疑问只拆 state pack 与其余 producer，初始不做五路 producer 全矩阵。coeff 的联合计算和寄存器驻留也是耦合模块，不先造不合理的“只保留 24 个寄存器”对照。
@@ -148,7 +227,7 @@ objdump -d -C --no-show-raw-insn --start-address=0x17ff0 --stop-address=0x182f9 
 - ZMM→TMM 通过 memory operand 交换，仍有 store/load。称“融合转换/打包，消除中间 materialization/pass”，不称无内存交换的“零拷贝”。
 - rb、coeff 是普通 row-major BF16 A operands；state_b、delta_b、wb 是 VNNI B operands；delta_t 是普通 BF16 delta^T A operand。不能把所有转置输出统称 VNNI。
 - 3-BRGEMM 对比 4-BRGEMM 减少一次调用和切换；两种实现均可复用一次 state packing，不能声称源 state pack 次数天然减半，也不能据此给出 AMX 物理加载量减半。
-- add=true 仍由 backend 加载/存储 FV32 C；它省掉显式单独加法 pass，不表示跨函数保留 TMM accumulator。state decay 的独立扫描仍存在。
+- add=true 仍由 backend 加载/存储 FP32 C；它省掉显式单独加法 pass，不表示跨函数保留 TMM accumulator。state decay 的独立扫描仍存在。
 - C64/pv1 的 delta 行 stride512B 访问 64-set L1D 中的 8 个 set，每列面板分别占 8 ways；C32 为 4 ways。单靠这个模型，C64 自身也没有超过 12 ways，不能推出 C32“零冲突”。C32/pv2 的 row stride 是256B，对应16个 set。并存的数组、base alignment、stack 和 state 都影响实际冲突。
 - sizeof(Prepared) 可由数组和 alignas64 核实；PrepWork/RowWork 的 sizeof 是 vector 对象大小，不是 heap payload。堆分配容量、64B 对齐、compiler stack 和 JIT scratch另行记录，不能把所有数组都称已 64B 对齐或已驻留 L1。
 
@@ -166,13 +245,13 @@ private window payload = W*Prepared(C)
 
 | 几何 | state | RowWork | PrepWork | window | 合计 KiB |
 |---|---:|---:|---:|---:|---:|
-| C64/RV128/W1 | 64 | 160 | 112 | 72.5 | 408.5 |
+| native C64/RV128/W1 | 64 | 160 | 112 | 72.5 | 408.5 |
 | C32/RV128/W1 | 64 | 96 | 52 | 30.5 | 242.5 |
 | C32/RV128/W8 | 64 | 96 | 52 | 244 | 456 |
 | C32/RV64/W1 | 32 | 48 | 52 | 30.5 | 162.5 |
 | C32/RV64/W8 | 32 | 48 | 52 | 244 | 376.5 |
 
-§4.2 的 single-owner 示例用 RV128；376.5 KiB 应放在 §4.3 的双 worker 示例。小于 L2 容量只支持容量可容纳，不能证明实际 residency；执行中 prep/consume 的活跃集合也不同，payload 求和不是各步 L1 工作集。
+本表是现行native结构的payload；N的普通producer另有合理的FP32/转换scratch，不能把408.5KiB直接当作尚未实现的N工作集，需在实施时按真实capacity记录。N/A 的 single-owner 示例用 RV128；376.5 KiB 属于 V 的双 worker 示例。小于 L2 容量只支持容量可容纳，不能证明实际 residency；执行中 prep/consume 的活跃集合也不同，payload 求和不是各步 L1 工作集。
 
 W8 预热后再切 W1，capacity 可能仍保留 W8 高水位。比较 latency 可如实保留这项共同初始化；宣称 W1 降低实际分配内存需要固定模式独立容量账本，不自动追加模型加载。
 
