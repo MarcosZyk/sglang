@@ -66,7 +66,8 @@ if FLOW:
     GOP=torch.ops.kda_paper_gpu_v7
 PREFIX=None
 SAFE_GATE=False
-FLOW_OUTER=None
+FLOW_INPUTS=None
+FLOW_SOURCES=None
 def counters():
     result={"native":OP.growth()}
     if FLOW:result.update(G=GOP.growth(),G_initialized_bytes=GOP.initialized_bytes())
@@ -92,13 +93,27 @@ def operands(outer):
     else:gate.mul_(factor).sigmoid_().mul_(a[15])
     beta=raw_beta.float().reshape(T,H).sigmoid_()
     return [q,k,v,gate,beta,state,idx,cu],conv
-def refresh_flow_inputs():
-    global PREFIX
-    values,_=operands(FLOW_OUTER)
-    PREFIX=values[3].clone()
-    chunks=PREFIX.view(-1,64,values[0].shape[1],128)
-    for i in range(1,64):chunks[:,i].add_(chunks[:,i-1])
-    return values
+def init_flow_buffers(values):
+    global PREFIX,FLOW_INPUTS,FLOW_SOURCES
+    T,H,D=values[0].shape
+    assert values[0].stride(0)==3*H*D
+    assert values[1].data_ptr()-values[0].data_ptr()==H*D*2
+    assert values[2].data_ptr()-values[0].data_ptr()==2*H*D*2
+    source=values[0].as_strided((T,3*H*D),(3*H*D,1),values[0].storage_offset())
+    packed=torch.empty_like(source)
+    q,k,v=[x.view(T,H,D) for x in packed.split(H*D,dim=1)]
+    gate=torch.empty_like(values[3]);beta=torch.empty_like(values[4])
+    prefix=torch.empty_like(PREFIX)
+    FLOW_SOURCES=(source,values[3],values[4],PREFIX)
+    FLOW_INPUTS=[q,k,v,gate,beta,*values[5:]]
+    PREFIX=prefix
+    return packed
+def refresh_flow_inputs(packed):
+    packed.copy_(FLOW_SOURCES[0])
+    FLOW_INPUTS[3].copy_(FLOW_SOURCES[1])
+    FLOW_INPUTS[4].copy_(FLOW_SOURCES[2])
+    PREFIX.copy_(FLOW_SOURCES[3])
+    return FLOW_INPUTS
 def error(value,reference):
     x=value.float();r=reference.float();d=x-r
     return {"bitwise":torch.equal(value,reference),"finite":bool(torch.isfinite(x).all()),
@@ -181,9 +196,8 @@ def functional(capture,dest):
     return values,full
 @torch.inference_mode()
 def functional_flow(capture,dest):
-    global PREFIX,SAFE_GATE,FLOW_OUTER
+    global PREFIX,SAFE_GATE
     outer=torch.load(capture,weights_only=False)["args"]
-    FLOW_OUTER=outer
     values,_=operands(outer)
     assert values[0].shape[0]%64==0 and values[6].numel()==1
     PREFIX=values[3].clone()
@@ -223,16 +237,20 @@ with torch.inference_mode():
     if args.functional_only:sys.exit(0)
     assert list(values[0].shape)==[4096,32,128] and values[6].numel()==1
     output=torch.empty(values[0].shape,dtype=torch.bfloat16);state=torch.empty_like(values[5])
+    packed=init_flow_buffers(values) if FLOW and CFG.get("fresh_inputs_before_arm") else None
     audits={}
     for name in VARIANTS:
-        for _ in range(2):replay(values,name,output,state)
+        for _ in range(2):
+            current=refresh_flow_inputs(packed) if packed is not None else values
+            replay(current,name,output,state)
         state.copy_(values[5])
         audit=OP.audit_out(*values[:5],state,*values[6:],output,*(VARIANTS["N"] if name=="G" else VARIANTS[name])).tolist()
         assert [r[0] for r in audit]==placement["worker_cpus"] and all(r[1]==1 for r in audit)
         assert sum(r[2] for r in audit)==32 and sum(r[3] for r in audit)==32*((4096+VARIANTS[name][0]-1)//VARIANTS[name][0])
         assert [sum(r[2] for r in audit if r[0]//40==g) for g in range(3)]==[0,16,16]
         audits["binding_after_G_via_N_audit" if name=="G" else name]=audit
-        replay(values,name,output,state)
+        current=refresh_flow_inputs(packed) if packed is not None else values
+        replay(current,name,output,state)
     baseline_growth=counters();samples=[];paired=[]
     before={"loadavg":Path("/proc/loadavg").read_text().strip(),"unix":time.time()}
     for module,base,candidate in EDGES:
@@ -242,7 +260,7 @@ with torch.inference_mode():
                 require_live(args.isolation_dir)
             arm=[]
             for role,name in (("A1",base),("C",candidate),("A2",base)):
-                current=refresh_flow_inputs() if FLOW and CFG.get("fresh_inputs_before_arm") else values
+                current=refresh_flow_inputs(packed) if packed is not None else values
                 _,_,ms=replay(current,name,output,state)
                 assert counters()==baseline_growth,(module,name,"workspace growth")
                 # No phase clocks or reductions run inside the main kernel timer.
@@ -277,7 +295,7 @@ with torch.inference_mode():
         "batch":1,"length":4096,"heads":32,"active_head_owners":32,"workers_created":64,
         "cpu_plan":placement,"capture":str(capture),"capture_sha256":sha(capture),
         "timer":"C++ run_out body: validation, common output zeroing, prepare, consume, dispatch/end synchronization; excludes upstream conv/gate, state reset, Python/C10",
-        "cache_policy":("fresh common upstream conv/gate/prefix before every arm, outside kernel timer" if FLOW and CFG.get("fresh_inputs_before_arm") else "normal prefill; persistent workers/workspace; identical state reset before every arm"),
+        "cache_policy":("overwrite fixed QKV/activated-gate/beta/prefix buffers before every arm, outside kernel timer" if FLOW and CFG.get("fresh_inputs_before_arm") else "normal prefill; persistent workers/workspace; identical state reset before every arm"),
         "workspace_growth_main":({k:v-baseline_growth[k] for k,v in counters().items()} if FLOW else counters()["native"]-baseline_growth["native"]),
         "samples":len(samples),"pairs":len(paired),"sampling":"3 A/C/A per direct edge, one process; no dropped samples",
         "source_commit":CFG["source_commit"],
@@ -295,7 +313,9 @@ with torch.inference_mode():
             G_workspace="unchanged canonical large-array cache; ordinary library scratch construction remains timed",
             prefix_policy="upstream chunk64 FP32 sum excluded, same as existing prefill recurrence boundary",
             G_binding_audit="N audit after G warm call checks common team binding; not a G work-count measurement",
-            model_loads=0,fresh_inputs_before_arm=bool(CFG.get("fresh_inputs_before_arm")))
+            model_loads=0,fresh_inputs_before_arm=bool(CFG.get("fresh_inputs_before_arm")),
+            input_refresh="persistent buffers, no per-arm tensor/storage creation",
+            working_input_storage_ptrs=[x.untyped_storage().data_ptr() for x in FLOW_INPUTS[:5]] if packed is not None else None)
     if args.isolation_dir:require_live(args.isolation_dir)
     write(DEST/"provenance.json",provenance)
     print("PREFILL_MODULE_ABLATION_COMPLETE",summary,flush=True)

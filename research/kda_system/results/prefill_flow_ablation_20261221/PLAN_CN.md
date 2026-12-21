@@ -8,7 +8,7 @@ prefix 是上游 gate_stage 的 chunk64 FP32顺序累加结果，按现有 prefi
 
 先在计时外验证 G run_out 与 canonical core_prefill_prefix 输出/state逐位一致，N/A相对G均finite且NRMS≤0.02（采样前声明）。每次主调用重置相同state、计时后核对输出/state和persistent workspace/initialized bytes无增长。
 
-首轮 warm 回放中，A 在 N→A/G→A 两个对照的中位延迟为4.682/5.252 ms，相差约12.2%。据此统一每次主调用前的上游输入准备：重新执行同一captured projected input的conv/gate/beta和chunk64 prefix，再重置相同state；这些步骤均在C++ kernel时钟之外。该对照针对实际出现的入口状态差异，不是默认冷缓存协议。N/A也统一准备但不消费prefix，G→N仍不计被省去的上游prefix时间。
+首轮 warm 回放中，A 在 N→A/G→A 两个对照的中位延迟为4.682/5.252 ms，相差约12.2%。据此统一每次主调用前的输入准备。逐次重建conv/gate tensor的诊断轮引入大块分配并增加波动，因此最终只使用持久buffer：一次计算captured QKV/activated gate/beta和chunk64 prefix，之后每臂仅将相同数据写回固定buffer，再重置相同state；这些步骤均在C++ kernel时钟之外。该对照针对实际出现的入口状态差异，不是默认冷缓存协议。N/A也统一准备但不消费prefix，G→N仍不计被省去的上游prefix时间。
 
 修正后只再跑三条直接边 G→N、N→A、G→A，各3 A/C/A、每臂一次，27个主样本全量保存。由同一回放进程执行，64个worker逐核绑定到后两物理组各32核，预留全部SMT兄弟；N/A实际32head owner，各组16个。G仍保留原staged任务划分，不将N的绑定审计误报为G活跃任务数。
 
