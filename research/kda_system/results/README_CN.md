@@ -1,8 +1,10 @@
 # 保留结果及使用范围
 
+当前Prefill单负载主对照见[共同BRGEMM合并后的G→N→A](prefill_common_merge_20261221/REPORT_CN.md)：P64/B1/L4096，N=C64/W1/flags4、A=C32/W8/flags3，合并作为公共底座。G→N **1.317×**、N→A **1.725×**、直接G→A **2.183×**；新旧N输出/state逐位一致。复用已验证native.so，零模型加载，27主样本全部保存，数值/零增长/实际flags与绑核/恢复通过。旧边界保持原值，不将跨轮微小变化归因合并，不拼接局部比值。本轮未重跑内部消融或论文多长度矩阵。
+
 新增 [Prefill operand / BRGEMM 拆分收益](prefill_pack_gemm_split_20261221/REPORT_CN.md)：P64/B1/L4096、寄存器保持开启，C64/W1与C32/W8下仅operand优化为 **1.265×/1.357×**，仅合并incoming BRGEMM为 **1.005×/0.974×**，没有稳定正收益。先合并后再加入operand仍获 **1.258×/1.341×**，支持第二模块主要来自vector→AMX生成/转换/布局处理。单进程零模型加载、8边72主样本全量保存，功能/零增长/绑定/恢复通过，原canonical.so哈希不变；不与旧局部数据拼接总收益，不宣称其它shape上矩阵合并无收益。
 
-新增 [Prefill G→N、N→A 直接收益](prefill_flow_ablation_20261221/REPORT_CN.md)：P64/B1/L4096 的同一真实层输入，G→N **1.314×**、N→A **1.706×**、直接G→A **2.187×**。G为CPU/AMX上的canonical GPU flow；N/A保持每head单worker，第二步为寄存器、operand/GEMM、C/W优化包。固定输入buffer逐次覆盖，最终27个C++主样本全量保留，数值/零增长/绑定/恢复通过；前两轮入口诊断单独标记。该单点支持G→N有效，不替代多长度论文矩阵或layer/model实验，也不把局部比值相乘。
+旧边界 [Prefill G→N、N→A 直接收益](prefill_flow_ablation_20261221/REPORT_CN.md)：P64/B1/L4096 的同一真实层输入，G→N **1.314×**、N→A **1.706×**、直接G→A **2.187×**。G为CPU/AMX上的canonical GPU flow；N/A保持每head单worker，第二步为寄存器、operand/GEMM、C/W优化包。固定输入buffer逐次覆盖，最终27个C++主样本全量保留，数值/零增长/绑定/恢复通过；前两轮入口诊断单独标记。该单点支持G→N有效，不替代多长度论文矩阵或layer/model实验，也不把局部比值相乘。
 
 新增 [Prefill N→A 三模块内部消融](prefill_module_ablation_20261221/REPORT_CN.md)：P64/B1/L4096 的真实首层输入，完整 C++ recurrence 直接收益1.752×；寄存器、operand/GEMM、C/W逐步增量降延迟20.73%/19.51%/11.93%。完整 A 上前两模块净作用为10.95%/27.74%，反映 C 改变后的交互。一次 warm-only 模型捕获、一个回放进程、六条边各3 A/C/A，54个主样本全部保留；同C逐位、跨C数值、零增长、64-worker/32-owner均衡绑定和隔离恢复通过。此为单负载内部设计分析，未替代正式 G→N→A→V 或 layer/model 论文主表。
 

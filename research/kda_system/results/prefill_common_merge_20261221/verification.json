@@ -1,0 +1,57 @@
+{
+  "complete": true,
+  "verified": true,
+  "source_commit": "fdca1f5b49f21bda925fc316dd192e5865380da0",
+  "variants": {
+    "G": [
+      64,
+      null,
+      null
+    ],
+    "N": [
+      64,
+      1,
+      4
+    ],
+    "A": [
+      32,
+      8,
+      3
+    ]
+  },
+  "samples": 27,
+  "pairs": 9,
+  "all_pair_speedups_positive": true,
+  "workspace_growth_main": {
+    "native": 0,
+    "G": 0,
+    "G_initialized_bytes": 0
+  },
+  "max_aa_pct": 3.988762693807462,
+  "canonical_private_binary_unchanged": true,
+  "checks": [
+    "all raw pair arithmetic recomputed",
+    "new N equals old N bitwise; G canonical bitwise; A production bitwise",
+    "cross-algorithm finite/NRMS contracts",
+    "every main call output/state checked by runner",
+    "actual audited CPUs/single-CPU masks/flags/chunk coverage/0-16-16 owner balance",
+    "all sources and G/native binaries match provenance",
+    "restoration complete without errors or affinity mismatches"
+  ],
+  "restoration": {
+    "complete": true,
+    "errors": [],
+    "affinity_mismatches": [],
+    "restored_threads": 15982,
+    "exited_or_reused_threads": 114,
+    "terminal_threads_skipped": 1,
+    "new_thread_inherited_masks_released": 67,
+    "ended_unix": 1797827862.6980262,
+    "containers": {
+      "amx-a3b-bench-isolated": "8-29,48-68,88-108,116-119,128-149,168-188,208-228,236-239",
+      "amx-a3b-bench": "8-39,48-79,88-119",
+      "amx-explore": "8-39,48-79,88-119"
+    }
+  },
+  "note": "Read-only verification in Docker, no extra performance samples; G work-count audit remains explicitly a native binding audit."
+}
