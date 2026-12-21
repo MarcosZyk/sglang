@@ -1,5 +1,11 @@
 # Prefill 代码阶段与消融实施方案
 
+## 当前节点边界更新（2026-12-21）
+
+按用户要求，incoming BRGEMM合并已移入N的基础工程实现，并由N/A共同使用。当前opt-in配置为common_incoming_merge=true：N=C64/W1/flags4，R=C64/W1/flags5，RP=C64/W1/flags3，A=C32/W8/flags3，A_no_P=C32/W8/flags5；每个native节点每chunk均三次BRGEMM。N→A只归因寄存器组织、operand生成/转换/布局协同和C/W调整，不再将通用矩阵合并列为A的贡献。G保持canonical GPU-flow。新直接结果见[共同合并后的G→N→A](results/prefill_common_merge_20261221/REPORT_CN.md)。
+
+下文保留原设计评审方案，其中N的两次incoming/四次BRGEMM及A新增合并描述对应旧边界；当前节点以上述更新为准。旧实验数据保持原值和来源，不重标新节点。
+
 2026-12-21。基于 GitHub 新增讨论稿的提交 `48112350bd`；本次为源码和已有二进制审查，未运行性能实验、未修改生产 kernel。讨论稿见 [PREFILL_DESIGN_BREAKDOWN_CN.md](PREFILL_DESIGN_BREAKDOWN_CN.md)。
 
 ## 1. 拆解选择

@@ -17,6 +17,8 @@ DEST=Path(args.dest);DEST.mkdir(parents=True,exist_ok=True)
 CFG=json.loads(Path(args.config).read_text()) if args.config else {"cores":64,"worker_order":"interleaved"}
 FLOW=CFG.get("study")=="flow"
 SPLIT=CFG.get("study")=="operand_split"
+# Legacy configs retain their measured node definitions; new studies opt into the common merge.
+COMMON_MERGE=bool(CFG.get("common_incoming_merge",False))
 if args.capture is None:args.capture=CFG.get("capture_path")
 def write(path,value):path.write_text(json.dumps(value,indent=2)+"\n")
 def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
@@ -58,13 +60,14 @@ for name in ("kda_head_reuse_20261202","kda_state_io_cw_20261202",
 from openmp_config import pin
 pin(worker_cpus,BUILD)
 OP=torch.ops.kda_prefill_ablation
-VARIANTS={"N":(64,1,0),"R":(64,1,1),"RP":(64,1,3),"A":(32,8,3),
-          "A_no_R":(32,8,2),"A_no_P":(32,8,1)}
+VARIANTS={"N":(64,1,4 if COMMON_MERGE else 0),"R":(64,1,5 if COMMON_MERGE else 1),
+          "RP":(64,1,3),"A":(32,8,3),"A_no_R":(32,8,2),
+          "A_no_P":(32,8,5 if COMMON_MERGE else 1)}
 EDGES=[("register","N","R"),("operand_gemm","R","RP"),("chunk_window","RP","A"),
        ("total","N","A"),("register_at_A","A_no_R","A"),
        ("operand_gemm_at_A","A_no_P","A")]
 if FLOW:
-    VARIANTS={"G":(64,None,None),"N":(64,1,0),"A":(32,8,3)}
+    VARIANTS={"G":(64,None,None),"N":(64,1,4 if COMMON_MERGE else 0),"A":(32,8,3)}
     EDGES=[("G_to_N","G","N"),("N_to_A","N","A"),("G_to_A","G","A")]
     GOP=torch.ops.kda_paper_gpu_v7
 if SPLIT:
@@ -159,7 +162,7 @@ def functional(capture,dest):
             else:
                 ref,_=torch.ops.kda_cw64.prefill(*local[:5],s,*local[6:],64,1,1,0,1,0,True,0)
             refs[C]=(ref.clone(),s.clone())
-            for flags in range(8 if SPLIT else 4):
+            for flags in range(8 if SPLIT or COMMON_MERGE else 4):
                 state.copy_(local[5])
                 o,_,_=OP.run_out(*local[:5],state,*local[6:],out,C,1,flags)
                 errors=[error(o,refs[C][0]),error(state,refs[C][1])]
@@ -233,6 +236,12 @@ def functional_flow(capture,dest):
     old_a,_=torch.ops.kda_head_reuse.prefill(*values[:5],state,*values[6:],32,1,8,0,2,0,True)
     assert torch.equal(old_a,full["A"][0]) and torch.equal(state,full["A"][1])
     checks.append({"comparison":"A_vs_production_private_pv1","bitwise":True})
+    if COMMON_MERGE:
+        state.copy_(values[5])
+        previous_n,_,_=OP.run_out(*values[:5],state,*values[6:],output,64,1,0)
+        errors=[error(x,y) for x,y in zip((previous_n,state),full["N"])]
+        assert all(e["finite"] and e["bitwise"] for e in errors),errors
+        checks.append({"comparison":"N_common_merge_vs_legacy_N","errors":errors})
     receipt={"complete":True,"capture":str(capture),"capture_sha256":sha(capture),
         "shape":list(values[0].shape),"safe_gate":SAFE_GATE,"checks":checks,
         "prefix":"FP32 chunk64 sequential sum of activated gates, outside all kernel timers",
@@ -257,6 +266,8 @@ with torch.inference_mode():
         state.copy_(values[5])
         audit=OP.audit_out(*values[:5],state,*values[6:],output,*(VARIANTS["N"] if name=="G" else VARIANTS[name])).tolist()
         assert [r[0] for r in audit]==placement["worker_cpus"] and all(r[1]==1 for r in audit)
+        active_variant="N" if name=="G" else name
+        assert all(r[10]==VARIANTS[active_variant][0] and r[11]==VARIANTS[active_variant][2] for r in audit)
         assert sum(r[2] for r in audit)==32 and sum(r[3] for r in audit)==32*((4096+VARIANTS[name][0]-1)//VARIANTS[name][0])
         assert [sum(r[2] for r in audit if r[0]//40==g) for g in range(3)]==[0,16,16]
         audits["binding_after_G_via_N_audit" if name=="G" else name]=audit
@@ -325,6 +336,8 @@ with torch.inference_mode():
             prefix_policy="upstream chunk64 FP32 sum excluded, same as existing prefill recurrence boundary",
             G_binding_audit="N audit after G warm call checks common team binding; not a G work-count measurement",
             model_loads=0,fresh_inputs_before_arm=bool(CFG.get("fresh_inputs_before_arm")),
+            common_incoming_merge=COMMON_MERGE,variants=VARIANTS,
+            native_brgemm_per_chunk=3 if COMMON_MERGE else {"N":4,"A":3},
             input_refresh="persistent buffers, no per-arm tensor/storage creation",
             working_input_storage_ptrs=[x.untyped_storage().data_ptr() for x in FLOW_INPUTS[:5]] if packed is not None else None)
     if SPLIT:
