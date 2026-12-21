@@ -2,12 +2,14 @@
 
 - **对应代码分支**：`research/amx-kda-decode-layer-20261208`（基于 `research/amx-kda-clean-20261207`）
 - **对应核心源码**：`native/prefill_private.cpp`、`native/cache_helpers.inc`、`native/prefill_shared.cpp`、`native/prefill_c64.cpp`
-- **代码层评审与实施方案**：[PREFILL_ABLATION_IMPLEMENTATION_CN.md](PREFILL_ABLATION_IMPLEMENTATION_CN.md)。包含同几何对照链、四项微消融、调度公平性，以及现有二进制的 spill 和工作集核查；以下内容仍为最初讨论稿。
+- **代码层评审与实施方案**：[PREFILL_ABLATION_IMPLEMENTATION_CN.md](PREFILL_ABLATION_IMPLEMENTATION_CN.md)。包含三次增量主对照、可选诊断开关、调度公平性，以及现有二进制的 spill 和工作集核查；以下内容仍为最初讨论稿。
 - **文档目的**：记录论文 **Section 4（AMX-Native KDA Prefill Design）** 的**三段式**重组思路，重点细化 **§4.2（单核 AMX 微架构与缓存协同设计）** 的 hardware-centric 拆解方案，供 coding 同学结合真实底层实现评审**哪些子设计最硬核、如何做公平干净的代码与消融拆解、以及哪些实证收益站得住脚**。
 
 ---
 
 ## 一、论文“三段式”整体定位（Intro ↔ §4 ↔ §5.3 对齐）
+
+2026-12-21 最新约定：主 ablation 只呈现 GPU flow → naive head 内执行 → architecture-aware 单核执行 → head 内多核并行，四节点对应三次增量。寄存器循环、operand 布局、3-BRGEMM、C64→C32 与 W1→W8 等调优统一组成 §4.2 的单核优化包，以完整包的直接净收益衡量；各单点无需独立显著或各占一个主表节点。§4.3 保持第二步的 C/W 与微内核策略，只增加 value 分片和任务分配。单项关闭仅在需要解释具体问题时使用，实施细节以链接的最新方案为准。
 
 主文现已聚焦 **AMX CPU Prefill**（Decode 完整移至 Appendix）。为了让 **Intro 的 3 条贡献、§4 的 3 个小节、§5.3 的消融实验** 一一对应，§4 拟按以下三段式呈现：
 
