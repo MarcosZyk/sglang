@@ -1802,18 +1802,14 @@ inline double diagnostic_cpu_stamp() {
   return double(ts.tv_sec)*1e9+double(ts.tv_nsec);
 }
 
+#include "prefill_core.inc"
+
 namespace kda_head_reuse {
 constexpr int C=32;
 using Result=std::tuple<at::Tensor,at::Tensor>;
 using FullResult=std::tuple<at::Tensor,at::Tensor,at::Tensor>;
 
-struct alignas(64) Prepared {
-  BF rb[2*C*D];
-  BF coeff[C*C];
-  float a[C*C];
-  BF wb[C*D];
-  alignas(64) float tail[D];
-};
+using Prepared=kda_prefill_core::Prepared<C>;
 static_assert(sizeof(Prepared)%64==0);
 
 #ifdef AMX_KDA_SCRATCH_AUDIT
@@ -1900,96 +1896,15 @@ inline void prepare(Prepared& dst,kda_cache_vecnorm_prefill::PrepWork& z,
                     const BF* qp,const BF* kp,const float* gp,const float* bet,
                     int64_t start,int m,int h,int64_t H,int64_t qs,int64_t qh,
                     int64_t ks,int64_t kh) {
-  for(int i=0;i<m;++i)
-    norm_row_vecnorm(z.q.data()+int64_t(i)*D,z.k.data()+int64_t(i)*D,
-                     z.alpha.data()+int64_t(i)*D,
-                     qp+(start+i)*qs+h*qh,kp+(start+i)*ks+h*kh,
-                     gp+((start+i)*H+h)*D);
-  alignas(64) float cumulative[D];
-  std::fill(cumulative,cumulative+D,1.f);
-  kc_incoming_bf16(dst.rb,z.q.data(),z.k.data(),z.alpha.data(),m,cumulative);
-  std::fill(z.coeff.begin(),z.coeff.end(),0.f);
-  kc_coeff_regs(z.coeff.data(),dst.a,z.q.data(),z.k.data(),z.alpha.data(),
-                bet+start*H,m,C,H,h);
-  for(int p=0;p<C*C;p+=16)
-    _mm256_storeu_si256((__m256i*)(dst.coeff+p),
-      (__m256i)_mm512_cvtneps_pbh(_mm512_loadu_ps(z.coeff.data()+p)));
-  std::fill(dst.tail,dst.tail+D,1.f);
-  paired_weight(dst.wb,z.k.data(),z.alpha.data(),m,D,dst.tail);
-  const int padded_pairs=((m+1)/2)*2;
-  std::fill(dst.wb+int64_t(padded_pairs)*D,dst.wb+int64_t(C)*D,BF(0));
+  kda_prefill_core::prepare<C,true,true>(dst,z,nullptr,qp,kp,gp,bet,
+                                       start,m,h,H,qs,qh,ks,kh);
 }
-
-inline void solve32(float* delta,const float* a,const float* inter,
-                    const BF* v,const float* beta,int m,int64_t vs,int64_t H,int h) {
-  for(int i=0;i<m;++i) {
-    const auto b=_mm512_set1_ps(beta[int64_t(i)*H+h]);
-    __m512 x0=_mm512_mul_ps(b,_mm512_sub_ps(kc_load_bf16(v+int64_t(i)*vs),
-                                               _mm512_loadu_ps(inter+i*32)));
-    __m512 x1=_mm512_mul_ps(b,_mm512_sub_ps(kc_load_bf16(v+int64_t(i)*vs+16),
-                                               _mm512_loadu_ps(inter+i*32+16)));
-    for(int j=0;j<i;++j) {
-      const auto c=_mm512_set1_ps(a[i*C+j]);
-      x0=_mm512_fnmadd_ps(c,_mm512_loadu_ps(delta+j*32),x0);
-      x1=_mm512_fnmadd_ps(c,_mm512_loadu_ps(delta+j*32+16),x1);
-    }
-    _mm512_storeu_ps(delta+i*32,x0);
-    _mm512_storeu_ps(delta+i*32+16,x1);
-  }
-}
-inline void solve64(float* delta,const float* a,const float* inter,
-                    const BF* v,const float* beta,int m,int64_t vs,int64_t H,int h) {
-  for(int i=0;i<m;++i) {
-    const auto b=_mm512_set1_ps(beta[int64_t(i)*H+h]);
-    __m512 x0=_mm512_mul_ps(b,_mm512_sub_ps(kc_load_bf16(v+int64_t(i)*vs),
-                                               _mm512_loadu_ps(inter+i*64)));
-    __m512 x1=_mm512_mul_ps(b,_mm512_sub_ps(kc_load_bf16(v+int64_t(i)*vs+16),
-                                               _mm512_loadu_ps(inter+i*64+16)));
-    __m512 x2=_mm512_mul_ps(b,_mm512_sub_ps(kc_load_bf16(v+int64_t(i)*vs+32),
-                                               _mm512_loadu_ps(inter+i*64+32)));
-    __m512 x3=_mm512_mul_ps(b,_mm512_sub_ps(kc_load_bf16(v+int64_t(i)*vs+48),
-                                               _mm512_loadu_ps(inter+i*64+48)));
-    for(int j=0;j<i;++j) {
-      const auto c=_mm512_set1_ps(a[i*C+j]);
-      x0=_mm512_fnmadd_ps(c,_mm512_loadu_ps(delta+j*64),x0);
-      x1=_mm512_fnmadd_ps(c,_mm512_loadu_ps(delta+j*64+16),x1);
-      x2=_mm512_fnmadd_ps(c,_mm512_loadu_ps(delta+j*64+32),x2);
-      x3=_mm512_fnmadd_ps(c,_mm512_loadu_ps(delta+j*64+48),x3);
-    }
-    _mm512_storeu_ps(delta+i*64,x0);
-    _mm512_storeu_ps(delta+i*64+16,x1);
-    _mm512_storeu_ps(delta+i*64+32,x2);
-    _mm512_storeu_ps(delta+i*64+48,x3);
-  }
-}
-
 inline void consume(const Prepared& p,kda_cache_vecnorm_prefill::RowWork& z,
                     BF* op,float* state,const BF* vp,const float* bet,
                     int64_t start,int m,int h,int v0,int RV,int64_t H,
                     int64_t vs,int64_t vh) {
-  kda_cache_vecnorm_prefill::pack_state_rows(z.state_b.data(),state,RV);
-  at::native::cpublas::brgemm(2*m,RV,D,D,RV,RV,false,
-      p.rb,z.state_b.data(),z.inter.data());
-  const BF* values=vp+start*vs+h*vh+v0;
-  const float* beta=bet+start*H;
-  if(RV==128)
-    kc_solve_128(z.delta.data(),p.a,z.inter.data(),values,beta,m,C,vs,H,h);
-  else if(RV==64)solve64(z.delta.data(),p.a,z.inter.data(),values,beta,m,vs,H,h);
-  else solve32(z.delta.data(),p.a,z.inter.data(),values,beta,m,vs,H,h);
-  std::fill(z.delta.begin()+int64_t(m)*RV,z.delta.end(),0.f);
-  pack_b(z.delta_b.data(),z.delta.data(),C,RV,RV);
-  at::native::cpublas::brgemm(m,RV,C,C,RV,RV,true,
-      p.coeff,z.delta_b.data(),z.inter.data()+int64_t(m)*RV);
-  for(int i=0;i<m;++i)for(int d=0;d<RV;d+=16)
-    _mm256_storeu_si256((__m256i*)(op+((start+i)*H+h)*D+v0+d),
-      (__m256i)_mm512_cvtneps_pbh(
-        _mm512_loadu_ps(z.inter.data()+int64_t(m+i)*RV+d)));
-  blocked_delta(z.delta_t.data(),z.delta.data(),m,RV,C,RV);
-  for(int r=0;r<RV;++r)for(int d=0;d<D;d+=16)
-    _mm512_storeu_ps(state+int64_t(r)*D+d,
-      _mm512_mul_ps(_mm512_loadu_ps(state+int64_t(r)*D+d),
-                    _mm512_load_ps(p.tail+d)));
-  at::native::cpublas::brgemm(RV,D,C,C,D,D,true,z.delta_t.data(),p.wb,state);
+  kda_prefill_core::consume<C,true,true>(p,z,nullptr,op,state,vp,bet,
+                                        start,m,h,v0,RV,H,vs,vh);
 }
 
 // scope: 0=domain-paired team, 1=global. prep_mode: 0=shared, 1=private W1, 2=private window.
@@ -2264,3 +2179,5 @@ TORCH_LIBRARY_FRAGMENT(kda_head_reuse,m) {
  m.def("scratch_growth_count() -> int");
  m.impl("scratch_growth_count",kda_head_reuse::scratch_growth_count);
 }
+
+#include "prefill_ablation.inc"

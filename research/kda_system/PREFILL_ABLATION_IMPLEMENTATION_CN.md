@@ -269,6 +269,10 @@ worker phase、AMX JIT opcode、spill/operand shape为单独的未计时或诊�
 
 后续明确开展实验时，优先完成 G/N64/A32/V32 四节点的直接主对照，以完整第二步优化包为测量对象。无需先跑单点关闭或 W×pv 矩阵；只为已发生的异常或明确论文证据缺口增加辅助对照。沿用一次干净模型加载、3 A/C/A、全部样本和前后隔离恢复，不默认跑微消融×六长度×四核数，不自动补三加载/三 block。完整论文矩阵按后续明确任务安排。
 
-## 8. 交付状态
+## 8. 设计评审时的交付状态
+
+后续第一版实施与三个模块的内部消融见 [实施记录](results/prefill_module_ablation_20261221/IMPLEMENTATION_CN.md) 和 [最小实验方案](results/prefill_module_ablation_20261221/PLAN_CN.md)。N 的通用 BF16 打包采用正常可向量化的交错循环，以适配安装的 CPUBlas packing ukernel 对 full-N=128 布局的限制；AMX BRGEMM 和数值边界保持。
+
+以下保留设计评审时的状态：
 
 本次已 pull 讨论稿、核对实际调用/数据依赖、对现有 .so 做 Docker 内静态反汇编，保存本方案。尚未实施新的 N64/A32/V32 主节点、模板 core 或公平 executor，未运行新的功能或性能测试；三次主增量的净收益和 tdpbf16ps JIT 逐形状核验仍待实施。现行 S3 默认与已有数据标签保持原状。
