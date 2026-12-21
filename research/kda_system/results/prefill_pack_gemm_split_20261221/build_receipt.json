@@ -1,0 +1,23 @@
+{
+  "complete": true,
+  "source_commit": "8c7da2cfd04b80a3b877cea781fb211fa1950e4c",
+  "flags": [
+    "-O3",
+    "-march=native",
+    "-DCPU_CAPABILITY_AVX512",
+    "-fopenmp",
+    "-std=c++20",
+    "-DAMX_KDA_SCRATCH_AUDIT"
+  ],
+  "sources": {
+    "prefill_private.cpp": "0f0070b64412b82b91213c2968c06ae216ec63c706af2e868aa5f6c85e1ae7b1",
+    "prefill_core.inc": "d6beb186d65c430d30f0d8a519c37e27946aeb6aa0d6871d56d71391a19a64e4",
+    "prefill_ablation.inc": "d7b25a0f129498707499b7f909bc136b5e6bd3f2f2b0cfdff485a3202526e063",
+    "cache_helpers.inc": "08d524cf6198eb61febb3fd34bb124eb51a655f5f8682b06b12023b400cf59b7"
+  },
+  "binary": "/workspace/research/kda_system/build/native/prefill_pack_gemm_split/kda_head_reuse_20261202.so",
+  "binary_sha256": "cf8bf4e093964db4f90e1aae4e2d64a7f8494a3b746bda1ec0db1c774bc4588f",
+  "canonical_binary_unchanged": true,
+  "canonical_binary_sha256": "a9862002f71bd29b550e161dd0583142bf899fe2c28ea84a031738f119216326",
+  "torch_version": "2.14.0+cpu"
+}

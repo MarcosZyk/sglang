@@ -1,0 +1,31 @@
+{
+  "study": "operand_split",
+  "question": "区分原operand/GEMM模块的通用incoming BRGEMM合并与AVX512/BF16/VNNI operand优化收益；在C64/W1和完整A C32/W8分别直接对照。",
+  "time_budget_seconds": 600,
+  "stop_when": "8条直接边各3 A/C/A、72主样本完成，数值/零增长/实际绑定/环境恢复验收通过即停止。",
+  "cores": 64,
+  "worker_order": "interleaved",
+  "openmp_runtime": "iomp",
+  "capture": false,
+  "capture_path": "/workspace/research/kda_system/inputs/fixtures/prefill_module_l4096.pt",
+  "prefill_binary_directory": "prefill_pack_gemm_split",
+  "fresh_inputs_before_arm": true,
+  "source_commit": "8c7da2cfd04b80a3b877cea781fb211fa1950e4c",
+  "jobs": [
+    {
+      "id": "pack_merge_b1_l4096",
+      "kind": "prefill",
+      "length": 4096,
+      "batch": 1
+    }
+  ],
+  "sampling": "3 A/C/A per 8 direct edges; 72 main samples; one replay process, zero model loads",
+  "timer": "C++ complete recurrence body; upstream/reset/input refresh/Python-C10 excluded",
+  "flags": {
+    "off": 1,
+    "merge_only": 5,
+    "pack_only": 7,
+    "both": 3
+  },
+  "register_fixed": true
+}

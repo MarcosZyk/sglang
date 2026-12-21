@@ -1,0 +1,241 @@
+{
+  "complete": true,
+  "question": "\u533a\u5206\u539foperand/GEMM\u6a21\u5757\u7684\u901a\u7528incoming BRGEMM\u5408\u5e76\u4e0eAVX512/BF16/VNNI operand\u4f18\u5316\u6536\u76ca\uff1b\u5728C64/W1\u548c\u5b8c\u6574A C32/W8\u5206\u522b\u76f4\u63a5\u5bf9\u7167\u3002",
+  "cores": 64,
+  "batch": 1,
+  "length": 4096,
+  "heads": 32,
+  "active_head_owners": 32,
+  "workers_created": 64,
+  "cpu_plan": {
+    "cores": 64,
+    "worker_order": "interleaved",
+    "worker_cpus": [
+      88,
+      48,
+      89,
+      49,
+      90,
+      50,
+      91,
+      51,
+      92,
+      52,
+      93,
+      53,
+      94,
+      54,
+      95,
+      55,
+      96,
+      56,
+      97,
+      57,
+      98,
+      58,
+      99,
+      59,
+      100,
+      60,
+      101,
+      61,
+      102,
+      62,
+      103,
+      63,
+      104,
+      64,
+      105,
+      65,
+      106,
+      66,
+      107,
+      67,
+      108,
+      68,
+      109,
+      69,
+      110,
+      70,
+      111,
+      71,
+      112,
+      72,
+      113,
+      73,
+      114,
+      74,
+      115,
+      75,
+      116,
+      76,
+      117,
+      77,
+      118,
+      78,
+      119,
+      79
+    ],
+    "physical_group_counts": [
+      0,
+      32,
+      32
+    ],
+    "support_cpus": [
+      36,
+      37,
+      38,
+      39
+    ],
+    "client_cpu": 39,
+    "sampler_cpu": 38,
+    "reserve": "36-39,48-79,88-119,156-159,168-199,208-239",
+    "housekeeping": "0-35,120-155",
+    "physical_groups": [
+      [
+        0,
+        39
+      ],
+      [
+        40,
+        79
+      ],
+      [
+        80,
+        119
+      ]
+    ],
+    "os_numa_nodes": 1,
+    "topology_basis": "Physical groups provided by user; OS exposes one NUMA node",
+    "smt_sibling_offset": 120,
+    "maximum_compute_per_group": 32
+  },
+  "capture": "/workspace/research/kda_system/inputs/fixtures/prefill_module_l4096.pt",
+  "capture_sha256": "e9a54063e86eae08e5ac2650ca08d59c5776f5ffb16c5414ab314fcf1111e8ec",
+  "timer": "C++ run_out body: validation, common output zeroing, prepare, consume, dispatch/end synchronization; excludes upstream conv/gate, state reset, Python/C10",
+  "cache_policy": "overwrite fixed QKV/activated-gate/beta/prefix buffers before every arm, outside kernel timer",
+  "workspace_growth_main": 0,
+  "samples": 72,
+  "pairs": 24,
+  "sampling": "3 A/C/A per direct edge, one process; no dropped samples",
+  "source_commit": "8c7da2cfd04b80a3b877cea781fb211fa1950e4c",
+  "sources": {
+    "native/prefill_private.cpp": "0f0070b64412b82b91213c2968c06ae216ec63c706af2e868aa5f6c85e1ae7b1",
+    "native/prefill_core.inc": "d6beb186d65c430d30f0d8a519c37e27946aeb6aa0d6871d56d71391a19a64e4",
+    "native/prefill_ablation.inc": "d7b25a0f129498707499b7f909bc136b5e6bd3f2f2b0cfdff485a3202526e063",
+    "bench/diagnose_prefill.py": "eb6dd3911c8b65ec291c838de29f2424ca8e9f0c6456c8bc3044cf29e5d6698c"
+  },
+  "binary_sha256": "cf8bf4e093964db4f90e1aae4e2d64a7f8494a3b746bda1ec0db1c774bc4588f",
+  "torch_version": "2.14.0+cpu",
+  "openmp_runtime": "iomp",
+  "openmp_library_sha256": "31023e22f5705be758d3c4460674b6766f4b6c0b223a2ad5f9ca3e2bb2a82fe9",
+  "before": {
+    "loadavg": "5.26 1.11 0.53 64/18086 52831",
+    "unix": 1797827238.9181798
+  },
+  "after": {
+    "loadavg": "5.26 1.11 0.53 64/18079 52837",
+    "unix": 1797827239.8946278
+  },
+  "study": "operand_split",
+  "prefill_binary_directory": "/workspace/research/kda_system/build/native/prefill_pack_gemm_split",
+  "variants": {
+    "N": [
+      64,
+      1,
+      0
+    ],
+    "R": [
+      64,
+      1,
+      1
+    ],
+    "R_pack": [
+      64,
+      1,
+      7
+    ],
+    "R_merge": [
+      64,
+      1,
+      5
+    ],
+    "RP": [
+      64,
+      1,
+      3
+    ],
+    "A_off": [
+      32,
+      8,
+      1
+    ],
+    "A_pack": [
+      32,
+      8,
+      7
+    ],
+    "A_merge": [
+      32,
+      8,
+      5
+    ],
+    "A": [
+      32,
+      8,
+      3
+    ]
+  },
+  "edges": [
+    [
+      "c64_merge_only",
+      "R",
+      "R_merge"
+    ],
+    [
+      "c64_pack_after_merge",
+      "R_merge",
+      "RP"
+    ],
+    [
+      "c64_pack_only",
+      "R",
+      "R_pack"
+    ],
+    [
+      "c64_combined",
+      "R",
+      "RP"
+    ],
+    [
+      "a_merge_only",
+      "A_off",
+      "A_merge"
+    ],
+    [
+      "a_pack_after_merge",
+      "A_merge",
+      "A"
+    ],
+    [
+      "a_pack_only",
+      "A_off",
+      "A_pack"
+    ],
+    [
+      "a_combined",
+      "A_off",
+      "A"
+    ]
+  ],
+  "model_loads": 0,
+  "input_refresh": "persistent QKV/gate/beta buffers, no per-arm tensor/storage creation",
+  "flag_policy": "bit0=register, bit1=operand, bit2=invert incoming merge (legacy merge=operand)",
+  "working_input_storage_ptrs": [
+    140596389863488,
+    140596389863488,
+    140596389863488,
+    140595849826368,
+    134555648
+  ]
+}

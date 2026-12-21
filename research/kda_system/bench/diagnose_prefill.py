@@ -329,6 +329,7 @@ with torch.inference_mode():
             working_input_storage_ptrs=[x.untyped_storage().data_ptr() for x in FLOW_INPUTS[:5]] if packed is not None else None)
     if SPLIT:
         provenance.update(study="operand_split",prefill_binary_directory=str(PRIVATE_BUILD),
+            cache_policy="overwrite fixed QKV/activated-gate/beta buffers before every arm, outside kernel timer",
             variants=VARIANTS,edges=EDGES,model_loads=0,
             input_refresh="persistent QKV/gate/beta buffers, no per-arm tensor/storage creation",
             flag_policy="bit0=register, bit1=operand, bit2=invert incoming merge (legacy merge=operand)",

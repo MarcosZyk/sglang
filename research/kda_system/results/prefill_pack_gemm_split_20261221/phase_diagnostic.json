@@ -1,0 +1,61 @@
+{
+  "purpose": "Independent audit_out active-worker medians; phase clocks excluded from main samples, not additive kernel latency.",
+  "rows": [
+    {
+      "variant": "R",
+      "active": 32,
+      "prepare_ms": 3.1387424999999998,
+      "consume_ms": 2.8215339999999998,
+      "worker_ms": 5.9773675
+    },
+    {
+      "variant": "R_pack",
+      "active": 32,
+      "prepare_ms": 2.5924625,
+      "consume_ms": 2.044656,
+      "worker_ms": 4.6533739999999995
+    },
+    {
+      "variant": "R_merge",
+      "active": 32,
+      "prepare_ms": 3.066815,
+      "consume_ms": 2.758865,
+      "worker_ms": 5.816798
+    },
+    {
+      "variant": "RP",
+      "active": 32,
+      "prepare_ms": 2.5672930000000003,
+      "consume_ms": 2.0333819999999996,
+      "worker_ms": 4.6039515
+    },
+    {
+      "variant": "A_off",
+      "active": 32,
+      "prepare_ms": 2.3945135,
+      "consume_ms": 3.8830085,
+      "worker_ms": 6.305208
+    },
+    {
+      "variant": "A_pack",
+      "active": 32,
+      "prepare_ms": 1.6567854999999998,
+      "consume_ms": 2.3755585,
+      "worker_ms": 4.098283
+    },
+    {
+      "variant": "A_merge",
+      "active": 32,
+      "prepare_ms": 2.334351,
+      "consume_ms": 3.7871584999999994,
+      "worker_ms": 6.114432
+    },
+    {
+      "variant": "A",
+      "active": 32,
+      "prepare_ms": 1.625387,
+      "consume_ms": 2.354117,
+      "worker_ms": 3.9925075
+    }
+  ]
+}

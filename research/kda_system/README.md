@@ -6,6 +6,8 @@
 
 ## 实现和范围
 
+Prefill operand与incoming BRGEMM合并已支持独立opt-in开关，见[拆分结果](results/prefill_pack_gemm_split_20261221/REPORT_CN.md)：原flags0..3保留，flags5/7分别为寄存器开启时仅合并/仅operand优化。默认生产调用不变；本轮新.so在独立ignored build目录，避免覆盖已验证产物。
+
 - Prefill 设计讨论见 [设计拆解稿](PREFILL_DESIGN_BREAKDOWN_CN.md)，三次增量与代码边界见 [实施方案](PREFILL_ABLATION_IMPLEMENTATION_CN.md)；N→A 三模块的 opt-in 实现与单负载实验方案见 [实施记录](results/prefill_module_ablation_20261221/IMPLEMENTATION_CN.md)：共享 `prefill_core.inc`，`kda_prefill_ablation.run_out` 支持 C32/C64、W1/W8 与寄存器/operand 策略；默认 serving 标签保持。G 为修复 workspace 的 GPU-flow V7；S1/S2 为固定 head owner 的 C32、value=1、W1/W8；S3 为私有 C32、value=2、W8（P64 默认）；Shared 为按核心预算分配 value 任务、共享 preparation 的 policy4。保留 S64 参考模式。Shared 是可选方案，不将其宣称为所有负载均快于 S3。
 - Decode：仅保留 Base 三阶段与 FuseRow1 整 head 融合；已移除 Row1/Alg2/FuseAlg2/Team64、capped 和 T8 实验入口。
 - 两端共用 FP32 short-conv、activation pool、MoE workspace、均衡绑核。runtime 直接调用当前算子，不再安装旧 cooperative/graph runtime 后覆盖。

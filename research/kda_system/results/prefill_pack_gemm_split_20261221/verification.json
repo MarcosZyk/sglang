@@ -1,0 +1,48 @@
+{
+  "complete": true,
+  "verified": true,
+  "source_commit": "8c7da2cfd04b80a3b877cea781fb211fa1950e4c",
+  "samples": 72,
+  "pairs": 24,
+  "functional_checks": 188,
+  "workspace_growth_main": 0,
+  "canonical_binary_unchanged": true,
+  "canonical_binary_sha256": "a9862002f71bd29b550e161dd0583142bf899fe2c28ea84a031738f119216326",
+  "audited_flags": {
+    "N": 0,
+    "R": 1,
+    "R_pack": 7,
+    "R_merge": 5,
+    "RP": 3,
+    "A_off": 1,
+    "A_pack": 7,
+    "A_merge": 5,
+    "A": 3
+  },
+  "checks": [
+    "all raw A1/C/A2 pairs recomputed",
+    "output/state checked after every main call by runner",
+    "all functional bitwise or predeclared cross-C NRMS contracts",
+    "worker CPUs/one-CPU masks/flags/chunk coverage/0-16-16 head balance",
+    "current source and new binary hashes match provenance",
+    "canonical binary hash preserved",
+    "isolation restoration no errors or affinity mismatches"
+  ],
+  "max_aa_pct": 4.795769568588219,
+  "restoration": {
+    "complete": true,
+    "errors": [],
+    "affinity_mismatches": [],
+    "restored_threads": 15983,
+    "exited_or_reused_threads": 140,
+    "terminal_threads_skipped": 1,
+    "new_thread_inherited_masks_released": 92,
+    "ended_unix": 1797827270.9745562,
+    "containers": {
+      "amx-a3b-bench-isolated": "8-29,48-68,88-108,116-119,128-149,168-188,208-228,236-239",
+      "amx-a3b-bench": "8-39,48-79,88-119",
+      "amx-explore": "8-39,48-79,88-119"
+    }
+  },
+  "note": "Read-only verification in Docker; no new performance samples."
+}
