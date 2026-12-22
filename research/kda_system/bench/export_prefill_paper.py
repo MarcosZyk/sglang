@@ -7,6 +7,7 @@ p.add_argument("--dest",required=True)
 p.add_argument("--p64",required=True);p.add_argument("--p32",required=True)
 p.add_argument("--p48",required=True);p.add_argument("--p80",required=True)
 p.add_argument("--replay",required=True)
+p.add_argument("--no-figures",action="store_true",help="Export tables using only the standard library")
 a=p.parse_args();dest=Path(a.dest);dest.mkdir(parents=True,exist_ok=True)
 package=Path(__file__).resolve().parent.parent
 levels={"kernel":"prefill_kernel_ms","layer":"layer1_ms","model":"model_forward_ms"}
@@ -102,6 +103,8 @@ def summarize(rows):
             "speedup":chosen["speedup"],"saved_ms":chosen["saved_ms"],
             "baseline_pair_median_ms":statistics.median(r["baseline_ms"] for r in rows),
             "candidate_median_ms":statistics.median(r["candidate_ms"] for r in rows),
+            "baseline_min_ms":min(r["baseline_ms"] for r in rows),"baseline_max_ms":max(r["baseline_ms"] for r in rows),
+            "candidate_min_ms":min(r["candidate_ms"] for r in rows),"candidate_max_ms":max(r["candidate_ms"] for r in rows),
             "aa_median_pct":statistics.median(r["aa_pct"] for r in rows),
             "aa_max_pct":max(r["aa_pct"] for r in rows),
             "speedup_min":min(r["speedup"] for r in rows),"speedup_max":max(r["speedup"] for r in rows),
@@ -113,6 +116,19 @@ main=[r for r in ablation if r["edge"]=="G_to_V"]
 scaling=[next(r for r in main if r["length"]==16384 and r["level"]==level) if n==64 else
          summarize([r for r in data[n]["pairs"] if r["level"]==level])
          for n in (32,48,64,80) for level in levels]
+# Same requests, secondary mean across all 20 KDA kernels; primary kernel is layer_idx=1.
+scaling_all_kda=[]
+for n in runs:
+    lookup={r["sample"]:r for r in data[n]["raw"]}
+    rows=[]
+    for pair in [r for r in data[n]["pairs"] if r["length"]==16384 and r["edge"]=="G_to_V" and r["level"]=="model"]:
+        x,y,z=[lookup[s]["metrics"]["all_kda_cpp_ms"]/20 for s in pair["sample_ids"]]
+        rows.append(dict(pair,level="kernel_mean_20",baseline_ms=(x+z)/2,candidate_ms=y,
+                         speedup=(x+z)/(2*y),saved_ms=(x+z)/2-y,
+                         aa_pct=100*abs(z-x)/((x+z)/2),A1_ms=x,A2_ms=z))
+    scaling_all_kda.append(summarize(rows))
+write("core_scaling_mean20.json",scaling_all_kda)
+table("core_scaling_mean20.csv",[{k:json.dumps(v,separators=(",",":")) if isinstance(v,list) else v for k,v in r.items()} for r in scaling_all_kda])
 assert all(r==next(x for x in ablation if x["length"]==r["length"] and x["edge"]=="G_to_V" and x["level"]==r["level"]) for r in main)
 assert all(r==next(x for x in main if x["length"]==16384 and x["level"]==r["level"]) for r in scaling if r["cores"]==64)
 checks=[];nodes=[];components=[]
@@ -176,8 +192,10 @@ for name,rows in (("main",main),("ablation",ablation),("core_scaling",scaling),(
                   ("pairs",allpairs),("components",components),("consistency",checks)):
     write(name+".json",rows)
     table(name+".csv",[{k:json.dumps(v,separators=(",",":")) if isinstance(v,list) else v for k,v in r.items()} for r in rows])
-write("historical_compatibility.json",compat)
 previous=read(package/"results/prefill_full_ablation_20261222/representative_pairs.json")
+compat["historical_representative"]=next(r for r in previous if r["length"]==16384 and r["module"]=="G_to_V")
+compat["new_replay_representative"]=sorted(read(replay/"l16384/pairs.json"),key=lambda r:r["speedup"])[1]
+write("historical_compatibility.json",compat)
 history=[]
 for current in [r for r in main if r["level"]=="kernel"]:
     prior=next(r for r in previous if r["length"]==current["length"] and r["module"]=="G_to_V")
@@ -203,6 +221,9 @@ completion={"complete":True,"main_rows":len(main),"ablation_rows":len(ablation),
     "replay_performance_calls":9,"main_ablation_GV_exactly_shared":True,"p64_16k_exactly_shared":True,
     "no_automatic_reruns":True,"all_raw_preserved":True}
 print("PREFILL_PAPER_EXPORT_COMPLETE",len(main),len(ablation),len(scaling),flush=True)
+if a.no_figures:
+    write("complete.json",dict(completion,figures_complete=False))
+    raise SystemExit(0)
 # Static paper figures use exactly the exported paired rows.
 import matplotlib
 matplotlib.use("Agg")
@@ -239,11 +260,14 @@ for ax,level in zip(axs,levels):
     rs=[r for r in scaling if r["level"]==level]
     scale=1000 if level=="model" else 1
     for key,label,color in (("baseline_ms","G","#5470a3"),("candidate_ms","V","#c34c48")):
-        ax.plot([r["cores"] for r in rs],[r[key]/scale for r in rs],"o-",label=label,color=color)
+        kind="baseline" if key=="baseline_ms" else "candidate"
+        ax.errorbar([r["cores"] for r in rs],[r[key]/scale for r in rs],
+            yerr=[[(r[key]-r[kind+"_min_ms"])/scale for r in rs],[(r[kind+"_max_ms"]-r[key])/scale for r in rs]],
+            fmt="o-",capsize=3,label=label,color=color)
     ax.set_xticks([32,48,64,80]);ax.set_title(level.capitalize());ax.set_xlabel("Physical core budget")
     ax.set_ylabel("Latency (s)" if level=="model" else "Latency (ms)");ax.grid(alpha=.2)
 axs[0].legend(frameon=False)
-fig.suptitle("16K, B=1; V active value workers = 32 / 48 / 64 / 64",y=1.04,fontsize=10)
+fig.suptitle("16K, B=1; V active value workers = 32 / 48 / 64 / 64; bars = observed min/max",y=1.04,fontsize=10)
 savefig(fig,"core_scaling_latency")
 write("complete.json",dict(completion,figures_complete=True))
 print("PREFILL_PAPER_FIGURES_COMPLETE",flush=True)

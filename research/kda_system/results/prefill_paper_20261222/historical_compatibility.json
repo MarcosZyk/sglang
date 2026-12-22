@@ -1,0 +1,103 @@
+{
+  "historical_replay": {
+    "module": "G_to_V",
+    "baseline": "G",
+    "candidate": "V",
+    "baseline_ms": 46.922321499999995,
+    "candidate_ms": 16.959899,
+    "paired_speedup": 2.772307960088677,
+    "latency_reduction_pct": 63.92897129769042,
+    "saved_ms": 30.058163999999998,
+    "aa_median_pct": 0.3705166345596807,
+    "aa_max_pct": 1.2463362626681944,
+    "pairs": 3
+  },
+  "new_same_context_replay": {
+    "module": "G_to_V",
+    "baseline": "G",
+    "candidate": "V",
+    "baseline_ms": 46.38156,
+    "candidate_ms": 16.26295,
+    "paired_speedup": 2.8598957446219777,
+    "latency_reduction_pct": 65.03369041055095,
+    "saved_ms": 30.247391499999996,
+    "aa_median_pct": 1.2685757419220791,
+    "aa_max_pct": 2.6333493879110574,
+    "pairs": 3
+  },
+  "replay_G_change_pct": -1.1524610946625824,
+  "replay_V_change_pct": -4.109393575987685,
+  "replay_speedup_change_pct": 3.1593814898724037,
+  "current_serving_16k_kernel": {
+    "cores": 64,
+    "length": 16384,
+    "level": "kernel",
+    "edge": "G_to_V",
+    "baseline": "G",
+    "candidate": "V",
+    "baseline_ms": 46.5402785,
+    "candidate_ms": 16.280988,
+    "speedup": 2.85856598506184,
+    "saved_ms": 30.2592905,
+    "baseline_pair_median_ms": 46.5402785,
+    "candidate_median_ms": 16.280988,
+    "baseline_min_ms": 45.732108999999994,
+    "baseline_max_ms": 46.664781,
+    "candidate_min_ms": 15.532782999999998,
+    "candidate_max_ms": 16.494276,
+    "aa_median_pct": 0.5887854417560313,
+    "aa_max_pct": 0.6159591748646578,
+    "speedup_min": 2.7726048115115813,
+    "speedup_max": 3.0042768897241405,
+    "representative_round": 1,
+    "representative_sample_ids": [
+      "l0_s223",
+      "l0_s224",
+      "l0_s225"
+    ],
+    "all_pair_sample_ids": [
+      [
+        "l0_s220",
+        "l0_s221",
+        "l0_s222"
+      ],
+      [
+        "l0_s223",
+        "l0_s224",
+        "l0_s225"
+      ],
+      [
+        "l0_s226",
+        "l0_s227",
+        "l0_s228"
+      ]
+    ],
+    "run": "prefill_paper_20261222_p64"
+  },
+  "note": "Historical/new replay use original frozen input and original binaries. Serving uses the same kernel clock in actual model execution; contexts are kept separate.",
+  "historical_representative": {
+    "length": 16384,
+    "module": "G_to_V",
+    "round": 0,
+    "baseline": "G",
+    "candidate": "V",
+    "baseline_ms": 47.018063,
+    "candidate_ms": 16.959899,
+    "speedup": 2.772307960088677,
+    "latency_reduction_pct": 63.92897129769042,
+    "saved_ms": 30.058163999999998,
+    "aa_pct": 1.2463362626681944
+  },
+  "new_replay_representative": {
+    "module": "G_to_V",
+    "round": 1,
+    "baseline": "G",
+    "candidate": "V",
+    "baseline_ms": 46.510341499999996,
+    "candidate_ms": 16.26295,
+    "speedup": 2.8598957446219777,
+    "latency_reduction_pct": 65.03369041055095,
+    "saved_ms": 30.247391499999996,
+    "aa_pct": 2.6333493879110574
+  }
+}

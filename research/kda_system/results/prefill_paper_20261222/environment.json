@@ -1,0 +1,38 @@
+{
+  "hardware": {
+    "Architecture": "x86_64",
+    "CPU(s)": "240",
+    "On-line CPU(s) list": "8-29,48-68,88-108,116-119,128-149,168-188,208-228,236-239",
+    "Thread(s) per core": "2",
+    "Core(s) per socket": "120",
+    "Socket(s)": "1",
+    "NUMA node(s)": "1",
+    "Model name": "Intel(R) Xeon(R) 6982P-C",
+    "Vendor ID": "GenuineIntel"
+  },
+  "kernel": "5.10.134-010.ali5000.al8.x86_64",
+  "python": "3.12.15",
+  "torch_version": "2.14.0+cpu",
+  "matplotlib_version": "3.10.0",
+  "numpy_version": "2.5.4",
+  "physical_groups_user_provided": [
+    [
+      0,
+      39
+    ],
+    [
+      40,
+      79
+    ],
+    [
+      80,
+      119
+    ]
+  ],
+  "os_flattened_numa": true,
+  "smt_sibling_offset": 120,
+  "hardware_read_after_sampling": true,
+  "plot_dependencies_only_in_ignored_build_directory": true,
+  "measurement_contexts_kept_separate": true,
+  "lscpu_cpu_list_scope": "Docker-visible list after restoration; per-run compute/reserve masks are in provenance.json"
+}

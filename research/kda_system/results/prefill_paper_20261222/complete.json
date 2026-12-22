@@ -1,0 +1,14 @@
+{
+  "complete": true,
+  "main_rows": 18,
+  "ablation_rows": 72,
+  "scaling_rows": 12,
+  "main_serving_requests": 243,
+  "serving_model_loads": 4,
+  "replay_performance_calls": 9,
+  "main_ablation_GV_exactly_shared": true,
+  "p64_16k_exactly_shared": true,
+  "no_automatic_reruns": true,
+  "all_raw_preserved": true,
+  "figures_complete": true
+}

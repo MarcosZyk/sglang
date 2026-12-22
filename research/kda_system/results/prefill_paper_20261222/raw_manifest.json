@@ -1,0 +1,29 @@
+{
+  "archives": [
+    {
+      "path": "raw_p32.tar.gz",
+      "bytes": 791695,
+      "sha256": "479db10177ec89f5437e3d69668e764e7dd3d0fddc62c67ec551b640dd0bf2ef"
+    },
+    {
+      "path": "raw_p48.tar.gz",
+      "bytes": 817151,
+      "sha256": "d6b399a306396d4164801fcb5d44d9a231a01f914dfe02e219d96ea1944b93fd"
+    },
+    {
+      "path": "raw_p64.tar.gz",
+      "bytes": 1851626,
+      "sha256": "e11f6245e4b007e6162a99532870332b925c97313ea636f109748716e85fe466"
+    },
+    {
+      "path": "raw_p80.tar.gz",
+      "bytes": 868572,
+      "sha256": "639f0b9fdc53f510769c2a348c447409be2c6c344f468e0a95d4f98a5ba9bccd"
+    },
+    {
+      "path": "raw_replay_control.tar.gz",
+      "bytes": 619612,
+      "sha256": "663bf6cf210ae99a25c26782badf973829857942d0438b5fdcd340a956b312e9"
+    }
+  ]
+}

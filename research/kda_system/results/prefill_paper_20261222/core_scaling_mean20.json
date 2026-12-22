@@ -1,0 +1,186 @@
+[
+  {
+    "cores": 32,
+    "length": 16384,
+    "level": "kernel_mean_20",
+    "edge": "G_to_V",
+    "baseline": "G",
+    "candidate": "V",
+    "baseline_ms": 89.65938965000001,
+    "candidate_ms": 34.27821945,
+    "speedup": 2.6156373081391195,
+    "saved_ms": 55.38117020000001,
+    "baseline_pair_median_ms": 89.05991325,
+    "candidate_median_ms": 34.27821945,
+    "baseline_min_ms": 88.74230865000001,
+    "baseline_max_ms": 89.65938965000001,
+    "candidate_min_ms": 33.75869204999999,
+    "candidate_max_ms": 34.3188311,
+    "aa_median_pct": 0.42506033276348687,
+    "aa_max_pct": 0.9426045059286707,
+    "speedup_min": 2.585819674085579,
+    "speedup_max": 2.638132813857047,
+    "representative_round": 1,
+    "representative_sample_ids": [
+      "l0_s8",
+      "l0_s9",
+      "l0_s10"
+    ],
+    "all_pair_sample_ids": [
+      [
+        "l0_s5",
+        "l0_s6",
+        "l0_s7"
+      ],
+      [
+        "l0_s8",
+        "l0_s9",
+        "l0_s10"
+      ],
+      [
+        "l0_s11",
+        "l0_s12",
+        "l0_s13"
+      ]
+    ],
+    "run": "prefill_paper_20261222_p32"
+  },
+  {
+    "cores": 48,
+    "length": 16384,
+    "level": "kernel_mean_20",
+    "edge": "G_to_V",
+    "baseline": "G",
+    "candidate": "V",
+    "baseline_ms": 62.267934475000004,
+    "candidate_ms": 34.08580009999999,
+    "speedup": 1.8267998489787545,
+    "saved_ms": 28.18213437500001,
+    "baseline_pair_median_ms": 62.326463125000004,
+    "candidate_median_ms": 34.08580009999999,
+    "baseline_min_ms": 62.267934475000004,
+    "baseline_max_ms": 62.3450342,
+    "candidate_min_ms": 33.64811345,
+    "candidate_max_ms": 34.1943561,
+    "aa_median_pct": 0.21856666861919097,
+    "aa_max_pct": 1.1104436927231776,
+    "speedup_min": 1.8232551014464051,
+    "speedup_max": 1.8523018598833216,
+    "representative_round": 0,
+    "representative_sample_ids": [
+      "l0_s5",
+      "l0_s6",
+      "l0_s7"
+    ],
+    "all_pair_sample_ids": [
+      [
+        "l0_s5",
+        "l0_s6",
+        "l0_s7"
+      ],
+      [
+        "l0_s8",
+        "l0_s9",
+        "l0_s10"
+      ],
+      [
+        "l0_s11",
+        "l0_s12",
+        "l0_s13"
+      ]
+    ],
+    "run": "prefill_paper_20261222_p48"
+  },
+  {
+    "cores": 64,
+    "length": 16384,
+    "level": "kernel_mean_20",
+    "edge": "G_to_V",
+    "baseline": "G",
+    "candidate": "V",
+    "baseline_ms": 46.177558399999995,
+    "candidate_ms": 16.451580850000003,
+    "speedup": 2.8068766655941144,
+    "saved_ms": 29.725977549999993,
+    "baseline_pair_median_ms": 46.177558399999995,
+    "candidate_median_ms": 16.451580850000003,
+    "baseline_min_ms": 45.98403205,
+    "baseline_max_ms": 46.279289299999995,
+    "candidate_min_ms": 16.28857335,
+    "candidate_max_ms": 16.5375655,
+    "aa_median_pct": 0.12159503529225152,
+    "aa_max_pct": 0.17316744923437866,
+    "speedup_min": 2.7805804941483077,
+    "speedup_max": 2.8412119530406876,
+    "representative_round": 0,
+    "representative_sample_ids": [
+      "l0_s220",
+      "l0_s221",
+      "l0_s222"
+    ],
+    "all_pair_sample_ids": [
+      [
+        "l0_s220",
+        "l0_s221",
+        "l0_s222"
+      ],
+      [
+        "l0_s223",
+        "l0_s224",
+        "l0_s225"
+      ],
+      [
+        "l0_s226",
+        "l0_s227",
+        "l0_s228"
+      ]
+    ],
+    "run": "prefill_paper_20261222_p64"
+  },
+  {
+    "cores": 80,
+    "length": 16384,
+    "level": "kernel_mean_20",
+    "edge": "G_to_V",
+    "baseline": "G",
+    "candidate": "V",
+    "baseline_ms": 39.3774966,
+    "candidate_ms": 17.492871049999998,
+    "speedup": 2.251059673820668,
+    "saved_ms": 21.884625550000003,
+    "baseline_pair_median_ms": 39.42278052499999,
+    "candidate_median_ms": 17.504827149999997,
+    "baseline_min_ms": 39.3774966,
+    "baseline_max_ms": 39.562530875,
+    "candidate_min_ms": 17.492871049999998,
+    "candidate_max_ms": 17.7759097,
+    "aa_median_pct": 0.5085904826158972,
+    "aa_max_pct": 0.5250979788335074,
+    "speedup_min": 2.217764445833115,
+    "speedup_max": 2.2600926325056574,
+    "representative_round": 2,
+    "representative_sample_ids": [
+      "l0_s11",
+      "l0_s12",
+      "l0_s13"
+    ],
+    "all_pair_sample_ids": [
+      [
+        "l0_s5",
+        "l0_s6",
+        "l0_s7"
+      ],
+      [
+        "l0_s8",
+        "l0_s9",
+        "l0_s10"
+      ],
+      [
+        "l0_s11",
+        "l0_s12",
+        "l0_s13"
+      ]
+    ],
+    "run": "prefill_paper_20261222_p80"
+  }
+]
