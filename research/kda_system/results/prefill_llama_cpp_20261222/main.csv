@@ -1,0 +1,7 @@
+cores,batch,length,G_ms,L_ms,V_ms,G_to_V,L_to_V,G_aa_max_pct,L_aa_max_pct,latency_statistic,speedup_statistic,G_stability
+64,1,1024,3.0265804999999997,10.8012115,1.261371,2.4903381642512077,8.593399959250688,71.33288167670892,5.045258117573207,median of paired baseline means / median V arms,median of direct pair ratios,large observed A/A spike
+64,1,2048,5.917230999999999,21.4448935,2.341517,2.554492237297444,9.158547001794135,5.418609429552039,5.315575499972796,median of paired baseline means / median V arms,median of direct pair ratios,observed A/A <= 5.42%
+64,1,4096,11.7594545,42.849415,4.211761,2.7920517094868393,9.93375965540305,4.277179694007071,4.120721329214916,median of paired baseline means / median V arms,median of direct pair ratios,observed A/A <= 5.42%
+64,1,8192,22.789028000000002,88.823052,8.075859,2.820213473410283,10.99858875693595,2.6355773017021287,4.00435784620908,median of paired baseline means / median V arms,median of direct pair ratios,observed A/A <= 5.42%
+64,1,16384,46.935593999999995,187.78587599999997,16.877589999999998,2.8002025522974123,11.126344223316243,1.3888997747503375,3.171359916333643,median of paired baseline means / median V arms,median of direct pair ratios,observed A/A <= 5.42%
+64,1,32768,94.18611150000001,363.17945299999997,34.995798,2.6840663360599235,10.356307283835747,3.9667285738942497,3.3362429659059907,median of paired baseline means / median V arms,median of direct pair ratios,observed A/A <= 5.42%

@@ -1,0 +1,7 @@
+{
+  "GGML_GOMP_parallel_provider": "/opt/.venv/lib/libiomp5.so",
+  "GGML_GOMP_parallel_symbol": "GOMP_parallel",
+  "ggml_cpu_sha256": "ff8303bcb47d5127f2610ea4a3dd419aee5049465c857a25d052fe8cae8d999e",
+  "method": "LD_BIND_NOW static relocation verification; no kernel benchmark",
+  "LD_PRELOAD": "/opt/.venv/lib/libiomp5.so"
+}

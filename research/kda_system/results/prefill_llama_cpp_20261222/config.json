@@ -1,0 +1,19 @@
+{
+  "question": "Fixed P64/B1, six sequence lengths: independent upstream llama.cpp CPU KDA baseline alongside canonical G and optimized V.",
+  "cores": 64,
+  "worker_order": "interleaved",
+  "openmp_runtime": "iomp",
+  "pairs": 3,
+  "lengths": [
+    1024,
+    2048,
+    4096,
+    8192,
+    16384,
+    32768
+  ],
+  "prefill_binary_directory": "prefill_full_ablation/kda_head_reuse_20261202",
+  "nrms_limit": 0.02,
+  "time_budget_seconds": 1200,
+  "stop_when": "Complete six configurations, numerical/affinity/workspace and isolation restoration checks; no model/layer experiments or automatic repeats."
+}

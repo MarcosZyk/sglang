@@ -1,0 +1,15 @@
+{
+  "complete": true,
+  "lengths": [
+    1024,
+    2048,
+    4096,
+    8192,
+    16384,
+    32768
+  ],
+  "samples": 90,
+  "direct_pairs": 36,
+  "model_loads": 0,
+  "functional_passed": true
+}

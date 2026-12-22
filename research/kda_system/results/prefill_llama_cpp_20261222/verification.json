@@ -1,0 +1,33 @@
+{
+  "complete": true,
+  "samples": 90,
+  "direct_pairs": 36,
+  "max_L_output_nrms": 0.0028128409758210182,
+  "max_L_state_nrms": 0.0010080935899168253,
+  "workspace_growth_main": 0,
+  "restored": {
+    "complete": true,
+    "errors": [],
+    "affinity_mismatches": [],
+    "restored_threads": 15988,
+    "exited_or_reused_threads": 176,
+    "terminal_threads_skipped": 1,
+    "new_thread_inherited_masks_released": 133,
+    "ended_unix": 1797928122.6803057,
+    "containers": {
+      "amx-a3b-bench-isolated": "8-29,48-68,88-108,116-119,128-149,168-188,208-228,236-239",
+      "amx-a3b-bench": "8-39,48-79,88-119",
+      "amx-explore": "8-39,48-79,88-119"
+    }
+  },
+  "openmp": {
+    "GGML_GOMP_parallel_provider": "/opt/.venv/lib/libiomp5.so",
+    "GGML_GOMP_parallel_symbol": "GOMP_parallel",
+    "ggml_cpu_sha256": "ff8303bcb47d5127f2610ea4a3dd419aee5049465c857a25d052fe8cae8d999e",
+    "method": "LD_BIND_NOW static relocation verification; no kernel benchmark",
+    "LD_PRELOAD": "/opt/.venv/lib/libiomp5.so"
+  },
+  "failed_attempt": "run0 failed before performance samples due to external GGML buffer views; restored successfully",
+  "dropped_samples": 0,
+  "performance_reruns": 0
+}

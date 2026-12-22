@@ -1,0 +1,224 @@
+[
+  {
+    "length": 65,
+    "comparison": "L/independent_FP32_recurrence",
+    "nonzero_state": true,
+    "nrms_limit": 0.0001,
+    "errors": [
+      {
+        "finite": true,
+        "nrms": 7.07705294189509e-06,
+        "max_abs": 7.62939453125e-06
+      },
+      {
+        "finite": true,
+        "nrms": 1.6856381535035325e-07,
+        "max_abs": 7.152557373046875e-07
+      }
+    ]
+  },
+  {
+    "length": 1024,
+    "comparison": "L/G",
+    "nrms_limit": 0.02,
+    "errors": [
+      {
+        "finite": true,
+        "nrms": 0.002688740612939,
+        "max_abs": 0.00048828125
+      },
+      {
+        "finite": true,
+        "nrms": 0.0010080935899168253,
+        "max_abs": 0.0021821260452270508
+      }
+    ]
+  },
+  {
+    "length": 1024,
+    "comparison": "V/G",
+    "nrms_limit": 0.02,
+    "errors": [
+      {
+        "finite": true,
+        "nrms": 0.0029278043657541275,
+        "max_abs": 0.00048828125
+      },
+      {
+        "finite": true,
+        "nrms": 0.001147489296272397,
+        "max_abs": 0.002728104591369629
+      }
+    ]
+  },
+  {
+    "length": 2048,
+    "comparison": "L/G",
+    "nrms_limit": 0.02,
+    "errors": [
+      {
+        "finite": true,
+        "nrms": 0.0027305653784424067,
+        "max_abs": 0.00048828125
+      },
+      {
+        "finite": true,
+        "nrms": 0.000852783618029207,
+        "max_abs": 0.0018158257007598877
+      }
+    ]
+  },
+  {
+    "length": 2048,
+    "comparison": "V/G",
+    "nrms_limit": 0.02,
+    "errors": [
+      {
+        "finite": true,
+        "nrms": 0.002984218532219529,
+        "max_abs": 0.00048828125
+      },
+      {
+        "finite": true,
+        "nrms": 0.0009669988648965955,
+        "max_abs": 0.0026459693908691406
+      }
+    ]
+  },
+  {
+    "length": 4096,
+    "comparison": "L/G",
+    "nrms_limit": 0.02,
+    "errors": [
+      {
+        "finite": true,
+        "nrms": 0.002772333100438118,
+        "max_abs": 0.00048828125
+      },
+      {
+        "finite": true,
+        "nrms": 0.0008010940509848297,
+        "max_abs": 0.00231015682220459
+      }
+    ]
+  },
+  {
+    "length": 4096,
+    "comparison": "V/G",
+    "nrms_limit": 0.02,
+    "errors": [
+      {
+        "finite": true,
+        "nrms": 0.002993541769683361,
+        "max_abs": 0.0009765625
+      },
+      {
+        "finite": true,
+        "nrms": 0.0008952690986916423,
+        "max_abs": 0.002728581428527832
+      }
+    ]
+  },
+  {
+    "length": 8192,
+    "comparison": "L/G",
+    "nrms_limit": 0.02,
+    "errors": [
+      {
+        "finite": true,
+        "nrms": 0.0028128409758210182,
+        "max_abs": 0.00048828125
+      },
+      {
+        "finite": true,
+        "nrms": 0.0008386907284148037,
+        "max_abs": 0.0017246007919311523
+      }
+    ]
+  },
+  {
+    "length": 8192,
+    "comparison": "V/G",
+    "nrms_limit": 0.02,
+    "errors": [
+      {
+        "finite": true,
+        "nrms": 0.0029950744938105345,
+        "max_abs": 0.0009765625
+      },
+      {
+        "finite": true,
+        "nrms": 0.0009278260986320674,
+        "max_abs": 0.002302885055541992
+      }
+    ]
+  },
+  {
+    "length": 16384,
+    "comparison": "L/G",
+    "nrms_limit": 0.02,
+    "errors": [
+      {
+        "finite": true,
+        "nrms": 0.002805995522066951,
+        "max_abs": 0.00048828125
+      },
+      {
+        "finite": true,
+        "nrms": 0.0007899570628069341,
+        "max_abs": 0.0015797615051269531
+      }
+    ]
+  },
+  {
+    "length": 16384,
+    "comparison": "V/G",
+    "nrms_limit": 0.02,
+    "errors": [
+      {
+        "finite": true,
+        "nrms": 0.0029918637592345476,
+        "max_abs": 0.0009765625
+      },
+      {
+        "finite": true,
+        "nrms": 0.00085028464673087,
+        "max_abs": 0.0018834173679351807
+      }
+    ]
+  },
+  {
+    "length": 32768,
+    "comparison": "L/G",
+    "nrms_limit": 0.02,
+    "errors": [
+      {
+        "finite": true,
+        "nrms": 0.002771361032500863,
+        "max_abs": 0.000732421875
+      },
+      {
+        "finite": true,
+        "nrms": 0.0007735509425401688,
+        "max_abs": 0.0040087103843688965
+      }
+    ]
+  },
+  {
+    "length": 32768,
+    "comparison": "V/G",
+    "nrms_limit": 0.02,
+    "errors": [
+      {
+        "finite": true,
+        "nrms": 0.0029544865246862173,
+        "max_abs": 0.0009765625
+      },
+      {
+        "finite": true,
+        "nrms": 0.0008477794472128153,
+        "max_abs": 0.004748106002807617
+      }
+    ]
+  }
+]
