@@ -1,0 +1,59 @@
+{
+  "complete": true,
+  "lengths": [
+    1024,
+    2048,
+    4096,
+    8192,
+    16384,
+    32768
+  ],
+  "main_samples": 216,
+  "pairs": 72,
+  "model_loads": 1,
+  "latency_columns": "independent medians of all main calls by variant; speedups from direct pairs",
+  "variants": {
+    "G": [
+      64,
+      null,
+      null
+    ],
+    "N": [
+      64,
+      1,
+      4
+    ],
+    "A": [
+      32,
+      8,
+      3
+    ],
+    "V": [
+      32,
+      8,
+      3
+    ]
+  },
+  "edges": [
+    [
+      "G_to_N",
+      "G",
+      "N"
+    ],
+    [
+      "N_to_A",
+      "N",
+      "A"
+    ],
+    [
+      "A_to_V",
+      "A",
+      "V"
+    ],
+    [
+      "G_to_V",
+      "G",
+      "V"
+    ]
+  ]
+}

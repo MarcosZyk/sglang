@@ -1,0 +1,10 @@
+{
+  "complete": true,
+  "model_loads": 0,
+  "performance_samples": 0,
+  "syntax": true,
+  "capture_paths_skips_model": true,
+  "P64_child_selected": true,
+  "source_commit": "56857f9013dad29b7c8ba72dba4b93cbfd6f09ce",
+  "change": "Parent capture routing only; measured recurrence code and results unchanged"
+}

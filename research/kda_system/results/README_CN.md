@@ -1,5 +1,7 @@
 # 保留结果及使用范围
 
+最新Prefill六长度主消融见[完整G→N→A→V](prefill_full_ablation_20261222/REPORT_CN.md)：P64/B1/H32/D128、L=1k/2k/4k/8k/16k/32k，G→V直接收益3.075/2.743/2.845/2.799/2.772/2.692×。G→N、N→A、A→V范围1.289–1.556/1.528–1.747/1.204–1.298×；72pair全部为正。N的incoming合并已是公共底座，V在同一executor上做private pv2，N/A实际32owner、V64value worker。一次真实捕获模型加载，一个回放进程，216主样本全量保存；输出/state、零增长、实际绑定和恢复通过，已有.so未覆盖。1k最大A/A为12.45%、32k V有波动，保留实际范围，没有自动扩测。此为kernel长度消融，不更新旧内部模块百分比，不替代layer/model收益。
+
 当前Prefill单负载主对照见[共同BRGEMM合并后的G→N→A](prefill_common_merge_20261221/REPORT_CN.md)：P64/B1/L4096，N=C64/W1/flags4、A=C32/W8/flags3，合并作为公共底座。G→N **1.317×**、N→A **1.725×**、直接G→A **2.183×**；新旧N输出/state逐位一致。复用已验证native.so，零模型加载，27主样本全部保存，数值/零增长/实际flags与绑核/恢复通过。旧边界保持原值，不将跨轮微小变化归因合并，不拼接局部比值。本轮未重跑内部消融或论文多长度矩阵。
 
 新增 [Prefill operand / BRGEMM 拆分收益](prefill_pack_gemm_split_20261221/REPORT_CN.md)：P64/B1/L4096、寄存器保持开启，C64/W1与C32/W8下仅operand优化为 **1.265×/1.357×**，仅合并incoming BRGEMM为 **1.005×/0.974×**，没有稳定正收益。先合并后再加入operand仍获 **1.258×/1.341×**，支持第二模块主要来自vector→AMX生成/转换/布局处理。单进程零模型加载、8边72主样本全量保存，功能/零增长/绑定/恢复通过，原canonical.so哈希不变；不与旧局部数据拼接总收益，不宣称其它shape上矩阵合并无收益。

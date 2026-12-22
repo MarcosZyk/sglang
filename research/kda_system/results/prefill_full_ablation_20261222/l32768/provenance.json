@@ -1,0 +1,191 @@
+{
+  "complete": true,
+  "question": "\u56fa\u5b9aP64/B1\uff0cL=1k/2k/4k/8k/16k/32k\uff0c\u76f4\u63a5\u6d4b\u5b8c\u6574G->N->A->V\u4e09\u6b65\u589e\u91cf\u53caG->V\u603b\u6536\u76ca\u3002",
+  "cores": 64,
+  "batch": 1,
+  "length": 32768,
+  "heads": 32,
+  "active_head_owners": 32,
+  "workers_created": 64,
+  "cpu_plan": {
+    "cores": 64,
+    "worker_order": "interleaved",
+    "worker_cpus": [
+      88,
+      48,
+      89,
+      49,
+      90,
+      50,
+      91,
+      51,
+      92,
+      52,
+      93,
+      53,
+      94,
+      54,
+      95,
+      55,
+      96,
+      56,
+      97,
+      57,
+      98,
+      58,
+      99,
+      59,
+      100,
+      60,
+      101,
+      61,
+      102,
+      62,
+      103,
+      63,
+      104,
+      64,
+      105,
+      65,
+      106,
+      66,
+      107,
+      67,
+      108,
+      68,
+      109,
+      69,
+      110,
+      70,
+      111,
+      71,
+      112,
+      72,
+      113,
+      73,
+      114,
+      74,
+      115,
+      75,
+      116,
+      76,
+      117,
+      77,
+      118,
+      78,
+      119,
+      79
+    ],
+    "physical_group_counts": [
+      0,
+      32,
+      32
+    ],
+    "support_cpus": [
+      36,
+      37,
+      38,
+      39
+    ],
+    "client_cpu": 39,
+    "sampler_cpu": 38,
+    "reserve": "36-39,48-79,88-119,156-159,168-199,208-239",
+    "housekeeping": "0-35,120-155",
+    "physical_groups": [
+      [
+        0,
+        39
+      ],
+      [
+        40,
+        79
+      ],
+      [
+        80,
+        119
+      ]
+    ],
+    "os_numa_nodes": 1,
+    "topology_basis": "Physical groups provided by user; OS exposes one NUMA node",
+    "smt_sibling_offset": 120,
+    "maximum_compute_per_group": 32
+  },
+  "capture": "/workspace/research/kda_system/build/runs/prefill_full_ablation_20261222_run0/load0/captures/l0_s6/prefill.pt",
+  "capture_sha256": "bf7e43e3b79d7a13741201ccb5ade87917a3301885e54f3dc7b38d4cbc881287",
+  "timer": "C++ run_out body: validation, common output zeroing, prepare, consume, dispatch/end synchronization; excludes upstream conv/gate, state reset, Python/C10",
+  "cache_policy": "overwrite fixed QKV/activated-gate/beta/prefix buffers before every arm, outside kernel timer",
+  "workspace_growth_main": {
+    "native": 0,
+    "G": 0,
+    "G_initialized_bytes": 0
+  },
+  "samples": 36,
+  "pairs": 12,
+  "sampling": "3 A/C/A per direct edge, one process; no dropped samples",
+  "source_commit": "028ada7ae83291b4f25d35fb3327cbb05980d5f8",
+  "sources": {
+    "native/prefill_private.cpp": "0f0070b64412b82b91213c2968c06ae216ec63c706af2e868aa5f6c85e1ae7b1",
+    "native/prefill_core.inc": "d6beb186d65c430d30f0d8a519c37e27946aeb6aa0d6871d56d71391a19a64e4",
+    "native/prefill_ablation.inc": "75c3e2b09468ebecb1eb33ec03cdacf4add30f1e6242bb2c87c921b3499a7297",
+    "bench/diagnose_prefill.py": "ccf3ad59da744b34af5fbde8d729c1bb2041b90eeaa5b647a564db217c7bb247"
+  },
+  "binary_sha256": "27a3c65653d409b0eb2731d8d7c555c8d8d1e37e0334ad8473941ffb7329bfc0",
+  "torch_version": "2.14.0+cpu",
+  "openmp_runtime": "iomp",
+  "openmp_library_sha256": "31023e22f5705be758d3c4460674b6766f4b6c0b223a2ad5f9ca3e2bb2a82fe9",
+  "before": {
+    "loadavg": "36.95 10.89 3.77 64/18196 53421",
+    "unix": 1797919442.5188608
+  },
+  "after": {
+    "loadavg": "39.11 11.77 4.09 64/18201 53421",
+    "unix": 1797919447.2275724
+  },
+  "study": "flow_value",
+  "G_source_sha256": "c5e11a63378a5fc258f5a04ac693b328441fc47c666506539fa2232c8ef4a966",
+  "G_binary_sha256": "810e70e69515742dbeb725ab705e6b1c2f104431d8d43f33a877697ac8995348",
+  "G_math": "canonical V7; run_out only adds persistent output and C++ body clock",
+  "G_workspace": "unchanged canonical large-array cache; ordinary library scratch construction remains timed",
+  "prefix_policy": "upstream chunk64 FP32 sum excluded, same as existing prefill recurrence boundary",
+  "G_binding_audit": "N audit after G warm call checks common team binding; not a G work-count measurement",
+  "model_loads": 1,
+  "fresh_inputs_before_arm": true,
+  "common_incoming_merge": true,
+  "variants": {
+    "G": [
+      64,
+      null,
+      null
+    ],
+    "N": [
+      64,
+      1,
+      4
+    ],
+    "A": [
+      32,
+      8,
+      3
+    ],
+    "V": [
+      32,
+      8,
+      3
+    ]
+  },
+  "native_brgemm_per_chunk": 3,
+  "value_parts": {
+    "N": 1,
+    "A": 1,
+    "V": 2
+  },
+  "V_policy": "private preparation; disjoint RV64 state/value slices; same C/W and owner map; no head-local barriers",
+  "input_refresh": "persistent buffers, no per-arm tensor/storage creation",
+  "working_input_storage_ptrs": [
+    140283264344128,
+    140283264344128,
+    140283264344128,
+    140282450608192,
+    151976640
+  ]
+}

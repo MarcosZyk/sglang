@@ -1,0 +1,6 @@
+{
+  "path": "raw_context.tar.gz",
+  "sha256": "983baf42d1819e2b5318d31e75393dfdc74f3403557245093851cd244304966c",
+  "bytes": 912708,
+  "large_pt": "preserved on AMX in inputs/fixtures; identities in capture_manifest.json"
+}

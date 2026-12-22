@@ -1,0 +1,38 @@
+{
+  "1024": {
+    "path": "/workspace/research/kda_system/inputs/fixtures/prefill_full_l1024.pt",
+    "sha256": "7d76b90b419b4cb1b303bce5fa50cd53b4b3920ed2535d3e0946a078582a4a1d",
+    "bytes": 113865276,
+    "original_capture": "/workspace/research/kda_system/build/runs/prefill_full_ablation_20261222_run0/load0/captures/l0_s1/prefill.pt"
+  },
+  "2048": {
+    "path": "/workspace/research/kda_system/inputs/fixtures/prefill_full_l2048.pt",
+    "sha256": "9412d67e4b7cf60225caec312e351fe4a267d18386411e43c99929b287f42a32",
+    "bytes": 155873852,
+    "original_capture": "/workspace/research/kda_system/build/runs/prefill_full_ablation_20261222_run0/load0/captures/l0_s2/prefill.pt"
+  },
+  "4096": {
+    "path": "/workspace/research/kda_system/inputs/fixtures/prefill_full_l4096.pt",
+    "sha256": "d17f3edc604bcda2c9945f83ff589395d3d18bd60b3e2c9c9e1793e6af29ea55",
+    "bytes": 239891004,
+    "original_capture": "/workspace/research/kda_system/build/runs/prefill_full_ablation_20261222_run0/load0/captures/l0_s3/prefill.pt"
+  },
+  "8192": {
+    "path": "/workspace/research/kda_system/inputs/fixtures/prefill_full_l8192.pt",
+    "sha256": "32f5237a2d85779c32b9a29c80fb6d6e850dbfe7c1c058eed3f4c141c13d9ea8",
+    "bytes": 407925308,
+    "original_capture": "/workspace/research/kda_system/build/runs/prefill_full_ablation_20261222_run0/load0/captures/l0_s4/prefill.pt"
+  },
+  "16384": {
+    "path": "/workspace/research/kda_system/inputs/fixtures/prefill_full_l16384.pt",
+    "sha256": "edbf6e03b21a9af1202b1c5a27ac1b963807344724ba49143a1f39c0bcf9791e",
+    "bytes": 743993916,
+    "original_capture": "/workspace/research/kda_system/build/runs/prefill_full_ablation_20261222_run0/load0/captures/l0_s5/prefill.pt"
+  },
+  "32768": {
+    "path": "/workspace/research/kda_system/inputs/fixtures/prefill_full_l32768.pt",
+    "sha256": "bf7e43e3b79d7a13741201ccb5ade87917a3301885e54f3dc7b38d4cbc881287",
+    "bytes": 1416131132,
+    "original_capture": "/workspace/research/kda_system/build/runs/prefill_full_ablation_20261222_run0/load0/captures/l0_s6/prefill.pt"
+  }
+}

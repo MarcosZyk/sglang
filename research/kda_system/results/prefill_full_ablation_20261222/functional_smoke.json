@@ -1,0 +1,264 @@
+{
+  "complete": true,
+  "capture": "/workspace/research/kda_system/inputs/fixtures/prefill_module_l4096.pt",
+  "capture_sha256": "e9a54063e86eae08e5ac2650ca08d59c5776f5ffb16c5414ab314fcf1111e8ec",
+  "shape": [
+    4096,
+    32,
+    128
+  ],
+  "safe_gate": false,
+  "checks": [
+    {
+      "comparison": "V/A_partial_nonzero_state",
+      "lengths": [
+        1
+      ],
+      "slots": [
+        0
+      ],
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "comparison": "V/A_partial_nonzero_state",
+      "lengths": [
+        33
+      ],
+      "slots": [
+        0
+      ],
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "comparison": "V/A_partial_nonzero_state",
+      "lengths": [
+        65
+      ],
+      "slots": [
+        0
+      ],
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "comparison": "V/A_partial_nonzero_state",
+      "lengths": [
+        33,
+        65
+      ],
+      "slots": [
+        1,
+        0
+      ],
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "comparison": "V/A_partial_nonzero_state",
+      "lengths": [
+        31,
+        0,
+        33
+      ],
+      "slots": [
+        1,
+        -1,
+        0
+      ],
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "comparison": "G_run_out_vs_canonical_G",
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "comparison": "N/G",
+      "errors": [
+        {
+          "bitwise": false,
+          "finite": true,
+          "nrms": 0.0028829306829720736,
+          "max_abs": 0.00048828125
+        },
+        {
+          "bitwise": false,
+          "finite": true,
+          "nrms": 0.0007899399497546256,
+          "max_abs": 0.002606630325317383
+        }
+      ],
+      "nrms_limit": 0.02
+    },
+    {
+      "comparison": "A/G",
+      "errors": [
+        {
+          "bitwise": false,
+          "finite": true,
+          "nrms": 0.002993541769683361,
+          "max_abs": 0.0009765625
+        },
+        {
+          "bitwise": false,
+          "finite": true,
+          "nrms": 0.0007924229721538723,
+          "max_abs": 0.002728581428527832
+        }
+      ],
+      "nrms_limit": 0.02
+    },
+    {
+      "comparison": "V/G",
+      "errors": [
+        {
+          "bitwise": false,
+          "finite": true,
+          "nrms": 0.002993541769683361,
+          "max_abs": 0.0009765625
+        },
+        {
+          "bitwise": false,
+          "finite": true,
+          "nrms": 0.0007924229721538723,
+          "max_abs": 0.002728581428527832
+        }
+      ],
+      "nrms_limit": 0.02
+    },
+    {
+      "comparison": "A_vs_production_private_pv1",
+      "bitwise": true
+    },
+    {
+      "comparison": "V_vs_A_private_value_split",
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "comparison": "V_vs_production_private_pv2",
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "comparison": "N_common_merge_vs_legacy_N",
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    }
+  ],
+  "prefix": "FP32 chunk64 sequential sum of activated gates, outside all kernel timers",
+  "performance_samples": 0,
+  "G_math": "unchanged canonical V7 core_prefill_prefix",
+  "cross_algorithm_contract": "finite and NRMS <= 0.02, declared before sampling"
+}

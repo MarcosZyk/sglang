@@ -1,0 +1,143 @@
+{
+  "complete": true,
+  "capture": "/workspace/research/kda_system/build/runs/prefill_full_ablation_20261222_run0/load0/captures/l0_s5/prefill.pt",
+  "capture_sha256": "edbf6e03b21a9af1202b1c5a27ac1b963807344724ba49143a1f39c0bcf9791e",
+  "shape": [
+    16384,
+    32,
+    128
+  ],
+  "safe_gate": false,
+  "checks": [
+    {
+      "comparison": "G_run_out_vs_canonical_G",
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "comparison": "N/G",
+      "errors": [
+        {
+          "bitwise": false,
+          "finite": true,
+          "nrms": 0.002905926201492548,
+          "max_abs": 0.0009765625
+        },
+        {
+          "bitwise": false,
+          "finite": true,
+          "nrms": 0.00041073423926718533,
+          "max_abs": 0.002471446990966797
+        }
+      ],
+      "nrms_limit": 0.02
+    },
+    {
+      "comparison": "A/G",
+      "errors": [
+        {
+          "bitwise": false,
+          "finite": true,
+          "nrms": 0.0029918637592345476,
+          "max_abs": 0.0009765625
+        },
+        {
+          "bitwise": false,
+          "finite": true,
+          "nrms": 0.0004024633963126689,
+          "max_abs": 0.0018834173679351807
+        }
+      ],
+      "nrms_limit": 0.02
+    },
+    {
+      "comparison": "V/G",
+      "errors": [
+        {
+          "bitwise": false,
+          "finite": true,
+          "nrms": 0.0029918637592345476,
+          "max_abs": 0.0009765625
+        },
+        {
+          "bitwise": false,
+          "finite": true,
+          "nrms": 0.0004024633963126689,
+          "max_abs": 0.0018834173679351807
+        }
+      ],
+      "nrms_limit": 0.02
+    },
+    {
+      "comparison": "A_vs_production_private_pv1",
+      "bitwise": true
+    },
+    {
+      "comparison": "V_vs_A_private_value_split",
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "comparison": "V_vs_production_private_pv2",
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    },
+    {
+      "comparison": "N_common_merge_vs_legacy_N",
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0,
+          "max_abs": 0.0
+        }
+      ]
+    }
+  ],
+  "prefix": "FP32 chunk64 sequential sum of activated gates, outside all kernel timers",
+  "performance_samples": 0,
+  "G_math": "unchanged canonical V7 core_prefill_prefix",
+  "cross_algorithm_contract": "finite and NRMS <= 0.02, declared before sampling"
+}
