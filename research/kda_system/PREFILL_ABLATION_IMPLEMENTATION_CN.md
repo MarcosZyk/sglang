@@ -1,6 +1,51 @@
 # Prefill 代码阶段与消融实施方案
 
-## 当前节点边界更新（2026-12-21）
+## 当前设计与已完成主消融（2026-12-22）
+
+当前论文设计采用三次增量、四个节点：**GPU flow（G）→ basic head-serial implementation（N）→ architecture-aware single-head implementation（A）→ private value-parallel implementation（V）**。完整P64/B1六长度实测见[实验报告](results/prefill_full_ablation_20261222/REPORT_CN.md)，配置、全部样本、数值/绑定/恢复验收及复现入口均已保存。
+
+| 节点 | 当前配置 | 实现与贡献边界 |
+|---|---|---|
+| G | canonical GPU-flow V7 / C64 | CPU/AMX上的GPU式staged数据流，保留inverse、U/Z recompute、state snapshots与独立output |
+| N | C64/W1/flags4 / RV128 | request/head独占、chunk时间轴串行，直接残差三角求解及即时readout/state update；incoming合并是公共底座 |
+| A | C32/W8/flags3 / RV128 | 在同一算法/executor上加入寄存器组织、operand生成/转换/布局协同及C/W调整 |
+| V | C32/W8/flags3 / private pv2 / RV64 | 延续A策略，两个worker各消费一半value/state；私有preparation，保持相同C/W |
+
+G→N是算法、表示与dataflow改造的完整收益；N→A是完整单核优化包；A→V是value分片的实现收益，包含RV128→RV64所需的solve/BRGEMM形状适配。所有native节点每chunk三次BRGEMM。
+
+### N的合格性与论文命名
+
+N是使用正常CPU基础设施的直接算法实现。它已使用AVX512向量化、AMX BRGEMM、正常-O3/-march=native编译、持久workspace、state单次packing、incoming矩阵合并及add=true。公共norm、线程环境、输出初始化和时钟条件一致。这些属于合格工程底座，不计入A贡献。
+
+N沿数学数据依赖执行：先生成FP32结果，再转换/转置/打包；系数的两个普通SIMD dot共享weighted key和decay；前代求解采用正常行更新循环。没有重复decay、逐chunk Tensor/vector分配、volatile或禁用编译优化来制造差距。普通state转置已经采用分块AVX512实现。
+
+因此，N的名称推荐 **Basic head-serial implementation**。它不是“完全不考虑architecture”的代码，也不宣称是最优CPU实现或成熟外部baseline；它是质量合格、尚未针对本recurrence做专门微架构协同的算法对照。N→A的加速数字本身不能证明N公平，公平性来自上述代码与公共工程边界。
+
+### N→A的三个协同模块
+
+| 模块 | N的常规方式 | A的设计 |
+|---|---|---|
+| 寄存器与循环组织 | weighted key供两个SIMD dot复用；i→j→value逐行更新 | KK/QK联合扫描；针对D128组织活跃delta行和独立value FMA链 |
+| Vector→AMX operand处理 | FP32结果、BF16转换、转置与pack分步执行 | incoming/尾键直接生成、state/delta转换与布局协同，减少中间materialization/pass |
+| Chunk粒度与准备/消费排序 | C64/W1，每块准备后立即消费 | C32/W8，调整块内工作量、scratch形状和准备/消费的时间局部性 |
+
+三个模块共同组成主消融的一次增量，不包装成三个独立新算法。寄存器组织、融合和packing均使用常见技术；架构相关贡献在于适配本recurrence的AVX512/AMX计算与数据布局。incoming BRGEMM合并已移入N/A共同底座，拆分实测见[operand/merge分析](results/prefill_pack_gemm_split_20261221/REPORT_CN.md)。
+
+C64→C32减少块内系数/solve工作，同时增加state维护频率，N→A不能解释为相同FLOPs下的纯硬件效率提升。W8是先准备一窗再连续消费，保留每chunk的state更新，不是跨八chunk的大GEMM，也不声称减少了算法必须执行的state访问。缓存miss、零spill或跨调用TMM驻留等未测量机制不作为结论。最新N边界下的内部三模块贡献尚未重测，历史模块百分比保留原口径。
+
+### V的公平执行边界
+
+N/A/V共用native/prefill_core.inc和native/prefill_ablation.inc。V以run_value_out/audit_value_out接入同一executor，production数学与默认serving标签保持。两个value worker分别持有准备结果，不引入共享preparation或head/window屏障，正常OpenMP入口与结束同步计时。
+
+P64使用48–79、88–119两物理组，全部SMT兄弟预留，worker编号交错。N/A有32个实际head owner，每组16。V中tid=h与h+32消费head h的两片，保留A owner位置且两片同物理组；64个value worker全部工作，每组32。不能把N/A的64-worker预算描述为64个核全部执行head计算。
+
+### 已保存的实测与协议
+
+固定P64/B1/H32/D128，长度1k/2k/4k/8k/16k/32k：G→N为1.289–1.556×，N→A为1.528–1.747×，A→V为1.204–1.298×，G→V直接总收益2.692–3.075×。每条直接边三个A/C/A pair，共216主调用/72pair；一次真实输入捕获模型加载，随后一个回放进程。全部pair为正，全部样本和1k/32k波动保存，不拼接不同边的时钟或将增量比值相乘。
+
+完整C++时钟包含验证、公共output初始化、recurrence及派发/结束同步，排除上游conv/gate/prefix、输入刷新、state reset及Python/C10。A/V逐位一致，G/native按既定finite/NRMS≤0.02验收；计时区间持久workspace增长为零，实际绑定与环境恢复通过。构建、功能检查、采样及复算均在Docker。大capture与.so保留于AMX ignored目录，Git保存源码、配置、标识、原始样本及压缩环境记录；replay_config.json支持复用捕获且零新模型加载。
+
+## 节点边界调整记录（2026-12-21）
 
 按用户要求，incoming BRGEMM合并已移入N的基础工程实现，并由N/A共同使用。当前opt-in配置为common_incoming_merge=true：N=C64/W1/flags4，R=C64/W1/flags5，RP=C64/W1/flags3，A=C32/W8/flags3，A_no_P=C32/W8/flags5；每个native节点每chunk均三次BRGEMM。N→A只归因寄存器组织、operand生成/转换/布局协同和C/W调整，不再将通用矩阵合并列为A的贡献。G保持canonical GPU-flow。新直接结果见[共同合并后的G→N→A](results/prefill_common_merge_20261221/REPORT_CN.md)。
 

@@ -6,7 +6,7 @@
 
 ## 实现和范围
 
-当前Prefill主消融以incoming BRGEMM合并为N/A共同底座：显式common_incoming_merge=true，N=C64/W1/flags4，A=C32/W8/flags3；完整边界与直接结果见[更新记录](results/prefill_common_merge_20261221/REPORT_CN.md)。旧配置保持其历史语义。
+当前Prefill完整主消融为G→N→A→V：显式common_incoming_merge=true，N=C64/W1/flags4，A=C32/W8/flags3，V保持A策略并做private pv2/RV64。N的合格工程边界和三模块设计见[当前设计](PREFILL_ABLATION_IMPLEMENTATION_CN.md)，P64/B1六长度结果与复现见[完整实验报告](results/prefill_full_ablation_20261222/REPORT_CN.md)。此前共同合并的4k对照见[历史单点](results/prefill_common_merge_20261221/REPORT_CN.md)，保持原配置与测量语义。
 
 Prefill operand与incoming BRGEMM合并已支持独立opt-in开关，见[拆分结果](results/prefill_pack_gemm_split_20261221/REPORT_CN.md)：原flags0..3保留，flags5/7分别为寄存器开启时仅合并/仅operand优化。默认生产调用不变；本轮新.so在独立ignored build目录，避免覆盖已验证产物。
 
