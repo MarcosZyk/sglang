@@ -232,7 +232,9 @@ plt.rcParams.update({"font.size":10,"axes.spines.top":False,"axes.spines.right":
                      "pdf.fonttype":42,"svg.fonttype":"none"})
 def savefig(fig,name):
     fig.tight_layout()
-    for ext in ("pdf","svg","png"):fig.savefig(dest/(name+"."+ext),dpi=200,bbox_inches="tight")
+    for ext in ("pdf","svg","png"):
+        target=dest/(name+"."+ext);fig.savefig(target,dpi=200,bbox_inches="tight")
+        if ext=="svg":target.write_text("\n".join(line.rstrip() for line in target.read_text().splitlines())+"\n")
     plt.close(fig)
 fig,axs=plt.subplots(1,3,figsize=(12,3.1))
 for ax,level in zip(axs,levels):

@@ -969,7 +969,7 @@
     "native_P64_binary_source_commit": "028ada7ae83291b4f25d35fb3327cbb05980d5f8",
     "note": "P64 uses old validated native binary; current prefill_ablation.inc adds P80 compact owner mapping. Do not attribute current header hash to old binary."
   },
-  "exporter_sha256": "0af8f5217d2e9235d462b3381ff37ece12830b2b0ebb51fd9f4e27e91e4d671f",
+  "exporter_sha256": "a0bb0109fe170d557fdb64e15d4d79607771959a3dd0385bdfffdc72524c9080",
   "raw_samples_preserved": true,
   "primary_clocks": {
     "kernel": "prefill_kernel_ms",
