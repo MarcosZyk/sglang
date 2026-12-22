@@ -28,7 +28,11 @@ recipes = {
 }
 parser = argparse.ArgumentParser()
 parser.add_argument("--only", nargs="+", choices=list(recipes) + ["affinity", "moe"])
+parser.add_argument("--output-root", type=Path, default=BUILD,
+                    help="Build under a separate ignored native directory without replacing validated binaries")
 args = parser.parse_args()
+BUILD = args.output_root.resolve()
+assert BUILD.is_relative_to((PACKAGE / "build/native").resolve()), "Output must stay under build/native"
 selected = args.only or list(recipes) + ["affinity", "moe"]
 receipt_path = BUILD / "manifest.json"
 BUILD.mkdir(parents=True, exist_ok=True)

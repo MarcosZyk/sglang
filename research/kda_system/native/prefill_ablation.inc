@@ -1,9 +1,9 @@
-// Opt-in ablation executor. All configurations own one full head per task.
+// Opt-in ablation executor. Full-head and private value slices share one executor.
 namespace kda_prefill_ablation {
 std::atomic<int64_t> growths{0};
-template<int C> struct Worker {
+template<int C,int RV=D> struct Worker {
   kda_cache_vecnorm_prefill::PrepWork prep{C};
-  kda_cache_vecnorm_prefill::RowWork row{C,D};
+  kda_cache_vecnorm_prefill::RowWork row{C,RV};
   std::unique_ptr<kda_prefill_core::Prepared<C>[]> prepared;
   std::unique_ptr<kda_prefill_core::ReferenceWork<C>> reference;
   size_t capacity=0;
@@ -14,23 +14,25 @@ template<int C> struct Worker {
       growths.fetch_add(1,std::memory_order_relaxed);
     }
     if(needs_reference&&!reference) {
-      reference=std::make_unique<kda_prefill_core::ReferenceWork<C>>(D);
+      reference=std::make_unique<kda_prefill_core::ReferenceWork<C>>(RV);
       growths.fetch_add(7,std::memory_order_relaxed);
     }
   }
 };
-template<int C> Worker<C>& worker() {static thread_local Worker<C> value;return value;}
+template<int C,int RV=D> Worker<C,RV>& worker() {static thread_local Worker<C,RV> value;return value;}
 using Result=std::tuple<at::Tensor,at::Tensor,double>;
 inline int64_t ns() {
   return std::chrono::duration_cast<std::chrono::nanoseconds>(
     std::chrono::steady_clock::now().time_since_epoch()).count();
 }
-template<int C,bool Reg,bool Producer,bool MergeIncoming,bool Profile>
+template<int C,bool Reg,bool Producer,bool MergeIncoming,bool Profile,int Parts=1>
 Result execute(const at::Tensor& q,const at::Tensor& k,const at::Tensor& v,
     const at::Tensor& g,const at::Tensor& beta,const at::Tensor& states,
     const at::Tensor& indices,const at::Tensor& cu,const at::Tensor& output,
     int W,at::Tensor* audit) {
   const int64_t started=ns();
+  static_assert(Parts==1||Parts==2);
+  constexpr int RV=D/Parts;
   TORCH_CHECK(q.device().is_cpu()&&k.device().is_cpu()&&v.device().is_cpu()&&
     g.device().is_cpu()&&beta.device().is_cpu()&&states.device().is_cpu()&&
     indices.device().is_cpu()&&cu.device().is_cpu()&&output.device().is_cpu(),"CPU");
@@ -54,7 +56,8 @@ Result execute(const at::Tensor& q,const at::Tensor& k,const at::Tensor& v,
     TORCH_CHECK(ip[n]>=-1&&ip[n]<states.size(0)&&cp[n]>=0&&cp[n]<=cp[n+1],"slot/boundaries");
     for(int64_t j=0;j<n;++j)TORCH_CHECK(ip[n]<0||ip[n]!=ip[j],"duplicate live state");
   }
-  const int P=at::get_num_threads();TORCH_CHECK(P>0,"worker budget");
+  const int P=at::get_num_threads();TORCH_CHECK(P>0&&P%Parts==0,"worker budget");
+  const int owners=P/Parts;
   output.zero_(); // Public output initialization is common to every variant.
   const BF* qp=q.data_ptr<BF>();const BF* kp=k.data_ptr<BF>();const BF* vp=v.data_ptr<BF>();
   const float* gp=g.data_ptr<float>();const float* bp=beta.data_ptr<float>();
@@ -69,11 +72,14 @@ Result execute(const at::Tensor& q,const at::Tensor& k,const at::Tensor& v,
     ScopedFTZ ftz;
     int64_t jobs=0,chunks_done=0,prep_ns=0,consume_ns=0,begin=0;
     if constexpr(Profile)begin=ns();
-    for(int64_t task=tid;task<N*H;task+=P) {
+    // Interleaved P64: tid and tid+32 share a physical group. Both value
+    // slices retain the A owner mapping, with no head/window-local barrier.
+    const int part=Parts==1?0:tid/owners;
+    for(int64_t task=Parts==1?tid:tid%owners;task<N*H;task+=owners) {
       const int64_t n=task/H;const int h=int(task%H);
       if(ip[n]<0||cp[n]==cp[n+1])continue;
-      auto& ws=worker<C>();ws.ensure(W,!Reg||!Producer);
-      float* state=sp+(int64_t(ip[n])*H+h)*D*D;
+      auto& ws=worker<C,RV>();ws.ensure(W,!Reg||!Producer);
+      float* state=sp+(int64_t(ip[n])*H+h)*D*D+int64_t(part*RV)*D;
       const int64_t chunks=(int64_t(cp[n+1])-cp[n]+C-1)/C;
       for(int64_t first=0;first<chunks;first+=W) {
         const int wc=int(std::min<int64_t>(W,chunks-first));
@@ -89,7 +95,7 @@ Result execute(const at::Tensor& q,const at::Tensor& k,const at::Tensor& v,
           const int64_t start=int64_t(cp[n])+(first+c)*C;
           const int m=int(std::min<int64_t>(C,int64_t(cp[n+1])-start));
           kda_prefill_core::consume<C,Reg,Producer,MergeIncoming>(ws.prepared[c],ws.row,
-            ws.reference.get(),op,state,vp,bp,start,m,h,0,D,H,vs,vh);
+            ws.reference.get(),op,state,vp,bp,start,m,h,part*RV,RV,H,vs,vh);
         }
         if constexpr(Profile)consume_ns+=ns()-t;
       }
@@ -97,17 +103,18 @@ Result execute(const at::Tensor& q,const at::Tensor& k,const at::Tensor& v,
     }
     at::native::cpublas::brgemm_release();
     if constexpr(Profile) {
-      auto* r=audit->data_ptr<int64_t>()+tid*12;
+      auto* r=audit->data_ptr<int64_t>()+tid*audit->size(1);
       cpu_set_t mask;CPU_ZERO(&mask);sched_getaffinity(0,sizeof(mask),&mask);
       r[0]=sched_getcpu();r[1]=CPU_COUNT(&mask);r[2]=jobs;r[3]=chunks_done;
       r[4]=prep_ns;r[5]=consume_ns;r[6]=ns()-begin;
       if(jobs) {
-        auto& ws=worker<C>();
+        auto& ws=worker<C,RV>();
         r[7]=ws.capacity*sizeof(kda_prefill_core::Prepared<C>);
-        r[8]=(12*C*D+4*C*C)+(2*D*D+16*C*D);
-        r[9]=ws.reference?(3*C*D+D*D)*4+(2*C*D+D*D)*2+2*D*4:0;
+        r[8]=(12*C*D+4*C*C)+(2*D*RV+16*C*RV);
+        r[9]=ws.reference?(3*C*D+D*RV)*4+(C*D+C*RV+D*RV)*2+2*D*4:0;
       }
       r[10]=C;r[11]=(Reg?1:0)|(Producer?2:0)|((MergeIncoming!=Producer)?4:0);
+      if constexpr(Parts==2) {r[12]=tid%owners;r[13]=part;r[14]=RV;r[15]=owners;}
     }
   }
   TORCH_CHECK(actual==P,"OpenMP team budget");
@@ -152,14 +159,34 @@ at::Tensor audit_out(const at::Tensor& q,const at::Tensor& k,const at::Tensor& v
   auto audit=at::zeros({at::get_num_threads(),12},at::TensorOptions().dtype(at::kLong));
   run<true>(q,k,v,g,beta,state,idx,cu,output,C,W,flags,&audit);return audit;
 }
+// V is the A C32/W8/register+operand policy, with two private value slices.
+Result run_value_out(const at::Tensor& q,const at::Tensor& k,const at::Tensor& v,
+    const at::Tensor& g,const at::Tensor& beta,const at::Tensor& state,
+    const at::Tensor& idx,const at::Tensor& cu,const at::Tensor& output,
+    int64_t C,int64_t W,int64_t flags) {
+  TORCH_CHECK(C==32&&W==8&&flags==3,"V=C32/W8/flags3/private pv2");
+  return execute<32,true,true,true,false,2>(q,k,v,g,beta,state,idx,cu,output,W,nullptr);
+}
+at::Tensor audit_value_out(const at::Tensor& q,const at::Tensor& k,const at::Tensor& v,
+    const at::Tensor& g,const at::Tensor& beta,const at::Tensor& state,
+    const at::Tensor& idx,const at::Tensor& cu,const at::Tensor& output,
+    int64_t C,int64_t W,int64_t flags) {
+  TORCH_CHECK(C==32&&W==8&&flags==3,"V=C32/W8/flags3/private pv2");
+  auto audit=at::zeros({at::get_num_threads(),16},at::TensorOptions().dtype(at::kLong));
+  execute<32,true,true,true,true,2>(q,k,v,g,beta,state,idx,cu,output,W,&audit);return audit;
+}
 int64_t growth(){return growths.load(std::memory_order_relaxed);}
 }
 TORCH_LIBRARY(kda_prefill_ablation,m) {
   m.def("run_out(Tensor q, Tensor k, Tensor v, Tensor g, Tensor beta, Tensor(a!) state, Tensor idx, Tensor cu, Tensor(b!) output, int chunk, int window, int flags) -> (Tensor(b!), Tensor(a!), float)");
   m.def("audit_out(Tensor q, Tensor k, Tensor v, Tensor g, Tensor beta, Tensor(a!) state, Tensor idx, Tensor cu, Tensor(b!) output, int chunk, int window, int flags) -> Tensor");
+  m.def("run_value_out(Tensor q, Tensor k, Tensor v, Tensor g, Tensor beta, Tensor(a!) state, Tensor idx, Tensor cu, Tensor(b!) output, int chunk, int window, int flags) -> (Tensor(b!), Tensor(a!), float)");
+  m.def("audit_value_out(Tensor q, Tensor k, Tensor v, Tensor g, Tensor beta, Tensor(a!) state, Tensor idx, Tensor cu, Tensor(b!) output, int chunk, int window, int flags) -> Tensor");
   m.def("growth() -> int",kda_prefill_ablation::growth);
 }
 TORCH_LIBRARY_IMPL(kda_prefill_ablation,CPU,m) {
   m.impl("run_out",kda_prefill_ablation::run_out);
   m.impl("audit_out",kda_prefill_ablation::audit_out);
+  m.impl("run_value_out",kda_prefill_ablation::run_value_out);
+  m.impl("audit_value_out",kda_prefill_ablation::audit_value_out);
 }

@@ -15,6 +15,8 @@ Prefill operand与incoming BRGEMM合并已支持独立opt-in开关，见[拆分�
 - 两端共用 FP32 short-conv、activation pool、MoE workspace、均衡绑核。runtime 直接调用当前算子，不再安装旧 cooperative/graph runtime 后覆盖。
 - 支持同步 TP1、SGLang CPU 0.5.22、A3B H32/D128、BF16 输入、FP32 recurrent state，普通 EXTEND/DECODE；decode B1/2/4/8/16。speculative、track-state、ReplaySSM、prefill graph 不在已验证范围内。
 
+完整G→N→A→V的长度消融使用study=flow_value，共同incoming合并。V通过同一opt-in executor执行C32/W8/flags3/private pv2；两个value片使用同物理组worker，保留A的head owner映射。六长度的一次真实捕获/回放及计时边界见[本轮方案](results/prefill_full_ablation_20261222/PLAN_CN.md)。构建可用native/build.py --only kda_head_reuse_20261202 --output-root指定独立ignored目录，保护已有.so。
+
 ## 构建和执行
 
 所有构建、功能检查、实验必须在 Docker 中执行。保留的镜像为 `sha256:803a155b27835721da96406a79bd12be027adb72eefacf7e2262a21239504503`；AMX 主机项目挂载到 `/workspace`。

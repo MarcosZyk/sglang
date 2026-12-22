@@ -259,7 +259,8 @@ try:
  for j in warm_jobs:
   names=list(dict.fromkeys(j["contrast"]))
   for name in names:
-   for rep in range(2):
+   # Capture-only jobs need one actual request per geometry, not a second warm request.
+   for rep in range(1 if args.warm_only and CFG.get("capture_once") else 2):
     geometry=(j["kind"],int(j.get("length",128)),int(j.get("batch",1)),bool(j.get("natural")))
     capture=bool(CFG.get("capture") and name==j["contrast"][0] and rep==0 and geometry not in captured_geometry)
     r=generate(j,name,"warmup",f"warm_{j['id']}_{name}_{rep}",capture=capture)
