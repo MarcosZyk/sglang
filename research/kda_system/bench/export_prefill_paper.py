@@ -175,8 +175,52 @@ write("provenance.json",{"cores":provenance,"build":read(dest/"build_provenance.
 for n,run in runs.items():archives.append(archive(run,"raw_p"+str(n)+".tar.gz"))
 archives.append(archive(replay,"raw_replay_control.tar.gz"))
 write("raw_manifest.json",{"archives":archives})
-write("complete.json",{"complete":True,"main_rows":len(main),"ablation_rows":len(ablation),
+completion={"complete":True,"main_rows":len(main),"ablation_rows":len(ablation),
     "scaling_rows":len(scaling),"main_serving_requests":243,"serving_model_loads":4,
     "replay_performance_calls":9,"main_ablation_GV_exactly_shared":True,"p64_16k_exactly_shared":True,
-    "no_automatic_reruns":True,"all_raw_preserved":True})
+    "no_automatic_reruns":True,"all_raw_preserved":True}
 print("PREFILL_PAPER_EXPORT_COMPLETE",len(main),len(ablation),len(scaling),flush=True)
+# Static paper figures use exactly the exported paired rows.
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+plt.rcParams.update({"font.size":10,"axes.spines.top":False,"axes.spines.right":False,
+                     "pdf.fonttype":42,"svg.fonttype":"none"})
+def savefig(fig,name):
+    fig.tight_layout()
+    for ext in ("pdf","svg","png"):fig.savefig(dest/(name+"."+ext),dpi=200,bbox_inches="tight")
+    plt.close(fig)
+fig,axs=plt.subplots(1,3,figsize=(12,3.1))
+for ax,level in zip(axs,levels):
+    rs=[r for r in main if r["level"]==level]
+    scale=1000 if level=="model" else 1
+    for key,label,color in (("baseline_ms","G","#5470a3"),("candidate_ms","V","#c34c48")):
+        ax.plot([r["length"] for r in rs],[r[key]/scale for r in rs],"o-",label=label,color=color)
+    ax.set_xscale("log",base=2);ax.set_xticks(lengths,[str(L//1024)+"K" for L in lengths])
+    ax.set_title(level.capitalize());ax.set_xlabel("Input length")
+    ax.set_ylabel("Latency (s)" if level=="model" else "Latency (ms)");ax.grid(alpha=.2)
+axs[0].legend(frameon=False)
+savefig(fig,"main_latency")
+fig,ax=plt.subplots(figsize=(6.6,3.5))
+for edge,color,marker in (("G_to_N","#5470a3","o"),("N_to_A","#8a71b2","s"),
+                           ("A_to_V","#c69239","^"),("G_to_V","#c34c48","D")):
+    rs=[r for r in ablation if r["level"]=="kernel" and r["edge"]==edge]
+    ax.plot([r["length"] for r in rs],[r["speedup"] for r in rs],marker+"-",
+            label=edge.replace("_to_"," → "),color=color)
+ax.set_xscale("log",base=2);ax.set_xticks(lengths,[str(L//1024)+"K" for L in lengths])
+ax.set_xlabel("Input length");ax.set_ylabel("Direct paired kernel speedup")
+ax.axhline(1,color="gray",lw=.6);ax.grid(alpha=.2);ax.legend(frameon=False,ncol=2)
+savefig(fig,"ablation_speedup")
+fig,axs=plt.subplots(1,3,figsize=(12,3.1))
+for ax,level in zip(axs,levels):
+    rs=[r for r in scaling if r["level"]==level]
+    scale=1000 if level=="model" else 1
+    for key,label,color in (("baseline_ms","G","#5470a3"),("candidate_ms","V","#c34c48")):
+        ax.plot([r["cores"] for r in rs],[r[key]/scale for r in rs],"o-",label=label,color=color)
+    ax.set_xticks([32,48,64,80]);ax.set_title(level.capitalize());ax.set_xlabel("Physical core budget")
+    ax.set_ylabel("Latency (s)" if level=="model" else "Latency (ms)");ax.grid(alpha=.2)
+axs[0].legend(frameon=False)
+fig.suptitle("16K, B=1; V active value workers = 32 / 48 / 64 / 64",y=1.04,fontsize=10)
+savefig(fig,"core_scaling_latency")
+write("complete.json",dict(completion,figures_complete=True))
+print("PREFILL_PAPER_FIGURES_COMPLETE",flush=True)
