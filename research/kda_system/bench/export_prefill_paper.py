@@ -79,12 +79,20 @@ for n,run in runs.items():
                  "sample_ids":[r["sample"] for r in samples],"run":run.name}
             ps.append(row)
     data[n]={"raw":raw,"pairs":ps,"status":s};allpairs.extend(ps)
-    provenance[str(n)]={"config":cfg,"source_sha256":s["source_sha256"],
+    active_value_workers=sum(r[2]>0 for r in functional["audits"]["V"])
+    assert active_value_workers==min(n,64)
+    provenance[str(n)]={"config":cfg,"active_value_workers":active_value_workers,"source_sha256":s["source_sha256"],
         "binary_sha256":s["prefill_flow_binary_sha256"],"G_binary_sha256":s["prefill_G_binary_sha256"],
         "openmp_library_sha256":s["openmp_library_sha256"],"image_digest":s["image_digest"],
         "model_revision":s["model_revision"],"input_sha256":s["input_sha256"],
         "output_sha256":s["output_sha256"],"cpu_plan":s["cpu_plan"],
         "functional_sha256":sha(root/"prefill_functional_workers.json"),**environment(run)}
+reference=next(r for r in data[64]["raw"] if r["job"]["length"]==16384)
+for n in runs:
+    assert all(r["input_sha256"]==reference["input_sha256"] and r["output_sha256"]==reference["output_sha256"]
+               for r in data[n]["raw"] if r["job"]["length"]==16384)
+    assert provenance[str(n)]["model_revision"]==provenance["64"]["model_revision"]
+    assert provenance[str(n)]["G_binary_sha256"]==provenance["64"]["G_binary_sha256"]
 def summarize(rows):
     assert len(rows)==3
     chosen=sorted(rows,key=lambda r:(r["speedup"],r["round"]))[1]
