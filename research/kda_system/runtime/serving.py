@@ -6,7 +6,9 @@ from .paths import PACKAGE,BUILD
 ROOT=Path("/workspace");HERE=Path(__file__).resolve().parent
 CONTROL=Path(os.environ["AMX_HEAD_ABLATION_CONTROL"])
 TRACE=Path(os.environ["AMX_HEAD_ABLATION_TRACE"]);MTRACE=Path(os.environ["AMX_PAPER_MODEL_TRACE"])
+PREFILL_FLOW=os.environ.get("AMX_PREFILL_FLOW")=="1"
 VARIANTS={"G":0,"S1":1,"S2":2,"S3":3,"S64":4,"Shared":5}
+if PREFILL_FLOW:VARIANTS.update(G=7,N=8,A=9,V=10)
 PHASES=("prepare","short_conv","gate_beta","recurrence","gated_norm")
 _MODEL=contextvars.ContextVar("clean_model",default=None)
 _LAYER=contextvars.ContextVar("clean_layer",default=None)
@@ -26,6 +28,7 @@ def counts(owner=None):
  "gpu_initialized_bytes":int(torch.ops.kda_paper_gpu_v7.initialized_bytes()),"pool_misses":int(s["misses"]),
  **{"decode_"+k:int(v) for k,v in decode_route.COUNTERS.items()},
  **{"gate_projection_"+k:int(v) for k,v in decode_projection.COUNTERS.items()}}
+ if PREFILL_FLOW:r["prefill_ablation_growth"]=int(torch.ops.kda_prefill_ablation.growth())
  arena=getattr(owner,"_amx_moe_workspace",None)
  if arena:
   assert arena.ids.data_ptr()==arena.ids_ptr and arena.data.data_ptr()==arena.data_ptr
@@ -57,9 +60,14 @@ def install():
  for name in ("kda_head_reuse_20261202","kda_state_io_cw_20261202",
               "kda_budget_team_20261204","kda_paper_gpu_v7_audit","kda_paper_balanced_20261207",
               "kda_short_conv_20261127","kda_short_conv_fused_v2_20261128","kda_cache_vecnorm"):
-  torch.ops.load_library(str(BUILD/name/(name+".so")))
+  directory=BUILD/name
+  if PREFILL_FLOW and name=="kda_head_reuse_20261202":
+   directory=BUILD/os.environ["AMX_PREFILL_NATIVE_DIRECTORY"]
+  if PREFILL_FLOW and name=="kda_paper_balanced_20261207":
+   directory=BUILD/os.environ["AMX_PREFILL_GRAPH_DIRECTORY"]
+  torch.ops.load_library(str(directory/(name+".so")))
  graph=torch.ops.kda_paper_balanced_20261207
- warm_worker_batches=set()
+ warm_worker_batches=set();warm_prefill_lengths=set()
  cpp_clock=os.environ.get("AMX_DECODE_CPP_CLOCK")=="1"
  cache_policy=os.environ.get("AMX_DECODE_CACHE_POLICY","none")
  assert cache_policy in ("none","cold_all"),cache_policy
@@ -100,6 +108,13 @@ def install():
   else:output,times=graph.forward(*values)
   elapsed=(time.perf_counter_ns()-start)/1e6
   if m is not None:m["kda_calls"]+=1;m["kda_operator_ms"]+=elapsed
+  if PREFILL_FLOW and not decode:
+   cpp=float(graph.cpp_clock())
+   assert 0<cpp<=elapsed,("prefill C++ clock",cpp,elapsed,name)
+   if m is not None:m["kda_cpp_ms"]+=cpp;m["prefill_cpp_calls"]+=1
+   if r is not None:
+    r["prefill_cpp_kernel_ms"]=cpp
+    r["prefill_node"]=name;r["prefill_variant_id"]=VARIANTS[name]
   if r is not None:
    r["operator_calls"]+=1;r["operator_ms"]+=elapsed
    if decode and cpp_clock:r["decode_cpp_call_index"]=m["kda_calls"]-1
@@ -145,7 +160,7 @@ def install():
   c=json.loads(CONTROL.read_text());before=counts(self)
   r={"control":c,"mode":forward_batch.forward_mode.name,"tokens":int(positions.numel()),
    "batch_size":int(forward_batch.batch_size),"kda_calls":0,"kda_operator_ms":0.,
-   "counters_before":before,"workers":WORKERS,"layers":[]}
+   "counters_before":before,"workers":WORKERS,"layers":[],"kda_cpp_ms":0.,"prefill_cpp_calls":0}
   if cpp_clock:decode_route.OP.reset_cpp_clocks(r["mode"]=="DECODE")
   cache_before=decode_route.BEFORE_KERNEL.calls if cache_policy=="cold_all" else 0
   token=_MODEL.set(r);start=time.perf_counter_ns()
@@ -156,11 +171,14 @@ def install():
    if r["mode"]=="DECODE" and c.get("phase")=="warmup" and r["batch_size"] not in warm_worker_batches:
     verify_workers();warm_worker_batches.add(r["batch_size"])
     r["workers"]=WORKERS
+   if PREFILL_FLOW and r["mode"]=="EXTEND" and c.get("phase")=="warmup" and r["tokens"] not in warm_prefill_lengths:
+    verify_workers();warm_prefill_lengths.add(r["tokens"]);r["workers"]=WORKERS
    if os.environ.get("AMX_DECODE_FIXED_PROJECTION")=="1" and r["mode"]=="DECODE":
     from . import decode_projection
     r["gate_projection_verified_modules_for_batch"]=sum(v["batch"]==r["batch_size"] for v in decode_projection.VALIDATION)
     assert r["gate_projection_verified_modules_for_batch"]==20,r
     r["gate_projection"]="fixed_team_amx"
+   if PREFILL_FLOW and r["mode"]=="EXTEND":assert r["prefill_cpp_calls"]==r["kda_calls"]==20,r
    r["decode_cache_policy"]=cache_policy
    if cache_policy=="cold_all" and r["mode"]=="DECODE":
     r["cold_decode_calls"]=decode_route.BEFORE_KERNEL.calls-cache_before

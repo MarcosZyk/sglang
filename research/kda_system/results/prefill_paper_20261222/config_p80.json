@@ -1,0 +1,30 @@
+{
+  "question": "固定B1/L16k，P80的G->V三层性能；与P64共用节点、输入和CPP时钟。",
+  "time_budget_seconds": 1800,
+  "stop_when": "授权配置每条直接边3 A/C/A完成，功能/零增长/绑核/隔离恢复和共享样本一致性验收后停止；不自动扩测。",
+  "cores": 80,
+  "worker_order": "interleaved",
+  "openmp_runtime": "iomp",
+  "pairs": 3,
+  "samples_per_arm": 1,
+  "prefill_flow": true,
+  "fixed_prefill": "V",
+  "decode_cpp_clock": false,
+  "decode_cache_policy": "none",
+  "deduplicate_warmups": true,
+  "capture": false,
+  "prefill_binary_directory": "prefill_paper/kda_head_reuse_20261202",
+  "graph_binary_directory": "prefill_paper/kda_paper_balanced_20261207",
+  "jobs": [
+    {
+      "id": "p80_l16384_G_to_V",
+      "kind": "prefill",
+      "length": 16384,
+      "batch": 1,
+      "contrast": [
+        "G",
+        "V"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "new_build": {
+    "libraries": {
+      "kda_paper_balanced_20261207": {
+        "source_sha256": "b67724227de047e0dcd47635f12d6506a9cc04a3b68987e70593676b99f0c609",
+        "binary_sha256": "bde37dce74ad9bd68d855675a177be4fb43d53f43d5e6a0c5d82cd232c6a6317",
+        "flags": [
+          "-O3",
+          "-march=native",
+          "-DCPU_CAPABILITY_AVX512",
+          "-fopenmp"
+        ]
+      },
+      "kda_head_reuse_20261202": {
+        "source_sha256": "0f0070b64412b82b91213c2968c06ae216ec63c706af2e868aa5f6c85e1ae7b1",
+        "binary_sha256": "850fbbe47bcb76a2be1d24b0d407aad13cf05c195a9d9d82b7406b29fadc9c5b",
+        "flags": [
+          "-O3",
+          "-march=native",
+          "-DCPU_CAPABILITY_AVX512",
+          "-fopenmp",
+          "-std=c++20",
+          "-DAMX_KDA_SCRATCH_AUDIT"
+        ]
+      }
+    },
+    "torch_version": "2.14.0+cpu",
+    "builder_sha256": "208dc01ec9919a0b47bde43ac8f4fca202deb95723a57d6601d373b7eb485348"
+  },
+  "binary_sha256": {
+    "G": "810e70e69515742dbeb725ab705e6b1c2f104431d8d43f33a877697ac8995348",
+    "native_P32_P48_P64": "27a3c65653d409b0eb2731d8d7c555c8d8d1e37e0334ad8473941ffb7329bfc0",
+    "native_P80": "850fbbe47bcb76a2be1d24b0d407aad13cf05c195a9d9d82b7406b29fadc9c5b",
+    "graph": "bde37dce74ad9bd68d855675a177be4fb43d53f43d5e6a0c5d82cd232c6a6317"
+  },
+  "current_source_sha256": {
+    "native/graph.cpp": "b67724227de047e0dcd47635f12d6506a9cc04a3b68987e70593676b99f0c609",
+    "native/prefill_private.cpp": "0f0070b64412b82b91213c2968c06ae216ec63c706af2e868aa5f6c85e1ae7b1",
+    "native/prefill_core.inc": "d6beb186d65c430d30f0d8a519c37e27946aeb6aa0d6871d56d71391a19a64e4",
+    "native/prefill_ablation.inc": "774e62972bf5f4ccd945d1b46b059c014df04b8a2e4b92a97f7c181c3fac15ee",
+    "native/gpu_baseline.cpp": "c5e11a63378a5fc258f5a04ac693b328441fc47c666506539fa2232c8ef4a966",
+    "bench/verify_prefill_paper.py": "ff97ab366013e0e868f61a6fd04ea4e88323f1b032f30616428f1a1bbcb24bf2",
+    "bench/run_once.py": "31e03b579bcd4db222f2ac0656d42d6d8d66a77c8e9a2b7152c2f63c0cdcb62e",
+    "runtime/serving.py": "783b4eff0b1a37f3eb2136d3536f6abaadf05c1a4427977495347979ad36311f"
+  },
+  "native_P64_binary_source_commit": "028ada7ae83291b4f25d35fb3327cbb05980d5f8",
+  "note": "P64 uses old validated native binary; current prefill_ablation.inc adds P80 compact owner mapping. Do not attribute current header hash to old binary."
+}

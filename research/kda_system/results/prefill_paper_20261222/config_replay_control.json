@@ -1,0 +1,27 @@
+{
+  "study": "flow_value",
+  "question": "单次P64/L16k冻结输入G->V回放，原二进制与原协议核实历史口径，0模型加载。",
+  "time_budget_seconds": 600,
+  "stop_when": "一次G->V三组配对、数值/零增长/绑定/恢复完成即停止。",
+  "cores": 64,
+  "worker_order": "interleaved",
+  "openmp_runtime": "iomp",
+  "lengths": [
+    16384
+  ],
+  "capture": false,
+  "common_incoming_merge": true,
+  "fresh_inputs_before_arm": true,
+  "source_commit": "56857f9013dad29b7c8ba72dba4b93cbfd6f09ce",
+  "prefill_binary_directory": "prefill_full_ablation/kda_head_reuse_20261202",
+  "capture_paths": {
+    "16384": "/workspace/research/kda_system/inputs/fixtures/prefill_full_l16384.pt"
+  },
+  "edges": [
+    [
+      "G_to_V",
+      "G",
+      "V"
+    ]
+  ]
+}

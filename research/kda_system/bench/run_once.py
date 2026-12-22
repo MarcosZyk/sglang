@@ -16,6 +16,7 @@ assert P in (32,48,64,80),"Supported physical core counts: 32,48,64,80"
 assert not any(k in CFG for k in ("loads","blocks","start_load","replicate_blocks")),"One process per configuration"
 diagnostic=any(CFG.get(k) for k in ("decode_diagnostics","decode_cost_diagnostics","decode_design_diagnostics"))
 CFG.setdefault("decode_cpp_clock",not diagnostic)
+CFG.setdefault("fixed_prefill","V" if CFG.get("prefill_flow") else "S3")
 has_decode=any(job["kind"]=="decode" for job in CFG["jobs"])
 CFG.setdefault("decode_cache_policy","cold_all" if has_decode else "none")
 assert not has_decode or CFG["decode_cache_policy"]=="cold_all","Decode performance requires per-call cold data"
@@ -26,7 +27,7 @@ assert not (CFG["decode_cpp_clock"] and diagnostic),"Production C++ clocks canno
 assert not CFG.get("decode_layer_clock") or (has_decode and CFG["decode_cpp_clock"] and not diagnostic)
 for job in CFG["jobs"]:
  assert job["kind"] in ("prefill","decode") and len(job["contrast"])==2
- allowed={"G","S1","S2","S3","S64","Shared"} if job["kind"]=="prefill" else {"Base","FuseRow1"}
+ allowed=({"G","N","A","V"} if CFG.get("prefill_flow") else {"G","S1","S2","S3","S64","Shared"}) if job["kind"]=="prefill" else {"Base","FuseRow1"}
  if job["kind"]=="decode" and CFG.get("decode_cost_diagnostics"):allowed.add("FuseRow1GuardedBmm")
  if job["kind"]=="decode" and CFG.get("decode_design_diagnostics"):allowed.update(("HeadStaged","FuseTile","BaseTimed","FuseTimed"))
  assert all(name in allowed for name in job["contrast"]),("unsupported variant",job["contrast"])
@@ -70,6 +71,12 @@ status["source_sha256"]["bench/openmp_config.py"]=sha(HERE/"openmp_config.py")
 status["source_sha256"]["bench/cpu_plan.py"]=sha(HERE/"cpu_plan.py")
 status["source_sha256"]["bench/isolation_watch.py"]=sha(HERE/"isolation_watch.py")
 status["cpu_plan"]=PLACEMENT
+if CFG.get("prefill_flow"):
+ status["prefill_flow_binary_sha256"]={name:sha(PACKAGE/"build/native"/CFG[key]/(name+".so")) for key,name in
+  (("prefill_binary_directory","kda_head_reuse_20261202"),("graph_binary_directory","kda_paper_balanced_20261207"))}
+ status["prefill_G_binary_sha256"]=sha(PACKAGE/"build/native/kda_paper_gpu_v7_audit/kda_paper_gpu_v7_audit.so")
+ status["prefill_node_policy"]={"G":[64,None,None],"N":[64,1,4],"A":[32,8,3],"V":[32,8,3]}
+ status["prefill_kernel_clock"]="C++ run_out body; layer/model include ordinary upstream/downstream work"
 status["source_sha256"]["bench/decode_cache.py"]=sha(HERE/"decode_cache.py")
 status["source_sha256"]["runtime/decode.py"]=sha(PACKAGE/"runtime/decode.py")
 status["source_sha256"]["runtime/decode_projection.py"]=sha(PACKAGE/"runtime/decode_projection.py")
@@ -130,8 +137,9 @@ def generate(job,name,phase,arm,detail=False,capture=False):
   assert len(e["output_ids"])==tokens,e
   outputs.append(e["output_ids"])
  outsha=digest(outputs)
- if key in expected:assert expected[key]==outputs,("TOKEN_PARITY_FAILURE",key,name,expected[key],outputs)
- else:expected[key]=outputs
+ parity_key=("prefill_"+str(L)+"_b"+str(B)+"_"+str(bool(job.get("natural")))) if CFG.get("prefill_flow") else key
+ if parity_key in expected:assert expected[parity_key]==outputs,("TOKEN_PARITY_FAILURE",parity_key,name,expected[parity_key],outputs)
+ else:expected[parity_key]=outputs
  status["output_sha256"][key]=outsha
  layers=tail(TRACE,lo);models=tail(MTRACE,mo)
  assert len(layers)==len(models)==(64 if decode else 1),(key,len(layers),len(models))
@@ -154,9 +162,14 @@ def generate(job,name,phase,arm,detail=False,capture=False):
  else:
   l,m=layers[0],models[0]
   assert l["mode"]==m["mode"]=="EXTEND" and l["tokens"]==L and l["batch_size"]==B==1 and l["prefix_lens"]==[0],l
-  metric={"prefill_kernel_ms":l["operator_phase_ms"]["recurrence"],"layer1_ms":l["layer_ms"],
+  metric={"prefill_kernel_ms":l["prefill_cpp_kernel_ms"] if CFG.get("prefill_flow") else l["operator_phase_ms"]["recurrence"],"layer1_ms":l["layer_ms"],
    "model_forward_ms":m["model_ms"],"ttft_ms":statistics.median((first[rid]-started)/1e6 for rid in rids),
    "prefill_operator_ms":l["operator_ms"],"all_kda_operator_ms":m["kda_operator_ms"]}
+  if CFG.get("prefill_flow"):
+   assert l["prefill_node"]==name and m["prefill_cpp_calls"]==20
+   metric.update(prefill_recurrence_outer_ms=l["operator_phase_ms"]["recurrence"],
+                 all_kda_cpp_ms=m["kda_cpp_ms"])
+   assert 0<metric["prefill_kernel_ms"]<=metric["prefill_operator_ms"]<=metric["layer1_ms"]<=metric["model_forward_ms"]
  growth=[]
  for m in models:
   delta={k:m["counters_after"][k]-v for k,v in m["counters_before"].items()}
@@ -203,7 +216,10 @@ try:
  env={**os.environ,"LD_PRELOAD":"","PYTHONPATH":str(PACKAGE/"runtime/plugin"),"AMX_KDA_ENABLED":"1",
  "AMX_HEAD_ABLATION_CONTROL":str(CONTROL),"AMX_HEAD_ABLATION_TRACE":str(TRACE),"AMX_PAPER_MODEL_TRACE":str(MTRACE),
  "AMX_PAPER_CAPTURE_DIR":str(DEST/"captures"),"AMX_MOE_DEFAULT_VARIANT":"candidate",
- "AMX_KDA_SCRATCH_AUDIT":"1","AMX_DECODE_DIAGNOSTICS":"1" if CFG.get("decode_diagnostics") else "0",
+ "AMX_KDA_SCRATCH_AUDIT":"1","AMX_PREFILL_FLOW":"1" if CFG.get("prefill_flow") else "0",
+ "AMX_PREFILL_NATIVE_DIRECTORY":CFG.get("prefill_binary_directory","kda_head_reuse_20261202"),
+ "AMX_PREFILL_GRAPH_DIRECTORY":CFG.get("graph_binary_directory","kda_paper_balanced_20261207"),
+ "AMX_DECODE_DIAGNOSTICS":"1" if CFG.get("decode_diagnostics") else "0",
  "AMX_DECODE_COST_DIAGNOSTICS":"1" if CFG.get("decode_cost_diagnostics") else "0",
  "AMX_DECODE_DESIGN_DIAGNOSTICS":"1" if CFG.get("decode_design_diagnostics") else "0",
  "AMX_DECODE_CPP_CLOCK":"1" if CFG["decode_cpp_clock"] else "0",
@@ -255,10 +271,13 @@ try:
   "AMX_BENCH_SAMPLER_CPU":str(PLACEMENT["sampler_cpu"])}
   thread_sampler=subprocess.Popen([sys.executable,str(HERE/"diagnose_decode.py"),"--pid",
    str(status["service_affinity"]["compute_scheduler_pid"]),"--out",str(DEST/"thread_samples.jsonl")],env=sampler_env)
- warm_jobs=list(CFG["jobs"])
+ warm_jobs=list(CFG["jobs"]);warmed=set()
  for j in warm_jobs:
   names=list(dict.fromkeys(j["contrast"]))
   for name in names:
+   warm_key=(j["kind"],int(j.get("length",128)),int(j.get("batch",1)),bool(j.get("natural")),name,j.get("prefill_variant"))
+   if CFG.get("deduplicate_warmups") and warm_key in warmed:continue
+   warmed.add(warm_key)
    # Capture-only jobs need one actual request per geometry, not a second warm request.
    for rep in range(1 if args.warm_only and CFG.get("capture_once") else 2):
     geometry=(j["kind"],int(j.get("length",128)),int(j.get("batch",1)),bool(j.get("natural")))
@@ -305,9 +324,16 @@ finally:
     if not status["ipc_cleanup_after"].get("deferred_unreadable_pids") or time.monotonic()>=cleanup_deadline:break
     time.sleep(.25)
   watch.check()
-  status["complete"]=bool(status.get("sampling_complete")) and status["server_exited"] and not status.get("ipc_cleanup_after",{}).get("deferred_unreadable_pids")
+  status["complete"]=bool(status.get("sampling_complete")) and status["server_exited"] and not status.get("error") and not status.get("ipc_cleanup_after",{}).get("deferred_unreadable_pids")
+  if status["complete"] and CFG.get("prefill_flow"):
+   subprocess.run([sys.executable,str(HERE/"verify_prefill_paper.py"),"--config",args.config,
+    "--dest",str(DEST/"prefill_functional_workers.json"),"--isolation-dir",args.isolation_dir],check=True)
+   status["prefill_functional_complete"]=True
+ except BaseException as e:
+  status["complete"]=False;status["postcheck_error"]=repr(e);raise
  finally:
   watch.close()
   fcntl.flock(lock,fcntl.LOCK_UN);lock.close()
   status["isolation_failure"]=watch.failure
   write(STATUS,status)
+

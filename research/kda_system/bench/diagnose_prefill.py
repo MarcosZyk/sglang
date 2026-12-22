@@ -76,6 +76,7 @@ if FLOW:
         EDGES=[("G_to_N","G","N"),("N_to_A","N","A"),
                ("A_to_V","A","V"),("G_to_V","G","V")]
         assert COMMON_MERGE and CFG["cores"]==64
+        if CFG.get("edges"):EDGES=[tuple(e) for e in CFG["edges"]]
 if SPLIT:
     # Register policy fixed on; factor operand preparation and incoming GEMM merging.
     VARIANTS={"N":(64,1,0),"R":(64,1,1),"R_pack":(64,1,7),"R_merge":(64,1,5),
@@ -286,7 +287,7 @@ BASE_DEST=DEST
 aggregate=[];aggregate_samples=[];representatives=[]
 if FLOW_VALUE and not args.functional_only:
     lengths=CFG["lengths"]
-    assert lengths==[1024,2048,4096,8192,16384,32768]
+    assert lengths and len(set(lengths))==len(lengths) and all(L in (1024,2048,4096,8192,16384,32768) for L in lengths)
     if CFG.get("capture_paths"):
         captures=[Path(CFG["capture_paths"][str(L)]) for L in lengths]
     else:

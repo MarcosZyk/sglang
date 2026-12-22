@@ -1,0 +1,380 @@
+{
+  "complete": true,
+  "performance_samples": 0,
+  "model_loads": 0,
+  "core_budget": 64,
+  "actual_workers": 4,
+  "tokens": 513,
+  "capture_sha256": "d17f3edc604bcda2c9945f83ff589395d3d18bd60b3e2c9c9e1793e6af29ea55",
+  "checks": [
+    {
+      "node": "G",
+      "comparison": "new graph vs legacy graph",
+      "output_conv_state_recurrent_state": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0
+        }
+      ]
+    },
+    {
+      "node": "N",
+      "comparison": "new graph vs legacy graph",
+      "output_conv_state_recurrent_state": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0
+        }
+      ]
+    },
+    {
+      "node": "A",
+      "comparison": "new graph vs legacy graph",
+      "output_conv_state_recurrent_state": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0
+        }
+      ]
+    },
+    {
+      "node": "V",
+      "comparison": "new graph vs legacy graph",
+      "output_conv_state_recurrent_state": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0
+        }
+      ]
+    },
+    {
+      "comparison": "A/V",
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0
+        }
+      ]
+    },
+    {
+      "comparison": "N/G",
+      "errors": [
+        {
+          "bitwise": false,
+          "finite": true,
+          "nrms": 0.0037913986016064882
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0
+        },
+        {
+          "bitwise": false,
+          "finite": true,
+          "nrms": 0.0006331683835014701
+        }
+      ],
+      "nrms_limit": 0.02
+    },
+    {
+      "comparison": "A/G",
+      "errors": [
+        {
+          "bitwise": false,
+          "finite": true,
+          "nrms": 0.0038613551296293736
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0
+        },
+        {
+          "bitwise": false,
+          "finite": true,
+          "nrms": 0.0006427483167499304
+        }
+      ],
+      "nrms_limit": 0.02
+    },
+    {
+      "comparison": "V/G",
+      "errors": [
+        {
+          "bitwise": false,
+          "finite": true,
+          "nrms": 0.0038613551296293736
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0
+        },
+        {
+          "bitwise": false,
+          "finite": true,
+          "nrms": 0.0006427483167499304
+        }
+      ],
+      "nrms_limit": 0.02
+    }
+  ],
+  "audits": {
+    "N": [
+      [
+        88,
+        1,
+        8,
+        72,
+        3960206,
+        3924722,
+        7900186,
+        74240,
+        278528,
+        230400,
+        64,
+        4
+      ],
+      [
+        48,
+        1,
+        8,
+        72,
+        4045193,
+        3935770,
+        7993759,
+        74240,
+        278528,
+        230400,
+        64,
+        4
+      ],
+      [
+        89,
+        1,
+        8,
+        72,
+        3947767,
+        3939480,
+        7900332,
+        74240,
+        278528,
+        230400,
+        64,
+        4
+      ],
+      [
+        49,
+        1,
+        8,
+        72,
+        4125958,
+        3466824,
+        7606041,
+        74240,
+        278528,
+        230400,
+        64,
+        4
+      ]
+    ],
+    "A": [
+      [
+        88,
+        1,
+        8,
+        136,
+        1754672,
+        2885897,
+        4650285,
+        249856,
+        151552,
+        0,
+        32,
+        3
+      ],
+      [
+        48,
+        1,
+        8,
+        136,
+        2011142,
+        2733313,
+        4751779,
+        249856,
+        151552,
+        0,
+        32,
+        3
+      ],
+      [
+        89,
+        1,
+        8,
+        136,
+        1787146,
+        2484533,
+        4280466,
+        249856,
+        151552,
+        0,
+        32,
+        3
+      ],
+      [
+        49,
+        1,
+        8,
+        136,
+        1653787,
+        2302654,
+        3963222,
+        249856,
+        151552,
+        0,
+        32,
+        3
+      ]
+    ],
+    "V": [
+      [
+        88,
+        1,
+        16,
+        272,
+        3388151,
+        3087077,
+        6484020,
+        249856,
+        102400,
+        0,
+        32,
+        3,
+        0,
+        0,
+        64,
+        2
+      ],
+      [
+        48,
+        1,
+        16,
+        272,
+        3607332,
+        2820956,
+        6437417,
+        249856,
+        102400,
+        0,
+        32,
+        3,
+        1,
+        0,
+        64,
+        2
+      ],
+      [
+        89,
+        1,
+        16,
+        272,
+        3897788,
+        2941042,
+        6849231,
+        249856,
+        102400,
+        0,
+        32,
+        3,
+        0,
+        1,
+        64,
+        2
+      ],
+      [
+        49,
+        1,
+        16,
+        272,
+        3330292,
+        2530742,
+        5870381,
+        249856,
+        102400,
+        0,
+        32,
+        3,
+        1,
+        1,
+        64,
+        2
+      ]
+    ]
+  },
+  "worker_cpus": [
+    88,
+    48,
+    89,
+    49
+  ],
+  "binary_sha256": {
+    "kda_head_reuse_20261202": "27a3c65653d409b0eb2731d8d7c555c8d8d1e37e0334ad8473941ffb7329bfc0",
+    "kda_paper_balanced_20261207": "bde37dce74ad9bd68d855675a177be4fb43d53f43d5e6a0c5d82cd232c6a6317"
+  }
+}

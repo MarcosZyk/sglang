@@ -24,6 +24,8 @@ double now_ms() {
 }
 std::atomic<int64_t> workspace_growth{0};
 thread_local std::array<double,5> last_clocks{};
+thread_local double last_cpp_clock=0;
+double cpp_clock(){return last_cpp_clock;}
 std::tuple<double,double,double,double,double> clocks() {
  return {last_clocks[0],last_clocks[1],last_clocks[2],last_clocks[3],last_clocks[4]};
 }
@@ -57,6 +59,7 @@ at::Tensor invoke_tensor(const char* name, std::vector<c10::IValue> args) {
 // A/B switch changes only the KDA graph after the shared projection/conv.
 struct CoreResult {
   at::Tensor output,state;
+  double cpp_ms=0;
 };
 bool use_balanced_core(const at::Tensor& idx,const at::Tensor& cu,int64_t H) {
   const auto* slots=idx.data_ptr<int32_t>();
@@ -73,10 +76,25 @@ CoreResult invoke_core(
     const at::Tensor& q,const at::Tensor& k,const at::Tensor& v,
     const at::Tensor& gate_or_prefix,const at::Tensor& beta,const at::Tensor& state,
     const at::Tensor& idx,const at::Tensor& cu,bool is_decode,bool safe_gate,
-    int64_t variant) {
-  TORCH_CHECK(variant>=0 && variant<=6,"valid three-step variant");
+    int64_t variant,const at::Tensor& output) {
+  TORCH_CHECK(variant>=0 && variant<=10,"valid three-step variant");
   const char* name;
   std::vector<c10::IValue> args;
+  if(!is_decode && variant>=7) {
+    TORCH_CHECK(output.defined(),"reserved prefill output");
+    if(variant==7) {
+      name="kda_paper_gpu_v7::run_out";
+      args={q,k,v,gate_or_prefix,beta,state,idx,cu,output,int64_t(64),safe_gate};
+    } else {
+      name=variant==10?"kda_prefill_ablation::run_value_out":"kda_prefill_ablation::run_out";
+      args={q,k,v,gate_or_prefix,beta,state,idx,cu,output,
+            int64_t(variant==8?64:32),int64_t(variant==8?1:8),int64_t(variant==8?4:3)};
+    }
+    auto op=c10::Dispatcher::singleton().findSchemaOrThrow(name,"");
+    op.callBoxed(&args);
+    TORCH_CHECK(args.size()==3 && args[2].isDouble(),"prefill run_out contract");
+    return {args[0].toTensor(),args[1].toTensor(),args[2].toDouble()};
+  }
   if(is_decode || (variant>0 && q.size(0)<=16)) {
     name="kda_cache_vecnorm::reference";
     args={q,k,v,gate_or_prefix,beta,state,idx,cu,int64_t(32),
@@ -123,7 +141,7 @@ at::Tensor convolution_stage(const at::Tensor& mixed,const at::Tensor& packed_we
 // The caller thread owns these buffers. Gate operands live until the synchronous
 // KDA core returns; norm then reuses the same two full-size FP32 buffers.
 struct ForwardWorkspace {
-  at::Tensor value, temporary, mean, beta, bias, factor;
+  at::Tensor value, temporary, mean, beta, bias, factor, core_output;
   int64_t element_capacity=0, row_capacity=0, head_capacity=0;
 };
 thread_local ForwardWorkspace forward_workspace;
@@ -142,6 +160,8 @@ int64_t reserve_forward_workspace(const at::Tensor& anchor,int64_t tokens,int64_
     temporary.zero_();
     forward_workspace.value=std::move(value);
     forward_workspace.temporary=std::move(temporary);
+    forward_workspace.core_output=at::empty({elements},options.dtype(at::kBFloat16));
+    forward_workspace.core_output.zero_();
     forward_workspace.element_capacity=elements;
   }
   if(rows>forward_workspace.row_capacity) {
@@ -166,7 +186,8 @@ int64_t reserve_forward_workspace(const at::Tensor& anchor,int64_t tokens,int64_
   }
   return (2*forward_workspace.element_capacity+
           2*forward_workspace.row_capacity+
-          (D+1)*forward_workspace.head_capacity)*sizeof(float);
+          (D+1)*forward_workspace.head_capacity)*sizeof(float)+
+          forward_workspace.element_capacity*sizeof(at::BFloat16);
 }
 
 // CPU port of the GPU fused raw-gate/beta/chunk-cumsum stage. The sole
@@ -287,7 +308,7 @@ std::tuple<at::Tensor,c10::optional<at::Tensor>> forward(
   const at::Tensor& kda_state,const at::Tensor& cache_indices,
   const at::Tensor& cu,const at::Tensor& prefix_lengths,double lower_bound,
   double norm_eps,bool is_decode,int64_t core_variant,bool profiling) {
-  TORCH_CHECK(core_variant>=0 && core_variant<=6,"core_variant must be 0, 1 or 2");
+  TORCH_CHECK(core_variant>=0 && core_variant<=10,"supported core variant");
   const double started=now_ms();
   TORCH_CHECK(mixed_qkv.device().is_cpu() && mixed_qkv.scalar_type()==at::kBFloat16 &&
               mixed_qkv.dim()==2 && mixed_qkv.stride(1)==1,"BF16 projected QKV [T,C]");
@@ -314,13 +335,16 @@ std::tuple<at::Tensor,c10::optional<at::Tensor>> forward(
   auto qkv=convolution_stage(mixed_qkv,packed,bias,conv_state,cache_indices,cu,prefix_lengths,is_decode);
   const double convolved=now_ms();
   auto operands=gate_stage(raw_gate,raw_beta,A_log,dt_bias,boundaries,T,H,
-                           lower_bound,is_decode,core_variant==0 && !is_decode);
+                           lower_bound,is_decode,(core_variant==0||core_variant==7) && !is_decode);
   const double gated=now_ms();
   auto q=qkv.narrow(1,0,H*D).view({T,H,D});
   auto k=qkv.narrow(1,H*D,H*D).view({T,H,D});
   auto v=qkv.narrow(1,2*H*D,H*D).view({T,H,D});
+  auto core_output=(!is_decode&&core_variant>=7)?
+      forward_workspace.core_output.narrow(0,0,T*H*D).view({T,H,D}):at::Tensor();
   auto core=invoke_core(q,k,v,operands.first,operands.second,kda_state,idx,boundaries,
-                        is_decode,!std::isnan(lower_bound),core_variant);
+                        is_decode,!std::isnan(lower_bound),core_variant,core_output);
+  last_cpp_clock=core.cpp_ms;
   TORCH_CHECK(core.state.data_ptr()==kda_state.data_ptr(),"state alias");
   const double recurred=now_ms();
   auto output=output_norm_stage(core.output,raw_norm_gate,norm_weight,norm_bias,T,H,norm_eps,is_decode);
@@ -338,6 +362,7 @@ std::tuple<at::Tensor,c10::optional<at::Tensor>> forward(
 TORCH_LIBRARY(kda_paper_balanced_20261207,m) {
  m.def("clocks() -> (float,float,float,float,float)",kda_paper_balanced_20261207::clocks);
  m.def("growth() -> int",kda_paper_balanced_20261207::growth);
+ m.def("cpp_clock() -> float",kda_paper_balanced_20261207::cpp_clock);
  m.def("reserve_forward_workspace(Tensor anchor, int tokens, int heads) -> int");
  m.def("forward(Tensor mixed_qkv, Tensor raw_gate, Tensor raw_beta, Tensor raw_norm_gate, Tensor conv_weight, Tensor? conv_bias, Tensor A_log, Tensor dt_bias, Tensor? norm_weight, Tensor? norm_bias, Tensor(a!) conv_state, Tensor(b!) kda_state, Tensor cache_indices, Tensor cu, Tensor prefix_lengths, float lower_bound, float norm_eps, bool is_decode, int core_variant=0, bool profiling=False) -> (Tensor, Tensor?)");
 }

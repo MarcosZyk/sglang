@@ -25,7 +25,7 @@ inline int64_t ns() {
   return std::chrono::duration_cast<std::chrono::nanoseconds>(
     std::chrono::steady_clock::now().time_since_epoch()).count();
 }
-template<int C,bool Reg,bool Producer,bool MergeIncoming,bool Profile,int Parts=1>
+template<int C,bool Reg,bool Producer,bool MergeIncoming,bool Profile,int Parts=1,bool Compact=false>
 Result execute(const at::Tensor& q,const at::Tensor& k,const at::Tensor& v,
     const at::Tensor& g,const at::Tensor& beta,const at::Tensor& states,
     const at::Tensor& indices,const at::Tensor& cu,const at::Tensor& output,
@@ -57,7 +57,7 @@ Result execute(const at::Tensor& q,const at::Tensor& k,const at::Tensor& v,
     for(int64_t j=0;j<n;++j)TORCH_CHECK(ip[n]<0||ip[n]!=ip[j],"duplicate live state");
   }
   const int P=at::get_num_threads();TORCH_CHECK(P>0&&P%Parts==0,"worker budget");
-  const int owners=P/Parts;
+  const int owners=Compact?std::max(1,std::min<int>(P/Parts,int(N*H))):P/Parts;
   output.zero_(); // Public output initialization is common to every variant.
   const BF* qp=q.data_ptr<BF>();const BF* kp=k.data_ptr<BF>();const BF* vp=v.data_ptr<BF>();
   const float* gp=g.data_ptr<float>();const float* bp=beta.data_ptr<float>();
@@ -75,7 +75,7 @@ Result execute(const at::Tensor& q,const at::Tensor& k,const at::Tensor& v,
     // Interleaved P64: tid and tid+32 share a physical group. Both value
     // slices retain the A owner mapping, with no head/window-local barrier.
     const int part=Parts==1?0:tid/owners;
-    for(int64_t task=Parts==1?tid:tid%owners;task<N*H;task+=owners) {
+    for(int64_t task=Parts==1?tid:tid%owners;task<N*H && (!Compact||tid<owners*Parts);task+=owners) {
       const int64_t n=task/H;const int h=int(task%H);
       if(ip[n]<0||cp[n]==cp[n+1])continue;
       auto& ws=worker<C,RV>();ws.ensure(W,!Reg||!Producer);
@@ -114,7 +114,7 @@ Result execute(const at::Tensor& q,const at::Tensor& k,const at::Tensor& v,
         r[9]=ws.reference?(3*C*D+D*RV)*4+(C*D+C*RV+D*RV)*2+2*D*4:0;
       }
       r[10]=C;r[11]=(Reg?1:0)|(Producer?2:0)|((MergeIncoming!=Producer)?4:0);
-      if constexpr(Parts==2) {r[12]=tid%owners;r[13]=part;r[14]=RV;r[15]=owners;}
+      if constexpr(Parts==2) {r[12]=jobs?tid%owners:-1;r[13]=jobs?part:-1;r[14]=RV;r[15]=owners;}
     }
   }
   TORCH_CHECK(actual==P,"OpenMP team budget");
@@ -165,6 +165,8 @@ Result run_value_out(const at::Tensor& q,const at::Tensor& k,const at::Tensor& v
     const at::Tensor& idx,const at::Tensor& cu,const at::Tensor& output,
     int64_t C,int64_t W,int64_t flags) {
   TORCH_CHECK(C==32&&W==8&&flags==3,"V=C32/W8/flags3/private pv2");
+  if(at::get_num_threads()>64)
+    return execute<32,true,true,true,false,2,true>(q,k,v,g,beta,state,idx,cu,output,W,nullptr);
   return execute<32,true,true,true,false,2>(q,k,v,g,beta,state,idx,cu,output,W,nullptr);
 }
 at::Tensor audit_value_out(const at::Tensor& q,const at::Tensor& k,const at::Tensor& v,
@@ -173,7 +175,10 @@ at::Tensor audit_value_out(const at::Tensor& q,const at::Tensor& k,const at::Ten
     int64_t C,int64_t W,int64_t flags) {
   TORCH_CHECK(C==32&&W==8&&flags==3,"V=C32/W8/flags3/private pv2");
   auto audit=at::zeros({at::get_num_threads(),16},at::TensorOptions().dtype(at::kLong));
-  execute<32,true,true,true,true,2>(q,k,v,g,beta,state,idx,cu,output,W,&audit);return audit;
+  if(at::get_num_threads()>64)
+    execute<32,true,true,true,true,2,true>(q,k,v,g,beta,state,idx,cu,output,W,&audit);
+  else execute<32,true,true,true,true,2>(q,k,v,g,beta,state,idx,cu,output,W,&audit);
+  return audit;
 }
 int64_t growth(){return growths.load(std::memory_order_relaxed);}
 }

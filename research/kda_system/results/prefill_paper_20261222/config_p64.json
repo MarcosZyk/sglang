@@ -1,0 +1,260 @@
+{
+  "question": "P64/B1六长度真实serving的G->V三层对比与同样本G->N->A->V消融，L16k核数扫描复用P64点。",
+  "time_budget_seconds": 3600,
+  "stop_when": "授权配置每条直接边3 A/C/A完成，功能/零增长/绑核/隔离恢复和共享样本一致性验收后停止；不自动扩测。",
+  "cores": 64,
+  "worker_order": "interleaved",
+  "openmp_runtime": "iomp",
+  "pairs": 3,
+  "samples_per_arm": 1,
+  "prefill_flow": true,
+  "fixed_prefill": "V",
+  "decode_cpp_clock": false,
+  "decode_cache_policy": "none",
+  "deduplicate_warmups": true,
+  "capture": false,
+  "prefill_binary_directory": "prefill_full_ablation/kda_head_reuse_20261202",
+  "graph_binary_directory": "prefill_paper/kda_paper_balanced_20261207",
+  "jobs": [
+    {
+      "id": "p64_l1024_G_to_N",
+      "kind": "prefill",
+      "length": 1024,
+      "batch": 1,
+      "contrast": [
+        "G",
+        "N"
+      ]
+    },
+    {
+      "id": "p64_l1024_N_to_A",
+      "kind": "prefill",
+      "length": 1024,
+      "batch": 1,
+      "contrast": [
+        "N",
+        "A"
+      ]
+    },
+    {
+      "id": "p64_l1024_A_to_V",
+      "kind": "prefill",
+      "length": 1024,
+      "batch": 1,
+      "contrast": [
+        "A",
+        "V"
+      ]
+    },
+    {
+      "id": "p64_l1024_G_to_V",
+      "kind": "prefill",
+      "length": 1024,
+      "batch": 1,
+      "contrast": [
+        "G",
+        "V"
+      ]
+    },
+    {
+      "id": "p64_l2048_G_to_N",
+      "kind": "prefill",
+      "length": 2048,
+      "batch": 1,
+      "contrast": [
+        "G",
+        "N"
+      ]
+    },
+    {
+      "id": "p64_l2048_N_to_A",
+      "kind": "prefill",
+      "length": 2048,
+      "batch": 1,
+      "contrast": [
+        "N",
+        "A"
+      ]
+    },
+    {
+      "id": "p64_l2048_A_to_V",
+      "kind": "prefill",
+      "length": 2048,
+      "batch": 1,
+      "contrast": [
+        "A",
+        "V"
+      ]
+    },
+    {
+      "id": "p64_l2048_G_to_V",
+      "kind": "prefill",
+      "length": 2048,
+      "batch": 1,
+      "contrast": [
+        "G",
+        "V"
+      ]
+    },
+    {
+      "id": "p64_l4096_G_to_N",
+      "kind": "prefill",
+      "length": 4096,
+      "batch": 1,
+      "contrast": [
+        "G",
+        "N"
+      ]
+    },
+    {
+      "id": "p64_l4096_N_to_A",
+      "kind": "prefill",
+      "length": 4096,
+      "batch": 1,
+      "contrast": [
+        "N",
+        "A"
+      ]
+    },
+    {
+      "id": "p64_l4096_A_to_V",
+      "kind": "prefill",
+      "length": 4096,
+      "batch": 1,
+      "contrast": [
+        "A",
+        "V"
+      ]
+    },
+    {
+      "id": "p64_l4096_G_to_V",
+      "kind": "prefill",
+      "length": 4096,
+      "batch": 1,
+      "contrast": [
+        "G",
+        "V"
+      ]
+    },
+    {
+      "id": "p64_l8192_G_to_N",
+      "kind": "prefill",
+      "length": 8192,
+      "batch": 1,
+      "contrast": [
+        "G",
+        "N"
+      ]
+    },
+    {
+      "id": "p64_l8192_N_to_A",
+      "kind": "prefill",
+      "length": 8192,
+      "batch": 1,
+      "contrast": [
+        "N",
+        "A"
+      ]
+    },
+    {
+      "id": "p64_l8192_A_to_V",
+      "kind": "prefill",
+      "length": 8192,
+      "batch": 1,
+      "contrast": [
+        "A",
+        "V"
+      ]
+    },
+    {
+      "id": "p64_l8192_G_to_V",
+      "kind": "prefill",
+      "length": 8192,
+      "batch": 1,
+      "contrast": [
+        "G",
+        "V"
+      ]
+    },
+    {
+      "id": "p64_l16384_G_to_N",
+      "kind": "prefill",
+      "length": 16384,
+      "batch": 1,
+      "contrast": [
+        "G",
+        "N"
+      ]
+    },
+    {
+      "id": "p64_l16384_N_to_A",
+      "kind": "prefill",
+      "length": 16384,
+      "batch": 1,
+      "contrast": [
+        "N",
+        "A"
+      ]
+    },
+    {
+      "id": "p64_l16384_A_to_V",
+      "kind": "prefill",
+      "length": 16384,
+      "batch": 1,
+      "contrast": [
+        "A",
+        "V"
+      ]
+    },
+    {
+      "id": "p64_l16384_G_to_V",
+      "kind": "prefill",
+      "length": 16384,
+      "batch": 1,
+      "contrast": [
+        "G",
+        "V"
+      ]
+    },
+    {
+      "id": "p64_l32768_G_to_N",
+      "kind": "prefill",
+      "length": 32768,
+      "batch": 1,
+      "contrast": [
+        "G",
+        "N"
+      ]
+    },
+    {
+      "id": "p64_l32768_N_to_A",
+      "kind": "prefill",
+      "length": 32768,
+      "batch": 1,
+      "contrast": [
+        "N",
+        "A"
+      ]
+    },
+    {
+      "id": "p64_l32768_A_to_V",
+      "kind": "prefill",
+      "length": 32768,
+      "batch": 1,
+      "contrast": [
+        "A",
+        "V"
+      ]
+    },
+    {
+      "id": "p64_l32768_G_to_V",
+      "kind": "prefill",
+      "length": 32768,
+      "batch": 1,
+      "contrast": [
+        "G",
+        "V"
+      ]
+    }
+  ]
+}
