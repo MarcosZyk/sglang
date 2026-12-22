@@ -22,6 +22,7 @@ raw = [json.loads(line) for line in (root / "raw_samples.jsonl").read_text().spl
 index = {r["sample"]: r for r in raw}
 assert len(index) == len(raw) == status["sample_count"]
 records = []
+undefined_metrics = []
 for pair in status["pairs"]:
     arms = pair["arms"]
     assert [arm["role"] for arm in arms] == ["A1", "C", "A2"]
@@ -35,6 +36,11 @@ for pair in status["pairs"]:
                for v in r["workspace_delta"][i].values())
     for metric in samples[0][0]["metrics"]:
         a, c, b = [statistics.median(r["metrics"][metric] for r in arm) for arm in samples]
+        if metric == "e2e_decode_ms" and all(r["job"]["kind"] == "prefill" for r in selected):
+            assert a == c == b == 0, "Single-token prefill has no decode interval"
+            undefined_metrics.append(dict(case=pair["case"],metric=metric,round=pair["round"],
+                reason="No decode interval; zero durations remain in raw data, speedup is undefined"))
+            continue
         assert min(a, c, b) > 0
         records.append(dict(case=pair["case"], metric=metric, round=pair["round"],
                             baseline=arms[0]["variant"], candidate=arms[1]["variant"],
@@ -51,7 +57,7 @@ for case, metric in sorted({(r["case"], r["metric"]) for r in records}):
                      median_aa_pct=statistics.median(r["aa_pct"] for r in paired),
                      max_aa_pct=max(r["aa_pct"] for r in paired), pairs=len(paired)))
 (root / "paired.json").write_text(json.dumps({
-    "rows": rows, "pairs": records, "model_loads": 1,
+    "rows": rows, "pairs": records, "undefined_metrics": undefined_metrics, "model_loads": 1,
     "formula": "pair (A1+A2)/(2*C), median over explicit pairs",
     "aa_is_descriptive": True, "automatic_reruns": False
 }, indent=2) + "\n")
