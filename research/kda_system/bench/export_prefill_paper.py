@@ -132,6 +132,21 @@ for L in lengths:
             "first_kernel_layer_pct":100*m["prefill_kernel_ms"]/m["layer1_ms"],
             "all_kda_cpp_model_pct":100*m["all_kda_cpp_ms"]/m["model_forward_ms"],
             "all_kda_operator_model_pct":100*m["all_kda_operator_ms"]/m["model_forward_ms"]})
+savings=[]
+for L in lengths:
+    for pair in [r for r in data[64]["pairs"] if r["length"]==L and r["edge"]=="G_to_V" and r["level"]=="model"]:
+        lookup={r["sample"]:r["metrics"] for r in data[64]["raw"]}
+        x,y,z=[lookup[s] for s in pair["sample_ids"]]
+        diff=lambda k:(x[k]+z[k])/2-y[k]
+        model=diff("model_forward_ms");operator=diff("all_kda_operator_ms")
+        savings.append({"length":L,"round":pair["round"],"sample_ids":pair["sample_ids"],
+            "model_saved_ms":model,"all_kda_operator_saved_ms":operator,
+            "all_kda_cpp_saved_ms":diff("all_kda_cpp_ms"),
+            "other_model_work_delta_ms":model-operator,
+            "other_model_work_delta_pct_of_G_model":100*(model-operator)/((x["model_forward_ms"]+z["model_forward_ms"])/2),
+            "layer_saved_ms":diff("layer1_ms"),"first_kernel_saved_ms":diff("prefill_kernel_ms")})
+write("savings_consistency.json",savings)
+table("savings_consistency.csv",[{**r,"sample_ids":json.dumps(r["sample_ids"])} for r in savings])
 replay=Path(a.replay)
 assert read(replay/"complete.json")["complete"]
 environment(replay)
