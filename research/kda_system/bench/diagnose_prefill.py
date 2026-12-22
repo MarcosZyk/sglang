@@ -24,7 +24,7 @@ if args.capture is None:args.capture=CFG.get("capture_path")
 def write(path,value):path.write_text(json.dumps(value,indent=2)+"\n")
 def sha(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 if not args.child:
-    if not args.functional_only and not args.capture:
+    if not args.functional_only and not args.capture and not CFG.get("capture_paths"):
         assert args.config and args.isolation_dir and CFG.get("capture")
         subprocess.run([sys.executable,str(HERE/"run_once.py"),"--config",args.config,
             "--dest",str(DEST),"--isolation-dir",args.isolation_dir,"--warm-only"],check=True)
