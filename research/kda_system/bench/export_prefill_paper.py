@@ -152,7 +152,12 @@ for L in lengths:
             "all_kda_cpp_saved_ms":diff("all_kda_cpp_ms"),
             "other_model_work_delta_ms":model-operator,
             "other_model_work_delta_pct_of_G_model":100*(model-operator)/((x["model_forward_ms"]+z["model_forward_ms"])/2),
-            "layer_saved_ms":diff("layer1_ms"),"first_kernel_saved_ms":diff("prefill_kernel_ms")})
+            "layer_saved_ms":diff("layer1_ms"),"first_kernel_saved_ms":diff("prefill_kernel_ms"),
+            "first_operator_saved_ms":diff("prefill_operator_ms"),
+            "other_layer_work_delta_ms":diff("layer1_ms")-diff("prefill_operator_ms"),
+            "observed_model_speedup":pair["speedup"],
+            "predicted_model_speedup_from_all_kda_operator":((x["model_forward_ms"]+z["model_forward_ms"])/2)/(((x["model_forward_ms"]+z["model_forward_ms"])/2)-operator),
+            "predicted_model_speedup_from_all_kda_cpp":((x["model_forward_ms"]+z["model_forward_ms"])/2)/(((x["model_forward_ms"]+z["model_forward_ms"])/2)-diff("all_kda_cpp_ms"))})
 write("savings_consistency.json",savings)
 table("savings_consistency.csv",[{**r,"sample_ids":json.dumps(r["sample_ids"])} for r in savings])
 replay=Path(a.replay)
@@ -172,6 +177,16 @@ for name,rows in (("main",main),("ablation",ablation),("core_scaling",scaling),(
     write(name+".json",rows)
     table(name+".csv",[{k:json.dumps(v,separators=(",",":")) if isinstance(v,list) else v for k,v in r.items()} for r in rows])
 write("historical_compatibility.json",compat)
+previous=read(package/"results/prefill_full_ablation_20261222/representative_pairs.json")
+history=[]
+for current in [r for r in main if r["level"]=="kernel"]:
+    prior=next(r for r in previous if r["length"]==current["length"] and r["module"]=="G_to_V")
+    history.append({"length":current["length"],"historical_replay":prior,"current_serving":current,
+        "G_change_pct":100*(current["baseline_ms"]/prior["baseline_ms"]-1),
+        "V_change_pct":100*(current["candidate_ms"]/prior["candidate_ms"]-1),
+        "speedup_change_pct":100*(current["speedup"]/prior["speedup"]-1),
+        "different_measurement_contexts":True})
+write("historical_context_by_length.json",history)
 write("provenance.json",{"cores":provenance,"build":read(dest/"build_provenance.json"),
     "exporter_sha256":sha(Path(__file__)),"raw_samples_preserved":True,
     "primary_clocks":levels,"layer_scope":"Complete KimiDecoderLayer at layer_idx=1",
