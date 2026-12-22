@@ -1,0 +1,167 @@
+"""Export the authorized prefill paper matrix from shared direct serving pairs. Docker only."""
+from pathlib import Path
+import argparse,csv,hashlib,json,statistics,tarfile
+assert Path("/.dockerenv").exists(),"Use Docker"
+p=argparse.ArgumentParser()
+p.add_argument("--dest",required=True)
+p.add_argument("--p64",required=True);p.add_argument("--p32",required=True)
+p.add_argument("--p48",required=True);p.add_argument("--p80",required=True)
+p.add_argument("--replay",required=True)
+a=p.parse_args();dest=Path(a.dest);dest.mkdir(parents=True,exist_ok=True)
+package=Path(__file__).resolve().parent.parent
+levels={"kernel":"prefill_kernel_ms","layer":"layer1_ms","model":"model_forward_ms"}
+lengths=[1024,2048,4096,8192,16384,32768]
+edges=[("G","N"),("N","A"),("A","V"),("G","V")]
+sha=lambda x:hashlib.sha256(Path(x).read_bytes()).hexdigest()
+def read(x):return json.loads(Path(x).read_text())
+def lines(x):
+    with Path(x).open() as f:
+        for row in f:
+            if row.strip():yield json.loads(row)
+def write(name,data):(dest/name).write_text(json.dumps(data,indent=2)+"\n")
+def table(name,rows):
+    with (dest/name).open("w",newline="") as f:
+        w=csv.DictWriter(f,fieldnames=list(rows[0]));w.writeheader();w.writerows(rows)
+def environment(run):
+    restored=read(run/"isolation/restored.json")
+    assert restored["complete"] and not restored["errors"] and not restored["affinity_mismatches"],restored
+    assert not (run/"isolation/session_error.json").exists()
+    audits=list(lines(run/"isolation/audits.jsonl"))
+    overlap=max(len(r["outside_userspace_overlap"]) for r in audits)
+    assert overlap==0,overlap
+    return {"restoration_complete":True,"outside_userspace_overlap_max":overlap,
+            "audits":len(audits),"restored_sha256":sha(run/"isolation/restored.json")}
+def archive(run,name):
+    target=dest/name
+    with tarfile.open(target,"w:gz") as f:f.add(run,arcname=run.name)
+    return {"path":name,"bytes":target.stat().st_size,"sha256":sha(target)}
+runs={n:Path(getattr(a,"p"+str(n))) for n in (32,48,64,80)}
+data={};allpairs=[];provenance={};archives=[]
+for n,run in runs.items():
+    root=run/"load0";s=read(root/"status.json");cfg=s["config"]
+    assert s["complete"] and s["server_exited"] and not s.get("isolation_failure") and s["prefill_functional_complete"],s
+    assert cfg["cores"]==n and cfg["prefill_flow"] and cfg["worker_order"]=="interleaved"
+    assert cfg["openmp_runtime"]=="iomp" and cfg["decode_cache_policy"]=="none"
+    raw=list(lines(root/"raw_samples.jsonl"));index={r["sample"]:r for r in raw}
+    assert len(raw)==len(index)==s["sample_count"]
+    assert len([r for r in raw if r["phase"]=="main"])==(216 if n==64 else 9)
+    assert len(s["pairs"])==(72 if n==64 else 3)
+    functional=read(root/"prefill_functional_workers.json")
+    assert functional["complete"] and functional["actual_workers"]==n
+    lm={r["control"]["sample"]:r for r in lines(root/"layer_trace.jsonl")}
+    mm={r["control"]["sample"]:r for r in lines(root/"model_trace.jsonl")}
+    for r in raw:
+        assert r["workers"]["threads"]==n and r["workers"]["worker_cpus"]==s["cpu_plan"]["worker_cpus"]
+        assert all(c==1 for c in r["workers"]["worker_affinity_counts"])
+        assert r["coverage"]=={"extend":1,"decode":0,"batch":1,"input_length":r["job"]["length"],"cached_tokens":0}
+        l,m=lm[r["sample"]],mm[r["sample"]]
+        assert m["prefill_cpp_calls"]==m["kda_calls"]==20 and l["prefill_node"]==r["variant"]
+        assert r["metrics"]["prefill_kernel_ms"]==l["prefill_cpp_kernel_ms"]
+        assert r["metrics"]["model_forward_ms"]==m["model_ms"]
+        assert 0<l["prefill_cpp_kernel_ms"]<=l["operator_ms"]<=l["layer_ms"]<=m["model_ms"]
+        if r["phase"]=="main":assert all(v==0 for g in r["workspace_delta"] for v in g.values())
+    assert all(len({r["input_sha256"] for r in raw if r["job"]["length"]==L})==1
+               and len({r["output_sha256"] for r in raw if r["job"]["length"]==L})==1
+               for L in {r["job"]["length"] for r in raw})
+    ps=[]
+    for pair in s["pairs"]:
+        arms=pair["arms"];assert [r["role"] for r in arms]==["A1","C","A2"]
+        samples=[index[r["samples"][0]] for r in arms]
+        assert all(len(r["samples"])==1 for r in arms)
+        assert len({r["input_sha256"] for r in samples})==len({r["output_sha256"] for r in samples})==1
+        for level,metric in levels.items():
+            x,y,z=[r["metrics"][metric] for r in samples];base=(x+z)/2
+            row={"cores":n,"length":samples[0]["job"]["length"],"level":level,
+                 "edge":arms[0]["variant"]+"_to_"+arms[1]["variant"],"round":pair["round"],
+                 "baseline":arms[0]["variant"],"candidate":arms[1]["variant"],
+                 "baseline_ms":base,"candidate_ms":y,"speedup":base/y,"saved_ms":base-y,
+                 "aa_pct":100*abs(z-x)/((x+z)/2),"A1_ms":x,"A2_ms":z,
+                 "sample_ids":[r["sample"] for r in samples],"run":run.name}
+            ps.append(row)
+    data[n]={"raw":raw,"pairs":ps,"status":s};allpairs.extend(ps)
+    provenance[str(n)]={"config":cfg,"source_sha256":s["source_sha256"],
+        "binary_sha256":s["prefill_flow_binary_sha256"],"G_binary_sha256":s["prefill_G_binary_sha256"],
+        "openmp_library_sha256":s["openmp_library_sha256"],"image_digest":s["image_digest"],
+        "model_revision":s["model_revision"],"input_sha256":s["input_sha256"],
+        "output_sha256":s["output_sha256"],"cpu_plan":s["cpu_plan"],
+        "functional_sha256":sha(root/"prefill_functional_workers.json"),**environment(run)}
+def summarize(rows):
+    assert len(rows)==3
+    chosen=sorted(rows,key=lambda r:(r["speedup"],r["round"]))[1]
+    return {"cores":chosen["cores"],"length":chosen["length"],"level":chosen["level"],
+            "edge":chosen["edge"],"baseline":chosen["baseline"],"candidate":chosen["candidate"],
+            "baseline_ms":chosen["baseline_ms"],"candidate_ms":chosen["candidate_ms"],
+            "speedup":chosen["speedup"],"saved_ms":chosen["saved_ms"],
+            "baseline_pair_median_ms":statistics.median(r["baseline_ms"] for r in rows),
+            "candidate_median_ms":statistics.median(r["candidate_ms"] for r in rows),
+            "aa_median_pct":statistics.median(r["aa_pct"] for r in rows),
+            "aa_max_pct":max(r["aa_pct"] for r in rows),
+            "speedup_min":min(r["speedup"] for r in rows),"speedup_max":max(r["speedup"] for r in rows),
+            "representative_round":chosen["round"],"representative_sample_ids":chosen["sample_ids"],
+            "all_pair_sample_ids":[r["sample_ids"] for r in rows],"run":chosen["run"]}
+ablation=[summarize([r for r in data[64]["pairs"] if r["length"]==L and
+           r["edge"]==x+"_to_"+y and r["level"]==level]) for L in lengths for x,y in edges for level in levels]
+main=[r for r in ablation if r["edge"]=="G_to_V"]
+scaling=[next(r for r in main if r["length"]==16384 and r["level"]==level) if n==64 else
+         summarize([r for r in data[n]["pairs"] if r["level"]==level])
+         for n in (32,48,64,80) for level in levels]
+assert all(r==next(x for x in ablation if x["length"]==r["length"] and x["edge"]=="G_to_V" and x["level"]==r["level"]) for r in main)
+assert all(r==next(x for x in main if x["length"]==16384 and x["level"]==r["level"]) for r in scaling if r["cores"]==64)
+checks=[];nodes=[];components=[]
+for L in lengths:
+    mainraw=[r for r in data[64]["raw"] if r["phase"]=="main" and r["job"]["length"]==L]
+    for level,metric in levels.items():
+        values={node:statistics.median(r["metrics"][metric] for r in mainraw if r["variant"]==node)
+                for node in ("G","N","A","V")}
+        nodes.append({"length":L,"cores":64,"level":level,**{node+"_ms":v for node,v in values.items()},
+                      "descriptive_G_to_V":values["G"]/values["V"]})
+        selected=[r for r in ablation if r["length"]==L and r["level"]==level]
+        direct=next(r["speedup"] for r in selected if r["edge"]=="G_to_V")
+        product=__import__("math").prod(r["speedup"] for r in selected if r["edge"]!="G_to_V")
+        checks.append({"length":L,"level":level,"direct_G_to_V":direct,
+                       "product_of_three_separate_pairs":product,"product_vs_direct_pct":100*(product/direct-1),
+                       "node_medians_vs_direct_pct":100*((values["G"]/values["V"])/direct-1),
+                       "shared_G_to_V_sample_ids":next(r["all_pair_sample_ids"] for r in selected if r["edge"]=="G_to_V"),
+                       "main_ablation_shared_exactly":True,"p64_scaling_shared_exactly":L==16384})
+    for r in mainraw:
+        m=r["metrics"]
+        components.append({"length":L,"variant":r["variant"],"sample":r["sample"],
+            "first_kernel_ms":m["prefill_kernel_ms"],"first_layer_ms":m["layer1_ms"],
+            "model_ms":m["model_forward_ms"],"all_kda_cpp_ms":m["all_kda_cpp_ms"],
+            "all_kda_operator_ms":m["all_kda_operator_ms"],
+            "first_kernel_layer_pct":100*m["prefill_kernel_ms"]/m["layer1_ms"],
+            "all_kda_cpp_model_pct":100*m["all_kda_cpp_ms"]/m["model_forward_ms"],
+            "all_kda_operator_model_pct":100*m["all_kda_operator_ms"]/m["model_forward_ms"]})
+replay=Path(a.replay)
+assert read(replay/"complete.json")["complete"]
+environment(replay)
+old=read(package/"results/prefill_full_ablation_20261222/l16384/summary.json")
+old=next(r for r in old if r["module"]=="G_to_V")
+new=next(r for r in read(replay/"l16384/summary.json") if r["module"]=="G_to_V")
+compat={"historical_replay":old,"new_same_context_replay":new,
+    "replay_G_change_pct":100*(new["baseline_ms"]/old["baseline_ms"]-1),
+    "replay_V_change_pct":100*(new["candidate_ms"]/old["candidate_ms"]-1),
+    "replay_speedup_change_pct":100*(new["paired_speedup"]/old["paired_speedup"]-1),
+    "current_serving_16k_kernel":next(r for r in main if r["length"]==16384 and r["level"]=="kernel"),
+    "note":"Historical/new replay use original frozen input and original binaries. Serving uses the same kernel clock in actual model execution; contexts are kept separate."}
+for name,rows in (("main",main),("ablation",ablation),("core_scaling",scaling),("node_medians",nodes),
+                  ("pairs",allpairs),("components",components),("consistency",checks)):
+    write(name+".json",rows)
+    table(name+".csv",[{k:json.dumps(v,separators=(",",":")) if isinstance(v,list) else v for k,v in r.items()} for r in rows])
+write("historical_compatibility.json",compat)
+write("provenance.json",{"cores":provenance,"build":read(dest/"build_provenance.json"),
+    "exporter_sha256":sha(Path(__file__)),"raw_samples_preserved":True,
+    "primary_clocks":levels,"layer_scope":"Complete KimiDecoderLayer at layer_idx=1",
+    "model_scope":"KimiLinearForCausalLM.forward; 20 KDA calls, normal dense/attention/MoE work",
+    "latency_selection":"Representative actual pair with median paired ratio, separately per edge/level",
+    "speedup_formula":"median of 3 direct A/C/A ratios: (A1+A2)/(2*C)",
+    "independent_node_medians":"Descriptive only, not used as direct paired speedups",
+    "value_active_workers":{"32":32,"48":48,"64":64,"80":64}})
+for n,run in runs.items():archives.append(archive(run,"raw_p"+str(n)+".tar.gz"))
+archives.append(archive(replay,"raw_replay_control.tar.gz"))
+write("raw_manifest.json",{"archives":archives})
+write("complete.json",{"complete":True,"main_rows":len(main),"ablation_rows":len(ablation),
+    "scaling_rows":len(scaling),"main_serving_requests":243,"serving_model_loads":4,
+    "replay_performance_calls":9,"main_ablation_GV_exactly_shared":True,"p64_16k_exactly_shared":True,
+    "no_automatic_reruns":True,"all_raw_preserved":True})
+print("PREFILL_PAPER_EXPORT_COMPLETE",len(main),len(ablation),len(scaling),flush=True)

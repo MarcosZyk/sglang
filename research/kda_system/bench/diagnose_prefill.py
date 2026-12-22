@@ -425,7 +425,8 @@ if FLOW_VALUE and not args.functional_only:
     overall=[]
     for L in lengths:
         rows=[r for r in aggregate if r["length"]==L]
-        clocks={name:statistics.median(r["cpp_ms"] for r in aggregate_samples if r["length"]==L and r["variant"]==name) for name in VARIANTS}
+        measured={r["variant"] for r in aggregate_samples if r["length"]==L}
+        clocks={name:statistics.median(r["cpp_ms"] for r in aggregate_samples if r["length"]==L and r["variant"]==name) for name in VARIANTS if name in measured}
         overall.append({"length":L,"cores":64,**{name+"_ms":clocks[name] for name in VARIANTS},
             **{r["module"]+"_speedup":r["paired_speedup"] for r in rows},
             "aa_max_pct":max(r["aa_max_pct"] for r in rows)})
