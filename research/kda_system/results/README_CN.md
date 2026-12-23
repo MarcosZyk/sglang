@@ -1,6 +1,8 @@
 # 保留结果及使用范围
 
-新增 [llama.cpp 外部 CPU KDA prefill baseline](prefill_llama_cpp_20261222/REPORT_CN.md)：P64/B1/H32/D128、六长度的同输入 kernel 回放，V/L 直接收益为8.593/9.159/9.934/10.999/11.126/10.356倍，G/V也在本组重采。上游 b13598 的 KDA 算法未修改，GGML_OPENMP共用iomp，数值/state、实际绑定、零计时扩容与恢复通过，90个时钟全部保留。1K的G有71.33%最大A/A尖峰，该G点仅作探索记录；L最大A/A为5.32%。这是冻结输入回放，不能与真实serving主表的V绝对延迟混拼；尚未做L的layer/model对比。
+新增 [固定64物理核 L/G/V 的 kernel、layer、model prefill 三层比较](prefill_llama_three_level_20261223/REPORT_CN.md)：P64/B1六长度，一次模型加载，G/V与L/V各3组直接A/C/A，108个正式请求全部保存。V相对原llama.cpp KDA的kernel/layer/model收益范围8.36–11.93/1.77–2.43/1.83–2.23×；G/V三层时延与上轮同setting最大差5.02%。未修改的b13598 GGML源码和许可证已纳入test stack，原/移植六长度输出state逐位一致、配对latency差最大3.47%，跨storage/slot/续算与完整operator验收通过，主采样零增长、实际绑核与清理恢复通过。三层是公共SGLang模型栈内KDA替换，包含公共BF16接口适配，不是完整llama.cpp引擎对比。32K V kernel范围31.13–36.61 ms及全部A/A如实保留；图中标出六次实际请求的min/max，无自动扩测。原因总结见[LLAMA_KDA_DESIGN_CN.md](../LLAMA_KDA_DESIGN_CN.md)。
+
+新增 [llama.cpp 外部 CPU KDA prefill baseline](prefill_llama_cpp_20261222/REPORT_CN.md)：P64/B1/H32/D128、六长度的同输入 kernel 回放，V/L 直接收益为8.593/9.159/9.934/10.999/11.126/10.356倍，G/V也在本组重采。上游 b13598 的 KDA 算法未修改，GGML_OPENMP共用iomp，数值/state、实际绑定、零计时扩容与恢复通过，90个时钟全部保留。1K的G有71.33%最大A/A尖峰，该G点仅作探索记录；L最大A/A为5.32%。这是冻结输入回放，不能与真实serving主表的V绝对延迟混拼；本组仅为kernel回放，后续三层比较见上面的20261223结果。
 
 最新Prefill六长度主消融见[完整G→N→A→V](prefill_full_ablation_20261222/REPORT_CN.md)：P64/B1/H32/D128、L=1k/2k/4k/8k/16k/32k，G→V直接收益3.075/2.743/2.845/2.799/2.772/2.692×。G→N、N→A、A→V范围1.289–1.556/1.528–1.747/1.204–1.298×；72pair全部为正。N的incoming合并已是公共底座，V在同一executor上做private pv2，N/A实际32owner、V64value worker。一次真实捕获模型加载，一个回放进程，216主样本全量保存；输出/state、零增长、实际绑定和恢复通过，已有.so未覆盖。1k最大A/A为12.45%、32k V有波动，保留实际范围，没有自动扩测。此为kernel长度消融，不更新旧内部模块百分比，不替代layer/model收益。
 

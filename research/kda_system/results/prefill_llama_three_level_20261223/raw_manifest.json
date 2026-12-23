@@ -1,0 +1,10 @@
+{
+  "path": "raw_context.tar.gz",
+  "bytes": 1601379,
+  "sha256": "8b01b41af619cddf77dcdbcb3ee2f81fc36b15f66b6ddb32446f0672bb38533f",
+  "main_requests": 108,
+  "model_loads": 1,
+  "direct_serving_pairs": 36,
+  "transplant_microkernel_samples": 54,
+  "no_dropped_samples": true
+}

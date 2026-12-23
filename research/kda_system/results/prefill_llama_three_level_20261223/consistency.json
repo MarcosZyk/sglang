@@ -1,0 +1,100 @@
+{
+  "rows": [
+    {
+      "length": 1024,
+      "level": "kernel",
+      "V_between_contrasts_pct": 2.946973346976528
+    },
+    {
+      "length": 1024,
+      "level": "layer",
+      "V_between_contrasts_pct": 0.03033971842332679
+    },
+    {
+      "length": 1024,
+      "level": "model",
+      "V_between_contrasts_pct": 0.564653358311197
+    },
+    {
+      "length": 2048,
+      "level": "kernel",
+      "V_between_contrasts_pct": 0.9253813493411244
+    },
+    {
+      "length": 2048,
+      "level": "layer",
+      "V_between_contrasts_pct": 1.6148299311070833
+    },
+    {
+      "length": 2048,
+      "level": "model",
+      "V_between_contrasts_pct": 0.007752556038329628
+    },
+    {
+      "length": 4096,
+      "level": "kernel",
+      "V_between_contrasts_pct": 0.3163582978067048
+    },
+    {
+      "length": 4096,
+      "level": "layer",
+      "V_between_contrasts_pct": 1.0236087802154055
+    },
+    {
+      "length": 4096,
+      "level": "model",
+      "V_between_contrasts_pct": 0.11679498577669263
+    },
+    {
+      "length": 8192,
+      "level": "kernel",
+      "V_between_contrasts_pct": 0.12676150736677674
+    },
+    {
+      "length": 8192,
+      "level": "layer",
+      "V_between_contrasts_pct": 0.6356816562925156
+    },
+    {
+      "length": 8192,
+      "level": "model",
+      "V_between_contrasts_pct": 0.09499958858173645
+    },
+    {
+      "length": 16384,
+      "level": "kernel",
+      "V_between_contrasts_pct": 0.8953589972941718
+    },
+    {
+      "length": 16384,
+      "level": "layer",
+      "V_between_contrasts_pct": 0.657052244242461
+    },
+    {
+      "length": 16384,
+      "level": "model",
+      "V_between_contrasts_pct": 0.12630384190640326
+    },
+    {
+      "length": 32768,
+      "level": "kernel",
+      "V_between_contrasts_pct": 2.2351180844484704
+    },
+    {
+      "length": 32768,
+      "level": "layer",
+      "V_between_contrasts_pct": 0.3412606003975907
+    },
+    {
+      "length": 32768,
+      "level": "model",
+      "V_between_contrasts_pct": 0.22452585590042873
+    }
+  ],
+  "input_ids_and_output_ids_match_all_variants": true,
+  "same_requests_provide_all_three_levels": true,
+  "workspace_growth_main": 0,
+  "A_A_is_descriptive": true,
+  "no_automatic_reruns": true,
+  "V_absolute": "median of all six measured V arms per length; direct ratios use their own pairs"
+}
