@@ -79,3 +79,5 @@ native/float_env.cpp在实际OpenMP worker上设置MXCSR FTZ/DAZ；runtime/float
 所有生成token IDs一致；独立捕获kernel数值检查与token检查分别保存。原/诊断库数值相等、全部workspace/实际绑核、两次隔离清理恢复均通过。上游源码本身没有发现这组x86 FTZ/DAZ设置；此处结论针对我们的移植test stack配置遗漏，不把它描述为llama.cpp算法正确性错误。
 
 结果文件：fair_4k.json、controls.json、per_layer.json、mechanism.json、same_input_replay.json、subnormal_counts.json、functional_workers.json、provenance.json及raw_context.tar.gz。两层捕获payload保留在远端ignored build目录，SHA256/大小和再生成方法在capture_manifest.json；Git中不加入数百MB张量。全部原始请求/trace和代码来源已保存，无删样本。
+
+后续更新：统一FTZ/DAZ的[固定64核完整六长度三层对比](../prefill_llama_uniform_20261223/REPORT_CN.md)已完成，论文主对照使用新表；本报告的诊断/历史数值与原始记录保持原值。

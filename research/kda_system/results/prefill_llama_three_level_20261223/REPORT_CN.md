@@ -99,3 +99,5 @@ G中KDA仅约15–19%的model时间，V进一步降至约6–8%；因此G/V kern
 运行配置见config_p64.json，实施范围见PLAN_CN.md；host orchestration为bench/run_isolated.sh，计算/验证在Docker。导出图表复用build/plot_deps中的matplotlib，设置PYTHONPATH=/workspace/research/kda_system/build/plot_deps及MPLCONFIGDIR=/workspace/research/kda_system/build/plot_cache/config。
 
 代码commit 5997fb843e；G/V既有二进制未覆盖。原GGML源码版本、source/binary SHA256和原适配器SHA256全部随结果保存。
+
+后续更新：统一FTZ/DAZ的[固定64核完整六长度三层对比](../prefill_llama_uniform_20261223/REPORT_CN.md)已完成，论文主对照使用新表；本报告的诊断/历史数值与原始记录保持原值。

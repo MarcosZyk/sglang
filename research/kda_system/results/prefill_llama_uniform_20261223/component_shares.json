@@ -1,0 +1,168 @@
+{
+  "rows": [
+    {
+      "length": 1024,
+      "variant": "G",
+      "measured_requests": 6,
+      "median_all_20_kda_cpp_ms": 65.436442,
+      "median_model_ms": 427.27923899999996,
+      "median_all_kda_cpp_model_pct": 15.307205508354286,
+      "median_layer1_kernel_layer_pct": 19.261503151707686
+    },
+    {
+      "length": 1024,
+      "variant": "L",
+      "measured_requests": 6,
+      "median_all_20_kda_cpp_ms": 202.2076375,
+      "median_model_ms": 578.3317585,
+      "median_all_kda_cpp_model_pct": 35.002858282251125,
+      "median_layer1_kernel_layer_pct": 40.639239493310924
+    },
+    {
+      "length": 1024,
+      "variant": "V",
+      "measured_requests": 6,
+      "median_all_20_kda_cpp_ms": 27.0158675,
+      "median_model_ms": 388.5552495,
+      "median_all_kda_cpp_model_pct": 6.965226077829524,
+      "median_layer1_kernel_layer_pct": 8.987446125743
+    },
+    {
+      "length": 2048,
+      "variant": "G",
+      "measured_requests": 6,
+      "median_all_20_kda_cpp_ms": 113.478169,
+      "median_model_ms": 687.3119015,
+      "median_all_kda_cpp_model_pct": 16.508572410103064,
+      "median_layer1_kernel_layer_pct": 20.636358004053946
+    },
+    {
+      "length": 2048,
+      "variant": "L",
+      "measured_requests": 6,
+      "median_all_20_kda_cpp_ms": 407.6915815,
+      "median_model_ms": 1019.4423085,
+      "median_all_kda_cpp_model_pct": 40.085592443978705,
+      "median_layer1_kernel_layer_pct": 46.60408979725403
+    },
+    {
+      "length": 2048,
+      "variant": "V",
+      "measured_requests": 6,
+      "median_all_20_kda_cpp_ms": 44.254667,
+      "median_model_ms": 624.112221,
+      "median_all_kda_cpp_model_pct": 7.093502465187666,
+      "median_layer1_kernel_layer_pct": 9.06070288810447
+    },
+    {
+      "length": 4096,
+      "variant": "G",
+      "measured_requests": 6,
+      "median_all_20_kda_cpp_ms": 223.69809850000001,
+      "median_model_ms": 1187.455823,
+      "median_all_kda_cpp_model_pct": 18.837467810076404,
+      "median_layer1_kernel_layer_pct": 24.54538949895487
+    },
+    {
+      "length": 4096,
+      "variant": "L",
+      "measured_requests": 6,
+      "median_all_20_kda_cpp_ms": 868.3902595,
+      "median_model_ms": 1884.2846534999999,
+      "median_all_kda_cpp_model_pct": 46.02046977837582,
+      "median_layer1_kernel_layer_pct": 53.304204786472276
+    },
+    {
+      "length": 4096,
+      "variant": "V",
+      "measured_requests": 6,
+      "median_all_20_kda_cpp_ms": 85.6021885,
+      "median_model_ms": 1063.955123,
+      "median_all_kda_cpp_model_pct": 8.05068804521127,
+      "median_layer1_kernel_layer_pct": 10.759023407769412
+    },
+    {
+      "length": 8192,
+      "variant": "G",
+      "measured_requests": 6,
+      "median_all_20_kda_cpp_ms": 442.031435,
+      "median_model_ms": 2340.4329555000004,
+      "median_all_kda_cpp_model_pct": 18.840938284748695,
+      "median_layer1_kernel_layer_pct": 27.054762393689998
+    },
+    {
+      "length": 8192,
+      "variant": "L",
+      "measured_requests": 6,
+      "median_all_20_kda_cpp_ms": 1622.2487380000002,
+      "median_model_ms": 3602.1300405,
+      "median_all_kda_cpp_model_pct": 45.01859344496963,
+      "median_layer1_kernel_layer_pct": 55.04477157038298
+    },
+    {
+      "length": 8192,
+      "variant": "V",
+      "measured_requests": 6,
+      "median_all_20_kda_cpp_ms": 161.9336695,
+      "median_model_ms": 2091.0315705000003,
+      "median_all_kda_cpp_model_pct": 7.759441244279328,
+      "median_layer1_kernel_layer_pct": 11.425147086595384
+    },
+    {
+      "length": 16384,
+      "variant": "G",
+      "measured_requests": 6,
+      "median_all_20_kda_cpp_ms": 904.3298219999999,
+      "median_model_ms": 5039.8661615,
+      "median_all_kda_cpp_model_pct": 17.956256782692314,
+      "median_layer1_kernel_layer_pct": 28.65582635630608
+    },
+    {
+      "length": 16384,
+      "variant": "L",
+      "measured_requests": 6,
+      "median_all_20_kda_cpp_ms": 3524.9600385000003,
+      "median_model_ms": 7703.108898,
+      "median_all_kda_cpp_model_pct": 45.72708218415514,
+      "median_layer1_kernel_layer_pct": 60.347090280204995
+    },
+    {
+      "length": 16384,
+      "variant": "V",
+      "measured_requests": 6,
+      "median_all_20_kda_cpp_ms": 330.425756,
+      "median_model_ms": 4491.231771999999,
+      "median_all_kda_cpp_model_pct": 7.357133648154361,
+      "median_layer1_kernel_layer_pct": 12.705247022902615
+    },
+    {
+      "length": 32768,
+      "variant": "G",
+      "measured_requests": 6,
+      "median_all_20_kda_cpp_ms": 1831.9794160000001,
+      "median_model_ms": 12349.7128175,
+      "median_all_kda_cpp_model_pct": 14.834182998182014,
+      "median_layer1_kernel_layer_pct": 29.71986873614879
+    },
+    {
+      "length": 32768,
+      "variant": "L",
+      "measured_requests": 6,
+      "median_all_20_kda_cpp_ms": 7224.399991,
+      "median_model_ms": 17741.907934,
+      "median_all_kda_cpp_model_pct": 40.74987121976615,
+      "median_layer1_kernel_layer_pct": 62.494438567191764
+    },
+    {
+      "length": 32768,
+      "variant": "V",
+      "measured_requests": 6,
+      "median_all_20_kda_cpp_ms": 686.001436,
+      "median_model_ms": 11179.255072,
+      "median_all_kda_cpp_model_pct": 6.146301451198536,
+      "median_layer1_kernel_layer_pct": 13.890814936886315
+    }
+  ],
+  "scope": "Sum of the 20 measured KDA C++ bodies / same request model.forward; representative layer1 core / whole layer1",
+  "remainder": "Includes shared model work, boundary adaptation and surrounding kernel work; not separately attributed to individual stages"
+}

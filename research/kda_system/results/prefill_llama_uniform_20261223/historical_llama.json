@@ -1,0 +1,168 @@
+{
+  "rows": [
+    {
+      "length": 1024,
+      "level": "kernel",
+      "previous_L_ms": 11.248881,
+      "current_L_ms": 10.473551,
+      "L_latency_change_pct": -6.892507796997771,
+      "previous_L_over_V": 8.364319838794229,
+      "current_L_over_V": 7.5669276263219585
+    },
+    {
+      "length": 1024,
+      "level": "layer",
+      "previous_L_ms": 26.759473,
+      "current_L_ms": 25.6313195,
+      "L_latency_change_pct": -4.215903280307498,
+      "previous_L_over_V": 1.7670928992767587,
+      "current_L_over_V": 1.6651900085604432
+    },
+    {
+      "length": 1024,
+      "level": "model",
+      "previous_L_ms": 712.1543815,
+      "current_L_ms": 578.3051655,
+      "L_latency_change_pct": -18.79497191579098,
+      "previous_L_over_V": 1.8340002316159487,
+      "current_L_over_V": 1.487856034812896
+    },
+    {
+      "length": 2048,
+      "level": "kernel",
+      "previous_L_ms": 21.00993,
+      "current_L_ms": 21.1344755,
+      "L_latency_change_pct": 0.5927935028817277,
+      "previous_L_over_V": 9.56003228853648,
+      "current_L_over_V": 9.100116902912456
+    },
+    {
+      "length": 2048,
+      "level": "layer",
+      "previous_L_ms": 44.535182000000006,
+      "current_L_ms": 45.1767585,
+      "L_latency_change_pct": 1.4406059910117675,
+      "previous_L_over_V": 1.8439384069717368,
+      "current_L_over_V": 1.852511787236672
+    },
+    {
+      "length": 2048,
+      "level": "model",
+      "previous_L_ms": 1266.028299,
+      "current_L_ms": 1018.3909225,
+      "L_latency_change_pct": -19.560177027290926,
+      "previous_L_over_V": 2.0246032296948195,
+      "current_L_over_V": 1.6287048243188147
+    },
+    {
+      "length": 4096,
+      "level": "kernel",
+      "previous_L_ms": 45.112449999999995,
+      "current_L_ms": 43.88678,
+      "L_latency_change_pct": -2.7169218253497496,
+      "previous_L_over_V": 10.64008260652064,
+      "current_L_over_V": 10.393716041505918
+    },
+    {
+      "length": 4096,
+      "level": "layer",
+      "previous_L_ms": 83.2686915,
+      "current_L_ms": 82.285179,
+      "L_latency_change_pct": -1.181131205838637,
+      "previous_L_over_V": 2.076997466532116,
+      "current_L_over_V": 2.100231666602993
+    },
+    {
+      "length": 4096,
+      "level": "model",
+      "previous_L_ms": 2372.368239,
+      "current_L_ms": 1884.2846534999999,
+      "L_latency_change_pct": -20.573685715238575,
+      "previous_L_over_V": 2.2340823295692145,
+      "current_L_over_V": 1.7633366321400863
+    },
+    {
+      "length": 8192,
+      "level": "kernel",
+      "previous_L_ms": 93.59512699999999,
+      "current_L_ms": 81.555182,
+      "L_latency_change_pct": -12.86385882034221,
+      "previous_L_over_V": 11.306006846288524,
+      "current_L_over_V": 10.16554158950549
+    },
+    {
+      "length": 8192,
+      "level": "layer",
+      "previous_L_ms": 157.61080149999998,
+      "current_L_ms": 146.4831825,
+      "L_latency_change_pct": -7.0601880671230415,
+      "previous_L_over_V": 2.2139511847193964,
+      "current_L_over_V": 2.0824977980566373
+    },
+    {
+      "length": 8192,
+      "level": "model",
+      "previous_L_ms": 4583.0796685000005,
+      "current_L_ms": 3596.6916405,
+      "L_latency_change_pct": -21.52238449572569,
+      "previous_L_over_V": 2.1833781746378986,
+      "current_L_over_V": 1.721274519486176
+    },
+    {
+      "length": 16384,
+      "level": "kernel",
+      "previous_L_ms": 189.314325,
+      "current_L_ms": 174.2838815,
+      "L_latency_change_pct": -7.939411610822367,
+      "previous_L_over_V": 11.933724428981716,
+      "current_L_over_V": 10.66700020191445
+    },
+    {
+      "length": 16384,
+      "level": "layer",
+      "previous_L_ms": 305.10776799999996,
+      "current_L_ms": 289.3050905,
+      "L_latency_change_pct": -5.179375668993114,
+      "previous_L_over_V": 2.3974080113961276,
+      "current_L_over_V": 2.209785891807938
+    },
+    {
+      "length": 16384,
+      "level": "model",
+      "previous_L_ms": 9744.538468,
+      "current_L_ms": 7694.4786785,
+      "L_latency_change_pct": -21.038038858712227,
+      "previous_L_over_V": 2.1573110545561316,
+      "current_L_over_V": 1.7186697910017563
+    },
+    {
+      "length": 32768,
+      "level": "kernel",
+      "previous_L_ms": 386.16209549999996,
+      "current_L_ms": 358.5358285,
+      "L_latency_change_pct": -7.154059738625995,
+      "previous_L_over_V": 11.203020121355289,
+      "current_L_over_V": 10.65483422313701
+    },
+    {
+      "length": 32768,
+      "level": "layer",
+      "previous_L_ms": 602.254187,
+      "current_L_ms": 574.0079805,
+      "L_latency_change_pct": -4.690080552316688,
+      "previous_L_over_V": 2.4334850455933843,
+      "current_L_over_V": 2.3434899175728487
+    },
+    {
+      "length": 32768,
+      "level": "model",
+      "previous_L_ms": 21655.231492,
+      "current_L_ms": 17741.907934,
+      "L_latency_change_pct": -18.071030824333057,
+      "previous_L_over_V": 1.9262267227637107,
+      "current_L_over_V": 1.5849611673092066
+    }
+  ],
+  "previous_result_sha256": "d9614f30559d18e1f600232656e378bb198f0bb6001a6b534657e146c4767180",
+  "scope": "Independent runs; previous L did not have uniform worker FTZ/DAZ. The controlled 4K cause experiment is separate; these differences are not a new on/off causal measurement."
+}

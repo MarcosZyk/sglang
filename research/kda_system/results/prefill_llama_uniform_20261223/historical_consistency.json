@@ -1,0 +1,186 @@
+{
+  "rows": [
+    {
+      "length": 1024,
+      "level": "kernel",
+      "previous_G_ms": 3.2958505000000002,
+      "current_G_ms": 3.314258,
+      "G_latency_change_pct": 0.5585053084173452,
+      "previous_V_ms": 1.361567,
+      "current_V_ms": 1.356968,
+      "V_latency_change_pct": -0.33777258115098574
+    },
+    {
+      "length": 1024,
+      "level": "layer",
+      "previous_G_ms": 17.324216,
+      "current_G_ms": 17.245034,
+      "G_latency_change_pct": -0.4570596441420438,
+      "previous_V_ms": 15.283367,
+      "current_V_ms": 15.302597,
+      "V_latency_change_pct": 0.12582305980088915
+    },
+    {
+      "length": 1024,
+      "level": "model",
+      "previous_G_ms": 426.421512,
+      "current_G_ms": 427.933558,
+      "G_latency_change_pct": 0.35458952174063363,
+      "previous_V_ms": 388.760766,
+      "current_V_ms": 389.17694,
+      "V_latency_change_pct": 0.10705144047380433
+    },
+    {
+      "length": 2048,
+      "level": "kernel",
+      "previous_G_ms": 5.7258085,
+      "current_G_ms": 5.6289355,
+      "G_latency_change_pct": -1.6918658736141845,
+      "previous_V_ms": 2.174019,
+      "current_V_ms": 2.2221729999999997,
+      "V_latency_change_pct": 2.2149760420677067
+    },
+    {
+      "length": 2048,
+      "level": "layer",
+      "previous_G_ms": 27.812101,
+      "current_G_ms": 27.2639825,
+      "G_latency_change_pct": -1.9707914191739673,
+      "previous_V_ms": 24.501564,
+      "current_V_ms": 24.32761,
+      "V_latency_change_pct": -0.7099710042999585
+    },
+    {
+      "length": 2048,
+      "level": "model",
+      "previous_G_ms": 688.602761,
+      "current_G_ms": 687.5587439999999,
+      "G_latency_change_pct": -0.1516138271772105,
+      "previous_V_ms": 623.788719,
+      "current_V_ms": 623.87631,
+      "V_latency_change_pct": 0.014041773653805656
+    },
+    {
+      "length": 4096,
+      "level": "kernel",
+      "previous_G_ms": 11.2839185,
+      "current_G_ms": 11.246273,
+      "G_latency_change_pct": -0.33362080734631316,
+      "previous_V_ms": 4.2863549999999995,
+      "current_V_ms": 4.344205,
+      "V_latency_change_pct": 1.3496315634146105
+    },
+    {
+      "length": 4096,
+      "level": "layer",
+      "previous_G_ms": 45.7396465,
+      "current_G_ms": 45.8160755,
+      "G_latency_change_pct": 0.16709573826723112,
+      "previous_V_ms": 40.240361,
+      "current_V_ms": 40.469745,
+      "V_latency_change_pct": 0.570034647552009
+    },
+    {
+      "length": 4096,
+      "level": "model",
+      "previous_G_ms": 1188.325923,
+      "current_G_ms": 1186.9863695,
+      "G_latency_change_pct": -0.1127261026687365,
+      "previous_V_ms": 1066.107846,
+      "current_V_ms": 1064.776414,
+      "V_latency_change_pct": -0.12488717768991409
+    },
+    {
+      "length": 8192,
+      "level": "kernel",
+      "previous_G_ms": 22.697536,
+      "current_G_ms": 22.5323175,
+      "G_latency_change_pct": -0.7279138140809605,
+      "previous_V_ms": 7.969447,
+      "current_V_ms": 7.993212,
+      "V_latency_change_pct": 0.2982013683007212
+    },
+    {
+      "length": 8192,
+      "level": "layer",
+      "previous_G_ms": 84.1179775,
+      "current_G_ms": 83.0749075,
+      "G_latency_change_pct": -1.2400084155613444,
+      "previous_V_ms": 70.230371,
+      "current_V_ms": 70.790059,
+      "V_latency_change_pct": 0.796931572524362
+    },
+    {
+      "length": 8192,
+      "level": "model",
+      "previous_G_ms": 2350.212294,
+      "current_G_ms": 2341.385159,
+      "G_latency_change_pct": -0.3755888360611248,
+      "previous_V_ms": 2092.195574,
+      "current_V_ms": 2092.511707,
+      "V_latency_change_pct": 0.015110107483673474
+    },
+    {
+      "length": 16384,
+      "level": "kernel",
+      "previous_G_ms": 46.5402785,
+      "current_G_ms": 45.1797835,
+      "G_latency_change_pct": -2.9232635554598208,
+      "previous_V_ms": 16.280988,
+      "current_V_ms": 17.221911,
+      "V_latency_change_pct": 5.779274574737103
+    },
+    {
+      "length": 16384,
+      "level": "layer",
+      "previous_G_ms": 160.69891,
+      "current_G_ms": 158.81805450000002,
+      "G_latency_change_pct": -1.1704220644682573,
+      "previous_V_ms": 128.650995,
+      "current_V_ms": 132.417951,
+      "V_latency_change_pct": 2.9280426474742827
+    },
+    {
+      "length": 16384,
+      "level": "model",
+      "previous_G_ms": 5075.141544,
+      "current_G_ms": 5039.8661615,
+      "G_latency_change_pct": -0.6950620429828969,
+      "previous_V_ms": 4495.690521,
+      "current_V_ms": 4504.028342,
+      "V_latency_change_pct": 0.18546252152038534
+    },
+    {
+      "length": 32768,
+      "level": "kernel",
+      "previous_G_ms": 94.778328,
+      "current_G_ms": 92.2283545,
+      "G_latency_change_pct": -2.690460523844662,
+      "previous_V_ms": 35.562931999999996,
+      "current_V_ms": 35.081782,
+      "V_latency_change_pct": -1.3529536878455373
+    },
+    {
+      "length": 32768,
+      "level": "layer",
+      "previous_G_ms": 310.9548695,
+      "current_G_ms": 308.3428025,
+      "G_latency_change_pct": -0.8400148240804373,
+      "previous_V_ms": 251.186049,
+      "current_V_ms": 247.42843,
+      "V_latency_change_pct": -1.4959505175385024
+    },
+    {
+      "length": 32768,
+      "level": "model",
+      "previous_G_ms": 12424.785004500001,
+      "current_G_ms": 12342.123886,
+      "G_latency_change_pct": -0.665292143647267,
+      "previous_V_ms": 11216.179782,
+      "current_V_ms": 11152.124291,
+      "V_latency_change_pct": -0.5710990038051755
+    }
+  ],
+  "previous_result_sha256": "b887c8de684aedb423f1487c7063eebd7d6451091898fe1fcfbe1dcf452004db",
+  "scope": "Same natural-serving P64/B1 setting; independent processes, all paired baseline medians and candidate medians preserved"
+}

@@ -1,0 +1,30 @@
+{
+  "complete": true,
+  "figures_complete": true,
+  "report_complete": true,
+  "model_loads": 1,
+  "lengths": [
+    1024,
+    2048,
+    4096,
+    8192,
+    16384,
+    32768
+  ],
+  "levels": [
+    "kernel",
+    "layer",
+    "model"
+  ],
+  "variants": [
+    "L",
+    "G",
+    "V"
+  ],
+  "matplotlib_version": "3.10.0",
+  "float_env_policy": "ftz_daz",
+  "all_workers_verified": true,
+  "per_layer_trace_complete": true,
+  "same_request_decomposition_complete": true,
+  "scope": "Common SGLang model stack with KDA kernel substitution"
+}

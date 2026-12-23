@@ -1,0 +1,40 @@
+{
+  "complete": true,
+  "no_new_performance_samples": true,
+  "model_loads": 1,
+  "formal_requests": 108,
+  "warmup_requests": 36,
+  "component_differences_add_exactly_same_pair": true,
+  "decomposition_model_ratios_match_main": true,
+  "all_20_kda_clocks_sum_to_same_request_core_total": true,
+  "all_64_workers_FTZ_DAZ_RNE_verified_before_after": true,
+  "main_workspace_growth_zero": true,
+  "isolation_restored": true,
+  "raw_archive_sha256_verified": "00c4455cfadc8b67afd0b65ac1bdf04f96955f831486b53de80bb137f052752e",
+  "archive_bytes": 1542836,
+  "archive_entries": 37,
+  "L_layer_max_min_range": [
+    1.063837404850772,
+    1.1003485408521956
+  ],
+  "L_KDA_share_of_model_saving_range_pct": [
+    92.21620965507962,
+    99.95251900480953
+  ],
+  "historical_model_max_abs_latency_change_pct": {
+    "G": 0.6950620429828969,
+    "V": 0.5710990038051755
+  },
+  "max_AA_pct": {
+    "G": {
+      "kernel": 4.809870326182516,
+      "layer": 2.4724897408772546,
+      "model": 1.0746326764429623
+    },
+    "L": {
+      "kernel": 17.50644881683863,
+      "layer": 11.183655729416687,
+      "model": 2.6622735855252135
+    }
+  }
+}
