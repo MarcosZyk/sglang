@@ -36,6 +36,8 @@ for name in ("kda_head_reuse_20261202","kda_state_io_cw_20261202","kda_budget_te
     torch.ops.load_library(str(directory/(name+".so")))
 from openmp_config import pin
 pin(workers,B)
+torch.ops.load_library(str(B/cfg.get("float_env_binary_directory","kda_float_env")/"kda_float_env.so"))
+torch.ops.kda_float_env.set(True)
 if cfg.get("llama_prefill"):
     torch.ops.load_library(str(B/"llama_cpp/stack/kda_llama_stack.so"))
 graph=torch.ops.kda_paper_balanced_20261207;op=torch.ops.kda_prefill_ablation

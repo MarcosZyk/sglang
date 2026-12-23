@@ -21,3 +21,5 @@ Decode 主表中的 kernel 包括完整 conv→prepare→recurrence→norm，不
 每组直接 A/C/A 比值为 (A1+A2)/(2*C)，配置内取配对比值中位数；绝对时间分别展示，不用绝对中位数相除替代配对。A/A=(100*abs(A1-A2))/((A1+A2)/2)，如实报告 median/max，不删样本、不自动重跑。不同核数属于独立配置比较，应明确标注。
 
 输入 IDs、实际 batch/步数、state 输出验证、workspace 扩容与 pool miss、源码/二进制/镜像/模型版本和环境清理记录都保留。公共工程修复两端一致，不能计为设计收益。
+
+2026-12-23 公共浮点环境：所有 CPU 对照的实际计算 worker 统一 FTZ/DAZ（MXCSR 0x8040），设置和前后审计均排除在上述时钟之外；关闭仅用于明确标记的诊断。G/V 原有内部保护不能用 ambient off 标签解释为 recurrence 内关闭。未统一环境的外部 kernel 历史结果不得将次正规数慢路径计为架构收益，适用范围见 results/prefill_float_env_20261223/REPORT_CN.md。

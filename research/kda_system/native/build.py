@@ -24,6 +24,7 @@ recipes = {
     "kda_short_conv_fused_v2_20261128": ("short_conv_fused.cpp", ["-O3", "-march=native", "-fopenmp"]),
     "kda_paper_gpu_v7_audit": ("gpu_baseline.cpp", common),
     "kda_paper_balanced_20261207": ("graph.cpp", common),
+    "kda_float_env": ("float_env.cpp", common),
     "cpu_activation_pool_20261129": ("activation_pool.cpp", ["-O2", "-std=c++20"]),
 }
 parser = argparse.ArgumentParser()

@@ -17,6 +17,8 @@ assert not any(k in CFG for k in ("loads","blocks","start_load","replicate_block
 diagnostic=any(CFG.get(k) for k in ("decode_diagnostics","decode_cost_diagnostics","decode_design_diagnostics"))
 CFG.setdefault("decode_cpp_clock",not diagnostic)
 CFG.setdefault("fixed_prefill","V" if CFG.get("prefill_flow") else "S3")
+CFG.setdefault("float_env_policy","ftz_daz")
+assert CFG["float_env_policy"]=="ftz_daz"
 has_decode=any(job["kind"]=="decode" for job in CFG["jobs"])
 CFG.setdefault("decode_cache_policy","cold_all" if has_decode else "none")
 assert not has_decode or CFG["decode_cache_policy"]=="cold_all","Decode performance requires per-call cold data"
@@ -30,6 +32,7 @@ for job in CFG["jobs"]:
  allowed=({"G","N","A","V","L"} if CFG.get("prefill_flow") else {"G","S1","S2","S3","S64","Shared"}) if job["kind"]=="prefill" else {"Base","FuseRow1"}
  if job["kind"]=="decode" and CFG.get("decode_cost_diagnostics"):allowed.add("FuseRow1GuardedBmm")
  if job["kind"]=="decode" and CFG.get("decode_design_diagnostics"):allowed.update(("HeadStaged","FuseTile","BaseTimed","FuseTimed"))
+ if CFG.get("float_env_diagnostics"):allowed.update(("L0","L1","G0","G1","V0","V1"))
  assert all(name in allowed for name in job["contrast"]),("unsupported variant",job["contrast"])
  assert job.get("pairs",CFG.get("pairs",3))>0
  assert job.get("samples_per_arm",CFG.get("samples_per_arm",1))>0
@@ -81,6 +84,10 @@ if CFG.get("llama_prefill"):
  status["llama_build"]=json.loads((PACKAGE/"build/native/llama_cpp/stack_manifest.json").read_text())
  status["source_sha256"]["native/llama_cpp.cpp"]=sha(PACKAGE/"native/llama_cpp.cpp")
  status["source_sha256"]["native/graph.cpp"]=sha(PACKAGE/"native/graph.cpp")
+status["float_env_policy"]=CFG["float_env_policy"]
+status["source_sha256"]["runtime/float_env.py"]=sha(PACKAGE/"runtime/float_env.py")
+status["source_sha256"]["native/float_env.cpp"]=sha(PACKAGE/"native/float_env.cpp")
+status["float_env_binary_sha256"]=sha(PACKAGE/"build/native"/CFG.get("float_env_binary_directory","kda_float_env")/"kda_float_env.so")
 status["source_sha256"]["bench/decode_cache.py"]=sha(HERE/"decode_cache.py")
 status["source_sha256"]["runtime/decode.py"]=sha(PACKAGE/"runtime/decode.py")
 status["source_sha256"]["runtime/decode_projection.py"]=sha(PACKAGE/"runtime/decode_projection.py")
@@ -114,7 +121,13 @@ def generate(job,name,phase,arm,detail=False,capture=False):
  tokens=64 if decode else 1
  c={"variant":name,"case":key,"phase":phase,"arm":arm,"sample":sample,"detail":detail,
  "storage_audit":phase=="warmup" and bool(CFG.get("storage_audit")),
+ "float_env_enabled":name.endswith("1") if CFG.get("float_env_diagnostics") else True,
  "capture":capture,"prefill_variant":job.get("prefill_variant",CFG.get("fixed_prefill","S3")) if decode else name}
+ if CFG.get("float_env_capture") and name=="L0" and phase=="warmup" and arm.endswith("_1"):
+  previous=[json.loads(x) for x in MTRACE.read_text().splitlines() if x.strip()]
+  prior=previous[-1]["all_prefill_cpp_ms"]
+  c.update(diagnostic_capture_ordinals=sorted({1,max(range(20),key=lambda i:prior[i])}),
+      diagnostic_capture_dir=str(DEST/"float_captures"))
  set_control(c);lo=TRACE.stat().st_size;mo=MTRACE.stat().st_size
  rids=[f"clean_{sample}_{i}" for i in range(B)]
  body={"rid":rids,"input_ids":ids,"sampling_params":{"max_new_tokens":tokens,"temperature":0,"ignore_eos":True},"stream":True}
@@ -210,7 +223,7 @@ try:
  for rel,expected_sha in PLAN["sglang_source_sha256"].items():
   actual=sha(package/rel);assert actual==expected_sha,(rel,actual,expected_sha)
   status["installed_sglang_sha256"][rel]=actual
- if CFG.get("llama_prefill"):
+ if CFG.get("llama_prefill") and not CFG.get("float_env_diagnostics"):
   subprocess.run([sys.executable,str(HERE/"verify_llama_transplant.py"),"--config",args.config,
    "--dest",str(DEST/"llama_transplant.json"),"--isolation-dir",args.isolation_dir],check=True)
   status["llama_transplant_complete"]=True;write(STATUS,status)
@@ -228,6 +241,10 @@ try:
  "AMX_PREFILL_NATIVE_DIRECTORY":CFG.get("prefill_binary_directory","kda_head_reuse_20261202"),
  "AMX_PREFILL_GRAPH_DIRECTORY":CFG.get("graph_binary_directory","kda_paper_balanced_20261207"),
  "AMX_LLAMA_PREFILL":"1" if CFG.get("llama_prefill") else "0",
+ "AMX_FLOAT_ENV_POLICY":CFG["float_env_policy"],
+ "AMX_FLOAT_ENV_DIRECTORY":CFG.get("float_env_binary_directory","kda_float_env"),
+ "AMX_FLOAT_ENV_DIAGNOSTICS":"1" if CFG.get("float_env_diagnostics") else "0",
+ "AMX_PREFILL_LAYER_TRACE":"1" if CFG.get("prefill_layer_trace") else "0",
  "AMX_DECODE_DIAGNOSTICS":"1" if CFG.get("decode_diagnostics") else "0",
  "AMX_DECODE_COST_DIAGNOSTICS":"1" if CFG.get("decode_cost_diagnostics") else "0",
  "AMX_DECODE_DESIGN_DIAGNOSTICS":"1" if CFG.get("decode_design_diagnostics") else "0",

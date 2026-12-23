@@ -9,6 +9,7 @@ TRACE=Path(os.environ["AMX_HEAD_ABLATION_TRACE"]);MTRACE=Path(os.environ["AMX_PA
 PREFILL_FLOW=os.environ.get("AMX_PREFILL_FLOW")=="1"
 VARIANTS={"G":0,"S1":1,"S2":2,"S3":3,"S64":4,"Shared":5}
 if PREFILL_FLOW:VARIANTS.update(G=7,N=8,A=9,V=10,L=11)
+if os.environ.get("AMX_FLOAT_ENV_DIAGNOSTICS")=="1":VARIANTS.update(G0=7,G1=7,L0=11,L1=11,V0=10,V1=10)
 PHASES=("prepare","short_conv","gate_beta","recurrence","gated_norm")
 _MODEL=contextvars.ContextVar("clean_model",default=None)
 _LAYER=contextvars.ContextVar("clean_layer",default=None)
@@ -69,6 +70,10 @@ def install():
   torch.ops.load_library(str(directory/(name+".so")))
  if os.environ.get("AMX_LLAMA_PREFILL")=="1":
   torch.ops.load_library(str(BUILD/"llama_cpp/stack/kda_llama_stack.so"))
+ float_policy=os.environ.get("AMX_FLOAT_ENV_POLICY")
+ if float_policy:
+  from . import float_env
+  float_env.install()
  graph=torch.ops.kda_paper_balanced_20261207
  warm_worker_batches=set();warm_prefill_lengths=set()
  cpp_clock=os.environ.get("AMX_DECODE_CPP_CLOCK")=="1"
@@ -103,6 +108,14 @@ def install():
    if not target.exists():
     torch.save({"args":[x.detach().clone() if isinstance(x,torch.Tensor) else x for x in values],
      "mode":m["mode"],"control":c},target)
+  if m is not None and not decode and m["kda_calls"] in c.get("diagnostic_capture_ordinals",[]):
+   ordinal=m["kda_calls"];copy=list(values)
+   slot=int(values[12][0])
+   copy[10]=values[10][slot:slot+1];copy[11]=values[11][slot:slot+1]
+   copy[12]=torch.zeros_like(values[12])
+   path=Path(c["diagnostic_capture_dir"]);path.mkdir(parents=True,exist_ok=True)
+   torch.save({"args":[x.detach().clone() if isinstance(x,torch.Tensor) else x for x in copy],
+       "ordinal":ordinal,"control":c},path/("core_"+str(ordinal)+".pt"))
   start=time.perf_counter_ns()
   if decode:
    decode_name=c["variant"]
@@ -160,17 +173,25 @@ def install():
  @functools.wraps(oldmodel)
  def whole(self,input_ids,positions,forward_batch,*args,**kwargs):
   if WORKERS is None:verify_workers()
-  c=json.loads(CONTROL.read_text());before=counts(self)
+  c=json.loads(CONTROL.read_text())
+  enabled=bool(c.get("float_env_enabled",True))
+  float_before=float_env.prepare(enabled) if float_policy else None
+  before=counts(self)
   r={"control":c,"mode":forward_batch.forward_mode.name,"tokens":int(positions.numel()),
    "batch_size":int(forward_batch.batch_size),"kda_calls":0,"kda_operator_ms":0.,
    "counters_before":before,"workers":WORKERS,"layers":[],"kda_cpp_ms":0.,"prefill_cpp_calls":0}
   if cpp_clock:decode_route.OP.reset_cpp_clocks(r["mode"]=="DECODE")
   cache_before=decode_route.BEFORE_KERNEL.calls if cache_policy=="cold_all" else 0
+  if float_policy:r["float_env_before"]=float_before
+  trace=os.environ.get("AMX_PREFILL_LAYER_TRACE")=="1" and r["mode"]=="EXTEND"
+  if trace:graph.trace_begin()
   token=_MODEL.set(r);start=time.perf_counter_ns()
   try:return oldmodel(self,input_ids,positions,forward_batch,*args,**kwargs)
   finally:
    r["model_ms"]=(time.perf_counter_ns()-start)/1e6;_MODEL.reset(token)
    r["counters_after"]=counts(self)
+   if trace:r["all_prefill_cpp_ms"]=graph.trace_end()
+   if float_policy:r["float_env_after"]=float_env.audit(enabled)
    if r["mode"]=="DECODE" and c.get("phase")=="warmup" and r["batch_size"] not in warm_worker_batches:
     verify_workers();warm_worker_batches.add(r["batch_size"])
     r["workers"]=WORKERS

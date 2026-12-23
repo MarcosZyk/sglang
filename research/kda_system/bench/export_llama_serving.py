@@ -12,6 +12,15 @@ restore=json.loads((run/"isolation/restored.json").read_text())
 parity=json.loads((load/"llama_transplant.json").read_text())
 functional=json.loads((load/"prefill_functional_workers.json").read_text())
 assert status["complete"] and status["llama_transplant_complete"] and status["prefill_functional_complete"]
+assert status.get("float_env_policy")=="ftz_daz","Historical unverified floating environment: retain as historical; do not re-export as fair"
+traces=[json.loads(x) for x in (load/"model_trace.jsonl").read_text().splitlines()]
+for trace in traces:
+    if trace["control"]["phase"] not in ("warmup","main"):continue
+    assert trace["control"].get("float_env_enabled",True),"FTZ-off controls belong to the diagnostic exporter"
+    for side in ("float_env_before","float_env_after"):
+        fp=trace[side]
+        assert [x[0] for x in fp]==status["cpu_plan"]["worker_cpus"]
+        assert all((x[2]&0x8040)==0x8040 and (x[2]&0x6000)==0 and x[1]==1 and x[3]==64 for x in fp)
 assert restore["complete"] and not restore["errors"] and not restore["affinity_mismatches"]
 assert parity["complete"] and parity["numerical_complete"] and functional["complete"]
 raw=[json.loads(x) for x in (load/"raw_samples.jsonl").read_text().splitlines()]
@@ -76,6 +85,7 @@ for src,target in ((load/"llama_transplant.json","transplant_validation.json"),
     (load/"paired.json","paired.json"),(load/"raw_samples.jsonl","raw_samples.jsonl")):
     shutil.copyfile(src,dest/target)
 write("provenance.json",{"model_revision":status["model_revision"],"image_digest":status["image_digest"],
+    "float_env_policy":status["float_env_policy"],"float_env_binary_sha256":status["float_env_binary_sha256"],
     "config":status["config"],"source_sha256":status["source_sha256"],
     "native_receipt":status["native_receipt"],"llama_build":status["llama_build"],
     "prefill_flow_binary_sha256":status["prefill_flow_binary_sha256"],
@@ -86,7 +96,7 @@ write("provenance.json",{"model_revision":status["model_revision"],"image_digest
     "environment":status["environment"],"ipc_cleanup_before":status["ipc_cleanup_before"],
     "ipc_cleanup_after":status["ipc_cleanup_after"],"server_exited":status["server_exited"]})
 sources=("native/llama_cpp.cpp","native/build_llama_cpp.py","native/graph.cpp","native/build.py",
-    "runtime/serving.py","bench/run_once.py","bench/verify_llama_transplant.py",
+    "runtime/serving.py","runtime/float_env.py","native/float_env.cpp","bench/run_once.py","bench/verify_llama_transplant.py",
     "bench/verify_prefill_paper.py","bench/export_llama_serving.py","bench/openmp_config.py",
     "bench/cpu_plan.py","bench/run_isolated.sh","LLAMA_KDA_DESIGN_CN.md")
 archive=dest/"raw_context.tar.gz"
@@ -130,6 +140,7 @@ plt.close(fig)
 lines=["# 固定64物理核：llama.cpp / G / V 三层 prefill 比较",
     "", "实验已完成。Kimi-Linear-48B-A3B-Instruct，B1/H32/D128，1K–32K；一次模型加载，各长度 G/V、L/V 各3组直接A/C/A，108个正式请求、36个预热请求。所有构建、验证、采样和分析均在Docker。",
     "", "L为固定b13598原始GGML CPU KDA，G为GPU flow baseline，V为AMX native方案。公共SGLang模型栈只替换KDA；layer/model不能标作完整llama.cpp推理引擎成绩。三项设计原因见[LLAMA_KDA_DESIGN_CN.md](../../LLAMA_KDA_DESIGN_CN.md)。",
+    "", "实际64个计算worker统一FTZ/DAZ（MXCSR 0x8040），逐请求计时前后核验；环境设置与审计不进入正式时钟。这是公共实现配置，不计为任何方案的设计收益。旧未统一环境的表只保留历史用途。",
     "", "## 三层结果",
     "", "绝对latency是中位数：G/L取各配对基线平均值的中位数，V取同长度六个正式V请求的中位数。加速比取每个直接A/C/A的(A1+A2)/(2C)后取中位数，不能从本表绝对中位数相除重算。main.csv另外列出G/V与L/V各自的V中位数。"]
 for level,metric in levels.items():
@@ -157,7 +168,7 @@ lines+=["", "最大绝对配对latency差3.47%，六点均通过预定10%的移�
 for length in (1024,2048,4096,8192,16384,32768):
     vals=[next(r["median_all_kda_cpp_model_pct"] for r in shares if r["length"]==length and r["variant"]==v) for v in ("G","L","V")]
     lines.append(f'|{length//1024}K|{vals[0]:.2f}%|{vals[1]:.2f}%|{vals[2]:.2f}%|')
-lines+=["", "G中KDA仅约15–19%的model时间，V进一步降至约6–8%；因此G/V kernel的2.35–2.82×收益在model上只有约1.10–1.12×。L中KDA占约46–57%，替换后带来1.83–2.23× model收益。剩余部分包含投影、公共KDA外围、MoE、其他attention层及正常执行开销；未分别测其归因，不能给出三项设计局限各自的收益占比。",
+lines+=["", "代表层与完整model的组成不同；完整model包含20个KDA层、7个full-attention层、投影、公共KDA外围和MoE。应使用上表同请求KDA占比与实际model直接收益解释，不能把代表层节省乘20代替测量。未分别测出各项设计局限的收益占比；公共FTZ/DAZ省下的次正规数慢路径不属于设计收益。",
     "", "## 一致性、波动与环境",
     "", "两条对照内V中位数差异最大：kernel2.95%、layer1.61%、model0.56%。与上一轮相同P64/B1自然serving三层G/V结果的独立进程比较，全部绝对latency最大变化5.02%（32K V kernel更快）；historical_consistency.json保留18项对照。",
     "", "正式配对baseline A/A最大：G kernel4.67%、L kernel9.43%；全部layer不超过6.25%，model不超过1.43%。32K V kernel六个单次值为31.13–36.61 ms，范围较宽，完整保留于raw_samples.jsonl/main.json。曲线不是无噪声的确定性测量，三对统计不能证明更细的百分比差异；不默认追加重复。",

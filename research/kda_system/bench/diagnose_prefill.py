@@ -60,6 +60,10 @@ for name in ("kda_head_reuse_20261202","kda_state_io_cw_20261202",
     torch.ops.load_library(str(directory/(name+".so")))
 from openmp_config import pin
 pin(worker_cpus,BUILD)
+torch.ops.load_library(str(BUILD/CFG.get("float_env_binary_directory","kda_float_env")/"kda_float_env.so"))
+FLOAT_ENV=torch.ops.kda_float_env
+FLOAT_ENV.set(True)
+
 OP=torch.ops.kda_prefill_ablation
 VARIANTS={"N":(64,1,4 if COMMON_MERGE else 0),"R":(64,1,5 if COMMON_MERGE else 1),
           "RP":(64,1,3),"A":(32,8,3),"A_no_R":(32,8,2),
@@ -372,7 +376,8 @@ for capture in captures:
         with (DEST/"summary.csv").open("w",newline="") as f:
             w=csv.DictWriter(f,fieldnames=list(summary[0]));w.writeheader();w.writerows(summary)
         write(DEST/"summary.json",summary)
-        provenance={"complete":True,"question":CFG["question"],"cores":CFG["cores"],
+        provenance={"complete":True,"float_env_policy":"FTZ+DAZ on","mxcsr":FLOAT_ENV.probe().tolist(),
+            "question":CFG["question"],"cores":CFG["cores"],
             "batch":1,"length":length,"heads":32,"active_head_owners":32,"workers_created":64,
             "cpu_plan":placement,"capture":str(capture),"capture_sha256":sha(capture),
             "timer":"C++ run_out body: validation, common output zeroing, prepare, consume, dispatch/end synchronization; excludes upstream conv/gate, state reset, Python/C10",

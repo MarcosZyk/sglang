@@ -29,6 +29,8 @@ for name,directory in (("kda_llama_cpp",B/"llama_cpp/adapter"),
         ("kda_head_reuse_20261202",B/cfg["prefill_binary_directory"])):
     torch.ops.load_library(str(directory/(name+".so")))
 pin(workers,B)
+torch.ops.load_library(str(B/cfg.get("float_env_binary_directory","kda_float_env")/"kda_float_env.so"))
+torch.ops.kda_float_env.set(True)
 original=torch.ops.kda_llama_cpp;new=torch.ops.kda_llama_stack
 V=torch.ops.kda_prefill_ablation
 def error(x,r):

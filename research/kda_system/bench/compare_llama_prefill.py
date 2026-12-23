@@ -59,6 +59,10 @@ for name,directory in (("kda_head_reuse_20261202",private),
         ("kda_llama_cpp",B/"llama_cpp/adapter")):
     torch.ops.load_library(str(directory/(name+".so")))
 pin(workers,B)
+torch.ops.load_library(str(B/cfg.get("float_env_binary_directory","kda_float_env")/"kda_float_env.so"))
+FLOAT_ENV=torch.ops.kda_float_env
+FLOAT_ENV.set(True)
+
 L=torch.ops.kda_llama_cpp
 V=torch.ops.kda_prefill_ablation
 G=torch.ops.kda_paper_gpu_v7
@@ -73,6 +77,8 @@ def err(x,r):
 def bind_audit():
     rows=L.affinity().tolist()
     assert [r[0] for r in rows]==workers and all(r[1]==1 and r[2]==len(workers) for r in rows),rows
+    fp=FLOAT_ENV.probe().tolist()
+    assert [r[0] for r in fp]==workers and all((r[2]&0x8040)==0x8040 for r in fp),fp
     return rows
 def operands(capture):
     outer=torch.load(capture,weights_only=False)["args"]
@@ -200,6 +206,7 @@ def main():
         w=csv.DictWriter(f,fieldnames=list(table[0]));w.writeheader();w.writerows(table)
     write(dest/"provenance.json",{
         "complete":True,"config":cfg,"cpu_plan":placement,"model_loads":0,
+        "float_env_policy":"FTZ+DAZ on for all actual workers","mxcsr":FLOAT_ENV.probe().tolist(),
         "scope":"kernel-only, common frozen real layer inputs; not fresh serving latency",
         "timer":"C++ body; G/V unchanged run_out; L includes GGML graph dispatch, BF16-to-FP32 casts, QK normalization, recurrence, BF16 output and final state writeback",
         "outside_timer":"common conv, gate/beta activation, G chunk prefix, identical persistent input refresh and initial state restore",

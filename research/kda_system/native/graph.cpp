@@ -25,6 +25,15 @@ double now_ms() {
 std::atomic<int64_t> workspace_growth{0};
 thread_local std::array<double,5> last_clocks{};
 thread_local double last_cpp_clock=0;
+thread_local bool trace_prefill=false;
+thread_local int trace_count=0;
+thread_local std::array<double,20> trace_cpp{};
+void trace_begin(){trace_prefill=true;trace_count=0;}
+std::vector<double> trace_end(){
+  trace_prefill=false;
+  TORCH_CHECK(trace_count==20,"Expected 20 prefill cores");
+  return {trace_cpp.begin(),trace_cpp.end()};
+}
 double cpp_clock(){return last_cpp_clock;}
 std::tuple<double,double,double,double,double> clocks() {
  return {last_clocks[0],last_clocks[1],last_clocks[2],last_clocks[3],last_clocks[4]};
@@ -348,6 +357,10 @@ std::tuple<at::Tensor,c10::optional<at::Tensor>> forward(
   auto core=invoke_core(q,k,v,operands.first,operands.second,kda_state,idx,boundaries,
                         is_decode,!std::isnan(lower_bound),core_variant,core_output);
   last_cpp_clock=core.cpp_ms;
+  if(trace_prefill&&!is_decode) {
+    TORCH_CHECK(trace_count<20,"prefill trace capacity");
+    trace_cpp[trace_count++]=core.cpp_ms;
+  }
   TORCH_CHECK(core.state.data_ptr()==kda_state.data_ptr(),"state alias");
   const double recurred=now_ms();
   auto output=output_norm_stage(core.output,raw_norm_gate,norm_weight,norm_bias,T,H,norm_eps,is_decode);
@@ -366,6 +379,8 @@ TORCH_LIBRARY(kda_paper_balanced_20261207,m) {
  m.def("clocks() -> (float,float,float,float,float)",kda_paper_balanced_20261207::clocks);
  m.def("growth() -> int",kda_paper_balanced_20261207::growth);
  m.def("cpp_clock() -> float",kda_paper_balanced_20261207::cpp_clock);
+ m.def("trace_begin() -> ()",kda_paper_balanced_20261207::trace_begin);
+ m.def("trace_end() -> float[]",kda_paper_balanced_20261207::trace_end);
  m.def("reserve_forward_workspace(Tensor anchor, int tokens, int heads) -> int");
  m.def("forward(Tensor mixed_qkv, Tensor raw_gate, Tensor raw_beta, Tensor raw_norm_gate, Tensor conv_weight, Tensor? conv_bias, Tensor A_log, Tensor dt_bias, Tensor? norm_weight, Tensor? norm_bias, Tensor(a!) conv_state, Tensor(b!) kda_state, Tensor cache_indices, Tensor cu, Tensor prefix_lengths, float lower_bound, float norm_eps, bool is_decode, int core_variant=0, bool profiling=False) -> (Tensor, Tensor?)");
 }
