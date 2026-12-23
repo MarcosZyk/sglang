@@ -1,0 +1,223 @@
+{
+  "complete": true,
+  "rows": [
+    {
+      "ordinal": 0,
+      "pairs": [
+        {
+          "off_ms": 382.85649850000004,
+          "on_ms": 50.120928,
+          "speedup": 7.638655423538847,
+          "aa_pct": 0.11282060032735601
+        },
+        {
+          "off_ms": 382.19412850000003,
+          "on_ms": 48.688036,
+          "speedup": 7.849857170250204,
+          "aa_pct": 0.6346390012634585
+        },
+        {
+          "off_ms": 382.930512,
+          "on_ms": 50.009053,
+          "speedup": 7.657223823054598,
+          "aa_pct": 0.6769990686978643
+        }
+      ],
+      "off_ms": 382.85649850000004,
+      "on_ms": 50.009053,
+      "speedup": 7.657223823054598,
+      "capture_sha256": "8eeae8467676aaad3ccb1ad945ae194a2183bf1130221d1ef63fdbd302e60431"
+    },
+    {
+      "ordinal": 1,
+      "pairs": [
+        {
+          "off_ms": 46.0547895,
+          "on_ms": 47.022359,
+          "speedup": 0.9794232037571743,
+          "aa_pct": 3.381726454313733
+        },
+        {
+          "off_ms": 46.4449555,
+          "on_ms": 45.679762,
+          "speedup": 1.0167512584675902,
+          "aa_pct": 2.237700496881733
+        },
+        {
+          "off_ms": 47.1062515,
+          "on_ms": 44.9158,
+          "speedup": 1.0487679502535856,
+          "aa_pct": 2.80800734059682
+        }
+      ],
+      "off_ms": 46.4449555,
+      "on_ms": 45.679762,
+      "speedup": 1.0167512584675902,
+      "capture_sha256": "85262632ff760c5c04dbbbf8a4db072a4b331c937969ba19b73739a206de9fd6"
+    }
+  ],
+  "checks": [
+    {
+      "ordinal": 0,
+      "comparison": "FTZ on/off",
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0
+        }
+      ]
+    },
+    {
+      "ordinal": 1,
+      "comparison": "FTZ on/off",
+      "errors": [
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0
+        },
+        {
+          "bitwise": true,
+          "finite": true,
+          "nrms": 0.0
+        }
+      ]
+    }
+  ],
+  "samples": [
+    {
+      "ordinal": 0,
+      "round": 0,
+      "role": "A1",
+      "ftz_daz": false,
+      "cpp_ms": 382.640528
+    },
+    {
+      "ordinal": 0,
+      "round": 0,
+      "role": "C",
+      "ftz_daz": true,
+      "cpp_ms": 50.120928
+    },
+    {
+      "ordinal": 0,
+      "round": 0,
+      "role": "A2",
+      "ftz_daz": false,
+      "cpp_ms": 383.072469
+    },
+    {
+      "ordinal": 0,
+      "round": 1,
+      "role": "A1",
+      "ftz_daz": false,
+      "cpp_ms": 383.406905
+    },
+    {
+      "ordinal": 0,
+      "round": 1,
+      "role": "C",
+      "ftz_daz": true,
+      "cpp_ms": 48.688036
+    },
+    {
+      "ordinal": 0,
+      "round": 1,
+      "role": "A2",
+      "ftz_daz": false,
+      "cpp_ms": 380.981352
+    },
+    {
+      "ordinal": 0,
+      "round": 2,
+      "role": "A1",
+      "ftz_daz": false,
+      "cpp_ms": 384.22673
+    },
+    {
+      "ordinal": 0,
+      "round": 2,
+      "role": "C",
+      "ftz_daz": true,
+      "cpp_ms": 50.009053
+    },
+    {
+      "ordinal": 0,
+      "round": 2,
+      "role": "A2",
+      "ftz_daz": false,
+      "cpp_ms": 381.634294
+    },
+    {
+      "ordinal": 1,
+      "round": 0,
+      "role": "A1",
+      "ftz_daz": false,
+      "cpp_ms": 45.276066
+    },
+    {
+      "ordinal": 1,
+      "round": 0,
+      "role": "C",
+      "ftz_daz": true,
+      "cpp_ms": 47.022359
+    },
+    {
+      "ordinal": 1,
+      "round": 0,
+      "role": "A2",
+      "ftz_daz": false,
+      "cpp_ms": 46.833513
+    },
+    {
+      "ordinal": 1,
+      "round": 1,
+      "role": "A1",
+      "ftz_daz": false,
+      "cpp_ms": 45.925306
+    },
+    {
+      "ordinal": 1,
+      "round": 1,
+      "role": "C",
+      "ftz_daz": true,
+      "cpp_ms": 45.679762
+    },
+    {
+      "ordinal": 1,
+      "round": 1,
+      "role": "A2",
+      "ftz_daz": false,
+      "cpp_ms": 46.964605
+    },
+    {
+      "ordinal": 1,
+      "round": 2,
+      "role": "A1",
+      "ftz_daz": false,
+      "cpp_ms": 47.767625
+    },
+    {
+      "ordinal": 1,
+      "round": 2,
+      "role": "C",
+      "ftz_daz": true,
+      "cpp_ms": 44.9158
+    },
+    {
+      "ordinal": 1,
+      "round": 2,
+      "role": "A2",
+      "ftz_daz": false,
+      "cpp_ms": 46.444878
+    }
+  ],
+  "performance_samples": 18,
+  "instrumentation_performance_not_reported": true
+}

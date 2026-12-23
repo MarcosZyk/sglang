@@ -1,5 +1,7 @@
 # 固定64物理核：llama.cpp / G / V 三层 prefill 比较
 
+> 2026-12-23 review 修正：本表保留历史数值。后续[FTZ/DAZ 诊断](../prefill_float_env_20261223/REPORT_CN.md)确认 G/V 已有 worker 内保护，旧 L 沿用未开启环境，少数 KDA 层的临时次正规值显著放大了 model 时延。统一环境后的 4K L/V model 收益为约 1.775×，原表为 2.234×。因此本表的 L/G/V 架构收益和对应论文图应待同策略采样后替换，尤其不能把旧 L model 增益全部归因于 AMX 设计；其余五个长度没有重测或推算。原始数据与移植验证保持原值，数值相等不证明浮点环境公平。
+
 实验已完成。Kimi-Linear-48B-A3B-Instruct，B1/H32/D128，1K–32K；一次模型加载，各长度 G/V、L/V 各3组直接A/C/A，108个正式请求、36个预热请求。所有构建、验证、采样和分析均在Docker。
 
 L为固定b13598原始GGML CPU KDA，G为GPU flow baseline，V为AMX native方案。公共SGLang模型栈只替换KDA；layer/model不能标作完整llama.cpp推理引擎成绩。三项设计原因见[LLAMA_KDA_DESIGN_CN.md](../../LLAMA_KDA_DESIGN_CN.md)。

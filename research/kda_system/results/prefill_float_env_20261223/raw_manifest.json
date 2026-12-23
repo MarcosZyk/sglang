@@ -1,0 +1,12 @@
+{
+  "path": "raw_context.tar.gz",
+  "sha256": "2e7cf3561be876962f372b76fcd7571983a004645e05de2f5ee0ca9a157e80af",
+  "bytes": 1625731,
+  "model_loads": 1,
+  "main_model_requests": 45,
+  "model_pairs": 15,
+  "same_input_replay_samples": 18,
+  "instrumented_performance_samples": 0,
+  "no_dropped_samples": true,
+  "tensor_payloads_excluded": true
+}

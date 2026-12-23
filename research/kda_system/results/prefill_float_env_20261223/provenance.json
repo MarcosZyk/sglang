@@ -1,0 +1,487 @@
+{
+  "config": {
+    "question": "\u6838\u5b9eFTZ/DAZ\u9057\u6f0f\u662f\u5426\u5bfc\u81f4llama KDA\u5404\u5c42\u8017\u65f6\u5f02\u8d28\u6027\u53calayer/model\u6536\u76ca\u5dee\u5f02\uff1b\u4ec5P64/B1/L4096\u5f00\u5173\u5bf9\u7167\u548c\u7edf\u4e00FTZ\u7684L/G/V\u3002",
+    "time_budget_seconds": 1500,
+    "stop_when": "\u4e00\u4e2a\u6a21\u578b\u8fdb\u7a0b\u5b8c\u62105\u4e2a\u5fc5\u8981\u5bf9\u7167\u54043A/C/A\uff0c\u9010\u5c42\u65f6\u949f/MXCSR/\u6570\u503c/\u96f6\u589e\u957f\u4e0e\u6062\u590d\u9a8c\u6536\u540e\u505c\u6b62\uff1b\u4e0d\u91cd\u8dd1\u516d\u957f\u5ea6\u3002",
+    "cores": 64,
+    "worker_order": "interleaved",
+    "openmp_runtime": "iomp",
+    "pairs": 3,
+    "samples_per_arm": 1,
+    "prefill_flow": true,
+    "llama_prefill": true,
+    "float_env_policy": "ftz_daz",
+    "float_env_diagnostics": true,
+    "float_env_capture": true,
+    "prefill_layer_trace": true,
+    "float_env_binary_directory": "float_env_audit/kda_float_env",
+    "fixed_prefill": "V",
+    "decode_cpp_clock": false,
+    "decode_cache_policy": "none",
+    "deduplicate_warmups": true,
+    "capture": false,
+    "prefill_binary_directory": "prefill_full_ablation/kda_head_reuse_20261202",
+    "graph_binary_directory": "float_env_audit/kda_paper_balanced_20261207",
+    "jobs": [
+      {
+        "id": "p64_l4096_L0_to_L1",
+        "kind": "prefill",
+        "length": 4096,
+        "batch": 1,
+        "contrast": [
+          "L0",
+          "L1"
+        ]
+      },
+      {
+        "id": "p64_l4096_G0_to_G1",
+        "kind": "prefill",
+        "length": 4096,
+        "batch": 1,
+        "contrast": [
+          "G0",
+          "G1"
+        ]
+      },
+      {
+        "id": "p64_l4096_V0_to_V1",
+        "kind": "prefill",
+        "length": 4096,
+        "batch": 1,
+        "contrast": [
+          "V0",
+          "V1"
+        ]
+      },
+      {
+        "id": "p64_l4096_L1_to_V1",
+        "kind": "prefill",
+        "length": 4096,
+        "batch": 1,
+        "contrast": [
+          "L1",
+          "V1"
+        ]
+      },
+      {
+        "id": "p64_l4096_G1_to_V1",
+        "kind": "prefill",
+        "length": 4096,
+        "batch": 1,
+        "contrast": [
+          "G1",
+          "V1"
+        ]
+      }
+    ]
+  },
+  "source_sha256": {
+    "bench/run_once.py": "e91ed5a69163eece0a5f4b0b58c8923e5fd1b14f56335602b4d0f27edf1c62e2",
+    "bench/service_affinity.py": "3bcc7165275a3ad4982631a82e51ba701ebdafd87aa5876fd8f9c7b112daf779",
+    "runtime/serving.py": "d6ddc6f7776a9d4086fda59ed7da1df388dc99af7d089cd1eba56451281723d6",
+    "runtime/moe.py": "5aa4408d8cceb71d694cc89a8c0918e158994ac5af2745f205a2d7f7ca07a558",
+    "bench/ipc_cleanup.py": "a7fcc0848fdf7b04cc4ce15cd4fea29ee449b0425e05c1066678a258e57510bb",
+    "runtime/plugin/sitecustomize.py": "1600f9abba3878d28a4208b593ce5e6825319bed25b062ebece8fbc9635be55c",
+    "bench/openmp_config.py": "7c12a7d231bc681d150b5e714a8441d252c18987757f3629e4015b96bb3cdc28",
+    "bench/cpu_plan.py": "795dd71aa2ce58cc85a79f232ca2a656b45065d8fbd79cbf5a9b2484cdb6fbbe",
+    "bench/isolation_watch.py": "25aa2d1e923c7a3e6b8107ffde9d384932f1c29c2b8271464c86fdad5020d51b",
+    "native/llama_cpp.cpp": "d898f9bbb3a2d235401e536526efea0970d4a03073c3a42d9d8f8f028293461a",
+    "native/graph.cpp": "c8689ace4a4c8ef12e11d17177a4f94ffc3147d75d49816ea148246ba5a29d40",
+    "runtime/float_env.py": "6899db0f8f51055abd8b465b413847d36035a84dd31a37ef14e105bcbf925bbb",
+    "native/float_env.cpp": "9af093bc420c198be92656873785da00ec8e5fd1fba85182710c13104f376828",
+    "bench/decode_cache.py": "9a9719463b500446326e323b015a23e59f50378c7337b532b9e6acfa598c0e75",
+    "runtime/decode.py": "5e9dffb8819023193b622bad3ff549edc0564a7936651d689d6af104d2b63d98",
+    "runtime/decode_projection.py": "6495b24889326a73b4994e7109e1a2a20b83b5b3feaa0d3c04cf7e35c0f51e25"
+  },
+  "model_revision": "e1df551a447157d4658b573f9a695d57658590e9",
+  "image_digest": "sha256:803a155b27835721da96406a79bd12be027adb72eefacf7e2262a21239504503",
+  "cpu_plan": {
+    "cores": 64,
+    "worker_order": "interleaved",
+    "worker_cpus": [
+      88,
+      48,
+      89,
+      49,
+      90,
+      50,
+      91,
+      51,
+      92,
+      52,
+      93,
+      53,
+      94,
+      54,
+      95,
+      55,
+      96,
+      56,
+      97,
+      57,
+      98,
+      58,
+      99,
+      59,
+      100,
+      60,
+      101,
+      61,
+      102,
+      62,
+      103,
+      63,
+      104,
+      64,
+      105,
+      65,
+      106,
+      66,
+      107,
+      67,
+      108,
+      68,
+      109,
+      69,
+      110,
+      70,
+      111,
+      71,
+      112,
+      72,
+      113,
+      73,
+      114,
+      74,
+      115,
+      75,
+      116,
+      76,
+      117,
+      77,
+      118,
+      78,
+      119,
+      79
+    ],
+    "physical_group_counts": [
+      0,
+      32,
+      32
+    ],
+    "support_cpus": [
+      36,
+      37,
+      38,
+      39
+    ],
+    "client_cpu": 39,
+    "sampler_cpu": 38,
+    "reserve": "36-39,48-79,88-119,156-159,168-199,208-239",
+    "housekeeping": "0-35,120-155",
+    "physical_groups": [
+      [
+        0,
+        39
+      ],
+      [
+        40,
+        79
+      ],
+      [
+        80,
+        119
+      ]
+    ],
+    "os_numa_nodes": 1,
+    "topology_basis": "Physical groups provided by user; OS exposes one NUMA node",
+    "smt_sibling_offset": 120,
+    "maximum_compute_per_group": 32
+  },
+  "native_receipt": {
+    "libraries": {
+      "kda_head_reuse_20261202": {
+        "source_sha256": "0f0070b64412b82b91213c2968c06ae216ec63c706af2e868aa5f6c85e1ae7b1",
+        "binary_sha256": "a9862002f71bd29b550e161dd0583142bf899fe2c28ea84a031738f119216326",
+        "flags": [
+          "-O3",
+          "-march=native",
+          "-DCPU_CAPABILITY_AVX512",
+          "-fopenmp",
+          "-std=c++20",
+          "-DAMX_KDA_SCRATCH_AUDIT"
+        ]
+      },
+      "kda_budget_team_20261204": {
+        "binary_sha256": "23e26cf987d332fbb86105195b4ca7e01da35dcbf3c903a31e253f515f2d4f8c",
+        "source_sha256": "f0970e71da0e3714bf5fc05d0c0698fd0b7113b3e3846ef4ae0aa16c15dc58d0",
+        "source_unchanged": true,
+        "origin": "verified existing build; copied once during cleanup"
+      },
+      "kda_state_io_cw_20261202": {
+        "binary_sha256": "95cfc3135ec619e60332233bc81f5f7b7e026213b11b3087dd3c5cf2c24e9f30",
+        "source_sha256": "80d592dd01cf7943363c8a67863a6b6e1aff53986e0fb48f1e5c3121d8974f79",
+        "source_unchanged": true,
+        "origin": "verified existing build; copied once during cleanup"
+      },
+      "kda_cache_vecnorm": {
+        "binary_sha256": "cd61237401404a5d7cea83792927d94590d4de1dc9baa4ced1f5f7f570033700",
+        "source_sha256": "9604e9756dc527735c2a5858797083a0b5d8468c8d848cd7f14d07a5e343692f",
+        "source_unchanged": true,
+        "origin": "verified existing build; copied once during cleanup"
+      },
+      "kda_short_conv_20261127": {
+        "binary_sha256": "d8d229df9f850b94041efe06dca4b96428da434ec2e2b7d213dcfddb16a16cac",
+        "source_sha256": "0b5e3afb3dad0180651b83c7d761f5e7cb9a66f939dcc9cac5e729a3a3fcc91e",
+        "source_unchanged": true,
+        "origin": "verified existing build; copied once during cleanup"
+      },
+      "kda_short_conv_fused_v2_20261128": {
+        "binary_sha256": "d74456353f145933eaf19befff6df5d41b5fc10141892e8d8cc6e40546a6694a",
+        "source_sha256": "c468e5ce5c9ab03d493405f5bc2cb7611fdeaefecb54f10beb15bb81cebac8d6",
+        "source_unchanged": true,
+        "origin": "verified existing build; copied once during cleanup"
+      },
+      "kda_paper_gpu_v7_audit": {
+        "source_sha256": "c5e11a63378a5fc258f5a04ac693b328441fc47c666506539fa2232c8ef4a966",
+        "binary_sha256": "810e70e69515742dbeb725ab705e6b1c2f104431d8d43f33a877697ac8995348",
+        "flags": [
+          "-O3",
+          "-march=native",
+          "-DCPU_CAPABILITY_AVX512",
+          "-fopenmp"
+        ]
+      },
+      "kda_paper_balanced_20261207": {
+        "binary_sha256": "75c86c3bf46dc8dced8107a677b077e985f2a88ffdddf61091640748de823320",
+        "source_sha256": "9df4ce126c9e0d1025f21496a0e5efbeaee9c52bd275a8fdefb7c5d5fb804ccf",
+        "source_unchanged": true,
+        "origin": "verified existing build; copied once during cleanup"
+      },
+      "cpu_activation_pool_20261129": {
+        "binary_sha256": "d50da959b6e6c2804419b205f472d2c5b35dfa5b3b558c08fd6d0dd4d8f498b2",
+        "source_sha256": "c5d2a618b9f1435ad57e904364fed51eee8d4530deddd43eaaa1bd1169cb6741",
+        "source_unchanged": true,
+        "origin": "verified existing build; copied once during cleanup"
+      },
+      "sgl_moe_workspace_20261129": {
+        "binary_sha256": "902583d30cac639fd6a6c3f5fe8141b58028e90a42ed907b85ed0e2c95fc3b55",
+        "builder_sha256": "f9ebae3f1bb79c4a7dc44edb43e8f252c6eb39a4e59be2942ebc276d0c4e32e6",
+        "origin": "existing validated MoE allocation repair"
+      },
+      "kda_decode_custom_20261202": {
+        "source_sha256": "2d31376553591f80f3ca5d226401bbfa13ae4ac73d04e11a7d59cc8143143c8e",
+        "binary_sha256": "d233b341504687fc2a4d89a96e41994d91c634bff6aa6199abbd2833569aedc7",
+        "flags": [
+          "-O3",
+          "-march=native",
+          "-DCPU_CAPABILITY_AVX512",
+          "-fopenmp",
+          "-ffp-contract=off"
+        ]
+      },
+      "affinity": {
+        "source_sha256": "4fb608f9d8ccff5aa9fd8fac6d5081e257e54c56c1b49fd5c68cf58da5b5361c",
+        "binary_sha256": "d733985aeb5bbe7a15f37404e7db1f3e84d51a71257d488cb027226b8363e453"
+      },
+      "affinity_probe": {
+        "source_sha256": "1d1d05f6309eec95ff8fa38f651fc2d2f12f9a5f3152782e43cd008e4f5f0413",
+        "binary_sha256": "8117fc034693bc50e4c4ed54f75b0eff1e1f1f5c9d425b14c512765faf4d735f"
+      },
+      "kda_gate_projection": {
+        "source_sha256": "3a2eef13f541a2cc5d5a39c2a3d565d95c8aafe862c674bc9c5a37e7647250ff",
+        "binary_sha256": "9d25b815a9726007b045d6eab8c065ee2f76ef5111fc9ea2487c8f42bb02197d",
+        "flags": [
+          "-O3",
+          "-march=native",
+          "-DCPU_CAPABILITY_AVX512",
+          "-fopenmp"
+        ]
+      }
+    },
+    "torch_version": "2.14.0+cpu",
+    "builder_sha256": "e1ab830d2735ee4af433422a8c60851557e91f970c35558462010fe0ea3f2791"
+  },
+  "float_env_binary_sha256": "fe7be8ea2a129f6565d833e81afaae4f26a18a133cec555e055078196a9bf67b",
+  "float_env_policy": "ftz_daz",
+  "llama_build": {
+    "upstream_repository": "https://github.com/ggml-org/llama.cpp",
+    "upstream_commit": "a1798caa4710c4e0a59bdad63f2e8aae69e1b65f",
+    "upstream_tag": "b13598",
+    "source_archive_sha256": "31526befe38a3ebd7250237086a4cb7fd0fcbe4b65acbf72c90c946d4d3fc93a",
+    "unmodified_upstream": true,
+    "options": [
+      "-DCMAKE_BUILD_TYPE=Release",
+      "-DBUILD_SHARED_LIBS=ON",
+      "-DGGML_OPENMP=ON",
+      "-DGGML_NATIVE=ON",
+      "-DGGML_CUDA=OFF",
+      "-DGGML_METAL=OFF",
+      "-DGGML_BLAS=OFF",
+      "-DGGML_BUILD_TESTS=OFF",
+      "-DGGML_BUILD_EXAMPLES=OFF",
+      "-DGGML_LLAMAFILE=OFF"
+    ],
+    "torch_version": "2.14.0+cpu",
+    "adapter_sha256": "d898f9bbb3a2d235401e536526efea0970d4a03073c3a42d9d8f8f028293461a",
+    "binary_sha256": "5425c86ecfc9544c4a70226d933e2989b3affd7722af0b9e6c7ae49dd3587194",
+    "libraries": {
+      "libggml-base.so": "f18284bb75de5b78f2e6af31a51b18c51402b653e68f68e72aec5807eaf48754",
+      "libggml.so": "80023c257215495de785b88e02d0544f624a4aabcb6ce578a29b4389f982da13",
+      "libggml-cpu.so": "ff8303bcb47d5127f2610ea4a3dd419aee5049465c857a25d052fe8cae8d999e"
+    },
+    "kernel_sha256": "32189d9b1242cc2dd504a983cedcf8845ec1567526062ded2ff61e88f439b7a8"
+  },
+  "prefill_flow_binary_sha256": {
+    "kda_head_reuse_20261202": "27a3c65653d409b0eb2731d8d7c555c8d8d1e37e0334ad8473941ffb7329bfc0",
+    "kda_paper_balanced_20261207": "33530ee54141179610f0a17822e45caec10d9dbef057903993c22801287a33bf"
+  },
+  "command": [
+    "/opt/.venv/bin/python",
+    "-m",
+    "sglang.launch_server",
+    "--model-path",
+    "/workspace/models/Kimi-Linear-48B-A3B-Instruct",
+    "--served-model-name",
+    "kimi-linear-48b-a3b",
+    "--device",
+    "cpu",
+    "--attention-backend",
+    "intel_amx",
+    "--dtype",
+    "bfloat16",
+    "--tp",
+    "1",
+    "--random-seed",
+    "20261108",
+    "--disable-overlap-schedule",
+    "--cuda-graph-backend-decode",
+    "disabled",
+    "--cuda-graph-backend-prefill",
+    "disabled",
+    "--disable-radix-cache",
+    "--mamba-radix-cache-strategy",
+    "no_buffer",
+    "--context-length",
+    "262144",
+    "--chunked-prefill-size",
+    "-1",
+    "--max-prefill-tokens",
+    "8192",
+    "--max-total-tokens",
+    "266240",
+    "--max-running-requests",
+    "32",
+    "--mem-fraction-static",
+    "0.85",
+    "--watchdog-timeout",
+    "1800",
+    "--trust-remote-code",
+    "--host",
+    "0.0.0.0",
+    "--port",
+    "30000",
+    "--max-mamba-cache-size",
+    "32"
+  ],
+  "environment": {
+    "AMX_BENCH_WORKER_ORDER": "interleaved",
+    "SGLANG_USE_CPU_ENGINE": "1",
+    "OMP_NUM_THREADS": "64",
+    "AMX_KDA_ENABLED": "1",
+    "AMX_HEAD_ABLATION_CONTROL": "/workspace/research/kda_system/build/runs/prefill_float_env_20261223_run0/load0/control.json",
+    "AMX_HEAD_ABLATION_TRACE": "/workspace/research/kda_system/build/runs/prefill_float_env_20261223_run0/load0/layer_trace.jsonl",
+    "AMX_PAPER_MODEL_TRACE": "/workspace/research/kda_system/build/runs/prefill_float_env_20261223_run0/load0/model_trace.jsonl",
+    "AMX_PAPER_CAPTURE_DIR": "/workspace/research/kda_system/build/runs/prefill_float_env_20261223_run0/load0/captures",
+    "AMX_MOE_DEFAULT_VARIANT": "candidate",
+    "AMX_KDA_SCRATCH_AUDIT": "1",
+    "AMX_PREFILL_FLOW": "1",
+    "AMX_PREFILL_NATIVE_DIRECTORY": "prefill_full_ablation/kda_head_reuse_20261202",
+    "AMX_PREFILL_GRAPH_DIRECTORY": "float_env_audit/kda_paper_balanced_20261207",
+    "AMX_LLAMA_PREFILL": "1",
+    "AMX_FLOAT_ENV_POLICY": "ftz_daz",
+    "AMX_FLOAT_ENV_DIRECTORY": "float_env_audit/kda_float_env",
+    "AMX_FLOAT_ENV_DIAGNOSTICS": "1",
+    "AMX_PREFILL_LAYER_TRACE": "1",
+    "AMX_DECODE_DIAGNOSTICS": "0",
+    "AMX_DECODE_COST_DIAGNOSTICS": "0",
+    "AMX_DECODE_DESIGN_DIAGNOSTICS": "0",
+    "AMX_DECODE_CPP_CLOCK": "0",
+    "AMX_DECODE_LAYER_CLOCK": "0",
+    "AMX_DECODE_FIXED_PROJECTION": "0",
+    "AMX_DECODE_CACHE_POLICY": "none",
+    "AMX_BENCH_CPU_PLAN": "{\"cores\": 64, \"worker_order\": \"interleaved\", \"worker_cpus\": [88, 48, 89, 49, 90, 50, 91, 51, 92, 52, 93, 53, 94, 54, 95, 55, 96, 56, 97, 57, 98, 58, 99, 59, 100, 60, 101, 61, 102, 62, 103, 63, 104, 64, 105, 65, 106, 66, 107, 67, 108, 68, 109, 69, 110, 70, 111, 71, 112, 72, 113, 73, 114, 74, 115, 75, 116, 76, 117, 77, 118, 78, 119, 79], \"physical_group_counts\": [0, 32, 32], \"support_cpus\": [36, 37, 38, 39], \"client_cpu\": 39, \"sampler_cpu\": 38, \"reserve\": \"36-39,48-79,88-119,156-159,168-199,208-239\", \"housekeeping\": \"0-35,120-155\", \"physical_groups\": [[0, 39], [40, 79], [80, 119]], \"os_numa_nodes\": 1, \"topology_basis\": \"Physical groups provided by user; OS exposes one NUMA node\", \"smt_sibling_offset\": 120, \"maximum_compute_per_group\": 32}",
+    "AMX_MOE_WORKSPACE_MAX_TOKENS": "8192",
+    "AMX_COOP_MAX_PREFILL_TOKENS": "8192",
+    "AMX_POOL_MAX_BYTES": "8589934592",
+    "SGLANG_CPU_OMP_THREADS_BIND": "88,48,89,49,90,50,91,51,92,52,93,53,94,54,95,55,96,56,97,57,98,58,99,59,100,60,101,61,102,62,103,63,104,64,105,65,106,66,107,67,108,68,109,69,110,70,111,71,112,72,113,73,114,74,115,75,116,76,117,77,118,78,119,79",
+    "OMP_THREAD_LIMIT": "64",
+    "OMP_MAX_ACTIVE_LEVELS": "1",
+    "OMP_TOOL": "disabled",
+    "OMP_PROC_BIND": "true",
+    "OMP_PLACES": "{88},{48},{89},{49},{90},{50},{91},{51},{92},{52},{93},{53},{94},{54},{95},{55},{96},{56},{97},{57},{98},{58},{99},{59},{100},{60},{101},{61},{102},{62},{103},{63},{104},{64},{105},{65},{106},{66},{107},{67},{108},{68},{109},{69},{110},{70},{111},{71},{112},{72},{113},{73},{114},{74},{115},{75},{116},{76},{117},{77},{118},{78},{119},{79}",
+    "OMP_WAIT_POLICY": "ACTIVE",
+    "MKL_NUM_THREADS": "64",
+    "SGLANG_ENABLE_HEALTH_ENDPOINT_GENERATION": "false",
+    "SGLANG_DIAG_BYPASS_HEALTH_GENERATE": "1",
+    "OMP_DYNAMIC": "FALSE",
+    "KMP_AFFINITY": "disabled",
+    "KMP_HOT_TEAMS_MAX_LEVEL": "1",
+    "KMP_HOT_TEAMS_MODE": "0"
+  },
+  "model_config_sha256": "a6ac3c2c4b5aa72370f9727f49ffa4432715d20061889acdb37c688be853096e",
+  "kda_model_layer_indices": [
+    0,
+    1,
+    2,
+    4,
+    5,
+    6,
+    8,
+    9,
+    10,
+    12,
+    13,
+    14,
+    16,
+    17,
+    18,
+    20,
+    21,
+    22,
+    24,
+    25
+  ],
+  "ipc_cleanup_before": {
+    "unix": 1798009175.0263784,
+    "removed": [],
+    "retained_in_use": [],
+    "available_bytes": 8588197888
+  },
+  "ipc_cleanup_after": {
+    "unix": 1798009374.1647272,
+    "removed": [
+      {
+        "name": "deepspeed_allreduce_buffer_1458538_0.0.0.0_23784_0",
+        "bytes": 270532628,
+        "mtime": 1798009243.387088
+      }
+    ],
+    "retained_in_use": [],
+    "available_bytes": 8588156928
+  },
+  "input_sha256": {
+    "p64_l4096_L0_to_L1": "b54951b3d0f0e738b922d0c40d9b41db05e8de302f109731b98371727de099c3",
+    "p64_l4096_G0_to_G1": "b54951b3d0f0e738b922d0c40d9b41db05e8de302f109731b98371727de099c3",
+    "p64_l4096_V0_to_V1": "b54951b3d0f0e738b922d0c40d9b41db05e8de302f109731b98371727de099c3",
+    "p64_l4096_L1_to_V1": "b54951b3d0f0e738b922d0c40d9b41db05e8de302f109731b98371727de099c3",
+    "p64_l4096_G1_to_V1": "b54951b3d0f0e738b922d0c40d9b41db05e8de302f109731b98371727de099c3"
+  },
+  "output_sha256": {
+    "p64_l4096_L0_to_L1": "eeabd8e733b414a73deef88047a3ea68d22640191cf5f6c793d5389fc5ef3a7f",
+    "p64_l4096_G0_to_G1": "eeabd8e733b414a73deef88047a3ea68d22640191cf5f6c793d5389fc5ef3a7f",
+    "p64_l4096_V0_to_V1": "eeabd8e733b414a73deef88047a3ea68d22640191cf5f6c793d5389fc5ef3a7f",
+    "p64_l4096_L1_to_V1": "eeabd8e733b414a73deef88047a3ea68d22640191cf5f6c793d5389fc5ef3a7f",
+    "p64_l4096_G1_to_V1": "eeabd8e733b414a73deef88047a3ea68d22640191cf5f6c793d5389fc5ef3a7f"
+  }
+}

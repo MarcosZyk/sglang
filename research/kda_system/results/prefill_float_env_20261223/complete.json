@@ -1,0 +1,18 @@
+{
+  "complete": true,
+  "model_loads": 1,
+  "input_length": 4096,
+  "cores": 64,
+  "fair_matrix_lengths": [
+    4096
+  ],
+  "all_64_workers_verified": true,
+  "main_workspace_growth_zero": true,
+  "all_samples_preserved": true,
+  "original_ggml_math_unchanged": true,
+  "on_off_captured_output_state_bitwise": true,
+  "historical_six_length_llama_model_results_require_uniform_policy": true,
+  "diagnostic_output_state_equal": true,
+  "diagnostic_comparison_method": "torch.equal after FP64 conversion",
+  "on_off_raw_byte_check": "Both captured layers' saved reference outputs/states verified using contiguous uint8 views in Docker."
+}

@@ -1,0 +1,76 @@
+{
+  "question": "核实FTZ/DAZ遗漏是否导致llama KDA各层耗时异质性及layer/model收益差异；仅P64/B1/L4096开关对照和统一FTZ的L/G/V。",
+  "time_budget_seconds": 1500,
+  "stop_when": "一个模型进程完成5个必要对照各3A/C/A，逐层时钟/MXCSR/数值/零增长与恢复验收后停止；不重跑六长度。",
+  "cores": 64,
+  "worker_order": "interleaved",
+  "openmp_runtime": "iomp",
+  "pairs": 3,
+  "samples_per_arm": 1,
+  "prefill_flow": true,
+  "llama_prefill": true,
+  "float_env_policy": "ftz_daz",
+  "float_env_diagnostics": true,
+  "float_env_capture": true,
+  "prefill_layer_trace": true,
+  "float_env_binary_directory": "float_env_audit/kda_float_env",
+  "fixed_prefill": "V",
+  "decode_cpp_clock": false,
+  "decode_cache_policy": "none",
+  "deduplicate_warmups": true,
+  "capture": false,
+  "prefill_binary_directory": "prefill_full_ablation/kda_head_reuse_20261202",
+  "graph_binary_directory": "float_env_audit/kda_paper_balanced_20261207",
+  "jobs": [
+    {
+      "id": "p64_l4096_L0_to_L1",
+      "kind": "prefill",
+      "length": 4096,
+      "batch": 1,
+      "contrast": [
+        "L0",
+        "L1"
+      ]
+    },
+    {
+      "id": "p64_l4096_G0_to_G1",
+      "kind": "prefill",
+      "length": 4096,
+      "batch": 1,
+      "contrast": [
+        "G0",
+        "G1"
+      ]
+    },
+    {
+      "id": "p64_l4096_V0_to_V1",
+      "kind": "prefill",
+      "length": 4096,
+      "batch": 1,
+      "contrast": [
+        "V0",
+        "V1"
+      ]
+    },
+    {
+      "id": "p64_l4096_L1_to_V1",
+      "kind": "prefill",
+      "length": 4096,
+      "batch": 1,
+      "contrast": [
+        "L1",
+        "V1"
+      ]
+    },
+    {
+      "id": "p64_l4096_G1_to_V1",
+      "kind": "prefill",
+      "length": 4096,
+      "batch": 1,
+      "contrast": [
+        "G1",
+        "V1"
+      ]
+    }
+  ]
+}

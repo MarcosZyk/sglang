@@ -1,0 +1,20 @@
+{
+  "upstream_commit": "a1798caa4710c4e0a59bdad63f2e8aae69e1b65f",
+  "original_ops_sha256": "32189d9b1242cc2dd504a983cedcf8845ec1567526062ded2ff61e88f439b7a8",
+  "instrumented_ops_sha256": "0bb237df0c04ff7ff13722546dd41a3729a8dd60d5d18915f295c6fa6953fb96",
+  "instrumentation": "Integer bit classification after original normalization, decay, delta, update and output; original floating math unchanged",
+  "performance_from_instrumented_library": false,
+  "options": [
+    "-DCMAKE_BUILD_TYPE=Release",
+    "-DBUILD_SHARED_LIBS=ON",
+    "-DGGML_OPENMP=ON",
+    "-DGGML_NATIVE=ON",
+    "-DGGML_CUDA=OFF",
+    "-DGGML_METAL=OFF",
+    "-DGGML_BLAS=OFF",
+    "-DGGML_BUILD_TESTS=OFF",
+    "-DGGML_BUILD_EXAMPLES=OFF",
+    "-DGGML_LLAMAFILE=OFF"
+  ],
+  "runner_sha256": "2fba66687c8f88244ab96c6e349faf5544f4c9ea977016e511021b5c1fa3f825"
+}

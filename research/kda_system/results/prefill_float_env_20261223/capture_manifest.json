@@ -1,0 +1,16 @@
+{
+  "captures": [
+    {
+      "path": "research/kda_system/build/runs/prefill_float_env_20261223_run0/load0/float_captures/core_0.pt",
+      "sha256": "8eeae8467676aaad3ccb1ad945ae194a2183bf1130221d1ef63fdbd302e60431",
+      "bytes": 170422953
+    },
+    {
+      "path": "research/kda_system/build/runs/prefill_float_env_20261223_run0/load0/float_captures/core_1.pt",
+      "sha256": "85262632ff760c5c04dbbbf8a4db072a4b331c937969ba19b73739a206de9fd6",
+      "bytes": 170422953
+    }
+  ],
+  "stored_in_ignored_remote_build": true,
+  "regeneration": "Same model/input/control/sources, capture ordinal0 and ordinal1 during the second L0 warm request"
+}

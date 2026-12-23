@@ -1,0 +1,77 @@
+{
+  "question": "仅对同一4K请求捕获的KDA ordinal0与1计数原GGML recurrence中的次正规值，并回放同输入FTZ开关；禁止引用带计数实现的latency。",
+  "time_budget_seconds": 1200,
+  "stop_when": "两层原实现开关各3A/C/A与带计数开/关输出state逐位一致、MXCSR/源码/恢复验收后停止，不加载模型。",
+  "cores": 64,
+  "worker_order": "interleaved",
+  "openmp_runtime": "iomp",
+  "pairs": 3,
+  "samples_per_arm": 1,
+  "prefill_flow": true,
+  "llama_prefill": true,
+  "float_env_policy": "ftz_daz",
+  "float_env_diagnostics": true,
+  "float_env_capture": true,
+  "prefill_layer_trace": true,
+  "float_env_binary_directory": "float_env_audit/kda_float_env",
+  "fixed_prefill": "V",
+  "decode_cpp_clock": false,
+  "decode_cache_policy": "none",
+  "deduplicate_warmups": true,
+  "capture": false,
+  "prefill_binary_directory": "prefill_full_ablation/kda_head_reuse_20261202",
+  "graph_binary_directory": "float_env_audit/kda_paper_balanced_20261207",
+  "jobs": [
+    {
+      "id": "p64_l4096_L0_to_L1",
+      "kind": "prefill",
+      "length": 4096,
+      "batch": 1,
+      "contrast": [
+        "L0",
+        "L1"
+      ]
+    },
+    {
+      "id": "p64_l4096_G0_to_G1",
+      "kind": "prefill",
+      "length": 4096,
+      "batch": 1,
+      "contrast": [
+        "G0",
+        "G1"
+      ]
+    },
+    {
+      "id": "p64_l4096_V0_to_V1",
+      "kind": "prefill",
+      "length": 4096,
+      "batch": 1,
+      "contrast": [
+        "V0",
+        "V1"
+      ]
+    },
+    {
+      "id": "p64_l4096_L1_to_V1",
+      "kind": "prefill",
+      "length": 4096,
+      "batch": 1,
+      "contrast": [
+        "L1",
+        "V1"
+      ]
+    },
+    {
+      "id": "p64_l4096_G1_to_V1",
+      "kind": "prefill",
+      "length": 4096,
+      "batch": 1,
+      "contrast": [
+        "G1",
+        "V1"
+      ]
+    }
+  ],
+  "subnormal_captures": "/workspace/research/kda_system/build/runs/prefill_float_env_20261223_run0/load0/float_captures"
+}
