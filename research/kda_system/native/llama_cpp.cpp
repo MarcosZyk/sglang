@@ -8,11 +8,16 @@
 #include "ggml-alloc.h"
 #include <chrono>
 #include <memory>
+#include <map>
+#include <array>
+#ifndef KDA_LLAMA_NAMESPACE
+#define KDA_LLAMA_NAMESPACE kda_llama_cpp
+#endif
 #include <vector>
 #include <omp.h>
 #include <sched.h>
 
-namespace kda_llama_cpp {
+namespace KDA_LLAMA_NAMESPACE {
 struct Plan {
   ggml_context * ctx = nullptr;
   ggml_backend_buffer_t buffer = nullptr;
@@ -82,8 +87,14 @@ struct Plan {
     for(auto ext : external)ggml_backend_buffer_free(ext);
   }
 };
-thread_local std::unique_ptr<Plan> plan;
-int64_t reservations=0;
+// One GGML workspace per shape, shared across all model layers on this caller.
+using Key = std::array<int64_t,9>;
+thread_local std::map<Key,std::unique_ptr<Plan>> plans;
+thread_local int64_t reservations=0;
+Key key(const at::Tensor& q,const at::Tensor& k,const at::Tensor& v,int64_t threads) {
+  return {q.size(0),q.size(1),threads,q.stride(0),q.stride(1),
+          k.stride(0),k.stride(1),v.stride(0),v.stride(1)};
+}
 void check(const at::Tensor & q,const at::Tensor & k,const at::Tensor & v,
     const at::Tensor & g,const at::Tensor & beta,const at::Tensor & state,
     const at::Tensor & output,int64_t threads) {
@@ -105,19 +116,29 @@ void reserve(const at::Tensor & q,const at::Tensor & k,const at::Tensor & v,
     const at::Tensor & g,const at::Tensor & beta,const at::Tensor & state,
     const at::Tensor & output,int64_t threads) {
   check(q,k,v,g,beta,state,output,threads);
-  plan.reset();
-  plan=std::make_unique<Plan>(q,k,v,g,beta,state,output,int(threads));
-  ++reservations;
+  auto id=key(q,k,v,threads);
+  if(plans.find(id)==plans.end()) {
+    plans.emplace(id,std::make_unique<Plan>(q,k,v,g,beta,state,output,int(threads)));
+    ++reservations;
+  }
 }
 double run_out(const at::Tensor & q,const at::Tensor & k,const at::Tensor & v,
     const at::Tensor & g,const at::Tensor & beta,const at::Tensor & state,
     const at::Tensor & output,int64_t threads) {
   const auto start=std::chrono::steady_clock::now();
   check(q,k,v,g,beta,state,output,threads);
-  TORCH_CHECK(plan&&plan->T==q.size(0)&&plan->H==q.size(1)&&plan->threads==threads,"reserve first");
+  auto it=plans.find(key(q,k,v,threads));
+  TORCH_CHECK(it!=plans.end(),"reserve first");
+  auto& plan=it->second;
   const at::Tensor raw[]={q,k,v,g,beta,state};
   for(int i=0;i<6;++i)plan->inputs[i]->data=raw[i].data_ptr();
   plan->result->data=output.data_ptr();
+  // CPY is a view of its destination. Rebind every view, including the final
+  // state CPY target, whenever serving selects another layer/slot/allocation.
+  // CPU graph_compute uses tensor data directly; external buffers are non-owning
+  // allocation metadata only (no backend transfer or scheduler API here).
+  for(auto t=ggml_get_first_tensor(plan->ctx);t;t=ggml_get_next_tensor(plan->ctx,t))
+    if(t->view_src)t->data=static_cast<char*>(t->view_src->data)+t->view_offs;
   output.zero_();
   TORCH_CHECK(ggml_graph_compute(plan->graph,&plan->compute)==GGML_STATUS_SUCCESS,"GGML compute");
   return std::chrono::duration<double,std::milli>(std::chrono::steady_clock::now()-start).count();
@@ -133,12 +154,31 @@ at::Tensor affinity() {
   return rows;
 }
 int64_t growth(){return reservations;}
-void release(){plan.reset();}
+void release(){plans.clear();}
+std::tuple<at::Tensor,at::Tensor,double> run_core_out(
+    const at::Tensor& q,const at::Tensor& k,const at::Tensor& v,
+    const at::Tensor& g,const at::Tensor& beta,const at::Tensor& state,
+    const at::Tensor& idx,const at::Tensor& cu,const at::Tensor& output) {
+  TORCH_CHECK(idx.device().is_cpu()&&idx.scalar_type()==at::kInt&&idx.is_contiguous()
+    &&idx.numel()==1,"llama prefill study requires one active sequence");
+  TORCH_CHECK(cu.device().is_cpu()&&cu.scalar_type()==at::kInt&&cu.is_contiguous()
+    &&cu.numel()==2&&cu.data_ptr<int>()[0]==0&&cu.data_ptr<int>()[1]==q.size(0),"B1 boundaries");
+  const int slot=idx.data_ptr<int>()[0];
+  TORCH_CHECK(state.dim()==4&&slot>=0&&slot<state.size(0),"active state slot");
+  auto selected=state.narrow(0,slot,1);
+  // Missing shapes may be created by untimed serving warmup only. Main request
+  // counters require zero growth; no layer-specific plan or scratch allocation.
+  reserve(q,k,v,g,beta,selected,output,at::get_num_threads());
+  double ms=run_out(q,k,v,g,beta,selected,output,at::get_num_threads());
+  return {output,state,ms};
 }
-TORCH_LIBRARY(kda_llama_cpp,m) {
-  m.def("reserve(Tensor q, Tensor k, Tensor v, Tensor g, Tensor beta, Tensor state, Tensor output, int threads) -> ()",kda_llama_cpp::reserve);
-  m.def("run_out(Tensor q, Tensor k, Tensor v, Tensor g, Tensor beta, Tensor(a!) state, Tensor(b!) output, int threads) -> float",kda_llama_cpp::run_out);
-  m.def("affinity() -> Tensor",kda_llama_cpp::affinity);
-  m.def("growth() -> int",kda_llama_cpp::growth);
-  m.def("release() -> ()",kda_llama_cpp::release);
+}
+#define KDA_REGISTER(ns,m) TORCH_LIBRARY(ns,m)
+KDA_REGISTER(KDA_LLAMA_NAMESPACE,m) {
+  m.def("reserve(Tensor q, Tensor k, Tensor v, Tensor g, Tensor beta, Tensor state, Tensor output, int threads) -> ()",KDA_LLAMA_NAMESPACE::reserve);
+  m.def("run_out(Tensor q, Tensor k, Tensor v, Tensor g, Tensor beta, Tensor(a!) state, Tensor(b!) output, int threads) -> float",KDA_LLAMA_NAMESPACE::run_out);
+  m.def("affinity() -> Tensor",KDA_LLAMA_NAMESPACE::affinity);
+  m.def("growth() -> int",KDA_LLAMA_NAMESPACE::growth);
+  m.def("release() -> ()",KDA_LLAMA_NAMESPACE::release);
+  m.def("run_core_out(Tensor q, Tensor k, Tensor v, Tensor g, Tensor beta, Tensor(a!) state, Tensor idx, Tensor cu, Tensor(b!) output) -> (Tensor, Tensor, float)",KDA_LLAMA_NAMESPACE::run_core_out);
 }

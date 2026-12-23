@@ -27,7 +27,7 @@ assert not (CFG["decode_cpp_clock"] and diagnostic),"Production C++ clocks canno
 assert not CFG.get("decode_layer_clock") or (has_decode and CFG["decode_cpp_clock"] and not diagnostic)
 for job in CFG["jobs"]:
  assert job["kind"] in ("prefill","decode") and len(job["contrast"])==2
- allowed=({"G","N","A","V"} if CFG.get("prefill_flow") else {"G","S1","S2","S3","S64","Shared"}) if job["kind"]=="prefill" else {"Base","FuseRow1"}
+ allowed=({"G","N","A","V","L"} if CFG.get("prefill_flow") else {"G","S1","S2","S3","S64","Shared"}) if job["kind"]=="prefill" else {"Base","FuseRow1"}
  if job["kind"]=="decode" and CFG.get("decode_cost_diagnostics"):allowed.add("FuseRow1GuardedBmm")
  if job["kind"]=="decode" and CFG.get("decode_design_diagnostics"):allowed.update(("HeadStaged","FuseTile","BaseTimed","FuseTimed"))
  assert all(name in allowed for name in job["contrast"]),("unsupported variant",job["contrast"])
@@ -77,6 +77,10 @@ if CFG.get("prefill_flow"):
  status["prefill_G_binary_sha256"]=sha(PACKAGE/"build/native/kda_paper_gpu_v7_audit/kda_paper_gpu_v7_audit.so")
  status["prefill_node_policy"]={"G":[64,None,None],"N":[64,1,4],"A":[32,8,3],"V":[32,8,3]}
  status["prefill_kernel_clock"]="C++ run_out body; layer/model include ordinary upstream/downstream work"
+if CFG.get("llama_prefill"):
+ status["llama_build"]=json.loads((PACKAGE/"build/native/llama_cpp/stack_manifest.json").read_text())
+ status["source_sha256"]["native/llama_cpp.cpp"]=sha(PACKAGE/"native/llama_cpp.cpp")
+ status["source_sha256"]["native/graph.cpp"]=sha(PACKAGE/"native/graph.cpp")
 status["source_sha256"]["bench/decode_cache.py"]=sha(HERE/"decode_cache.py")
 status["source_sha256"]["runtime/decode.py"]=sha(PACKAGE/"runtime/decode.py")
 status["source_sha256"]["runtime/decode_projection.py"]=sha(PACKAGE/"runtime/decode_projection.py")
@@ -206,6 +210,10 @@ try:
  for rel,expected_sha in PLAN["sglang_source_sha256"].items():
   actual=sha(package/rel);assert actual==expected_sha,(rel,actual,expected_sha)
   status["installed_sglang_sha256"][rel]=actual
+ if CFG.get("llama_prefill"):
+  subprocess.run([sys.executable,str(HERE/"verify_llama_transplant.py"),"--config",args.config,
+   "--dest",str(DEST/"llama_transplant.json"),"--isolation-dir",args.isolation_dir],check=True)
+  status["llama_transplant_complete"]=True;write(STATUS,status)
  cmd=[sys.executable]+PLAN["original_command"][1:]
  def option(key,value):
   if key in cmd:cmd[cmd.index(key)+1]=str(value)
@@ -219,6 +227,7 @@ try:
  "AMX_KDA_SCRATCH_AUDIT":"1","AMX_PREFILL_FLOW":"1" if CFG.get("prefill_flow") else "0",
  "AMX_PREFILL_NATIVE_DIRECTORY":CFG.get("prefill_binary_directory","kda_head_reuse_20261202"),
  "AMX_PREFILL_GRAPH_DIRECTORY":CFG.get("graph_binary_directory","kda_paper_balanced_20261207"),
+ "AMX_LLAMA_PREFILL":"1" if CFG.get("llama_prefill") else "0",
  "AMX_DECODE_DIAGNOSTICS":"1" if CFG.get("decode_diagnostics") else "0",
  "AMX_DECODE_COST_DIAGNOSTICS":"1" if CFG.get("decode_cost_diagnostics") else "0",
  "AMX_DECODE_DESIGN_DIAGNOSTICS":"1" if CFG.get("decode_design_diagnostics") else "0",

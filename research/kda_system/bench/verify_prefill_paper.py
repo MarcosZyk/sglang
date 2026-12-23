@@ -36,6 +36,8 @@ for name in ("kda_head_reuse_20261202","kda_state_io_cw_20261202","kda_budget_te
     torch.ops.load_library(str(directory/(name+".so")))
 from openmp_config import pin
 pin(workers,B)
+if cfg.get("llama_prefill"):
+    torch.ops.load_library(str(B/"llama_cpp/stack/kda_llama_stack.so"))
 graph=torch.ops.kda_paper_balanced_20261207;op=torch.ops.kda_prefill_ablation
 sha=lambda path:hashlib.sha256(Path(path).read_bytes()).hexdigest()
 capture=P/"inputs/fixtures/prefill_full_l4096.pt"
@@ -71,6 +73,11 @@ with torch.inference_mode():
         errors=[error(x,y) for x,y in zip(full[name],full["G"])]
         assert all(e["finite"] and e["nrms"]<=0.02 for e in errors),(name,errors)
         checks.append({"comparison":name+"/G","errors":errors,"nrms_limit":0.02})
+    if cfg.get("llama_prefill"):
+        got=call(11)
+        errors=[error(x,y) for x,y in zip(got,full["G"])]
+        assert all(e["finite"] and e["nrms"]<=0.02 for e in errors),errors
+        checks.append({"comparison":"L/G full operator, output/conv/state","errors":errors,"nrms_limit":0.02})
     mixed,raw_gate,raw_beta,_,weight,bias,alog,dtbias=values[:8]
     trans=mixed.T
     grain=1 if trans.stride(1)>mixed.shape[1] and T<=2048 else max(1,T//min(len(workers),64))

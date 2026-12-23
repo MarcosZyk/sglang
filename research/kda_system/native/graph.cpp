@@ -77,12 +77,15 @@ CoreResult invoke_core(
     const at::Tensor& gate_or_prefix,const at::Tensor& beta,const at::Tensor& state,
     const at::Tensor& idx,const at::Tensor& cu,bool is_decode,bool safe_gate,
     int64_t variant,const at::Tensor& output) {
-  TORCH_CHECK(variant>=0 && variant<=10,"valid three-step variant");
+  TORCH_CHECK(variant>=0 && variant<=11,"valid three-step variant");
   const char* name;
   std::vector<c10::IValue> args;
   if(!is_decode && variant>=7) {
     TORCH_CHECK(output.defined(),"reserved prefill output");
-    if(variant==7) {
+    if(variant==11) {
+      name="kda_llama_stack::run_core_out";
+      args={q,k,v,gate_or_prefix,beta,state,idx,cu,output};
+    } else if(variant==7) {
       name="kda_paper_gpu_v7::run_out";
       args={q,k,v,gate_or_prefix,beta,state,idx,cu,output,int64_t(64),safe_gate};
     } else {
@@ -308,7 +311,7 @@ std::tuple<at::Tensor,c10::optional<at::Tensor>> forward(
   const at::Tensor& kda_state,const at::Tensor& cache_indices,
   const at::Tensor& cu,const at::Tensor& prefix_lengths,double lower_bound,
   double norm_eps,bool is_decode,int64_t core_variant,bool profiling) {
-  TORCH_CHECK(core_variant>=0 && core_variant<=10,"supported core variant");
+  TORCH_CHECK(core_variant>=0 && core_variant<=11,"supported core variant");
   const double started=now_ms();
   TORCH_CHECK(mixed_qkv.device().is_cpu() && mixed_qkv.scalar_type()==at::kBFloat16 &&
               mixed_qkv.dim()==2 && mixed_qkv.stride(1)==1,"BF16 projected QKV [T,C]");

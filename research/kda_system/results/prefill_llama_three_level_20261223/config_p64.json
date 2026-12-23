@@ -1,0 +1,141 @@
+{
+  "question": "P64/B1六长度同一模型栈比较原始llama.cpp KDA(L)、GPU flow(G)、AMX native(V)，每次请求同步采kernel/layer/model；先直接验移植正确性与原kernel性能一致。",
+  "time_budget_seconds": 3600,
+  "stop_when": "六长度L/V与G/V各3个直接A/C/A完成，原/移植性能一致、数值/零增长/绑核/环境恢复验收后停止，不自动扩测。",
+  "cores": 64,
+  "worker_order": "interleaved",
+  "openmp_runtime": "iomp",
+  "pairs": 3,
+  "samples_per_arm": 1,
+  "prefill_flow": true,
+  "llama_prefill": true,
+  "fixed_prefill": "V",
+  "decode_cpp_clock": false,
+  "decode_cache_policy": "none",
+  "deduplicate_warmups": true,
+  "capture": false,
+  "prefill_binary_directory": "prefill_full_ablation/kda_head_reuse_20261202",
+  "graph_binary_directory": "llama_paper_graph/kda_paper_balanced_20261207",
+  "jobs": [
+    {
+      "id": "p64_l1024_G_to_V",
+      "kind": "prefill",
+      "length": 1024,
+      "batch": 1,
+      "contrast": [
+        "G",
+        "V"
+      ]
+    },
+    {
+      "id": "p64_l1024_L_to_V",
+      "kind": "prefill",
+      "length": 1024,
+      "batch": 1,
+      "contrast": [
+        "L",
+        "V"
+      ]
+    },
+    {
+      "id": "p64_l2048_G_to_V",
+      "kind": "prefill",
+      "length": 2048,
+      "batch": 1,
+      "contrast": [
+        "G",
+        "V"
+      ]
+    },
+    {
+      "id": "p64_l2048_L_to_V",
+      "kind": "prefill",
+      "length": 2048,
+      "batch": 1,
+      "contrast": [
+        "L",
+        "V"
+      ]
+    },
+    {
+      "id": "p64_l4096_G_to_V",
+      "kind": "prefill",
+      "length": 4096,
+      "batch": 1,
+      "contrast": [
+        "G",
+        "V"
+      ]
+    },
+    {
+      "id": "p64_l4096_L_to_V",
+      "kind": "prefill",
+      "length": 4096,
+      "batch": 1,
+      "contrast": [
+        "L",
+        "V"
+      ]
+    },
+    {
+      "id": "p64_l8192_G_to_V",
+      "kind": "prefill",
+      "length": 8192,
+      "batch": 1,
+      "contrast": [
+        "G",
+        "V"
+      ]
+    },
+    {
+      "id": "p64_l8192_L_to_V",
+      "kind": "prefill",
+      "length": 8192,
+      "batch": 1,
+      "contrast": [
+        "L",
+        "V"
+      ]
+    },
+    {
+      "id": "p64_l16384_G_to_V",
+      "kind": "prefill",
+      "length": 16384,
+      "batch": 1,
+      "contrast": [
+        "G",
+        "V"
+      ]
+    },
+    {
+      "id": "p64_l16384_L_to_V",
+      "kind": "prefill",
+      "length": 16384,
+      "batch": 1,
+      "contrast": [
+        "L",
+        "V"
+      ]
+    },
+    {
+      "id": "p64_l32768_G_to_V",
+      "kind": "prefill",
+      "length": 32768,
+      "batch": 1,
+      "contrast": [
+        "G",
+        "V"
+      ]
+    },
+    {
+      "id": "p64_l32768_L_to_V",
+      "kind": "prefill",
+      "length": 32768,
+      "batch": 1,
+      "contrast": [
+        "L",
+        "V"
+      ]
+    }
+  ]
+}

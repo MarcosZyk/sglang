@@ -8,7 +8,7 @@ CONTROL=Path(os.environ["AMX_HEAD_ABLATION_CONTROL"])
 TRACE=Path(os.environ["AMX_HEAD_ABLATION_TRACE"]);MTRACE=Path(os.environ["AMX_PAPER_MODEL_TRACE"])
 PREFILL_FLOW=os.environ.get("AMX_PREFILL_FLOW")=="1"
 VARIANTS={"G":0,"S1":1,"S2":2,"S3":3,"S64":4,"Shared":5}
-if PREFILL_FLOW:VARIANTS.update(G=7,N=8,A=9,V=10)
+if PREFILL_FLOW:VARIANTS.update(G=7,N=8,A=9,V=10,L=11)
 PHASES=("prepare","short_conv","gate_beta","recurrence","gated_norm")
 _MODEL=contextvars.ContextVar("clean_model",default=None)
 _LAYER=contextvars.ContextVar("clean_layer",default=None)
@@ -29,6 +29,7 @@ def counts(owner=None):
  **{"decode_"+k:int(v) for k,v in decode_route.COUNTERS.items()},
  **{"gate_projection_"+k:int(v) for k,v in decode_projection.COUNTERS.items()}}
  if PREFILL_FLOW:r["prefill_ablation_growth"]=int(torch.ops.kda_prefill_ablation.growth())
+ if os.environ.get("AMX_LLAMA_PREFILL")=="1":r["llama_plan_growth"]=int(torch.ops.kda_llama_stack.growth())
  arena=getattr(owner,"_amx_moe_workspace",None)
  if arena:
   assert arena.ids.data_ptr()==arena.ids_ptr and arena.data.data_ptr()==arena.data_ptr
@@ -66,6 +67,8 @@ def install():
   if PREFILL_FLOW and name=="kda_paper_balanced_20261207":
    directory=BUILD/os.environ["AMX_PREFILL_GRAPH_DIRECTORY"]
   torch.ops.load_library(str(directory/(name+".so")))
+ if os.environ.get("AMX_LLAMA_PREFILL")=="1":
+  torch.ops.load_library(str(BUILD/"llama_cpp/stack/kda_llama_stack.so"))
  graph=torch.ops.kda_paper_balanced_20261207
  warm_worker_batches=set();warm_prefill_lengths=set()
  cpp_clock=os.environ.get("AMX_DECODE_CPP_CLOCK")=="1"
