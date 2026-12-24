@@ -1,0 +1,26 @@
+{
+  "question": "Section3: quantify current V7 G compute/memory staging, audit actual linear/private scratch and PMU or G/N slope fallback; no Section5 reruns",
+  "source_commit": "d65258c665",
+  "cores": 64,
+  "worker_order": "interleaved",
+  "lengths": [
+    1024,
+    2048,
+    4096,
+    8192,
+    16384,
+    32768
+  ],
+  "capture_paths": {
+    "1024": "/workspace/research/kda_system/build/runs/prefill_full_ablation_20261222_run0/load0/captures/l0_s1/prefill.pt",
+    "2048": "/workspace/research/kda_system/build/runs/prefill_full_ablation_20261222_run0/load0/captures/l0_s2/prefill.pt",
+    "4096": "/workspace/research/kda_system/build/runs/prefill_full_ablation_20261222_run0/load0/captures/l0_s3/prefill.pt",
+    "8192": "/workspace/research/kda_system/build/runs/prefill_full_ablation_20261222_run0/load0/captures/l0_s4/prefill.pt",
+    "16384": "/workspace/research/kda_system/build/runs/prefill_full_ablation_20261222_run0/load0/captures/l0_s5/prefill.pt",
+    "32768": "/workspace/research/kda_system/build/runs/prefill_full_ablation_20261222_run0/load0/captures/l0_s6/prefill.pt"
+  },
+  "created_unix": 1798087881.495,
+  "sampling": "3 G/diag/G pairs per required length; 2K allocation only; 3 fixed PMU or N fallback samples, fixed warmup2; optional STREAM warmup2+main10",
+  "stop_when": "Five stage points and six allocation points + permission-limited PMU/fallback, brief STREAM and arithmetic audit complete; no automatic reruns",
+  "time_budget_seconds": 900
+}

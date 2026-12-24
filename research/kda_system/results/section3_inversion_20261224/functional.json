@@ -1,0 +1,212 @@
+[
+  {
+    "length": 1024,
+    "capture": "/workspace/research/kda_system/build/runs/prefill_full_ablation_20261222_run0/load0/captures/l0_s1/prefill.pt",
+    "capture_sha256": "7d76b90b419b4cb1b303bce5fa50cd53b4b3920ed2535d3e0946a078582a4a1d",
+    "G_diag_bitwise_output_and_state": true,
+    "A_V_bitwise": true,
+    "cross_algorithm": [
+      {
+        "variant": "N",
+        "nrms": 0.00283131399191916
+      },
+      {
+        "variant": "N",
+        "nrms": 0.0009906747145578265
+      },
+      {
+        "variant": "A",
+        "nrms": 0.0029278043657541275
+      },
+      {
+        "variant": "A",
+        "nrms": 0.0009821649873629212
+      },
+      {
+        "variant": "V",
+        "nrms": 0.0029278043657541275
+      },
+      {
+        "variant": "V",
+        "nrms": 0.0009821649873629212
+      }
+    ],
+    "workspace_growth_main": 0,
+    "prepared_prefix": true
+  },
+  {
+    "length": 2048,
+    "capture": "/workspace/research/kda_system/build/runs/prefill_full_ablation_20261222_run0/load0/captures/l0_s2/prefill.pt",
+    "capture_sha256": "9412d67e4b7cf60225caec312e351fe4a267d18386411e43c99929b287f42a32",
+    "G_diag_bitwise_output_and_state": true,
+    "A_V_bitwise": true,
+    "cross_algorithm": [
+      {
+        "variant": "N",
+        "nrms": 0.0028531874995678663
+      },
+      {
+        "variant": "N",
+        "nrms": 0.0006505591445602477
+      },
+      {
+        "variant": "A",
+        "nrms": 0.002984218532219529
+      },
+      {
+        "variant": "A",
+        "nrms": 0.0006520748720504344
+      },
+      {
+        "variant": "V",
+        "nrms": 0.002984218532219529
+      },
+      {
+        "variant": "V",
+        "nrms": 0.0006520748720504344
+      }
+    ],
+    "workspace_growth_main": 0,
+    "prepared_prefix": true
+  },
+  {
+    "length": 4096,
+    "capture": "/workspace/research/kda_system/build/runs/prefill_full_ablation_20261222_run0/load0/captures/l0_s3/prefill.pt",
+    "capture_sha256": "d17f3edc604bcda2c9945f83ff589395d3d18bd60b3e2c9c9e1793e6af29ea55",
+    "G_diag_bitwise_output_and_state": true,
+    "A_V_bitwise": true,
+    "cross_algorithm": [
+      {
+        "variant": "N",
+        "nrms": 0.0028829306829720736
+      },
+      {
+        "variant": "N",
+        "nrms": 0.0005244764033704996
+      },
+      {
+        "variant": "A",
+        "nrms": 0.002993541769683361
+      },
+      {
+        "variant": "A",
+        "nrms": 0.0005261250771582127
+      },
+      {
+        "variant": "V",
+        "nrms": 0.002993541769683361
+      },
+      {
+        "variant": "V",
+        "nrms": 0.0005261250771582127
+      }
+    ],
+    "workspace_growth_main": 0,
+    "prepared_prefix": true
+  },
+  {
+    "length": 8192,
+    "capture": "/workspace/research/kda_system/build/runs/prefill_full_ablation_20261222_run0/load0/captures/l0_s4/prefill.pt",
+    "capture_sha256": "32f5237a2d85779c32b9a29c80fb6d6e850dbfe7c1c058eed3f4c141c13d9ea8",
+    "G_diag_bitwise_output_and_state": true,
+    "A_V_bitwise": true,
+    "cross_algorithm": [
+      {
+        "variant": "N",
+        "nrms": 0.0029028281569480896
+      },
+      {
+        "variant": "N",
+        "nrms": 0.0004480788775254041
+      },
+      {
+        "variant": "A",
+        "nrms": 0.0029950744938105345
+      },
+      {
+        "variant": "A",
+        "nrms": 0.00045034009963274
+      },
+      {
+        "variant": "V",
+        "nrms": 0.0029950744938105345
+      },
+      {
+        "variant": "V",
+        "nrms": 0.00045034009963274
+      }
+    ],
+    "workspace_growth_main": 0,
+    "prepared_prefix": true
+  },
+  {
+    "length": 16384,
+    "capture": "/workspace/research/kda_system/build/runs/prefill_full_ablation_20261222_run0/load0/captures/l0_s5/prefill.pt",
+    "capture_sha256": "edbf6e03b21a9af1202b1c5a27ac1b963807344724ba49143a1f39c0bcf9791e",
+    "G_diag_bitwise_output_and_state": true,
+    "A_V_bitwise": true,
+    "cross_algorithm": [
+      {
+        "variant": "N",
+        "nrms": 0.002905926201492548
+      },
+      {
+        "variant": "N",
+        "nrms": 0.00041073423926718533
+      },
+      {
+        "variant": "A",
+        "nrms": 0.0029918637592345476
+      },
+      {
+        "variant": "A",
+        "nrms": 0.0004024633963126689
+      },
+      {
+        "variant": "V",
+        "nrms": 0.0029918637592345476
+      },
+      {
+        "variant": "V",
+        "nrms": 0.0004024633963126689
+      }
+    ],
+    "workspace_growth_main": 0,
+    "prepared_prefix": true
+  },
+  {
+    "length": 32768,
+    "capture": "/workspace/research/kda_system/build/runs/prefill_full_ablation_20261222_run0/load0/captures/l0_s6/prefill.pt",
+    "capture_sha256": "bf7e43e3b79d7a13741201ccb5ade87917a3301885e54f3dc7b38d4cbc881287",
+    "G_diag_bitwise_output_and_state": true,
+    "A_V_bitwise": true,
+    "cross_algorithm": [
+      {
+        "variant": "N",
+        "nrms": 0.002880113199353218
+      },
+      {
+        "variant": "N",
+        "nrms": 0.00037872479879297316
+      },
+      {
+        "variant": "A",
+        "nrms": 0.0029544865246862173
+      },
+      {
+        "variant": "A",
+        "nrms": 0.00039422346162609756
+      },
+      {
+        "variant": "V",
+        "nrms": 0.0029544865246862173
+      },
+      {
+        "variant": "V",
+        "nrms": 0.00039422346162609756
+      }
+    ],
+    "workspace_growth_main": 0,
+    "prepared_prefix": true
+  }
+]

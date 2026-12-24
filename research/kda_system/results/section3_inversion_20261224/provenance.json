@@ -1,0 +1,997 @@
+{
+  "complete": true,
+  "source_commit": "d65258c665",
+  "cpu_plan": {
+    "cores": 64,
+    "worker_order": "interleaved",
+    "worker_cpus": [
+      88,
+      48,
+      89,
+      49,
+      90,
+      50,
+      91,
+      51,
+      92,
+      52,
+      93,
+      53,
+      94,
+      54,
+      95,
+      55,
+      96,
+      56,
+      97,
+      57,
+      98,
+      58,
+      99,
+      59,
+      100,
+      60,
+      101,
+      61,
+      102,
+      62,
+      103,
+      63,
+      104,
+      64,
+      105,
+      65,
+      106,
+      66,
+      107,
+      67,
+      108,
+      68,
+      109,
+      69,
+      110,
+      70,
+      111,
+      71,
+      112,
+      72,
+      113,
+      73,
+      114,
+      74,
+      115,
+      75,
+      116,
+      76,
+      117,
+      77,
+      118,
+      78,
+      119,
+      79
+    ],
+    "physical_group_counts": [
+      0,
+      32,
+      32
+    ],
+    "support_cpus": [
+      36,
+      37,
+      38,
+      39
+    ],
+    "client_cpu": 39,
+    "sampler_cpu": 38,
+    "reserve": "36-39,48-79,88-119,156-159,168-199,208-239",
+    "housekeeping": "0-35,120-155",
+    "physical_groups": [
+      [
+        0,
+        39
+      ],
+      [
+        40,
+        79
+      ],
+      [
+        80,
+        119
+      ]
+    ],
+    "os_numa_nodes": 1,
+    "topology_basis": "Physical groups provided by user; OS exposes one NUMA node",
+    "smt_sibling_offset": 120,
+    "maximum_compute_per_group": 32
+  },
+  "mxcsr_before": [
+    [
+      88,
+      1,
+      40930,
+      64
+    ],
+    [
+      48,
+      1,
+      40896,
+      64
+    ],
+    [
+      89,
+      1,
+      40896,
+      64
+    ],
+    [
+      49,
+      1,
+      40896,
+      64
+    ],
+    [
+      90,
+      1,
+      40896,
+      64
+    ],
+    [
+      50,
+      1,
+      40896,
+      64
+    ],
+    [
+      91,
+      1,
+      40896,
+      64
+    ],
+    [
+      51,
+      1,
+      40896,
+      64
+    ],
+    [
+      92,
+      1,
+      40896,
+      64
+    ],
+    [
+      52,
+      1,
+      40896,
+      64
+    ],
+    [
+      93,
+      1,
+      40896,
+      64
+    ],
+    [
+      53,
+      1,
+      40896,
+      64
+    ],
+    [
+      94,
+      1,
+      40896,
+      64
+    ],
+    [
+      54,
+      1,
+      40896,
+      64
+    ],
+    [
+      95,
+      1,
+      40896,
+      64
+    ],
+    [
+      55,
+      1,
+      40896,
+      64
+    ],
+    [
+      96,
+      1,
+      40896,
+      64
+    ],
+    [
+      56,
+      1,
+      40896,
+      64
+    ],
+    [
+      97,
+      1,
+      40896,
+      64
+    ],
+    [
+      57,
+      1,
+      40896,
+      64
+    ],
+    [
+      98,
+      1,
+      40896,
+      64
+    ],
+    [
+      58,
+      1,
+      40896,
+      64
+    ],
+    [
+      99,
+      1,
+      40896,
+      64
+    ],
+    [
+      59,
+      1,
+      40896,
+      64
+    ],
+    [
+      100,
+      1,
+      40896,
+      64
+    ],
+    [
+      60,
+      1,
+      40896,
+      64
+    ],
+    [
+      101,
+      1,
+      40896,
+      64
+    ],
+    [
+      61,
+      1,
+      40896,
+      64
+    ],
+    [
+      102,
+      1,
+      40896,
+      64
+    ],
+    [
+      62,
+      1,
+      40896,
+      64
+    ],
+    [
+      103,
+      1,
+      40896,
+      64
+    ],
+    [
+      63,
+      1,
+      40896,
+      64
+    ],
+    [
+      104,
+      1,
+      40896,
+      64
+    ],
+    [
+      64,
+      1,
+      40896,
+      64
+    ],
+    [
+      105,
+      1,
+      40896,
+      64
+    ],
+    [
+      65,
+      1,
+      40896,
+      64
+    ],
+    [
+      106,
+      1,
+      40896,
+      64
+    ],
+    [
+      66,
+      1,
+      40896,
+      64
+    ],
+    [
+      107,
+      1,
+      40896,
+      64
+    ],
+    [
+      67,
+      1,
+      40896,
+      64
+    ],
+    [
+      108,
+      1,
+      40896,
+      64
+    ],
+    [
+      68,
+      1,
+      40896,
+      64
+    ],
+    [
+      109,
+      1,
+      40896,
+      64
+    ],
+    [
+      69,
+      1,
+      40896,
+      64
+    ],
+    [
+      110,
+      1,
+      40896,
+      64
+    ],
+    [
+      70,
+      1,
+      40896,
+      64
+    ],
+    [
+      111,
+      1,
+      40896,
+      64
+    ],
+    [
+      71,
+      1,
+      40896,
+      64
+    ],
+    [
+      112,
+      1,
+      40896,
+      64
+    ],
+    [
+      72,
+      1,
+      40896,
+      64
+    ],
+    [
+      113,
+      1,
+      40896,
+      64
+    ],
+    [
+      73,
+      1,
+      40896,
+      64
+    ],
+    [
+      114,
+      1,
+      40896,
+      64
+    ],
+    [
+      74,
+      1,
+      40896,
+      64
+    ],
+    [
+      115,
+      1,
+      40896,
+      64
+    ],
+    [
+      75,
+      1,
+      40896,
+      64
+    ],
+    [
+      116,
+      1,
+      40896,
+      64
+    ],
+    [
+      76,
+      1,
+      40896,
+      64
+    ],
+    [
+      117,
+      1,
+      40896,
+      64
+    ],
+    [
+      77,
+      1,
+      40896,
+      64
+    ],
+    [
+      118,
+      1,
+      40896,
+      64
+    ],
+    [
+      78,
+      1,
+      40896,
+      64
+    ],
+    [
+      119,
+      1,
+      40896,
+      64
+    ],
+    [
+      79,
+      1,
+      40896,
+      64
+    ]
+  ],
+  "mxcsr_after": [
+    [
+      88,
+      1,
+      40946,
+      64
+    ],
+    [
+      48,
+      1,
+      40944,
+      64
+    ],
+    [
+      89,
+      1,
+      40944,
+      64
+    ],
+    [
+      49,
+      1,
+      40944,
+      64
+    ],
+    [
+      90,
+      1,
+      40944,
+      64
+    ],
+    [
+      50,
+      1,
+      40944,
+      64
+    ],
+    [
+      91,
+      1,
+      40944,
+      64
+    ],
+    [
+      51,
+      1,
+      40944,
+      64
+    ],
+    [
+      92,
+      1,
+      40944,
+      64
+    ],
+    [
+      52,
+      1,
+      40944,
+      64
+    ],
+    [
+      93,
+      1,
+      40944,
+      64
+    ],
+    [
+      53,
+      1,
+      40944,
+      64
+    ],
+    [
+      94,
+      1,
+      40944,
+      64
+    ],
+    [
+      54,
+      1,
+      40944,
+      64
+    ],
+    [
+      95,
+      1,
+      40944,
+      64
+    ],
+    [
+      55,
+      1,
+      40944,
+      64
+    ],
+    [
+      96,
+      1,
+      40944,
+      64
+    ],
+    [
+      56,
+      1,
+      40944,
+      64
+    ],
+    [
+      97,
+      1,
+      40944,
+      64
+    ],
+    [
+      57,
+      1,
+      40944,
+      64
+    ],
+    [
+      98,
+      1,
+      40944,
+      64
+    ],
+    [
+      58,
+      1,
+      40944,
+      64
+    ],
+    [
+      99,
+      1,
+      40944,
+      64
+    ],
+    [
+      59,
+      1,
+      40944,
+      64
+    ],
+    [
+      100,
+      1,
+      40944,
+      64
+    ],
+    [
+      60,
+      1,
+      40944,
+      64
+    ],
+    [
+      101,
+      1,
+      40944,
+      64
+    ],
+    [
+      61,
+      1,
+      40944,
+      64
+    ],
+    [
+      102,
+      1,
+      40944,
+      64
+    ],
+    [
+      62,
+      1,
+      40944,
+      64
+    ],
+    [
+      103,
+      1,
+      40944,
+      64
+    ],
+    [
+      63,
+      1,
+      40944,
+      64
+    ],
+    [
+      104,
+      1,
+      40944,
+      64
+    ],
+    [
+      64,
+      1,
+      40944,
+      64
+    ],
+    [
+      105,
+      1,
+      40944,
+      64
+    ],
+    [
+      65,
+      1,
+      40944,
+      64
+    ],
+    [
+      106,
+      1,
+      40944,
+      64
+    ],
+    [
+      66,
+      1,
+      40944,
+      64
+    ],
+    [
+      107,
+      1,
+      40944,
+      64
+    ],
+    [
+      67,
+      1,
+      40944,
+      64
+    ],
+    [
+      108,
+      1,
+      40944,
+      64
+    ],
+    [
+      68,
+      1,
+      40944,
+      64
+    ],
+    [
+      109,
+      1,
+      40944,
+      64
+    ],
+    [
+      69,
+      1,
+      40944,
+      64
+    ],
+    [
+      110,
+      1,
+      40944,
+      64
+    ],
+    [
+      70,
+      1,
+      40944,
+      64
+    ],
+    [
+      111,
+      1,
+      40944,
+      64
+    ],
+    [
+      71,
+      1,
+      40944,
+      64
+    ],
+    [
+      112,
+      1,
+      40944,
+      64
+    ],
+    [
+      72,
+      1,
+      40944,
+      64
+    ],
+    [
+      113,
+      1,
+      40944,
+      64
+    ],
+    [
+      73,
+      1,
+      40944,
+      64
+    ],
+    [
+      114,
+      1,
+      40944,
+      64
+    ],
+    [
+      74,
+      1,
+      40944,
+      64
+    ],
+    [
+      115,
+      1,
+      40944,
+      64
+    ],
+    [
+      75,
+      1,
+      40944,
+      64
+    ],
+    [
+      116,
+      1,
+      40944,
+      64
+    ],
+    [
+      76,
+      1,
+      40944,
+      64
+    ],
+    [
+      117,
+      1,
+      40944,
+      64
+    ],
+    [
+      77,
+      1,
+      40944,
+      64
+    ],
+    [
+      118,
+      1,
+      40944,
+      64
+    ],
+    [
+      78,
+      1,
+      40944,
+      64
+    ],
+    [
+      119,
+      1,
+      40944,
+      64
+    ],
+    [
+      79,
+      1,
+      40944,
+      64
+    ]
+  ],
+  "FTZ_DAZ_RNE": true,
+  "model_loads": 0,
+  "build_manifest": {
+    "torch": "2.14.0+cpu",
+    "libraries": {
+      "kda_section3_gpu": {
+        "binary": "/workspace/research/kda_system/build/native/section3_diag/kda_section3_gpu/kda_section3_gpu.so",
+        "binary_sha256": "ab9f4dc4453b8681e58bd889c7ee7597abd10387746c0c820316dc23a0f28249",
+        "flags": [
+          "-O3",
+          "-march=native",
+          "-DCPU_CAPABILITY_AVX512",
+          "-fopenmp",
+          "-DAMX_SECTION3_DIAG",
+          "-Dkda_paper_gpu_v7=kda_section3_gpu"
+        ],
+        "source_sha256": "d47380ef4eb92ef7b5dcbb08e4b97ed8553a1c920666d7a14b58c3b271a0c46c"
+      },
+      "kda_section3_private": {
+        "binary": "/workspace/research/kda_system/build/native/section3_diag/kda_section3_private/kda_section3_private.so",
+        "binary_sha256": "9b16c3fd87410b469c0a7868a6e5809e445328f3f5cc55394882b8a5cfd6e880",
+        "flags": [
+          "-O3",
+          "-march=native",
+          "-DCPU_CAPABILITY_AVX512",
+          "-fopenmp",
+          "-std=c++20",
+          "-DAMX_KDA_SCRATCH_AUDIT",
+          "-DAMX_SECTION3_DIAG"
+        ],
+        "source_sha256": "0f0070b64412b82b91213c2968c06ae216ec63c706af2e868aa5f6c85e1ae7b1"
+      },
+      "kda_section3_tools": {
+        "binary": "/workspace/research/kda_system/build/native/section3_diag/kda_section3_tools/kda_section3_tools.so",
+        "binary_sha256": "13437d9f8ecca7fc08878f681a2fc51703c2de7cd3f83c09ee9eb91ae1d3f2ec",
+        "flags": [
+          "-O3",
+          "-march=native",
+          "-DCPU_CAPABILITY_AVX512",
+          "-fopenmp"
+        ],
+        "source_sha256": "a5757daceb7806c24b4dafb550e1f6b2389ca234938f2a54bddee720637d62a5"
+      }
+    },
+    "sources": {
+      "build_section3.py": "1a23971fe75311105ccb325efeace64ecef3169805f977327782f18b450d07d3",
+      "graph.cpp": "c8689ace4a4c8ef12e11d17177a4f94ffc3147d75d49816ea148246ba5a29d40",
+      "prefill_core.inc": "d6beb186d65c430d30f0d8a519c37e27946aeb6aa0d6871d56d71391a19a64e4",
+      "affinity_probe.cpp": "1d1d05f6309eec95ff8fa38f651fc2d2f12f9a5f3152782e43cd008e4f5f0413",
+      "float_env.cpp": "9af093bc420c198be92656873785da00ec8e5fd1fba85182710c13104f376828",
+      "cache_helpers.inc": "08d524cf6198eb61febb3fd34bb124eb51a655f5f8682b06b12023b400cf59b7",
+      "decode_projection.cpp": "3a2eef13f541a2cc5d5a39c2a3d565d95c8aafe862c674bc9c5a37e7647250ff",
+      "reference.cpp": "9604e9756dc527735c2a5858797083a0b5d8468c8d848cd7f14d07a5e343692f",
+      "gpu_baseline.cpp": "d47380ef4eb92ef7b5dcbb08e4b97ed8553a1c920666d7a14b58c3b271a0c46c",
+      "build.py": "5db4196a26f1437cefd1d4f888350472853c8a581697649a68adfcb2d0466686",
+      "activation_pool.cpp": "c5d2a618b9f1435ad57e904364fed51eee8d4530deddd43eaaa1bd1169cb6741",
+      "affinity.cpp": "4fb608f9d8ccff5aa9fd8fac6d5081e257e54c56c1b49fd5c68cf58da5b5361c",
+      "section3_scratch.inc": "b6f9ee6fdf4b06383a8253f6292c0c7a23a8b2e67c31d706933b3adaa0b80a78",
+      "prefill_ablation.inc": "4bba1ee5b4bfad256061dd6a09855eaee05852d4a0d2eab8b5f26f3a680990dc",
+      "short_conv_fused.cpp": "c468e5ce5c9ab03d493405f5bc2cb7611fdeaefecb54f10beb15bb81cebac8d6",
+      "section3_tools.cpp": "a5757daceb7806c24b4dafb550e1f6b2389ca234938f2a54bddee720637d62a5",
+      "prefill_private.cpp": "0f0070b64412b82b91213c2968c06ae216ec63c706af2e868aa5f6c85e1ae7b1",
+      "prefill_shared.cpp": "f0970e71da0e3714bf5fc05d0c0698fd0b7113b3e3846ef4ae0aa16c15dc58d0",
+      "build_llama_cpp.py": "a7171269b084bb35992197092beb5c8fa282bc91cfaae05e575068561d54129b",
+      "short_conv.cpp": "0b5e3afb3dad0180651b83c7d761f5e7cb9a66f939dcc9cac5e729a3a3fcc91e",
+      "llama_cpp.cpp": "d898f9bbb3a2d235401e536526efea0970d4a03073c3a42d9d8f8f028293461a",
+      "prefill_c64.cpp": "80d592dd01cf7943363c8a67863a6b6e1aff53986e0fb48f1e5c3121d8974f79",
+      "decode.cpp": "2d31376553591f80f3ca5d226401bbfa13ae4ac73d04e11a7d59cc8143143c8e",
+      "build_moe.py": "f9ebae3f1bb79c4a7dc44edb43e8f252c6eb39a4e59be2942ebc276d0c4e32e6"
+    }
+  },
+  "binary_sha256": {
+    "/workspace/research/kda_system/build/native/kda_paper_gpu_v7_audit/kda_paper_gpu_v7_audit.so": "810e70e69515742dbeb725ab705e6b1c2f104431d8d43f33a877697ac8995348",
+    "/workspace/research/kda_system/build/native/section3_diag/kda_section3_gpu/kda_section3_gpu.so": "ab9f4dc4453b8681e58bd889c7ee7597abd10387746c0c820316dc23a0f28249",
+    "/workspace/research/kda_system/build/native/section3_diag/kda_section3_private/kda_section3_private.so": "9b16c3fd87410b469c0a7868a6e5809e445328f3f5cc55394882b8a5cfd6e880",
+    "/workspace/research/kda_system/build/native/section3_diag/kda_section3_tools/kda_section3_tools.so": "13437d9f8ecca7fc08878f681a2fc51703c2de7cd3f83c09ee9eb91ae1d3f2ec",
+    "/workspace/research/kda_system/build/native/kda_short_conv_fused_v2_20261128/kda_short_conv_fused_v2_20261128.so": "d74456353f145933eaf19befff6df5d41b5fc10141892e8d8cc6e40546a6694a",
+    "/workspace/research/kda_system/build/native/kda_float_env/kda_float_env.so": "fe7be8ea2a129f6565d833e81afaae4f26a18a133cec555e055078196a9bf67b"
+  },
+  "runner_sha256": "2db741f1504538a51317ff754174f61cfef94baf3138a542d418e3d24ddca443",
+  "config": {
+    "question": "Section3: quantify current V7 G compute/memory staging, audit actual linear/private scratch and PMU or G/N slope fallback; no Section5 reruns",
+    "source_commit": "d65258c665",
+    "cores": 64,
+    "worker_order": "interleaved",
+    "lengths": [
+      1024,
+      2048,
+      4096,
+      8192,
+      16384,
+      32768
+    ],
+    "capture_paths": {
+      "1024": "/workspace/research/kda_system/build/runs/prefill_full_ablation_20261222_run0/load0/captures/l0_s1/prefill.pt",
+      "2048": "/workspace/research/kda_system/build/runs/prefill_full_ablation_20261222_run0/load0/captures/l0_s2/prefill.pt",
+      "4096": "/workspace/research/kda_system/build/runs/prefill_full_ablation_20261222_run0/load0/captures/l0_s3/prefill.pt",
+      "8192": "/workspace/research/kda_system/build/runs/prefill_full_ablation_20261222_run0/load0/captures/l0_s4/prefill.pt",
+      "16384": "/workspace/research/kda_system/build/runs/prefill_full_ablation_20261222_run0/load0/captures/l0_s5/prefill.pt",
+      "32768": "/workspace/research/kda_system/build/runs/prefill_full_ablation_20261222_run0/load0/captures/l0_s6/prefill.pt"
+    },
+    "created_unix": 1798087881.495,
+    "sampling": "3 G/diag/G pairs per required length; 2K allocation only; 3 fixed PMU or N fallback samples, fixed warmup2; optional STREAM warmup2+main10",
+    "stop_when": "Five stage points and six allocation points + permission-limited PMU/fallback, brief STREAM and arithmetic audit complete; no automatic reruns",
+    "time_budget_seconds": 900
+  },
+  "main_stage_calls": 45,
+  "sampling": "3 A/C/A per length, no extra barriers; no discarded samples/reloads",
+  "timer": "C++ run_out, validation/output.zero/real dispatch included; common upstream conv/gate/prefix and state/input reset excluded",
+  "cache_policy": "same-input replay; overwrite QKV/gate/beta/prefix outside every call, persistent warm scratch; no artificial cold_all",
+  "attribution": "Each s4/s5 original parallel wall interval apportioned using summed worker CLOCK_THREAD_CPUTIME_ID; setup/teardown cost proportionally included, not independently measured substage wall clocks",
+  "stage_representative": "actual median-total diagnostic sample; its components sum exactly",
+  "instrumentation_all_accepted": true,
+  "workspace_growth_main": 0,
+  "start_end_unix": [
+    1798087881.495,
+    1798088030.5875773
+  ]
+}

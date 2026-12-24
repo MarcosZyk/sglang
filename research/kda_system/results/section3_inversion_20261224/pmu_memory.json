@@ -1,0 +1,73 @@
+{
+  "pmu_available": false,
+  "events": [],
+  "errors": [
+    "perf_event_open: Operation not permitted (errno=1)"
+  ],
+  "imc_available": false,
+  "perf_event_paranoid": "-1",
+  "imc_devices": [
+    {
+      "device": "uncore_imc_0",
+      "type": "270",
+      "aliases": {}
+    },
+    {
+      "device": "uncore_imc_1",
+      "type": "271",
+      "aliases": {}
+    },
+    {
+      "device": "uncore_imc_10",
+      "type": "280",
+      "aliases": {}
+    },
+    {
+      "device": "uncore_imc_11",
+      "type": "281",
+      "aliases": {}
+    },
+    {
+      "device": "uncore_imc_2",
+      "type": "272",
+      "aliases": {}
+    },
+    {
+      "device": "uncore_imc_3",
+      "type": "273",
+      "aliases": {}
+    },
+    {
+      "device": "uncore_imc_4",
+      "type": "274",
+      "aliases": {}
+    },
+    {
+      "device": "uncore_imc_5",
+      "type": "275",
+      "aliases": {}
+    },
+    {
+      "device": "uncore_imc_6",
+      "type": "276",
+      "aliases": {}
+    },
+    {
+      "device": "uncore_imc_7",
+      "type": "277",
+      "aliases": {}
+    },
+    {
+      "device": "uncore_imc_8",
+      "type": "278",
+      "aliases": {}
+    },
+    {
+      "device": "uncore_imc_9",
+      "type": "279",
+      "aliases": {}
+    }
+  ],
+  "imc_reason": "No usable exposed cas_count_read/write aliases; no undocumented raw IMC encoding guessed.",
+  "L2_reason": "No validated model-specific L2 PMU encoding selected."
+}

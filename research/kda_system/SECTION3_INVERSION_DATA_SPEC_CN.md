@@ -7,6 +7,8 @@
 - **遵循最小化与干净口径**：严格遵守 [EXPERIMENT_STANDARD_CN.md](EXPERIMENT_STANDARD_CN.md) 与 [METRIC_CONTRACT.md](METRIC_CONTRACT.md)（Docker、P64/interleaved、SMT 兄弟预留、统一 64-worker `FTZ/DAZ 0x8040`、零主计时扩容、不覆盖既有生产 `.so`）。
 - **替换历史过期口径**：此前旧版稿件在 §3.1/§3.2 中曾引用旧 V6 基线（8K `27.25 ms`）的内部阶段拆分，现已因基线更新为干净 V7（8K `~22.5 ms`）而移除；本文档旨在用最新干净代码补齐 §3.1（Compute Tax）与 §3.2（Memory Tax）的直接实证。
 
+**2026-12-24 实测补充**：[最新结果与论文使用范围](results/section3_inversion_20261224/REPORT_CN.md)已完成。8K G=22.431 ms，计算税归因占12.60%、Stage1时间倍率1.303×；理论FLOPs倍率不能当作实测时间倍率。G Work与本清单预期精确一致，但当前A/V scratch实测392/344 KiB/worker，应替换下文旧456/376.5数字；2K Work已超过128 MiB聚合L2。容器PMU被EPERM拒绝，按下文降级方案交付；未测DDR5流量、未观察明显缓存阈值跳变，不把Scan+Out全部算作纯内存税。STREAM-style逻辑带宽590.88 GB/s，8K常规矩阵/求解FLOPs占比精确2.4994%。原清单保留原始需求，具体测量定义及全部原始样本以结果报告为准。
+
 ---
 
 ## 一、已由 Section 5 / Appendix 覆盖的数据（无需重测，直接复用）

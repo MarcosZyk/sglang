@@ -1,0 +1,17 @@
+{
+  "archive": "raw_context.tar.gz",
+  "bytes": 619887,
+  "sha256": "9ff0856a89505112148e26275c71e39eae926ed64352893ba1eb94cdecc3903f",
+  "entries": [
+    "client.pid",
+    "helper.log",
+    "isolation/STOP",
+    "isolation/audits.jsonl",
+    "isolation/events.jsonl",
+    "isolation/plan.json",
+    "isolation/ready.json",
+    "isolation/restored.json",
+    "isolation/snapshot.json"
+  ],
+  "contains_tensors": false
+}

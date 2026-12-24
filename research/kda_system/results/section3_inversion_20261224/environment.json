@@ -1,0 +1,21 @@
+{
+  "bench_container": "amx-a3b-bench-isolated",
+  "bench_container_id": "60a501b027bc9a4980760bcd65d9b41eb5a2868e728e867159c47587d3e63c95",
+  "docker_image": "sha256:803a155b27835721da96406a79bd12be027adb72eefacf7e2262a21239504503",
+  "container_user": "1458538:495",
+  "base_commit": "d65258c6654014818dda6624abfaab95bdd1b986",
+  "original_G_binary_sha256": "810e70e69515742dbeb725ab705e6b1c2f104431d8d43f33a877697ac8995348",
+  "production_prefill_paper_binary_sha256": "850fbbe47bcb76a2be1d24b0d407aad13cf05c195a9d9d82b7406b29fadc9c5b",
+  "sysfs_cache": {
+    "cpu": 88,
+    "L2_KiB": 2048,
+    "L3_KiB": 516096,
+    "L3_shared_cpu_list": "0-239"
+  },
+  "post_run_containers": {
+    "bench": "running, cpuset restored",
+    "other_containers": "amx-a3b-bench and amx-explore running after restoration",
+    "isolation_helper": "exited and removed"
+  },
+  "all_project_execution": "Docker"
+}

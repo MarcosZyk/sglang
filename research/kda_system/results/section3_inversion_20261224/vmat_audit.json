@@ -1,0 +1,530 @@
+[
+  {
+    "length": 1024,
+    "Work": {
+      "qn": {
+        "constructed_bytes": 8388608,
+        "capacity_bytes": 8388608
+      },
+      "kn": {
+        "constructed_bytes": 8388608,
+        "capacity_bytes": 8388608
+      },
+      "U": {
+        "constructed_bytes": 8388608,
+        "capacity_bytes": 8388608
+      },
+      "Z": {
+        "constructed_bytes": 8388608,
+        "capacity_bytes": 8388608
+      },
+      "Kend": {
+        "constructed_bytes": 8388608,
+        "capacity_bytes": 8388608
+      },
+      "delta": {
+        "constructed_bytes": 8388608,
+        "capacity_bytes": 8388608
+      },
+      "F": {
+        "constructed_bytes": 4194304,
+        "capacity_bytes": 4194304
+      },
+      "inv": {
+        "constructed_bytes": 4194304,
+        "capacity_bytes": 4194304
+      },
+      "diag": {
+        "constructed_bytes": 2097152,
+        "capacity_bytes": 2097152
+      },
+      "snap": {
+        "constructed_bytes": 16777216,
+        "capacity_bytes": 16777216
+      },
+      "owned_prefix": {
+        "constructed_bytes": 0,
+        "capacity_bytes": 0
+      }
+    },
+    "work_constructed_bytes": 77594624,
+    "work_capacity_bytes": 77594624,
+    "initialized_bytes_cumulative": 77594624,
+    "external_prefix_bytes": 16777216,
+    "scratch": {
+      "N": {
+        "active_workers": 32,
+        "per_worker_data_bytes": 583168,
+        "prepared_bytes": 74240,
+        "prep_bytes": 114688,
+        "row_bytes": 163840,
+        "reference_bytes": 230400,
+        "per_worker_object_bytes": 432,
+        "total_data_bytes": 18661376,
+        "total_bytes_including_objects": 18675200
+      },
+      "A": {
+        "active_workers": 32,
+        "per_worker_data_bytes": 401408,
+        "prepared_bytes": 249856,
+        "prep_bytes": 53248,
+        "row_bytes": 98304,
+        "reference_bytes": 0,
+        "per_worker_object_bytes": 240,
+        "total_data_bytes": 12845056,
+        "total_bytes_including_objects": 12852736
+      },
+      "V": {
+        "active_workers": 64,
+        "per_worker_data_bytes": 352256,
+        "prepared_bytes": 249856,
+        "prep_bytes": 53248,
+        "row_bytes": 49152,
+        "reference_bytes": 0,
+        "per_worker_object_bytes": 240,
+        "total_data_bytes": 22544384,
+        "total_bytes_including_objects": 22559744
+      }
+    }
+  },
+  {
+    "length": 2048,
+    "Work": {
+      "qn": {
+        "constructed_bytes": 16777216,
+        "capacity_bytes": 16777216
+      },
+      "kn": {
+        "constructed_bytes": 16777216,
+        "capacity_bytes": 16777216
+      },
+      "U": {
+        "constructed_bytes": 16777216,
+        "capacity_bytes": 16777216
+      },
+      "Z": {
+        "constructed_bytes": 16777216,
+        "capacity_bytes": 16777216
+      },
+      "Kend": {
+        "constructed_bytes": 16777216,
+        "capacity_bytes": 16777216
+      },
+      "delta": {
+        "constructed_bytes": 16777216,
+        "capacity_bytes": 16777216
+      },
+      "F": {
+        "constructed_bytes": 8388608,
+        "capacity_bytes": 8388608
+      },
+      "inv": {
+        "constructed_bytes": 8388608,
+        "capacity_bytes": 8388608
+      },
+      "diag": {
+        "constructed_bytes": 4194304,
+        "capacity_bytes": 4194304
+      },
+      "snap": {
+        "constructed_bytes": 33554432,
+        "capacity_bytes": 33554432
+      },
+      "owned_prefix": {
+        "constructed_bytes": 0,
+        "capacity_bytes": 0
+      }
+    },
+    "work_constructed_bytes": 155189248,
+    "work_capacity_bytes": 155189248,
+    "initialized_bytes_cumulative": 155189248,
+    "external_prefix_bytes": 33554432,
+    "scratch": {
+      "N": {
+        "active_workers": 32,
+        "per_worker_data_bytes": 583168,
+        "prepared_bytes": 74240,
+        "prep_bytes": 114688,
+        "row_bytes": 163840,
+        "reference_bytes": 230400,
+        "per_worker_object_bytes": 432,
+        "total_data_bytes": 18661376,
+        "total_bytes_including_objects": 18675200
+      },
+      "A": {
+        "active_workers": 32,
+        "per_worker_data_bytes": 401408,
+        "prepared_bytes": 249856,
+        "prep_bytes": 53248,
+        "row_bytes": 98304,
+        "reference_bytes": 0,
+        "per_worker_object_bytes": 240,
+        "total_data_bytes": 12845056,
+        "total_bytes_including_objects": 12852736
+      },
+      "V": {
+        "active_workers": 64,
+        "per_worker_data_bytes": 352256,
+        "prepared_bytes": 249856,
+        "prep_bytes": 53248,
+        "row_bytes": 49152,
+        "reference_bytes": 0,
+        "per_worker_object_bytes": 240,
+        "total_data_bytes": 22544384,
+        "total_bytes_including_objects": 22559744
+      }
+    }
+  },
+  {
+    "length": 4096,
+    "Work": {
+      "qn": {
+        "constructed_bytes": 33554432,
+        "capacity_bytes": 33554432
+      },
+      "kn": {
+        "constructed_bytes": 33554432,
+        "capacity_bytes": 33554432
+      },
+      "U": {
+        "constructed_bytes": 33554432,
+        "capacity_bytes": 33554432
+      },
+      "Z": {
+        "constructed_bytes": 33554432,
+        "capacity_bytes": 33554432
+      },
+      "Kend": {
+        "constructed_bytes": 33554432,
+        "capacity_bytes": 33554432
+      },
+      "delta": {
+        "constructed_bytes": 33554432,
+        "capacity_bytes": 33554432
+      },
+      "F": {
+        "constructed_bytes": 16777216,
+        "capacity_bytes": 16777216
+      },
+      "inv": {
+        "constructed_bytes": 16777216,
+        "capacity_bytes": 16777216
+      },
+      "diag": {
+        "constructed_bytes": 8388608,
+        "capacity_bytes": 8388608
+      },
+      "snap": {
+        "constructed_bytes": 67108864,
+        "capacity_bytes": 67108864
+      },
+      "owned_prefix": {
+        "constructed_bytes": 0,
+        "capacity_bytes": 0
+      }
+    },
+    "work_constructed_bytes": 310378496,
+    "work_capacity_bytes": 310378496,
+    "initialized_bytes_cumulative": 310378496,
+    "external_prefix_bytes": 67108864,
+    "scratch": {
+      "N": {
+        "active_workers": 32,
+        "per_worker_data_bytes": 583168,
+        "prepared_bytes": 74240,
+        "prep_bytes": 114688,
+        "row_bytes": 163840,
+        "reference_bytes": 230400,
+        "per_worker_object_bytes": 432,
+        "total_data_bytes": 18661376,
+        "total_bytes_including_objects": 18675200
+      },
+      "A": {
+        "active_workers": 32,
+        "per_worker_data_bytes": 401408,
+        "prepared_bytes": 249856,
+        "prep_bytes": 53248,
+        "row_bytes": 98304,
+        "reference_bytes": 0,
+        "per_worker_object_bytes": 240,
+        "total_data_bytes": 12845056,
+        "total_bytes_including_objects": 12852736
+      },
+      "V": {
+        "active_workers": 64,
+        "per_worker_data_bytes": 352256,
+        "prepared_bytes": 249856,
+        "prep_bytes": 53248,
+        "row_bytes": 49152,
+        "reference_bytes": 0,
+        "per_worker_object_bytes": 240,
+        "total_data_bytes": 22544384,
+        "total_bytes_including_objects": 22559744
+      }
+    }
+  },
+  {
+    "length": 8192,
+    "Work": {
+      "qn": {
+        "constructed_bytes": 67108864,
+        "capacity_bytes": 67108864
+      },
+      "kn": {
+        "constructed_bytes": 67108864,
+        "capacity_bytes": 67108864
+      },
+      "U": {
+        "constructed_bytes": 67108864,
+        "capacity_bytes": 67108864
+      },
+      "Z": {
+        "constructed_bytes": 67108864,
+        "capacity_bytes": 67108864
+      },
+      "Kend": {
+        "constructed_bytes": 67108864,
+        "capacity_bytes": 67108864
+      },
+      "delta": {
+        "constructed_bytes": 67108864,
+        "capacity_bytes": 67108864
+      },
+      "F": {
+        "constructed_bytes": 33554432,
+        "capacity_bytes": 33554432
+      },
+      "inv": {
+        "constructed_bytes": 33554432,
+        "capacity_bytes": 33554432
+      },
+      "diag": {
+        "constructed_bytes": 16777216,
+        "capacity_bytes": 16777216
+      },
+      "snap": {
+        "constructed_bytes": 134217728,
+        "capacity_bytes": 134217728
+      },
+      "owned_prefix": {
+        "constructed_bytes": 0,
+        "capacity_bytes": 0
+      }
+    },
+    "work_constructed_bytes": 620756992,
+    "work_capacity_bytes": 620756992,
+    "initialized_bytes_cumulative": 620756992,
+    "external_prefix_bytes": 134217728,
+    "scratch": {
+      "N": {
+        "active_workers": 32,
+        "per_worker_data_bytes": 583168,
+        "prepared_bytes": 74240,
+        "prep_bytes": 114688,
+        "row_bytes": 163840,
+        "reference_bytes": 230400,
+        "per_worker_object_bytes": 432,
+        "total_data_bytes": 18661376,
+        "total_bytes_including_objects": 18675200
+      },
+      "A": {
+        "active_workers": 32,
+        "per_worker_data_bytes": 401408,
+        "prepared_bytes": 249856,
+        "prep_bytes": 53248,
+        "row_bytes": 98304,
+        "reference_bytes": 0,
+        "per_worker_object_bytes": 240,
+        "total_data_bytes": 12845056,
+        "total_bytes_including_objects": 12852736
+      },
+      "V": {
+        "active_workers": 64,
+        "per_worker_data_bytes": 352256,
+        "prepared_bytes": 249856,
+        "prep_bytes": 53248,
+        "row_bytes": 49152,
+        "reference_bytes": 0,
+        "per_worker_object_bytes": 240,
+        "total_data_bytes": 22544384,
+        "total_bytes_including_objects": 22559744
+      }
+    }
+  },
+  {
+    "length": 16384,
+    "Work": {
+      "qn": {
+        "constructed_bytes": 134217728,
+        "capacity_bytes": 134217728
+      },
+      "kn": {
+        "constructed_bytes": 134217728,
+        "capacity_bytes": 134217728
+      },
+      "U": {
+        "constructed_bytes": 134217728,
+        "capacity_bytes": 134217728
+      },
+      "Z": {
+        "constructed_bytes": 134217728,
+        "capacity_bytes": 134217728
+      },
+      "Kend": {
+        "constructed_bytes": 134217728,
+        "capacity_bytes": 134217728
+      },
+      "delta": {
+        "constructed_bytes": 134217728,
+        "capacity_bytes": 134217728
+      },
+      "F": {
+        "constructed_bytes": 67108864,
+        "capacity_bytes": 67108864
+      },
+      "inv": {
+        "constructed_bytes": 67108864,
+        "capacity_bytes": 67108864
+      },
+      "diag": {
+        "constructed_bytes": 33554432,
+        "capacity_bytes": 33554432
+      },
+      "snap": {
+        "constructed_bytes": 268435456,
+        "capacity_bytes": 268435456
+      },
+      "owned_prefix": {
+        "constructed_bytes": 0,
+        "capacity_bytes": 0
+      }
+    },
+    "work_constructed_bytes": 1241513984,
+    "work_capacity_bytes": 1241513984,
+    "initialized_bytes_cumulative": 1241513984,
+    "external_prefix_bytes": 268435456,
+    "scratch": {
+      "N": {
+        "active_workers": 32,
+        "per_worker_data_bytes": 583168,
+        "prepared_bytes": 74240,
+        "prep_bytes": 114688,
+        "row_bytes": 163840,
+        "reference_bytes": 230400,
+        "per_worker_object_bytes": 432,
+        "total_data_bytes": 18661376,
+        "total_bytes_including_objects": 18675200
+      },
+      "A": {
+        "active_workers": 32,
+        "per_worker_data_bytes": 401408,
+        "prepared_bytes": 249856,
+        "prep_bytes": 53248,
+        "row_bytes": 98304,
+        "reference_bytes": 0,
+        "per_worker_object_bytes": 240,
+        "total_data_bytes": 12845056,
+        "total_bytes_including_objects": 12852736
+      },
+      "V": {
+        "active_workers": 64,
+        "per_worker_data_bytes": 352256,
+        "prepared_bytes": 249856,
+        "prep_bytes": 53248,
+        "row_bytes": 49152,
+        "reference_bytes": 0,
+        "per_worker_object_bytes": 240,
+        "total_data_bytes": 22544384,
+        "total_bytes_including_objects": 22559744
+      }
+    }
+  },
+  {
+    "length": 32768,
+    "Work": {
+      "qn": {
+        "constructed_bytes": 268435456,
+        "capacity_bytes": 268435456
+      },
+      "kn": {
+        "constructed_bytes": 268435456,
+        "capacity_bytes": 268435456
+      },
+      "U": {
+        "constructed_bytes": 268435456,
+        "capacity_bytes": 268435456
+      },
+      "Z": {
+        "constructed_bytes": 268435456,
+        "capacity_bytes": 268435456
+      },
+      "Kend": {
+        "constructed_bytes": 268435456,
+        "capacity_bytes": 268435456
+      },
+      "delta": {
+        "constructed_bytes": 268435456,
+        "capacity_bytes": 268435456
+      },
+      "F": {
+        "constructed_bytes": 134217728,
+        "capacity_bytes": 134217728
+      },
+      "inv": {
+        "constructed_bytes": 134217728,
+        "capacity_bytes": 134217728
+      },
+      "diag": {
+        "constructed_bytes": 67108864,
+        "capacity_bytes": 67108864
+      },
+      "snap": {
+        "constructed_bytes": 536870912,
+        "capacity_bytes": 536870912
+      },
+      "owned_prefix": {
+        "constructed_bytes": 0,
+        "capacity_bytes": 0
+      }
+    },
+    "work_constructed_bytes": 2483027968,
+    "work_capacity_bytes": 2483027968,
+    "initialized_bytes_cumulative": 2483027968,
+    "external_prefix_bytes": 536870912,
+    "scratch": {
+      "N": {
+        "active_workers": 32,
+        "per_worker_data_bytes": 583168,
+        "prepared_bytes": 74240,
+        "prep_bytes": 114688,
+        "row_bytes": 163840,
+        "reference_bytes": 230400,
+        "per_worker_object_bytes": 432,
+        "total_data_bytes": 18661376,
+        "total_bytes_including_objects": 18675200
+      },
+      "A": {
+        "active_workers": 32,
+        "per_worker_data_bytes": 401408,
+        "prepared_bytes": 249856,
+        "prep_bytes": 53248,
+        "row_bytes": 98304,
+        "reference_bytes": 0,
+        "per_worker_object_bytes": 240,
+        "total_data_bytes": 12845056,
+        "total_bytes_including_objects": 12852736
+      },
+      "V": {
+        "active_workers": 64,
+        "per_worker_data_bytes": 352256,
+        "prepared_bytes": 249856,
+        "prep_bytes": 53248,
+        "row_bytes": 49152,
+        "reference_bytes": 0,
+        "per_worker_object_bytes": 240,
+        "total_data_bytes": 22544384,
+        "total_bytes_including_objects": 22559744
+      }
+    }
+  }
+]

@@ -1,0 +1,137 @@
+[
+  {
+    "length": 1024,
+    "variant": "N",
+    "round": 0,
+    "cpp_ms": 2.116135,
+    "us_per_token": 2.0665380859374998,
+    "R": 1,
+    "same_fixed_inputs": true
+  },
+  {
+    "length": 1024,
+    "variant": "N",
+    "round": 1,
+    "cpp_ms": 2.219055,
+    "us_per_token": 2.1670458984375,
+    "R": 1,
+    "same_fixed_inputs": true
+  },
+  {
+    "length": 1024,
+    "variant": "N",
+    "round": 2,
+    "cpp_ms": 2.123119,
+    "us_per_token": 2.0733583984375,
+    "R": 1,
+    "same_fixed_inputs": true
+  },
+  {
+    "length": 4096,
+    "variant": "N",
+    "round": 0,
+    "cpp_ms": 8.368998999999999,
+    "us_per_token": 2.0432126464843745,
+    "R": 1,
+    "same_fixed_inputs": true
+  },
+  {
+    "length": 4096,
+    "variant": "N",
+    "round": 1,
+    "cpp_ms": 8.823652,
+    "us_per_token": 2.1542119140625,
+    "R": 1,
+    "same_fixed_inputs": true
+  },
+  {
+    "length": 4096,
+    "variant": "N",
+    "round": 2,
+    "cpp_ms": 8.681217,
+    "us_per_token": 2.119437744140625,
+    "R": 1,
+    "same_fixed_inputs": true
+  },
+  {
+    "length": 8192,
+    "variant": "N",
+    "round": 0,
+    "cpp_ms": 16.700463,
+    "us_per_token": 2.0386307373046875,
+    "R": 1,
+    "same_fixed_inputs": true
+  },
+  {
+    "length": 8192,
+    "variant": "N",
+    "round": 1,
+    "cpp_ms": 17.119329999999998,
+    "us_per_token": 2.0897619628906248,
+    "R": 1,
+    "same_fixed_inputs": true
+  },
+  {
+    "length": 8192,
+    "variant": "N",
+    "round": 2,
+    "cpp_ms": 17.388056,
+    "us_per_token": 2.1225654296875,
+    "R": 1,
+    "same_fixed_inputs": true
+  },
+  {
+    "length": 16384,
+    "variant": "N",
+    "round": 0,
+    "cpp_ms": 35.496385,
+    "us_per_token": 2.166527404785156,
+    "R": 1,
+    "same_fixed_inputs": true
+  },
+  {
+    "length": 16384,
+    "variant": "N",
+    "round": 1,
+    "cpp_ms": 34.123452,
+    "us_per_token": 2.082730224609375,
+    "R": 1,
+    "same_fixed_inputs": true
+  },
+  {
+    "length": 16384,
+    "variant": "N",
+    "round": 2,
+    "cpp_ms": 34.471151,
+    "us_per_token": 2.1039520874023436,
+    "R": 1,
+    "same_fixed_inputs": true
+  },
+  {
+    "length": 32768,
+    "variant": "N",
+    "round": 0,
+    "cpp_ms": 69.292377,
+    "us_per_token": 2.1146355285644534,
+    "R": 1,
+    "same_fixed_inputs": true
+  },
+  {
+    "length": 32768,
+    "variant": "N",
+    "round": 1,
+    "cpp_ms": 69.998406,
+    "us_per_token": 2.136181823730469,
+    "R": 1,
+    "same_fixed_inputs": true
+  },
+  {
+    "length": 32768,
+    "variant": "N",
+    "round": 2,
+    "cpp_ms": 69.715839,
+    "us_per_token": 2.127558563232422,
+    "R": 1,
+    "same_fixed_inputs": true
+  }
+]

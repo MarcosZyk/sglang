@@ -1,0 +1,19 @@
+{
+  "complete": true,
+  "stage_sum_exact": true,
+  "all_diagnostic_median_offsets_below_3pct": true,
+  "all_output_state_bitwise_original_vs_diag": true,
+  "cross_algorithm_nrms_limit": 0.02,
+  "A_V_bitwise": true,
+  "persistent_growth_main_zero": true,
+  "work_bytes_initialized_capacity_and_theory_equal": true,
+  "scratch_six_lengths_constant": true,
+  "original_G_binary_matches_canonical_build_manifest": true,
+  "original_G_binary_sha256": "810e70e69515742dbeb725ab705e6b1c2f104431d8d43f33a877697ac8995348",
+  "isolation_restored": true,
+  "main_stage_calls": 45,
+  "fallback_or_PMU_samples": 15,
+  "prefix_pairs": 15,
+  "stream_main_calls": 10,
+  "PMU_DRAM_not_measured": true
+}

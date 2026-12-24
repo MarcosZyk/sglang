@@ -1,0 +1,111 @@
+{
+  "model": "Kimi-Linear-48B-A3B-Instruct",
+  "config_sha256": "a6ac3c2c4b5aa72370f9727f49ffa4432715d20061889acdb37c688be853096e",
+  "representative_layer_index": 1,
+  "layer_is_MoE": true,
+  "formula_per_chunk": {
+    "QK_KK_coeff": 1064960,
+    "matrix_inverse": 136512,
+    "recompute_UZ": 2097152,
+    "state_prediction": 2097152,
+    "state_update": 2097152,
+    "output_state": 2097152,
+    "output_local": 1048576
+  },
+  "projection_per_token": {
+    "QKV": 56623104,
+    "O": 18874368,
+    "beta": 147456,
+    "forget_and_norm_gate_a": 1179648,
+    "forget_and_norm_gate_b": 2097152,
+    "router": 1179648,
+    "routed_MoE": 113246208,
+    "shared_experts": 14155776
+  },
+  "rows": [
+    {
+      "length": 1024,
+      "G_recurrence_matmul_solve_flops": 5446991872,
+      "G_core_components": {
+        "QK_KK_coeff": 545259520,
+        "matrix_inverse": 69894144,
+        "recompute_UZ": 1073741824,
+        "state_prediction": 1073741824,
+        "state_update": 1073741824,
+        "output_state": 1073741824,
+        "output_local": 536870912
+      },
+      "layer_projection_MoE_flops": {
+        "QKV": 57982058496,
+        "O": 19327352832,
+        "beta": 150994944,
+        "forget_and_norm_gate_a": 1207959552,
+        "forget_and_norm_gate_b": 2147483648,
+        "router": 1207959552,
+        "routed_MoE": 115964116992,
+        "shared_experts": 14495514624
+      },
+      "full_layer_matmul_solve_flops": 217930432512,
+      "KDA_fraction_pct": 2.499417731252412,
+      "rounded_to_one_decimal_pct": 2.5,
+      "short_conv_flops_separate": 100663296
+    },
+    {
+      "length": 8192,
+      "G_recurrence_matmul_solve_flops": 43575934976,
+      "G_core_components": {
+        "QK_KK_coeff": 4362076160,
+        "matrix_inverse": 559153152,
+        "recompute_UZ": 8589934592,
+        "state_prediction": 8589934592,
+        "state_update": 8589934592,
+        "output_state": 8589934592,
+        "output_local": 4294967296
+      },
+      "layer_projection_MoE_flops": {
+        "QKV": 463856467968,
+        "O": 154618822656,
+        "beta": 1207959552,
+        "forget_and_norm_gate_a": 9663676416,
+        "forget_and_norm_gate_b": 17179869184,
+        "router": 9663676416,
+        "routed_MoE": 927712935936,
+        "shared_experts": 115964116992
+      },
+      "full_layer_matmul_solve_flops": 1743443460096,
+      "KDA_fraction_pct": 2.499417731252412,
+      "rounded_to_one_decimal_pct": 2.5,
+      "short_conv_flops_separate": 805306368
+    },
+    {
+      "length": 32768,
+      "G_recurrence_matmul_solve_flops": 174303739904,
+      "G_core_components": {
+        "QK_KK_coeff": 17448304640,
+        "matrix_inverse": 2236612608,
+        "recompute_UZ": 34359738368,
+        "state_prediction": 34359738368,
+        "state_update": 34359738368,
+        "output_state": 34359738368,
+        "output_local": 17179869184
+      },
+      "layer_projection_MoE_flops": {
+        "QKV": 1855425871872,
+        "O": 618475290624,
+        "beta": 4831838208,
+        "forget_and_norm_gate_a": 38654705664,
+        "forget_and_norm_gate_b": 68719476736,
+        "router": 38654705664,
+        "routed_MoE": 3710851743744,
+        "shared_experts": 463856467968
+      },
+      "full_layer_matmul_solve_flops": 6973773840384,
+      "KDA_fraction_pct": 2.499417731252412,
+      "rounded_to_one_decimal_pct": 2.5,
+      "short_conv_flops_separate": 3221225472
+    }
+  ],
+  "convention": "2 FLOPs per MAC; exact V7 dot/FP32 inverse arithmetic; complete layer matmul/solve denominator; elementwise norm/activation/routing, exp, scalar gate and conv excluded from main conventional FLOPs count",
+  "claim_2_5_percent": "Rounded conventional arithmetic fraction, not exactly 2.500%; no hardware FLOP-counter claim",
+  "length_dependency": "KDA and projection/active-expert work both linear in L for this KDA layer; full-attention layers are not part of this layer denominator"
+}

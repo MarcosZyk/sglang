@@ -1,0 +1,27 @@
+{
+  "cores": 64,
+  "elements_per_array": 134217728,
+  "dtype": "FP64",
+  "array_bytes": 1073741824,
+  "working_set_bytes": 3221225472,
+  "warm_calls": 2,
+  "main_calls": 10,
+  "times_ms": [
+    5.459836,
+    5.451464,
+    5.467875,
+    5.452483,
+    5.451685,
+    5.446988,
+    5.450263,
+    5.471297,
+    5.445708,
+    5.435937
+  ],
+  "logical_bytes_per_call": 3221225472,
+  "logical_GB_s_median": 590.8798409199824,
+  "logical_GB_s_max": 592.5796181964581,
+  "stores": "ordinary temporal; logical bandwidth excludes RFO/writeback overhead",
+  "correct": true,
+  "scope": "STREAM-style compiled OpenMP Triad, not the upstream STREAM executable"
+}
