@@ -14,6 +14,11 @@
 #include <memory>
 #include <tuple>
 #include <vector>
+#ifdef AMX_SECTION3_DIAG
+#include <array>
+#include <ctime>
+#include <omp.h>
+#endif
 
 namespace kda_paper_gpu_v7 {
 using BF=at::BFloat16;
@@ -146,6 +151,16 @@ template<class T> inline void grow_buffer(std::vector<T>&buffer,int64_t required
   workspace_initialized_bytes.fetch_add(added*sizeof(T),std::memory_order_relaxed);
  }
 }
+#ifdef AMX_SECTION3_DIAG
+// Diagnostic-only clocks. Each original parallel region and math path is retained.
+struct alignas(64) SplitClock {double gram=0,inverse=0,uz=0,kend=0;};
+thread_local std::array<SplitClock,128> split_clocks{};
+thread_local std::array<double,11> last_stage{}; // mark0..7, zero, body, outside-stage remainder
+inline double cpu_stamp(){
+ timespec t{};clock_gettime(CLOCK_THREAD_CPUTIME_ID,&t);
+ return double(t.tv_sec)+double(t.tv_nsec)*1e-9;
+}
+#endif
 struct Work {
  int64_t T=-1,H=-1,NT=-1;int C=-1;bool owns_prefix=true;
  std::vector<BF> qn,kn,F,inv,U,Z,Kend,delta,snap;
@@ -213,6 +228,9 @@ inline std::vector<double> prefill(const Shape&s,Work&w,const at::Tensor&q,const
  // Exact SGLang v0.5.23 decision for packed B=1 varlen input. This is a GPU
  // policy inherited unchanged, never an AMX-dependent fusion choice.
  const bool small_grid=NT*H<=256;
+#ifdef AMX_SECTION3_DIAG
+ auto* diagnostic=split_clocks.data();
+#endif
  std::vector<double> times(profiling?8:0);double begin=profiling?stamp():0;
  auto mark=[&](int phase){if(profiling){times[phase]=stamp()-begin;begin=stamp();}};
  // q/k are distinct l2norm_fwd calls in the GPU entry point.
@@ -325,6 +343,9 @@ inline std::vector<double> prefill(const Shape&s,Work&w,const at::Tensor&q,const
  auto recompute=[&](int64_t job,const float* inverse,const BF* inverse_bf,Dense&mm,RecomputeScratch&scratch){
   auto c=s.chunks[job/H];int h=job%H;auto pre=prefix_view(job);
   auto&bv=scratch.bv;auto&bk=scratch.bk;auto&tmp=scratch.tmp;float eg[D],end[D];
+#ifdef AMX_SECTION3_DIAG
+  const double uz_started=cpu_stamp();
+#endif
   for(int i=0;i<C;++i){
    if(i<c.length)exp_row(eg,pre.row(i),nullptr);
    for(int d=0;d<D;++d){
@@ -343,10 +364,17 @@ inline std::vector<double> prefill(const Shape&s,Work&w,const at::Tensor&q,const
   if(inverse_bf)mm.mm_bf_fp(C,D,C,inverse_bf,C,bk.data(),D,tmp.data(),D);
   else mm.mm_prepared(C,D,C,bk.data(),D,tmp.data(),D);
   for(int i=0;i<C*D;++i)w.Z[job*C*D+i]=BF(tmp[i]);
+#ifdef AMX_SECTION3_DIAG
+  const double kend_started=cpu_stamp();
+  diagnostic[omp_get_thread_num()].uz+=kend_started-uz_started;
+#endif
   for(int i=0;i<C;++i){
    if(i<c.length)exp_row(end,pre.row(c.length-1),pre.row(i));
    for(int d=0;d<D;++d)w.Kend[job*C*D+i*D+d]=BF(i<c.length?float(w.kn[(int64_t(c.start+i)*H+h)*D+d])*end[d]:0.f);
   }
+#ifdef AMX_SECTION3_DIAG
+  diagnostic[omp_get_thread_num()].kend+=cpu_stamp()-kend_started;
+#endif
  };
  // GPU chunk/head inter coefficients and 16-block inverse. Full inverse
  // construction is retained; no state-dependent residual solve is imported.
@@ -356,6 +384,9 @@ inline std::vector<double> prefill(const Shape&s,Work&w,const at::Tensor&q,const
   float ka[SUB*D],qa[SUB*D],kb[D*SUB],ak[SUB*SUB],aq[SUB*SUB],eg[D],temp[SUB*SUB],sum[SUB*SUB];
   for(auto job=lo;job<hi;++job){
    auto c=s.chunks[job/H];int h=job%H;auto pre=prefix_view(job);
+#ifdef AMX_SECTION3_DIAG
+   const double gram_started=cpu_stamp();
+#endif
    std::fill(L.begin(),L.end(),0.f);std::fill(M.begin(),M.end(),0.f);
    if(small_grid)for(int i0=0;i0<C;i0+=SUB)diagonal_tile(job,i0,false);
    if(safe_gate&&!small_grid)
@@ -385,6 +416,10 @@ inline std::vector<double> prefill(const Shape&s,Work&w,const at::Tensor&q,const
      }
     }
    }
+#ifdef AMX_SECTION3_DIAG
+   const double inverse_started=cpu_stamp();
+   diagnostic[omp_get_thread_num()].gram+=inverse_started-gram_started;
+#endif
    // Diagonal 16x16 unit-lower inverses (the GPU's forward substitution).
    if(!(safe_gate&&!small_grid))for(int i0=0;i0<C;i0+=SUB)for(int i=0;i<SUB;++i){
     int ii=i0+i;M[ii*C+ii]=1.f;
@@ -404,6 +439,9 @@ inline std::vector<double> prefill(const Shape&s,Work&w,const at::Tensor&q,const
    }
    if(small_grid)recompute(job,M.data(),nullptr,mm,scratch);
    else for(int i=0;i<C*C;++i)w.inv[job*C*C+i]=BF(M[i]);
+#ifdef AMX_SECTION3_DIAG
+   diagnostic[omp_get_thread_num()].inverse+=cpu_stamp()-inverse_started;
+#endif
   }
  });mark(4);
  // Large-grid GPU path materializes BF16 Akk, then launches recompute.
@@ -526,17 +564,37 @@ std::tuple<at::Tensor,at::Tensor,double> run_out(
  const at::Tensor&beta,const at::Tensor&states,const at::Tensor&idx,const at::Tensor&cu,
  const at::Tensor&output,int64_t chunk,bool safe_gate) {
  const auto started=std::chrono::steady_clock::now();
+#ifdef AMX_SECTION3_DIAG
+ split_clocks.fill(SplitClock{});
+ TORCH_CHECK(at::get_num_threads()<=128,"diagnostic team <=128");
+#endif
  auto s=check(q,k,v,prefix,beta,states,idx,cu,chunk);
  TORCH_CHECK(output.device().is_cpu()&&output.scalar_type()==at::kBFloat16&&
    output.sizes()==q.sizes()&&output.is_contiguous(),"caller BF16 output");
  TORCH_CHECK(!output.is_alias_of(q)&&!output.is_alias_of(k)&&!output.is_alias_of(v),"output alias");
+#ifdef AMX_SECTION3_DIAG
+ const double zero_started=stamp();
+#endif
  output.zero_();
+#ifdef AMX_SECTION3_DIAG
+ last_stage[8]=stamp()-zero_started;
+#endif
  if(!cached)cached=std::make_unique<Work>();
  auto& w=*cached;w.size(s,chunk,false);
  auto out=output;
+#ifdef AMX_SECTION3_DIAG
+ TORCH_CHECK(s.chunks.size()*s.H>256&&!safe_gate,"Section3 main profile: large-grid/non-safe");
+ auto phase=prefill(s,w,q,k,v,prefix,beta,states,idx,out,chunk,true,true,safe_gate);
+ for(int i=0;i<8;++i)last_stage[i]=phase[i];
+#else
  prefill(s,w,q,k,v,prefix,beta,states,idx,out,chunk,false,true,safe_gate);
+#endif
  const double ms=std::chrono::duration<double,std::milli>(
    std::chrono::steady_clock::now()-started).count();
+#ifdef AMX_SECTION3_DIAG
+ last_stage[9]=ms*1e-3;last_stage[10]=last_stage[9]-last_stage[8];
+ for(int i=0;i<8;++i)last_stage[10]-=last_stage[i];
+#endif
  return {output,states,ms};
 }
 at::Tensor dense_bf_test(const at::Tensor&a,const at::Tensor&b,const at::Tensor&initial,bool add){
@@ -550,6 +608,22 @@ at::Tensor dense_test(const at::Tensor&a,const at::Tensor&b){
 }
 }
 TORCH_LIBRARY(kda_paper_gpu_v7,m){
+#ifdef AMX_SECTION3_DIAG
+ m.def("stage_clocks() -> float[]", [](){
+   std::vector<double> r(kda_paper_gpu_v7::last_stage.begin(),kda_paper_gpu_v7::last_stage.end());
+   double gram=0,inverse=0,uz=0,kend=0;
+   for(auto x:kda_paper_gpu_v7::split_clocks){gram+=x.gram;inverse+=x.inverse;uz+=x.uz;kend+=x.kend;}
+   r.insert(r.end(),{gram,inverse,uz,kend});return r;
+ });
+ m.def("work_bytes() -> int[]", [](){
+   using namespace kda_paper_gpu_v7;TORCH_CHECK(bool(cached),"warm Work first");
+   const auto& w=*cached;std::vector<int64_t> r;
+   auto bf=[&](const auto& v){r.push_back(v.size()*sizeof(BF));r.push_back(v.capacity()*sizeof(BF));};
+   bf(w.qn);bf(w.kn);bf(w.U);bf(w.Z);bf(w.Kend);bf(w.delta);bf(w.F);bf(w.inv);
+   r.push_back(w.diag.size()*sizeof(float));r.push_back(w.diag.capacity()*sizeof(float));
+   bf(w.snap);r.push_back(w.prefix.size()*sizeof(float));r.push_back(w.prefix.capacity()*sizeof(float));return r;
+ });
+#endif
  m.def("growth() -> int", [](){return kda_paper_gpu_v7::workspace_growth.load(std::memory_order_relaxed);});
  m.def("initialized_bytes() -> int", [](){return kda_paper_gpu_v7::workspace_initialized_bytes.load(std::memory_order_relaxed);});
  m.def("forward(Tensor q, Tensor k, Tensor v, Tensor g, Tensor beta, Tensor(a!) states, Tensor idx, Tensor cu, int chunk=64, bool reuse=True, bool profiling=False, bool force_prefill=False) -> (Tensor, Tensor(a!), Tensor?)");

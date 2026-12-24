@@ -6,7 +6,7 @@ cd "$project"
 config=${1:?config path relative to project}; out=${2:?unique output path relative to project}
 cores=${3:?physical core count}; seconds=${4:?time budget seconds}
 runner=${5:-service}
-case "$runner" in service|decode_cost|decode_workload|prefill_ablation|llama_prefill|subnormal) ;; *) exit 2 ;; esac
+case "$runner" in service|decode_cost|decode_workload|prefill_ablation|llama_prefill|subnormal|section3) ;; *) exit 2 ;; esac
 case "$config" in *..*|/*) exit 2;; esac
 case "$out" in *..*|/*) exit 2;; esac
 case "$cores" in 32|48|64|80) ;; *) exit 2 ;; esac
@@ -80,7 +80,7 @@ for ((n=0;n<180;n++)); do
 done
 test -f "$out/isolation/ready.json"
 sudo -n docker exec -e LD_PRELOAD= -u 1458538:495 -e AMX_BENCH_WORKER_ORDER="$worker_order" -w /workspace "$bench" /bin/bash -c \
- 'printf "%s\n" "$$" > "$1/client.pid"; if [ "$3" = decode_cost ]; then exec taskset -c "$4" /opt/.venv/bin/python research/kda_system/bench/diagnose_decode_cost.py --config "$2" --dest "$1"; elif [ "$3" = subnormal ]; then exec taskset -c "$4" /opt/.venv/bin/python research/kda_system/bench/diagnose_subnormal.py --config "$2" --dest "$1/results" --isolation-dir "$1/isolation"; elif [ "$3" = llama_prefill ]; then exec taskset -c "$4" /opt/.venv/bin/python research/kda_system/bench/compare_llama_prefill.py --config "$2" --dest "$1" --isolation-dir "$1/isolation"; elif [ "$3" = prefill_ablation ]; then exec taskset -c "$4" /opt/.venv/bin/python research/kda_system/bench/diagnose_prefill.py --config "$2" --dest "$1" --isolation-dir "$1/isolation"; elif [ "$3" = decode_workload ]; then exec taskset -c "$4" /opt/.venv/bin/python research/kda_system/bench/diagnose_decode_workload.py --config "$2" --dest "$1"; else exec taskset -c "$4" /opt/.venv/bin/python research/kda_system/bench/run_once.py --config "$2" --dest "$1" --isolation-dir "$1/isolation"; fi' \
+ 'printf "%s\n" "$$" > "$1/client.pid"; if [ "$3" = section3 ]; then exec taskset -c "$4" /opt/.venv/bin/python research/kda_system/bench/section3_inversion.py --config "$2" --dest "$1/results" --isolation-dir "$1/isolation"; elif [ "$3" = decode_cost ]; then exec taskset -c "$4" /opt/.venv/bin/python research/kda_system/bench/diagnose_decode_cost.py --config "$2" --dest "$1"; elif [ "$3" = subnormal ]; then exec taskset -c "$4" /opt/.venv/bin/python research/kda_system/bench/diagnose_subnormal.py --config "$2" --dest "$1/results" --isolation-dir "$1/isolation"; elif [ "$3" = llama_prefill ]; then exec taskset -c "$4" /opt/.venv/bin/python research/kda_system/bench/compare_llama_prefill.py --config "$2" --dest "$1" --isolation-dir "$1/isolation"; elif [ "$3" = prefill_ablation ]; then exec taskset -c "$4" /opt/.venv/bin/python research/kda_system/bench/diagnose_prefill.py --config "$2" --dest "$1" --isolation-dir "$1/isolation"; elif [ "$3" = decode_workload ]; then exec taskset -c "$4" /opt/.venv/bin/python research/kda_system/bench/diagnose_decode_workload.py --config "$2" --dest "$1"; else exec taskset -c "$4" /opt/.venv/bin/python research/kda_system/bench/run_once.py --config "$2" --dest "$1" --isolation-dir "$1/isolation"; fi' \
  _ "/workspace/$out" "/workspace/$config" "$runner" "$client_cpu" &
 client_pid=$!
 wait "$client_pid"

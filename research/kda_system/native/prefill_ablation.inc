@@ -195,3 +195,6 @@ TORCH_LIBRARY_IMPL(kda_prefill_ablation,CPU,m) {
   m.impl("run_value_out",kda_prefill_ablation::run_value_out);
   m.impl("audit_value_out",kda_prefill_ablation::audit_value_out);
 }
+#ifdef AMX_SECTION3_DIAG
+#include "section3_scratch.inc"
+#endif
